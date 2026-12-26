@@ -9,42 +9,42 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ushort* kMoveUnusedSpritesMasks = Table<ushort>([
+    private static readonly ConstTable<ushort> kMoveUnusedSpritesMasks = Table<ushort>([
         0x5555, 0x5554, 0x5550, 0x5540, 0x5500, 0x5400, 0x5000, 0x4000,
     ]);
-    private static readonly ushort* kCinematicPal1 = Table<ushort>([
+    private static readonly ConstTable<ushort> kCinematicPal1 = Table<ushort>([
         0x1000, 0x6bf5, 0x2e41, 0x2da1, 0x2d01, 0x5e5f, 0x183f, 0x1014, 0x80a, 0x404, 0x4f9f, 0x3ed8, 0x2e12, 0x6f70,
         0x7fff, 0x5ee0,
     ]);
-    private static readonly ushort* kCinematicPal2 = Table<ushort>([
+    private static readonly ConstTable<ushort> kCinematicPal2 = Table<ushort>([
         0x3800, 0x6bf5, 0x6e1, 0x641, 0x5a1, 0x5e5f, 0x183f, 0x1014, 0x80a, 0x404, 0x4f9f, 0x3ed8, 0x2e12, 0x6f70,
         0x7fff, 0x5ee0,
     ]);
-    private static readonly ushort* kCinematicPal3 = Table<ushort>([
+    private static readonly ConstTable<ushort> kCinematicPal3 = Table<ushort>([
         0x3800, 0x77f8, 0x1344, 0x12a4, 0x1204, 0x6abf, 0x249f, 0x1c77, 0x146d, 0x1067, 0x5bff, 0x4b38, 0x3a72,
         0x7bd3, 0x7fff, 0x6b43,
     ]);
-    private static readonly ushort* kCinematicPal4 = Table<ushort>([
+    private static readonly ConstTable<ushort> kCinematicPal4 = Table<ushort>([
         0x3800, 0x7ffb, 0x1fa7, 0x1f07, 0x1e67, 0x771f, 0x30ff, 0x28da, 0x20d0, 0x1cca, 0x67ff, 0x579b, 0x46d5,
         0x7bd6, 0x7fff, 0x77a6,
     ]);
-    private static readonly short* kSetSomeStuffForSpriteObject_6_Tab = Table<short>([
+    private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_6_Tab = Table<short>([
         0x5c, 0x58, 0x63, 0x58, 0x59, 0x5d, 0x60, 0x5b, 0x66, 0x5e, 0x63, 0x60,
     ]);
-    private static readonly short* kSetSomeStuffForSpriteObject_7_Tab0 = Table<short>([
+    private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_7_Tab0 = Table<short>([
         -1, 0x4000, 0, 0x4000, -1, -0x8000, -1, 0x2000, 0, -0x8000, 0, 0x2000,
     ]);
-    private static readonly ushort* kSetSomeStuffForSpriteObject_7_Tab1 = Table<ushort>([
+    private static readonly ConstTable<ushort> kSetSomeStuffForSpriteObject_7_Tab1 = Table<ushort>([
         0xfffe, 0, 0xfffe, 0xc000, 0xfffe, 0xa000, 0xfffe, 0x8000, 0xfffe, 0x6000, 0xfffe, 0x4000, 0xfffe, 0x2000,
         0xffff, 0, 0xffff, 0xc000, 0xffff, 0xa000, 0xffff, 0x8000, 0xffff, 0x6000, 0xffff, 0x4000, 0xffff, 0x2000, 0,
         0, 0, 0x2000, 0, 0x4000, 0, 0x6000, 0, 0x8000, 0, 0xa000, 0, 0xc000, 0, 0xe000, 1, 0, 1, 0x2000, 1, 0x4000, 1,
         0x6000, 1, 0x8000, 1, 0xa000, 1, 0xc000, 1, 0xe000, 2, 0, 2, 0x2000, 2, 0x4000, 2, 0x6000, 2, 0x8000, 2,
         0xa000, 2, 0xc000, 2, 0xe000, 0x9dad, 0x991b, 0x1b7d, 0x97ad, 0x991a, 0x1a7d,
     ]);
-    private static readonly short* kSetSomeStuffForSpriteObject_9_Tab0 = Table<short>([
+    private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_9_Tab0 = Table<short>([
         -1, 0, -1, -0x8000, 1, 0, 0, -0x8000, -1, -0x8000,
     ]);
-    private static readonly short* kSetSomeStuffForSpriteObject_9_Tab2 = Table<short>([
+    private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_9_Tab2 = Table<short>([
         -2, 0, -2, -0x4000, -2, -0x6000, -2, -0x8000, -2, 0x6000, -2, 0x4000, -2, 0x2000, -1, 0, -1, -0x4000, -1,
         -0x6000, -1, -0x8000, -1, 0x6000, -1, 0x4000, -1, 0x2000, 0, 0, 0, 0x2000, 0, 0x4000, 0, 0x6000, 0, -0x8000,
         0, -0x6000, 0, -0x4000, 0, -0x2000, 1, 0, 1, 0x2000, 1, 0x4000, 1, 0x6000, 1, -0x8000, 1, -0x6000, 1, -0x4000,
@@ -53,7 +53,7 @@ public static unsafe partial class GameCode
         0x6000, 4, -0x8000, 4, -0x6000, 4, -0x4000, 4, -0x2000, 5, 0, 5, 0x2000, 5, 0x4000, 5, 0x6000, 5, -0x8000, 5,
         -0x6000, 5, -0x4000, 5, -0x2000,
     ]);
-    private static readonly short* kSetSomeStuffForSpriteObject_9_Tab1 = Table<short>([
+    private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_9_Tab1 = Table<short>([
         -3, 0, -3, -0x4000, -3, -0x6000, -3, -0x8000, -3, 0x6000, -3, 0x4000, -3, 0x2000, -2, 0, -2, -0x4000, -2,
         -0x6000, -2, -0x8000, -2, 0x6000, -2, 0x4000, -2, 0x2000, -1, 0, -1, -0x4000, -1, -0x6000, -1, -0x8000, -1,
         0x6000, -1, 0x4000, -1, 0x2000, 0, 0, 0, 0x2000, 0, 0x4000, 0, 0x6000, 0, -0x8000, 0, -0x6000, 0, -0x4000, 0,
@@ -63,42 +63,60 @@ public static unsafe partial class GameCode
         -0x6000, 4, -0x4000, 4, -0x2000, 5, 0, 5, 0x2000, 5, 0x4000, 5, 0x6000, 5, -0x8000, 5, -0x6000, 5, -0x4000, 5,
         -0x2000,
     ]);
-    private static readonly ushort* kCinematicFunction_Intro_Func42_Tab0 = Table<ushort>([0x70, 0xc0, 0x80, 0xe8]);
-    private static readonly ushort* kCinematicFunction_Intro_Func42_Tab1 = Table<ushort>([0x50, 0x40, 0x38, 0x58]);
-    private static readonly ushort* kCinematicFunction_Intro_Func45_Tab0 = Table<ushort>([0, 0xffff, 0, 0xffff]);
-    private static readonly ushort* kCinematicFunction_Intro_Func46_Tab0 = Table<ushort>([
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func42_Tab0 = Table<ushort>([
+        0x70, 0xc0, 0x80, 0xe8,
+    ]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func42_Tab1 = Table<ushort>([
+        0x50, 0x40, 0x38, 0x58,
+    ]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func45_Tab0 = Table<ushort>([
+        0, 0xffff, 0, 0xffff,
+    ]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func46_Tab0 = Table<ushort>([
         0, 0x10, 0xfff0, 0xfff8, 8,
     ]);
-    private static readonly ushort* kCinematicFunction_Intro_Func46_Tab1 = Table<ushort>([0, 0xfff0, 8, 0xfff0, 8]);
-    private static readonly ushort* kCinematicFunction_Intro_Func46_Tab2 = Table<ushort>([1, 0x10, 0x20, 0x30, 0x40]);
-    private static readonly ushort* kCinematicFunction_Intro_Func47_Tab0 = Table<ushort>([0x10, 0xfff0, 0xfff0]);
-    private static readonly ushort* kCinematicFunction_Intro_Func47_Tab1 = Table<ushort>([0, 4, 0xfff8]);
-    private static readonly ushort* kCinematicFunction_Intro_Func47_Tab2 = Table<ushort>([1, 8, 0x10]);
-    private static readonly ushort* kCinematicFunction_Intro_Func78_Tab0 = Table<ushort>([1, 16, 32, 48, 64]);
-    private static readonly short* kCinematicFunction_Intro_Func78_Tab1 = Table<short>([16, -16, 16, -16, 0]);
-    private static readonly short* kCinematicFunction_Intro_Func78_Tab2 = Table<short>([-16, 16, 16, -16, 0]);
-    private static readonly short* g_word_8BC4EB = Table<short>([
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func46_Tab1 = Table<ushort>([
+        0, 0xfff0, 8, 0xfff0, 8,
+    ]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func46_Tab2 = Table<ushort>([
+        1, 0x10, 0x20, 0x30, 0x40,
+    ]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func47_Tab0 = Table<ushort>([
+        0x10, 0xfff0, 0xfff0,
+    ]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func47_Tab1 = Table<ushort>([0, 4, 0xfff8]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func47_Tab2 = Table<ushort>([1, 8, 0x10]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func78_Tab0 = Table<ushort>([
+        1, 16, 32, 48, 64,
+    ]);
+    private static readonly ConstTable<short> kCinematicFunction_Intro_Func78_Tab1 = Table<short>([
+        16, -16, 16, -16, 0,
+    ]);
+    private static readonly ConstTable<short> kCinematicFunction_Intro_Func78_Tab2 = Table<short>([
+        -16, 16, 16, -16, 0,
+    ]);
+    private static readonly ConstTable<short> g_word_8BC4EB = Table<short>([
         14, -8, 8, 12, -16, 12, -8, -14, 0, 0, 16, 14, -12, 4, -8, -16,
     ]);
-    private static readonly short* kCinematicFunction_Intro_Func81_Tab0 = Table<short>([1, 4, 8, 16]);
-    private static readonly short* kCinematicFunction_Intro_Func81_Tab1 = Table<short>([8, 12, -8, -12]);
-    private static readonly short* kCinematicFunction_Intro_Func81_Tab2 = Table<short>([-4, 8, -10, 12]);
-    private static readonly ushort* kCinematicFunction_Intro_Func118_Tab0 = Table<ushort>([
+    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab0 = Table<short>([1, 4, 8, 16]);
+    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab1 = Table<short>([8, 12, -8, -12]);
+    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab2 = Table<short>([-4, 8, -10, 12]);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func118_Tab0 = Table<ushort>([
         0, 0x800, 0x1000, 0x1800, 0x2000, 0x2800, 0x3000, 0x3800, 0x4000, 0x4800, 0x5000, 0x5800, 0x6000, 0x6800,
         0x7000, 0x7800,
     ]);
-    private static readonly ushort* kCinematicFunction_Intro_Func118_Tab1 = Table<ushort>([
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func118_Tab1 = Table<ushort>([
         0, 0x800, 0x1000, 0x1800, 0x2000, 0x2800, 0x3000, 0x3800, 0, 0x800, 0x1000, 0x1800, 0x2000, 0x2800, 0x3000,
         0x3800,
     ]);
-    private static readonly ushort* kCinematicFunction_Intro_Func121_Tab0 = Table<ushort>([
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func121_Tab0 = Table<ushort>([
         0, 0x8000, 0, 0x8000, 0, 0x8000, 0, 0x8000, 0xffff, 0x8000, 0xffff, 0x8000, 0, 0x8000, 0, 0x8000, 0, 0x8000,
         0, 0x8000, 0xffff, 0x8000, 0xffff, 0x8000, 0, 0x8000, 0, 0x8000, 0xffff, 0x8000, 0xffff, 0x8000,
     ]);
-    private static readonly ushort* kCinematicFunction_Intro_Func123_Tab0 = Table<ushort>([
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func123_Tab0 = Table<ushort>([
         1, 0, 1, 0, 1, 0, 0xffff, 0, 0xffff, 0, 1, 0, 1, 0, 0xffff, 0,
     ]);
-    private static readonly ushort* g_word_8BDE43 = Table<ushort>([
+    private static readonly ConstTable<ushort> g_word_8BDE43 = Table<ushort>([
         0, 0x6f7b, 0x4a52, 0x1ce7, 0, 0x5ad6, 0x4a52, 0x35ad, 0x2529, 0x7fff, 0x56b5, 0x294a, 0x4210, 0x2d6b, 0x18c6,
         0x7fff,
     ]);

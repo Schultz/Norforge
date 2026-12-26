@@ -9,8 +9,8 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly short* g_word_A3A76D = Table<short>([2, 0, -2, 0]);
-    private static readonly short* g_word_A3A775 = Table<short>([0, -2, 0, 2]);
+    private static readonly ConstTable<short> g_word_A3A76D = Table<short>([2, 0, -2, 0]);
+    private static readonly ConstTable<short> g_word_A3A775 = Table<short>([0, -2, 0, 2]);
     private static readonly delegate*<void>[] off_A39540 =
     [
         &Elevator_Func_1, &Elevator_Func_2, &Elevator_Func_3, &Elevator_Func3b,

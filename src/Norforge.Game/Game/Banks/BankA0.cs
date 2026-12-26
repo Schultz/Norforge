@@ -9,7 +9,7 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ushort* kRoomShakes = Table<ushort>([
+    private static readonly ConstTable<ushort> kRoomShakes = Table<ushort>([
         1, 0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 2, 2, 0, 0, 3, 0, 0, 0, 0, 3, 0, 0, 3, 3, 0, 0, 1,
         0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 2, 2, 2, 3, 0, 3, 0, 0, 3, 0, 3, 3, 3, 3, 3, 1, 0,
         1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 2, 2, 2, 3, 0, 3, 0, 0, 3, 0, 3, 3, 3, 3, 3, 0, 0, 1,
@@ -23,7 +23,7 @@ public static unsafe partial class GameCode
     [
         &CalculateAngleFromXY_0, &CalculateAngleFromXY_3, &CalculateAngleFromXY_5, &CalculateAngleFromXY_6,
     ];
-    private static readonly byte* byte_A0C435 = Table<byte>([
+    private static readonly ConstTable<byte> byte_A0C435 = Table<byte>([
         0, 1, 0x82, 0x83, 0, 0x81, 2, 0x83, 0, 1, 2, 0x83, 0, 0x81, 0x82, 0x83, 0x80, 0x81, 0x82, 0x83,
     ]);
     private static readonly delegate*<EnemyBlockCollInfo*, byte>[] off_A0C859 =

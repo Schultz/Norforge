@@ -13,7 +13,7 @@ public static unsafe partial class GameCode
     public static ushort eproj_spawn_r22;
     public static readonly Point16U* eproj_spawn_pt = Table<Point16U>(1);
     public static ushort eproj_spawn_varE24;
-    private static readonly byte* unk_868729 = Table<byte>([
+    private static readonly ConstTable<byte> unk_868729 = Table<byte>([
         0, 1, 0x82, 0x83, 0, 0x81, 2, 0x83, 0, 1, 2, 0x83, 0, 0x81, 0x82, 0x83, 0x80, 0x81, 0x82, 0x83,
     ]);
     private static readonly delegate*<EprojCollInfo*, byte>[] kEprojBlockCollisition_FuncA =
@@ -30,113 +30,127 @@ public static unsafe partial class GameCode
         &EprojColl_SetCarry, &EprojColl_SetCarry, &EprojColl_SetCarry, &EprojColl_Unknown8536, &EprojColl_ClearCarry,
         &EprojColl_SetCarry,
     ];
-    private static readonly ushort* CrocomireSpikeWallPieces_Tab2 = Table<ushort>([
+    private static readonly ConstTable<ushort> CrocomireSpikeWallPieces_Tab2 = Table<ushort>([
         0, 0, 0xff0, 0xee0, 0xcc0, 0xaa0, 0x880, 0x660, 0x440, 0x220, 0xff0, 0xee0, 0xcc0, 0xaa0, 0x880, 0x660, 0x440,
         0x220,
     ]);
-    private static readonly ushort* CrocomireSpikeWallPieces_Tab1 = Table<ushort>([
+    private static readonly ConstTable<ushort> CrocomireSpikeWallPieces_Tab1 = Table<ushort>([
         0, 0, 0xff00, 0xee00, 0xcc00, 0xaa00, 0x8800, 0x6600, 0x4400, 0x2200, 0xff00, 0xee00, 0xcc00, 0xaa00, 0x8800,
         0x6600, 0x4400, 0x2200,
     ]);
-    private static readonly sbyte* CrocomireSpikeWallPieces_Tab3 = Table<sbyte>([
+    private static readonly ConstTable<sbyte> CrocomireSpikeWallPieces_Tab3 = Table<sbyte>([
         0, 0, 0, 0, 4, 0, 4, 0, 3, 0, 3, 0, 2, 0, 2, 0, 1, 0, 1, 0, 6, 0, 5, 0, 4, 0, 3, 0, 2, 0, 2, 0, 1, 0, 1, 0,
     ]);
-    private static readonly short* kEprojInit_9634_Xvel = Table<short>([-512, -496, -444, -362]);
-    private static readonly short* kEprojInit_9634_Yvel = Table<short>([0, 0x88, 0xfc, 0x16a]);
-    private static readonly byte* byte_8698B4 = Table<byte>([
+    private static readonly ConstTable<short> kEprojInit_9634_Xvel = Table<short>([-512, -496, -444, -362]);
+    private static readonly ConstTable<short> kEprojInit_9634_Yvel = Table<short>([0, 0x88, 0xfc, 0x16a]);
+    private static readonly ConstTable<byte> byte_8698B4 = Table<byte>([
         0x10, 0x20, 0x30, 0x40, 0x50, 0x60, 0x70, 0x80, 0xf0, 0xe0, 0xd0, 0xc0, 0xb0, 0xa0, 0x90, 0x80,
     ]);
-    private static readonly byte* byte_8698F7 = Table<byte>([0x30, 0x44, 0x58, 0x6c, 0x80, 0x94, 0xa8, 0xbc, 0xd0]);
-    private static readonly byte* byte_869979 = Table<byte>([0, 0x20, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0xe0]);
-    private static readonly ushort* word_869A3E = Table<ushort>([0xfd00, 0xfe00, 0xff00]);
-    private static readonly short* kEprojInit_MiniKraidSpikes_Tab0 = Table<short>([-2, 12, 24]);
-    private static readonly short* word_86A2D6 = Table<short>([64, 72, 80, -64, -72, -80]);
-    private static readonly short* kEprojInit_BombTorizoExplosiveSwipe_Tab0 = Table<short>([
+    private static readonly ConstTable<byte> byte_8698F7 = Table<byte>([
+        0x30, 0x44, 0x58, 0x6c, 0x80, 0x94, 0xa8, 0xbc, 0xd0,
+    ]);
+    private static readonly ConstTable<byte> byte_869979 = Table<byte>([0, 0x20, 0x40, 0x60, 0x80, 0xa0, 0xc0, 0xe0]);
+    private static readonly ConstTable<ushort> word_869A3E = Table<ushort>([0xfd00, 0xfe00, 0xff00]);
+    private static readonly ConstTable<short> kEprojInit_MiniKraidSpikes_Tab0 = Table<short>([-2, 12, 24]);
+    private static readonly ConstTable<short> word_86A2D6 = Table<short>([64, 72, 80, -64, -72, -80]);
+    private static readonly ConstTable<short> kEprojInit_BombTorizoExplosiveSwipe_Tab0 = Table<short>([
         -30, -40, -47, -31, -21, -1, -28, -43, -48, -31, -21,
     ]);
-    private static readonly short* kEprojInit_BombTorizoExplosiveSwipe_Tab1 = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_BombTorizoExplosiveSwipe_Tab1 = Table<short>([
         -52, -28, -11, 9, 21, 20, -52, -27, -10, 9, 20,
     ]);
-    private static readonly short* kEprojInit_BombTorizoStatueBreaking_Xpos = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_BombTorizoStatueBreaking_Xpos = Table<short>([
         8, 0x18, -8, 8, 0x18, -8, 8, 0x18, 8, -8, 0x18, 8, -8, 0x18, 8, -8,
     ]);
-    private static readonly short* kEprojInit_BombTorizoStatueBreaking_Ypos = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_BombTorizoStatueBreaking_Ypos = Table<short>([
         -8, -8, 8, 8, 8, 0x18, 0x18, 0x18,
     ]);
-    private static readonly short* kEprojInit_BombTorizoStatueBreaking_Yvel = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_BombTorizoStatueBreaking_Yvel = Table<short>([
         256, 256, 256, 256, 256, 256, 256, 256,
     ]);
-    private static readonly short* kEprojInit_BombTorizoStatueBreaking_F = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_BombTorizoStatueBreaking_F = Table<short>([
         16, 16, 16, 16, 16, 16, 16, 16,
     ]);
-    private static readonly short* kEprojInit_BombTorizoLowHealthExplode_X = Table<short>([0, 12, -12, 0, 16, -16]);
-    private static readonly short* kEprojInit_BombTorizoLowHealthExplode_Y = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_BombTorizoLowHealthExplode_X = Table<short>([
+        0, 12, -12, 0, 16, -16,
+    ]);
+    private static readonly ConstTable<short> kEprojInit_BombTorizoLowHealthExplode_Y = Table<short>([
         -8, -8, -8, -20, -20, -20,
     ]);
-    private static readonly short* word_86B205 = Table<short>([-30, 0x1e]);
-    private static readonly short* word_86B65B = Table<short>([
+    private static readonly ConstTable<short> word_86B205 = Table<short>([-30, 0x1e]);
+    private static readonly ConstTable<short> word_86B65B = Table<short>([
         -16, 16, -96, -64, -128, -32, -96, 64, -128, 32, 16, 16, 96, -64, 112, -64, 128, -64, 144, -64,
     ]);
-    private static readonly short* word_86B6B1 = Table<short>([-64, 512, 64, 512]);
-    private static readonly ushort* kEprojInit_TourianStatueEyeGlow_X = Table<ushort>([0x84, 0x7a, 0x9e, 0x68]);
-    private static readonly ushort* kEprojInit_TourianStatueEyeGlow_Y = Table<ushort>([0x90, 0x51, 0x80, 0x72]);
-    private static readonly ushort* kEprojInit_TourianStatueEyeGlow_Colors = Table<ushort>([
+    private static readonly ConstTable<short> word_86B6B1 = Table<short>([-64, 512, 64, 512]);
+    private static readonly ConstTable<ushort> kEprojInit_TourianStatueEyeGlow_X = Table<ushort>([
+        0x84, 0x7a, 0x9e, 0x68,
+    ]);
+    private static readonly ConstTable<ushort> kEprojInit_TourianStatueEyeGlow_Y = Table<ushort>([
+        0x90, 0x51, 0x80, 0x72,
+    ]);
+    private static readonly ConstTable<ushort> kEprojInit_TourianStatueEyeGlow_Colors = Table<ushort>([
         0x6bff, 0x33b, 0x216, 0x173, 0x7f5f, 0x7c1f, 0x5816, 0x300c, 0x7f5a, 0x7ec0, 0x6de0, 0x54e0, 0x6bfa, 0x3be0,
         0x2680, 0x1580,
     ]);
-    private static readonly short* kEprojInit_ShaktoolAttackMiddleBackCircle_X = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_ShaktoolAttackMiddleBackCircle_X = Table<short>([
         0, 12, 16, 12, 0, -12, -16, -12,
     ]);
-    private static readonly short* kEprojInit_ShaktoolAttackMiddleBackCircle_Y = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_ShaktoolAttackMiddleBackCircle_Y = Table<short>([
         -16, -12, 0, 12, 16, 12, 0, -12,
     ]);
-    private static readonly short* kEprojInit_MotherBrainRoomTurrets_X = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_MotherBrainRoomTurrets_X = Table<short>([
         0x398, 0x348, 0x328, 0x2d8, 0x288, 0x268, 0x218, 0x1c8, 0x1a8, 0x158, 0x108, 0xe8,
     ]);
-    private static readonly short* EprojInit_MotherBrainRoomTurrets_Y = Table<short>([
+    private static readonly ConstTable<short> EprojInit_MotherBrainRoomTurrets_Y = Table<short>([
         0x30, 0x40, 0x40, 0x30, 0x40, 0x40, 0x30, 0x40, 0x40, 0x30, 0x40, 0x40,
     ]);
-    private static readonly short* kEproj_MotherBrainRoomTurretBullets_X = Table<short>([
+    private static readonly ConstTable<short> kEproj_MotherBrainRoomTurretBullets_X = Table<short>([
         -17, -12, 0, 12, 17, 12, 0, -12,
     ]);
-    private static readonly short* kEproj_MotherBrainRoomTurretBullets_Y = Table<short>([
+    private static readonly ConstTable<short> kEproj_MotherBrainRoomTurretBullets_Y = Table<short>([
         -9, 3, 7, 3, -9, -19, -21, -19,
     ]);
-    private static readonly short* kEproj_MotherBrainRoomTurretBullets_Xvel = Table<short>([
+    private static readonly ConstTable<short> kEproj_MotherBrainRoomTurretBullets_Xvel = Table<short>([
         -704, -498, 0, 498, 704, 498, 0, -498,
     ]);
-    private static readonly short* kEproj_MotherBrainRoomTurretBullets_Yvel = Table<short>([
+    private static readonly ConstTable<short> kEproj_MotherBrainRoomTurretBullets_Yvel = Table<short>([
         0, 498, 704, 498, 0, -498, -704, -498,
     ]);
-    private static readonly short* kMotherBrainsBomb_Yaccel = Table<short>([
+    private static readonly ConstTable<short> kMotherBrainsBomb_Yaccel = Table<short>([
         7, 0x10, 0x20, 0x40, 0x70, 0xb0, 0xf0, 0x130, 0x170, 0,
     ]);
-    private static readonly short* kEprojInit_MotherBrainsDrool = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_MotherBrainsDrool = Table<short>([
         6, 0x14, 0xe, 0x12, 8, 0x17, 0xa, 0x13, 0xb, 0x19, 0xc, 0x12,
     ]);
-    private static readonly short* kEprojInit_MotherBrainGlassShatteringShard_X = Table<short>([8, -40, -16]);
-    private static readonly short* kEprojInit_MotherBrainGlassShatteringShard_Y = Table<short>([32, 32, 32]);
+    private static readonly ConstTable<short> kEprojInit_MotherBrainGlassShatteringShard_X = Table<short>([
+        8, -40, -16,
+    ]);
+    private static readonly ConstTable<short> kEprojInit_MotherBrainGlassShatteringShard_Y = Table<short>([
+        32, 32, 32,
+    ]);
     private static readonly ushort word_86D082 = 0xe0;
     private static readonly ushort g_word_86D086 = 0x200;
     private static readonly ushort g_word_86D084 = 0x30;
-    private static readonly short* word_86D21A = Table<short>([0, 32, 32, 32, 0, -32, -32, -32]);
-    private static readonly short* word_86D22A = Table<short>([-32, -32, 0, 32, 32, 32, 0, -32]);
-    private static readonly short* kEprojInit_N00bTubeShards_X = Table<short>([
+    private static readonly ConstTable<short> word_86D21A = Table<short>([0, 32, 32, 32, 0, -32, -32, -32]);
+    private static readonly ConstTable<short> word_86D22A = Table<short>([-32, -32, 0, 32, 32, 32, 0, -32]);
+    private static readonly ConstTable<short> kEprojInit_N00bTubeShards_X = Table<short>([
         -56, -64, -20, -40, -64, -48, -24, -40, 0, -8,
     ]);
-    private static readonly short* kEprojInit_N00bTubeShards_Y = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_N00bTubeShards_Y = Table<short>([
         8, -12, -26, -24, -32, 28, 16, -8, -24, 16,
     ]);
-    private static readonly short* kEprojInit_N00bTubeShards_Xvel = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_N00bTubeShards_Xvel = Table<short>([
         -384, -384, -160, -288, -288, -320, -96, -352, 0, -64,
     ]);
-    private static readonly short* kEprojInit_N00bTubeShards_Yvel = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_N00bTubeShards_Yvel = Table<short>([
         320, -256, -416, -288, -288, 448, 576, -96, -288, 384,
     ]);
-    private static readonly ushort* kEprojInit_N00bTubeReleasedAirBubbles_X = Table<ushort>([
+    private static readonly ConstTable<ushort> kEprojInit_N00bTubeReleasedAirBubbles_X = Table<ushort>([
         40, 80, 104, 120, 152, 184,
     ]);
-    private static readonly ushort* kEprojInit_N00bTubeReleasedAirBubbles_Y = Table<ushort>([80, 72, 84, 32, 64, 84]);
+    private static readonly ConstTable<ushort> kEprojInit_N00bTubeReleasedAirBubbles_Y = Table<ushort>([
+        80, 72, 84, 32, 64, 84,
+    ]);
     private static readonly delegate*<ushort, void>[] kEprojPreInstr_SpikeShootingPlantSpikes =
     [
         &EprojPreInstr_SpikeShootingPlantSpikes_0_MoveX1, &EprojPreInstr_SpikeShootingPlantSpikes_1_MoveY1,
@@ -145,14 +159,14 @@ public static unsafe partial class GameCode
         &EprojPreInstr_SpikeShootingPlantSpikes_6_MoveX1Y1, &EprojPreInstr_SpikeShootingPlantSpikes_7_MoveX2Y1,
         &EprojPreInstr_SpikeShootingPlantSpikes_8_MoveX1Y2, &EprojPreInstr_SpikeShootingPlantSpikes_9_MoveX2Y2,
     ];
-    private static readonly short* word_86DCB9 = Table<short>([-64, -56, -48, -40, -32]);
-    private static readonly short* kEprojInit_SporeSpawners_X = Table<short>([0x20, 0x60, 0xa0, 0xe0]);
+    private static readonly ConstTable<short> word_86DCB9 = Table<short>([-64, -56, -48, -40, -32]);
+    private static readonly ConstTable<short> kEprojInit_SporeSpawners_X = Table<short>([0x20, 0x60, 0xa0, 0xe0]);
     private static readonly delegate*<void>[] off_86F0AD =
     [
         null, &Eproj_Pickup_SmallHealth, &Eproj_Pickup_BigHealth, &Eproj_Pickup_PowerBombs, &Eproj_Pickup_Missiles,
         &Eproj_Pickup_SuperMissiles, null,
     ];
-    private static readonly byte* byte_86F25E = Table<byte>([1, 2, 4, 6, 5, 3]);
+    private static readonly ConstTable<byte> byte_86F25E = Table<byte>([1, 2, 4, 6, 5, 3]);
     private static ushort* g_off_86C040 => (ushort*)RomPtr(0x86C040);
     private static ushort* g_word_869059 => (ushort*)RomPtr(0x869059);
     private static ushort* g_word_86F3D4 => (ushort*)RomPtr(0x86F3D4);
@@ -1850,8 +1864,8 @@ public static unsafe partial class GameCode
 
     public static ushort Eproj_PhantomFireballs_Func2(ushort k, ushort r24)  // 0x869BF3
     {
-        ushort r18 = (ushort)(Mult8x8(*((byte*)&kSinCosTable8bit_Sext[64] + k), (byte)r24) >> 8);
-        return (ushort)(r18 + Mult8x8(*((byte*)&kSinCosTable8bit_Sext[64] + k + 1), (byte)r24));
+        ushort r18 = (ushort)(Mult8x8(*(kSinCosTable8bit_Sext.Bytes(128 + k)), (byte)r24) >> 8);
+        return (ushort)(r18 + Mult8x8(*(kSinCosTable8bit_Sext.Bytes(128 + k + 1)), (byte)r24));
     }
 
     public static void EprojInit_RocksKraidSpits(ushort j)  // 0x869CA3
@@ -1983,7 +1997,7 @@ public static unsafe partial class GameCode
             eproj_id[k >> 1] = 0;
     }
 
-    private static readonly short* word_869EF9 = Table<short>([-256, 0, 0x100]);
+    private static readonly ConstTable<short> word_869EF9 = Table<short>([-256, 0, 0x100]);
     public static void EprojInit_WalkingLavaSeahorseFireball(ushort j)  // 0x869EB2
     {
         EnemyData* v1 = gEnemyData(cur_enemy_index);
@@ -3802,10 +3816,10 @@ public static unsafe partial class GameCode
         eproj_y_pos[v1] = (ushort)(samus_y_pos + eproj_y_vel[v1]);
     }
 
-    private static readonly short* kEprojInit_MotherBrainEscapeDoorParticles_X = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_MotherBrainEscapeDoorParticles_X = Table<short>([
         0, -32, 0, -24, 0, -16, 0, -8, 0, 0, 0, 8, 0, 0x10, 0, 0x18,
     ]);
-    private static readonly short* kEprojInit_MotherBrainEscapeDoorParticles_Xvel = Table<short>([
+    private static readonly ConstTable<short> kEprojInit_MotherBrainEscapeDoorParticles_Xvel = Table<short>([
         0x500, -512, 0x500, -256, 0x500, -256, 0x500, -128, 0x500, -128, 0x500, 0x80, 0x500, -256, 0x500, 0x200,
     ]);
     public static void EprojInit_MotherBrainEscapeDoorParticles(ushort j)  // 0x86C961
@@ -5391,7 +5405,7 @@ public static unsafe partial class GameCode
         CallEnemyAi((uint)(Edef->bank << 16 | Edef->ai_init));
     }
 
-    private static readonly ushort* word_86F3D4 = Table<ushort>([
+    private static readonly ConstTable<ushort> word_86F3D4 = Table<ushort>([
         0xffff, 0xb800, 0xffff, 0xc000, 0xffff, 0xe000, 0xffff, 0xff00, 0, 0x100, 0, 0x2000, 0, 0x4000,
     ]);
     public static void EprojInit_Sparks(ushort j)  // 0x86F391

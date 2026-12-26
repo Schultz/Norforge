@@ -123,6 +123,7 @@ COROUTINE = [
     (r'TILEMAP_ADDR\((.*?)\)', r'(&g_ram[0x2000 + \1])'),
     (r'__fastcall|FORCEINLINE|NORETURN', ''),
 ]
+places = {}
 variables, romtables, fns, headers = {}, {}, {}, ''   # variables: name -> (is reference, type)
 def directives(s, f):
     out = []
@@ -134,7 +135,7 @@ def directives(s, f):
             v = re.fullmatch(r'\((\*?)\(?\(?(\w+)\s*\*\)\s*\((g_s?ram)\s*\+\s*(0x[0-9A-Fa-f]+)\)\)', body)
             r = re.fullmatch(r'\((\*?)\(?(\w+) ?\*\)RomFixedPtr\((0x[0-9a-fA-F]+)\)\)', body.replace('((', '(', 1) if body.startswith('((') else body)
             if name.startswith('fn') and re.fullmatch(r'0x[0-9A-Fa-f]+', body): fns.setdefault(name[2:], int(body, 16))
-            elif v: variables.setdefault(name, (bool(v[1]), v[2]))
+            elif v: variables.setdefault(name, (bool(v[1]), v[2])); places.setdefault(name, int(v[4], 16) if v[3] == 'g_ram' else None)
             elif r:
                 if name in romtables and romtables[name][:2] != (r[2], int(r[3], 16)): print('  two tables called', name, romtables[name], r[2], r[3], f)
                 romtables[name] = (r[2], int(r[3], 16), f, bool(r[1]))
@@ -279,7 +280,8 @@ class Fun:
     """One function on its way to C#."""
     def __init__(s, unit, name, node):
         s.unit, s.name, s.node, s.scopes, s.lines, s.hoisted = unit, name, node, [], [], []
-        s.hoist = name in CONFIG['hoist'] or name is not None and name.endswith('_Async'); s.top = {}; s.zero = name in CONFIG['zero']
+        s.hoist = name in CONFIG['hoist'] or name is not None and name.endswith('_Async'); s.uses, s.fields, s.values = set(), set(), set()   # for the random checks: what it reads and compares with
+        s.top = {}; s.zero = name in CONFIG['zero']
 
     def lookup(s, n):
         for sc in reversed(s.scopes):
@@ -290,7 +292,7 @@ class Fun:
         return getattr(s, 'x_' + type(n).__name__)(n)
     def x_Constant(s, n):
         if n.type == 'string': return E(f'Text({n.value})', P(U8))
-        v = parse_int(n.value); code = n.value.rstrip('uUlL')
+        v = parse_int(n.value); s.values.add(v & 0xffffffff); code = n.value.rstrip('uUlL')
         if n.value[0] == "'": return lit(v)
         if code[0] == '0' and code.isdigit() and len(code) > 1: return lit(v)
         u = v > 0x7fffffff or 'u' in n.value.lower()
@@ -304,14 +306,17 @@ class Fun:
         if k == 'NULL': return E('null', P(VOID), const=0)
         if k in s.unit.statics: return s.unit.statics[k]
         if k in globals_: return globals_[k]
+        if k in enums: s.values.add(enums[k] & 0xffffffff)
         if k in enums: return E(k, S32, const=enums[k], named=True)
         if k in variables:
             ref, t = variables[k]; t = typedefs[t]
+            if places.get(k) is not None: s.uses.add((places[k], sizeof(t) if ref and is_int(t) else -sizeof(t) if is_int(t) else 0))
             return E(k, t, lv='ref') if ref else E(k, P(t))
         if k in romtables:
             t = typedefs[romtables[k][0]]
             return E(s.unit.romname(k), t, lv='ref') if romtables[k][3] else E(s.unit.romname(k), P(t))
         if k == 'kCoroutineNone': return lit(0)
+        if k.startswith('fn') and k[2:] in fns: s.values.add(fns[k[2:]])
         if k.startswith('fn') and k[2:] in fns: return E('Fn.' + k[2:], U32, const=fns[k[2:]], named=True)
         if k in funcs or k in s.unit.funcs:
             f = s.unit.funcs.get(k) or funcs[k]
@@ -393,6 +398,7 @@ class Fun:
         else: st = a.t; code = f'{par(a, 15)}.{nm(f)}'; lv = a.lv
         for g, t, o in structs[st[1]][2]:
             if g == f:
+                if st[1].startswith('Enemy') and is_int(t): s.fields.add(o)
                 if t[0] == 'a': return E(code, P(t[1]) if t[1][0] != 'a' else t, size=sizeof(t))
                 return E(code, t, lv=lv)
         raise Bad(f'no field {f} in {st[1]}')
@@ -491,6 +497,7 @@ class Fun:
     def m_XY(s, a, b): return binary('+', binary('*', s.ex(b), lit(64)), s.ex(a))
     def m_FUNC16(s, a):
         if a.name not in fns: raise Bad('no address of ' + a.name)
+        s.values.add(fns[a.name] & 0xffff)
         return E(f'Low(Fn.{a.name})', U16)
     def m_ADDR16_OF_RAM(s, a):
         e = s.ex(a)
@@ -829,7 +836,7 @@ def restructure(fn):
 class Unit:
     def __init__(s, f):
         s.file, s.bank = f, f[3:5].upper()
-        s.statics, s.funcs, s.fields, s.calls, s.names, s.rom, s.owned = {}, {}, [], {}, {}, set(), set()
+        s.statics, s.funcs, s.fields, s.calls, s.names, s.rom, s.owned, s.meta = {}, {}, [], {}, {}, set(), set(), {}
     def fname(s, k): return nm(s.names.get(k) or CONFIG['rename'].get(k, k))
     def romname(s, k): s.rom.add(k); return k
     def init(s, fun, t, n):
@@ -894,8 +901,8 @@ def lines(head, vals, width=118):
         cur += ' ' + v + ','
     return '\n'.join(out + [cur, '    ];'])
 def table(t, name, vals, n):
-    if not vals: return f'    private static readonly {t}* {name} = Table<{t}>({n});'
-    r = lines(f'    private static readonly {t}* {name} = Table<{t}>(', vals)
+    if not vals: return f'    private static readonly ConstTable<{t}> {name} = Table<{t}>({n});'
+    r = lines(f'    private static readonly ConstTable<{t}> {name} = Table<{t}>(', vals)
     return re.sub(r'\];$', f'], {n});', r.replace('( [', '([').replace('(\n    [', '([')) if len(vals) < n else re.sub(r'\];$', ']);', r.replace('( [', '([').replace('(\n    [', '(['))
 
 print('reading')
@@ -918,6 +925,7 @@ for x in ast.ext:
 print(len(structs), 'structs,', len(enums), 'constants,', len(funcs), 'functions declared')
 
 typenames = [t for t in typedefs if t not in BUILTIN]
+in_headers = set(funcs)
 units, bodies, addresses = [], [], {}
 TYPENAMES = PRE + ''.join(f'typedef struct {t} {t};\n' for t in typenames if typedefs[t][0] == 's') + \
     '\n'.join(re.findall(r'typedef \w+ \w+\([^)]*\);', HEAD1)) + '\ntypedef int SnesRegs;\n' + ''.join(f'typedef int {t};\n' for t in typenames if typedefs[t] == S32 and t != 'SnesRegs')
@@ -949,6 +957,7 @@ taken |= set(romtables)
 romtables['kBlockShotBombedReactionShootablePlm'] = ('uint16', 0x949ea6, 'sm_94.c', False)
 romtables['kDeadMonsters_TileData'] = ('uint8', 0xB70000 | enums['addr_kDeadMonsters_TileData'], 'sm_a9.c', False)
 
+types_of = lambda x: (ctype(x.decl.type.type), params(x.decl.type)[1], 'static' in x.decl.storage or 'inline' in x.decl.funcspec)
 def cover(n, body):
     """To see what a test reaches: every block of the function says so (SmDiff writes GameCode.Reached to a file)."""
     out = [f'        Reached.Add("{n}");']
@@ -987,6 +996,7 @@ def do(u, nodes):
             if t.count(old) != 1: raise SystemExit(f'patch of {n}: {t.count(old)} places')
             body = t.replace(old, new).split('\n')
         if '--cover' in sys.argv: body = cover(n, body)
+        u.meta[n] = (fun, types_of(x))
         out.append((n, own, head + (f'  // {addresses[n]}' if n in addresses else ''), body))
     u.out = out
 
@@ -1085,7 +1095,19 @@ for u in units:
     while parts and not parts[-1]: parts.pop()
     name = f'Bank{u.bank}.cs' if u.bank != 'Helpers' else 'Helpers.cs'
     with open(OUT + name, 'w', encoding='utf-8', newline='\n') as o:
-        o.write(HEADER + CONFIG['summaries'].get(u.bank, '') + 'public static unsafe partial class GameCode\n{\n' + '\n'.join(parts) + '\n}\n')
+        text = '\n'.join(parts)
+        o.write(HEADER + CONFIG['summaries'].get(u.bank, '') + 'public static unsafe partial class GameCode\n{\n' + text + '\n}\n')
+
+# A table checks its ends, except where its address is taken
+texts = {f: open(OUT + f, encoding='utf-8').read() for f in os.listdir(OUT)}
+tables = {t for text in texts.values() for t in re.findall(r'readonly ConstTable<\w+> (\w+)', text)}
+for f, text in texts.items():
+    new = re.sub(r'(&)?(?<!> )\b(\w+)\b(?!\.At)(\[)?', lambda m: m[0] if m[2] not in tables or m[3] and not m[1] else f'{m[1] or ""}{m[2]}.At{m[3] or ""}', text)
+    new = re.sub(r'\(\(byte\*\)&(\w+)\.At\[(\d+)\] \+ ([^()]*)\)', lambda m: f'({m[1]}.Bytes({2 * int(m[2])} + {m[3]}))', new)   # tables of words only
+    new = re.sub(r'\(\(byte\*\)(\w+)\.At \+ ([^()]*)\)', r'\1.Bytes(\2)', new)
+    new = re.sub(r'\*\((\w+)\.At \+ ([^()]*)\)', r'\1[\2]', new)
+    new = re.sub(r'&(g_byte_\w+)\.At\[((?:[^\[\]]|\[[^\]]*\])*)\]', r'\1.Bytes(\2)', new)
+    if new != text: open(OUT + f, 'w', encoding='utf-8', newline='\n').write(new)
 
 # ---------------------------------------------------------------- structs and constants
 alltext = '\n'.join(open(OUT + f, encoding='utf-8').read() for f in os.listdir(OUT))
@@ -1121,3 +1143,35 @@ with open('src/Norforge.Game/Game/Constants.cs', 'w', encoding='utf-8', newline=
         if n in used and n not in known: o.write(f'    public const int {n} = {v if v < 0 or v < 256 else hex(v)};\n')
     o.write('}\n')
 if extra: print('not in Names.cs:', extra)
+
+# ---------------------------------------------------------------- for SmDiff: every function, to be called in C and in C#
+c_out, cs_out, count = [], [], 0
+import glob
+statics = {m for f in glob.glob('external/sm/src/sm_*.c') for m in re.findall(r'^static [^=;{}()]*?(\w+)\([^{}]*?\);', open(f, encoding='utf-8', errors='replace').read(), re.M)}   # by an earlier line
+C_NAMES = {U8: 'uint8', S8: 'int8', U16: 'uint16', S16: 'int16', U32: 'uint32', S32: 'int32', BOOL: 'bool', VOID: 'void'}
+c_name = lambda t: C_NAMES.get(t) or ('void *' if t[0] == 'p' and t[1][0] == 's' else c_name(t[1]) + ' *' if t[0] == 'p' else t[1])
+wrap_ = {'v': lambda c: f'{c}; return 0;', 'i': lambda c: f'return (uint32){c};', 'b': lambda c: f'return {c};', 'p': lambda c: f'return (uint64){c};'}
+for u in units:
+    if u is helpers: continue
+    for n, own, h, b in u.out:
+        fun, (ret, types, static) = u.meta[n]
+        if n not in want or static or n in statics or any(t[0] not in 'ip' for t in types) or ret[0] == 's' and ret[1] not in ('PairU16', 'Point16U'): continue
+        cargs = ', '.join(f'a[{i}]' if t[0] == 'i' else f'(void *)a[{i}]' for i, t in enumerate(types))
+        call = f'{n}({cargs})'
+        if n not in in_headers: c_out.append(f'{c_name(ret)} {n}({", ".join(map(c_name, types)) or "void"});')
+        c_out.append(f'static uint64 F{count}(uint64 *a) {{ ' + (f'{ret[1]} r = {call}; return *(uint32 *)&r;' if ret[0] == 's' else wrap_[ret[0]](call)) + ' }')
+        cargs = ', '.join(f'({cs(t)})a[{i}]' for i, t in enumerate(types)); call = f'GameCode.{u.fname(n)}({cargs})'
+        body = {'v': f'{{ {call}; return 0; }}', 'i': f'=> (uint){call};', 'b': f'=> {call} ? 1u : 0;', 'p': f'=> (ulong){call};', 's': f'{{ var r = {call}; return *(uint*)&r; }}'}[ret[0]]
+        cs_out.append((f'    private static ulong F{count}(ulong* a) {body}',
+            f'        new("{n}", 0x{u.bank}, "{"".join({1: "b", 2: "w", 4: "l", 8: "l"}[t[1]] if t[0] == "i" else "p" if is_int(t[1]) else "s" for t in types)}", &F{count}, '
+            f'[{", ".join(f"{a}, {z}" for a, z in sorted(fun.uses))}], [{", ".join(map(str, sorted(fun.fields)))}], [{", ".join(str(v) + ("u" if v > 0x7fffffff else "") for v in sorted(fun.values))}]),'))
+        count += 1
+with open('native/smref_functions.c', 'w', encoding='utf-8', newline='\n') as o:
+    o.write('// Generated by tools/Translate: sm\'s functions, for tools/SmDiff to call with the same arguments as the C# ones.\n#include "ida_types.h"\n#include "variables.h"\n#include "enemy_types.h"\n#include "sm_rtl.h"\n#include "funcs.h"\n' + '\n'.join(c_out) +
+            f'\nuint64 (*const kFunctions[{count}])(uint64 *) = {{\n' + ' '.join(f'F{i},' for i in range(count)) + '\n};\n')
+with open('tools/SmDiff/Functions.cs', 'w', encoding='utf-8', newline='\n') as o:
+    o.write('// Generated by tools/Translate: the game\'s functions, for RandomCalls. In the order of native/smref_functions.c.\nusing Norforge.SuperMetroid;\n\n'
+            '/// <param name="Uses">Places in memory it names, each with its size; below 0: a table of such.</param>\n/// <param name="Fields">Of an enemy.</param>\n/// <param name="Values">Its numbers: what it may compare with.</param>\n'
+            'internal sealed unsafe record Function(string Name, int Bank, string Arguments, nint Call, int[] Uses, int[] Fields, uint[] Values)\n{\n    public Function(string name, int bank, string arguments, delegate*<ulong*, ulong> call, int[] uses, int[] fields, uint[] values) : this(name, bank, arguments, (nint)call, uses, fields, values) { }\n}\n\n'
+            'internal static unsafe class Functions\n{\n    public static readonly Function[] All =\n    [\n' + '\n'.join(e for _, e in cs_out) + '\n    ];\n\n' + '\n'.join(f for f, _ in cs_out) + '\n}\n')
+print(count, 'functions to call')

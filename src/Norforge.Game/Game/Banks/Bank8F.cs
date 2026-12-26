@@ -9,11 +9,15 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ushort* kRoomCode_SpawnCeresFallingDebris_Tab = Table<ushort>([
+    private static readonly ConstTable<ushort> kRoomCode_SpawnCeresFallingDebris_Tab = Table<ushort>([
         0x50, 0x60, 0x70, 0x80, 0x90, 0xa0, 0xb0, 0xc0, 0xd0, 0xe0, 0xf0, 0x110, 0x130, 0x150, 0x170, 0x190,
     ]);
-    private static readonly short* kRoomCode_RidleyRoomShaking_X = Table<short>([0, 2, 2, 2, 0, -2, -2, -2]);
-    private static readonly short* kRoomCode_RidleyRoomShaking_Y = Table<short>([-2, -2, 0, 2, 2, 2, 0, -2]);
+    private static readonly ConstTable<short> kRoomCode_RidleyRoomShaking_X = Table<short>([
+        0, 2, 2, 2, 0, -2, -2, -2,
+    ]);
+    private static readonly ConstTable<short> kRoomCode_RidleyRoomShaking_Y = Table<short>([
+        -2, -2, 0, 2, 2, 2, 0, -2,
+    ]);
 
     public static void RoomSetup_AfterSavingAnimals()  // 0x8F9194
     {
@@ -435,8 +439,12 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly byte* kRoomCode_GenRandomExplodes_Sprite = Table<byte>([3, 3, 9, 12, 12, 18, 18, 21]);
-    private static readonly byte* kRoomCode_GenRandomExplodes_Sfx = Table<byte>([0x24, 0, 0, 0x25, 0, 0, 0, 0]);
+    private static readonly ConstTable<byte> kRoomCode_GenRandomExplodes_Sprite = Table<byte>([
+        3, 3, 9, 12, 12, 18, 18, 21,
+    ]);
+    private static readonly ConstTable<byte> kRoomCode_GenRandomExplodes_Sfx = Table<byte>([
+        0x24, 0, 0, 0x25, 0, 0, 0, 0,
+    ]);
     public static void RoomCode_GenRandomExplodes(ushort x_r18, ushort y_r20)  // 0x8FC1A9
     {
         ushort v1 = (ushort)(NextRandom() & 0xF);

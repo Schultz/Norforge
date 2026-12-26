@@ -38,7 +38,7 @@ public static unsafe partial class GameCode
         &Crocomire_Func_88, &Crocomire_9B65, &Crocomire_Func_90, &Crocomire_Func_89, &Crocomire_9B86, &nullsub_305,
         &Crocomire_Func_91, &Crocomire_Func_29, &Crocomire_Func_69,
     ];
-    private static readonly byte* kCrocoEraseLineMasks = Table<byte>([
+    private static readonly ConstTable<byte> kCrocoEraseLineMasks = Table<byte>([
         0x7f, 0xbf, 0xdf, 0xef, 0xf7, 0xfb, 0xfd, 0xfe,
     ]);
     private static ushort* g_off_A48B79 => (ushort*)RomPtr(0xA48B79);

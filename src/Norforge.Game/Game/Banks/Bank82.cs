@@ -24,14 +24,14 @@ public static unsafe partial class GameCode
     [
         &MapScrolling_0_None, &MapScrolling_1_Left, &MapScrolling_2_Right, &MapScrolling_3_Up, &MapScrolling_4_Down,
     ];
-    private static readonly ushort* kMapScrollingSpeedTable = Table<ushort>([
+    private static readonly ConstTable<ushort> kMapScrollingSpeedTable = Table<ushort>([
         0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     ]);
-    private static readonly byte* k0x80Shr = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
-    private static readonly byte* k0x80Shr_0 = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
-    private static readonly ushort* kPauseLrButtonPressedHighlight_Spritemap = Table<ushort>([0x28, 0x29]);
-    private static readonly ushort* kPauseLrButtonPressedHighlight_Y = Table<ushort>([0x18, 0xe8]);
-    private static readonly ushort* kPauseLrButtonPressedHighlight_X = Table<ushort>([0xd0, 0xd0]);
+    private static readonly ConstTable<byte> k0x80Shr = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
+    private static readonly ConstTable<byte> k0x80Shr_0 = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
+    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_Spritemap = Table<ushort>([0x28, 0x29]);
+    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_Y = Table<ushort>([0x18, 0xe8]);
+    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_X = Table<ushort>([0xd0, 0xd0]);
     private static readonly delegate*<void>[] kSetPauseScreenButtonLabelPalettes_Funcs =
     [
         &SetPauseScreenButtonLabelPalettes_0, &SetPauseScreenButtonLabelPalettes_1,
@@ -50,32 +50,36 @@ public static unsafe partial class GameCode
     [
         &EquipmentScreenGlowingArrowAnimated, &EquipmentScreenGlowingArrowSolidOn,
     ];
-    private static readonly ushort* kEquipmentScreenGlowingArrowPalettes0 = Table<ushort>([
+    private static readonly ConstTable<ushort> kEquipmentScreenGlowingArrowPalettes0 = Table<ushort>([
         0x39e, 0x77d, 0xb5c, 0xf5b, 0x133a, 0x171a, 0x1f19, 0x22f8, 0x26d7, 0x2ad6, 0x2eb6, 0x3695, 0x3a94, 0x3e73,
         0x4253, 0x4a52, 0x4a52, 0x4253, 0x3e73, 0x3a94, 0x3695, 0x2eb6, 0x2ad6, 0x26d7, 0x22f8, 0x1f19, 0x171a,
         0x133a, 0xf5b, 0xb5c, 0x77d, 0x39e,
     ]);
-    private static readonly ushort* kEquipmentScreenGlowingArrowPalettes1 = Table<ushort>([
+    private static readonly ConstTable<ushort> kEquipmentScreenGlowingArrowPalettes1 = Table<ushort>([
         0x156, 0x155, 0x554, 0x954, 0xd53, 0xd52, 0x1152, 0x1551, 0x1970, 0x1d70, 0x1d6f, 0x216e, 0x256e, 0x296d,
         0x296c, 0x318c, 0x318c, 0x296c, 0x296d, 0x256e, 0x216e, 0x1d6f, 0x1d70, 0x1970, 0x1551, 0x1152, 0xd52, 0xd53,
         0x954, 0x554, 0x155, 0x156,
     ]);
-    private static readonly ushort* kEquipmentScreenTilemap_MANUAL = Table<ushort>([0x3d46, 0x3d47, 0x3d48, 0x3d49]);
-    private static readonly ushort* kEquipmentScreenTilemap_AUTO = Table<ushort>([0x3d56, 0x3d57, 0x3d58, 0x3d59]);
+    private static readonly ConstTable<ushort> kEquipmentScreenTilemap_MANUAL = Table<ushort>([
+        0x3d46, 0x3d47, 0x3d48, 0x3d49,
+    ]);
+    private static readonly ConstTable<ushort> kEquipmentScreenTilemap_AUTO = Table<ushort>([
+        0x3d56, 0x3d57, 0x3d58, 0x3d59,
+    ]);
     private static readonly ushort kReserveTankEnergyTransferPerFrame = 1;
-    private static readonly ushort* kEquipmentScreenReserveTank_X = Table<ushort>([
+    private static readonly ConstTable<ushort> kEquipmentScreenReserveTank_X = Table<ushort>([
         0x18, 0x20, 0x28, 0x30, 0x38, 0x40,
     ]);
     private static readonly ushort kEquipmentScreenReserveTank_Y = 0x60;
-    private static readonly ushort* kPartialReserveTankSpritemapIds = Table<ushort>([
+    private static readonly ConstTable<ushort> kPartialReserveTankSpritemapIds = Table<ushort>([
         0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27,
     ]);
-    private static readonly ushort* kMap_Criteria_SavePoints = Table<ushort>([
+    private static readonly ConstTable<ushort> kMap_Criteria_SavePoints = Table<ushort>([
         0xd8, 0x28, 0x90, 0x38, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe,
         0xfffe, 0xfffe,
     ]);
-    private static readonly ushort* kMap_SamusPositionIndicator_Delays = Table<ushort>([8, 4, 8, 4]);
-    private static readonly ushort* kMap_SamusPositionIndicator_SpritemapIds = Table<ushort>([
+    private static readonly ConstTable<ushort> kMap_SamusPositionIndicator_Delays = Table<ushort>([8, 4, 8, 4]);
+    private static readonly ConstTable<ushort> kMap_SamusPositionIndicator_SpritemapIds = Table<ushort>([
         0x5f, 0x60, 0x61, 0x60,
     ]);
     private static readonly delegate*<ushort, ushort>[] kUpdateBackgroundCommands =
@@ -3100,7 +3104,7 @@ public static unsafe partial class GameCode
             DrawMenuSpritemap(0x63, (ushort)(kMap_Criteria_SavePoints[0] - reg_BG1HOFS), (ushort)(kMap_Criteria_SavePoints[1] - reg_BG1VOFS), 3584);
     }
 
-    private static readonly byte* kShlBit = Table<byte>([1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80]);
+    private static readonly ConstTable<byte> kShlBit = Table<byte>([1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80]);
     public static void DrawSaveStationMapIcon(ushort a, ushort k, ushort r3)  // 0x82B798
     {
         ushort R34 = a;
@@ -3161,7 +3165,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly byte* kBits0x80Shr = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
+    private static readonly ConstTable<byte> kBits0x80Shr = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
     public static ushort CheckIfMapPositionIsExplored(ushort k, ushort j)  // 0x82B855
     {
         int r18 = (ushort)(k & 0xFF00) >> 1;

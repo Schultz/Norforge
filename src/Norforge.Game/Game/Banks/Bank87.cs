@@ -291,7 +291,7 @@ public static unsafe partial class GameCode
         return (ushort)(j + 2);
     }
 
-    private static readonly ushort* kAnimtilesInstr_Write8PaletteColors = Table<ushort>([
+    private static readonly ConstTable<ushort> kAnimtilesInstr_Write8PaletteColors = Table<ushort>([
         0x3800, 0x7f58, 0x6ed5, 0x5a71, 0x49ee, 0x356a, 0x24e7, 0x1083,
     ]);
     public static ushort AnimtilesInstr_Write8PaletteColors(ushort k, ushort j)  // 0x87837F

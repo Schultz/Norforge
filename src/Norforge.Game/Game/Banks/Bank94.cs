@@ -10,7 +10,7 @@ namespace Norforge.SuperMetroid;
 public static unsafe partial class GameCode
 {
     public static int* cur_coll_amt32;
-    private static readonly byte* Bank94_kAlignPos_Tab1 = Table<byte>([
+    private static readonly ConstTable<byte> Bank94_kAlignPos_Tab1 = Table<byte>([
         16, 16, 16, 16, 16, 16, 16, 16, 0, 0, 0, 0, 0, 0, 0, 0, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16,
         16, 16, 16, 16, 16, 16, 16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 15, 14, 13, 12, 11, 10, 9, 9, 10, 11, 12, 13, 14, 15, 16, 16, 14,
@@ -28,7 +28,7 @@ public static unsafe partial class GameCode
         0, 0, 0, 0, 0, 0, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 15, 12, 9, 6, 3, 20, 20, 20, 20, 20, 20, 14, 11,
         8, 5, 2, 0, 0, 0, 0, 0, 16, 13, 10, 7, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     ]);
-    private static readonly byte* Bank94_kAlignYPos_Tab0 = Table<byte>([
+    private static readonly ConstTable<byte> Bank94_kAlignYPos_Tab0 = Table<byte>([
         8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 0, 0, 0, 0, 0, 0, 0, 0, 16,
         16, 16, 16, 16, 16, 16, 16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 16, 15, 14, 13, 12, 11, 10, 9, 9, 10, 11, 12, 13, 14, 15, 16, 16, 14,
@@ -46,10 +46,10 @@ public static unsafe partial class GameCode
         0, 0, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 15, 12, 9, 6, 3, 20, 20, 20, 20, 20, 20, 14, 11, 8, 5, 2, 0,
         0, 0, 0, 0, 16, 13, 10, 7, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     ]);
-    private static readonly byte* kTab948E54 = Table<byte>([
+    private static readonly ConstTable<byte> kTab948E54 = Table<byte>([
         0, 0, 0x80, 0x80, 0, 0x80, 0, 0x80, 0, 0, 0, 0x80, 0, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80,
     ]);
-    private static readonly ushort* kBlockColl_Horiz_Slope_NonSquare_Tab = Table<ushort>([
+    private static readonly ConstTable<ushort> kBlockColl_Horiz_Slope_NonSquare_Tab = Table<ushort>([
         0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100,
         0, 0x100, 0, 0x100, 0, 0x100, 0x1000, 0xb0, 0x1000, 0xb0, 0, 0x100, 0, 0x100, 0x1000, 0xc0, 0, 0x100, 0x1000,
         0xc0, 0x1000, 0xc0, 0x800, 0xd8, 0x800, 0xd8, 0x600, 0xf0, 0x600, 0xf0, 0x600, 0xf0, 0x4000, 0x80, 0x4000,
@@ -98,7 +98,7 @@ public static unsafe partial class GameCode
         &nullsub_165, &nullsub_165, &nullsub_165, &nullsub_165, &nullsub_165, &nullsub_165, &nullsub_165,
         &nullsub_165, &nullsub_165, &nullsub_165,
     ];
-    private static readonly ushort* g_off_949B06 = Table<ushort>([
+    private static readonly ConstTable<ushort> g_off_949B06 = Table<ushort>([
         0x9a06, 0x9a26, 0x9a46, 0x9a66, 0x9a86, 0x9aa6, 0x9ac6, 0x9ae6,
     ]);
     private static readonly delegate*<void>[] off_949966 =
@@ -143,11 +143,11 @@ public static unsafe partial class GameCode
         &BlockInsideReact_SpecialAir_Default, &BlockInsideReact_SpecialAir_Default,
         &BlockInsideReact_SpecialAir_Default,
     ];
-    private static readonly byte* kBlockFunc_9C73_Tab0 = Table<byte>([
+    private static readonly ConstTable<byte> kBlockFunc_9C73_Tab0 = Table<byte>([
         3, 20, 0, 10, 40, 1, 5, 30, 0, 10, 40, 1, 20, 80, 0, 20, 80, 1, 20, 80, 0, 20, 80, 1, 30, 100, 0, 30, 100, 1,
         30, 100, 0, 30, 100, 1,
     ]);
-    private static readonly sbyte* kBlockFunc_9C73_Tab1 = Table<sbyte>([
+    private static readonly ConstTable<sbyte> kBlockFunc_9C73_Tab1 = Table<sbyte>([
         0, 0, 10, 0, 50, 0, 50, 3, 0, -1, 10, 2, 0, -1, 0, -1, 0, -1,
     ]);
     private static readonly delegate*<CollInfo*, byte>[] kBlockBombedReact =
@@ -156,7 +156,7 @@ public static unsafe partial class GameCode
         &ClearCarry_9, &BlockReact_BombableAir, &SetCarry_0, &SetCarry_0, &SetCarry_0, &BlockBombedReact_Special,
         &BlockReact_Shootable, &BlockReact_VertExt, &SetCarry_0, &BlockReact_BombableBlock,
     ];
-    private static readonly short* kSinCosTable8bit_Sext = Table<short>([
+    private static readonly ConstTable<short> kSinCosTable8bit_Sext = Table<short>([
         -256, -255, -255, -255, -254, -254, -253, -252, -251, -249, -248, -246, -244, -243, -241, -238, -236, -234,
         -231, -228, -225, -222, -219, -216, -212, -209, -205, -201, -197, -193, -189, -185, -181, -176, -171, -167,
         -162, -157, -152, -147, -142, -136, -131, -126, -120, -115, -109, -103, -97, -92, -86, -80, -74, -68, -62,
@@ -174,10 +174,12 @@ public static unsafe partial class GameCode
         -185, -181, -176, -171, -167, -162, -157, -152, -147, -142, -136, -131, -126, -120, -115, -109, -103, -97,
         -92, -86, -80, -74, -68, -62, -56, -49, -43, -37, -31, -25, -18, -12, -6,
     ]);
-    private static readonly ushort* g_word_94AAF7 = Table<ushort>([
+    private static readonly ConstTable<ushort> g_word_94AAF7 = Table<ushort>([
         0, 0, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
     ]);
-    private static readonly ushort* g_word_94AB70 = Table<ushort>([60, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]);
+    private static readonly ConstTable<ushort> g_word_94AB70 = Table<ushort>([
+        60, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
+    ]);
     private static readonly delegate*<CollInfo*, byte>[] kBlockReactLut_AB90 =
     [
         &ClearCarry_10, &SetCarry_3, &BlockReact_AA64_SpikeAir, &ClearCarry_10, &ClearCarry_10, &BlockReact_HorizExt,
@@ -1923,7 +1925,7 @@ public static unsafe partial class GameCode
         return 1;
     }
 
-    private static readonly ushort* kBlockReactGrapple_GrappleBlockPlm = Table<ushort>([
+    private static readonly ConstTable<ushort> kBlockReactGrapple_GrappleBlockPlm = Table<ushort>([
         0xd0d8, 0xd0dc, 0xd0e0, 0xd0d8,
     ]);
     public static byte BlockReactGrapple_GrappleBlock(CollInfo* ci)  // 0x94A7D1
@@ -1935,7 +1937,7 @@ public static unsafe partial class GameCode
             return SpawnPLM(kBlockReactGrapple_GrappleBlockPlm[BTS[cur_block_index]]);
     }
 
-    private static readonly ushort* kBlockReactGrapple_SpikeBlockPlm = Table<ushort>([
+    private static readonly ConstTable<ushort> kBlockReactGrapple_SpikeBlockPlm = Table<ushort>([
         0xd0e4, 0xd0e4, 0xd0e4, 0xd0e8, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4,
         0xd0e4, 0xd0e4, 0xd0e4,
     ]);

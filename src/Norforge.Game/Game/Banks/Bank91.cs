@@ -21,7 +21,7 @@ public static unsafe partial class GameCode
         &Samus_Input_18_TurningAroundFalling, &Samus_Input_19_DamageBoost, &Samus_Input_1A_GrabbedByDraygon,
         &Samus_Input_1B_ShinesparkEtc,
     ];
-    private static readonly byte* kSamus_Pose_Func2_Tab = Table<byte>([
+    private static readonly ConstTable<byte> kSamus_Pose_Func2_Tab = Table<byte>([
         2, 1, 1, 0, 6, 2, 8, 2, 1, 6, 2, 2, 2, 6, 2, 2, 2, 6, 6, 6, 6, 2, 6, 2, 2, 2, 2, 2,
     ]);
     private static readonly delegate*<void>[] kDemoSetFuncPtrs_0 =
@@ -90,7 +90,7 @@ public static unsafe partial class GameCode
         &Samus_HandleTransitionsC_4, &Samus_HandleTransitionsC_5, &Samus_HandleTransitionsC_6,
         &Samus_HandleTransitionsC_7, &Samus_HandleTransitionsC_8,
     ];
-    private static readonly ushort* word_91ED36 = Table<ushort>([5, 5, 9, 9, 0, 0, 0, 0, 0, 0, 0, 0]);
+    private static readonly ConstTable<ushort> word_91ED36 = Table<ushort>([5, 5, 9, 9, 0, 0, 0, 0, 0, 0, 0, 0]);
     private static readonly delegate*<byte>[] kSamus_HandleTransitionsB_1 =
     [
         &Samus_HandleTransitionsB_1_0, &Samus_HandleTransitionsB_1_0, &Samus_HandleTransitionsB_1_0,
@@ -120,7 +120,9 @@ public static unsafe partial class GameCode
         &HandleLandingGraphics_Norfair, &HandleLandingGraphics_Maridia, &HandleLandingGraphics_Tourian,
         &HandleLandingGraphics_Ceres, &HandleLandingGraphics_Ceres,
     ];
-    private static readonly byte* g_byte_91F0F3 = Table<byte>([1, 0, 0, 0, 0, 2, 0, 4, 0, 4, 4, 4, 4, 0, 4, 0, 0]);
+    private static readonly ConstTable<byte> g_byte_91F0F3 = Table<byte>([
+        1, 0, 0, 0, 0, 2, 0, 4, 0, 4, 4, 4, 4, 0, 4, 0, 0,
+    ]);
     private static readonly ushort g_word_909EB5 = 1;
     private static readonly ushort g_word_909EB7 = 0;
     private static readonly delegate*<byte>[] off_91F4A2 =
@@ -144,7 +146,7 @@ public static unsafe partial class GameCode
     [
         &Samus_MorphTrans, &Samus_MorphTrans, &Samus_StandOrUnmorphTrans, &Samus_StandOrUnmorphTrans,
     ];
-    private static readonly ushort* kSamusFunc_F468_Shinespark = Table<ushort>([
+    private static readonly ConstTable<ushort> kSamusFunc_F468_Shinespark = Table<ushort>([
         0xd106, 0xd106, 0xd0ab, 0xd0ab, 0xd0d7, 0xd0d7,
     ]);
     private static readonly ushort Bank91_kSamusPhys_AnimDelayInWater = 3;
@@ -2134,7 +2136,7 @@ public static unsafe partial class GameCode
         samus_prev_health_for_flash = samus_health;
     }
 
-    private static readonly byte* byte_91E291 = Table<byte>([
+    private static readonly ConstTable<byte> byte_91E291 = Table<byte>([
         1, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
     ]);
     public static byte Xray_Initialize()  // 0x91E16D

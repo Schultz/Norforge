@@ -35,24 +35,28 @@ public static unsafe partial class GameCode
     private static readonly ushort kPowerBombExplosionRadiusSpeed = 0;
     private static readonly ushort kPowerBombExplosionRadiusAccel = 0x30;
     public static ushort k_out;
-    private static readonly short* g_word_88C46E = Table<short>([0, 1, 1, 0, 0, -1, -1, 0, 0, 1, 1, 0, 0, -1, -1, 0]);
+    private static readonly ConstTable<short> g_word_88C46E = Table<short>([
+        0, 1, 1, 0, 0, -1, -1, 0, 0, 1, 1, 0, 0, -1, -1, 0,
+    ]);
     private static readonly SpawnHdmaObject_Args* unk_88A7EF = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x0f, addr = 0xad76 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88A80B = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x0f, addr = 0xad89 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88B08C = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x11, addr = 0xb0ac }], 1);
-    private static readonly ushort* kFirefleaFlashingShades = Table<ushort>([
+    private static readonly ConstTable<ushort> kFirefleaFlashingShades = Table<ushort>([
         0, 0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x500, 0x400, 0x300, 0x200, 0x100,
     ]);
-    private static readonly ushort* kFirefleaDarknessShades = Table<ushort>([
+    private static readonly ConstTable<ushort> kFirefleaDarknessShades = Table<ushort>([
         0, 0x600, 0xc00, 0x1200, 0x1800, 0x1900,
     ]);
-    private static readonly ushort* g_word_88B256 = Table<ushort>([
+    private static readonly ConstTable<ushort> g_word_88B256 = Table<ushort>([
         0x46, 1, 0x46, 3, 0x46, 2, 0x46, 1, 0x46, 1, 0x46, 2, 0x46, 2, 0x46, 1, 0x8000,
     ]);
     private static readonly SpawnHdmaObject_Args* unk_88B289 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x12, addr = 0xc3e1 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88B291 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x10, addr = 0xc3f0 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88B2B1 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x12, addr = 0xc3e1 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88B2B9 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x10, addr = 0xc3f0 }], 1);
-    private static readonly byte* kLavaSoundEffects = Table<byte>([0x12, 0x13, 0x14, 0x12, 0x13, 0x14, 0x12, 0x13]);
+    private static readonly ConstTable<byte> kLavaSoundEffects = Table<byte>([
+        0x12, 0x13, 0x14, 0x12, 0x13, 0x14, 0x12, 0x13,
+    ]);
     private static readonly SpawnHdmaObject_Args* unk_88C40F = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x11, addr = 0xd856 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88C41F = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x0f, addr = 0xd847 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88DF38 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x00, field_1 = 0x2c, addr = 0xdf4f }], 1);

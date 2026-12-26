@@ -114,14 +114,14 @@ public static unsafe class Rtl
     private static readonly Dictionary<string, nint> s_texts = [];
 
     /// <summary>A table with an address, never freed. count: at least so many entries, the rest 0.</summary>
-    public static T* Table<T>(ReadOnlySpan<T> values, int count = 0) where T : unmanaged
+    public static ConstTable<T> Table<T>(ReadOnlySpan<T> values, int count = 0) where T : unmanaged
     {
         count = Math.Max(count, values.Length);
         var table = (T*)NativeMemory.AllocZeroed((nuint)count, (nuint)sizeof(T));
         values.CopyTo(new Span<T>(table, count));
-        return table;
+        return new(table, count);
     }
-    public static T* Table<T>(int count) where T : unmanaged => Table<T>([], count);
+    public static ConstTable<T> Table<T>(int count) where T : unmanaged => Table<T>([], count);
 
     /// <summary>C's comma: does the first ones in order, and is the last.</summary>
     public static T After<TFirst, T>(TFirst first, T value) => value;
@@ -171,4 +171,38 @@ public enum Button : ushort
 {
     R = 0x10, L = 0x20, X = 0x40, A = 0x80, Right = 0x100, Left = 0x200, Down = 0x400, Up = 0x800,
     Start = 0x1000, Select = 0x2000, Y = 0x4000, B = 0x8000,
+}
+
+/// <summary>A table of the game's. Past its end there is 0: sm's C reads whatever is next to it.</summary>
+public readonly unsafe struct ConstTable<T>(T* at, int count) where T : unmanaged
+{
+    public ref T this[long i]
+    {
+        get
+        {
+            if ((ulong)i < (ulong)count)
+                return ref at[i];
+            ConstTables.PastAnEnd = true;
+            *s_nothing = default;
+            return ref *s_nothing;
+        }
+    }
+    /// <summary>Two bytes of it, by their place in bytes.</summary>
+    public byte* Bytes(long i)
+    {
+        if (i >= 0 && i + 2 <= (long)count * sizeof(T))
+            return (byte*)at + i;
+        ConstTables.PastAnEnd = true;
+        *s_nothing = default;
+        return (byte*)s_nothing;
+    }
+    private static readonly T* s_nothing = (T*)NativeMemory.AllocZeroed((nuint)sizeof(T) + 8);
+    public static implicit operator T*(ConstTable<T> table) => table.At;
+    public T* At => at;
+}
+
+public static class ConstTables
+{
+    /// <summary>For tools/SmDiff: something was read past the end of a table.</summary>
+    public static bool PastAnEnd { get; set; }
 }

@@ -18,7 +18,7 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_A28D66 = 4;
     private static readonly ushort g_word_A28D68 = 0xfffd;
     private static readonly ushort g_word_A28D6A = 3;
-    private static readonly short* g_word_A28E80 = Table<short>([
+    private static readonly ConstTable<short> g_word_A28E80 = Table<short>([
         -16, -16, -16, -16, -15, -15, -15, -15, -15, -14, -13, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -4, 0, 0,
         -16, -16, -16, -15, -15, -15, -14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -3, -2, 0, 0, 0, 0,
     ]);

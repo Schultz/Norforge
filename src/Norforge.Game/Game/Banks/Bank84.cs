@@ -14,9 +14,9 @@ public static unsafe partial class GameCode
         &PlmSetup_QuicksandSurface_0, &PlmSetup_QuicksandSurface_1, &PlmSetup_QuicksandSurface_2,
         &PlmSetup_QuicksandSurface_0,
     ];
-    private static readonly ushort* g_word_84B48B = Table<ushort>([0x200, 0x200]);
-    private static readonly ushort* g_word_84B48F = Table<ushort>([0x120, 0x100]);
-    private static readonly ushort* g_word_84B493 = Table<ushort>([0x280, 0x380]);
+    private static readonly ConstTable<ushort> g_word_84B48B = Table<ushort>([0x200, 0x200]);
+    private static readonly ConstTable<ushort> g_word_84B48F = Table<ushort>([0x120, 0x100]);
+    private static readonly ConstTable<ushort> g_word_84B493 = Table<ushort>([0x280, 0x380]);
     private static ushort* kDowardGateLeftBlockBts => (ushort*)RomPtr(0x84C71A);
     private static ushort* kDowardGatePlmListPtrs => (ushort*)RomPtr(0x84C70A);
     private static ushort* kDowardGateRightBlockBts => (ushort*)RomPtr(0x84C72A);
@@ -1873,7 +1873,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly ushort* g_word_84B876 = Table<ushort>([
+    private static readonly ConstTable<ushort> g_word_84B876 = Table<ushort>([
         0x72b, 0x1bf, 0xff50, 0x50a, 0x167, 0xff20, 0x244, 0x100, 0xff20, 0x8000,
     ]);
     public static void PlmPreInstr_AdvanceLavaSamusMovesLeft(ushort k)  // 0x84B846

@@ -9,7 +9,7 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ushort* g_word_A686F1 = Table<ushort>([0x1000, 0x1800]);
+    private static readonly ConstTable<ushort> g_word_A686F1 = Table<ushort>([0x1000, 0x1800]);
     private static readonly ushort g_word_A68DBB = 5;
     private static readonly ushort g_word_A68DBD = 0xa;
     private static readonly ushort g_word_A68DBF = 0xf;
@@ -54,27 +54,29 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_A68E0D = 0x10;
     private static readonly ushort g_word_A68E0F = 0xc;
     private static readonly ushort g_word_A68E11 = 8;
-    private static readonly ushort* g_word_A695F6 = Table<ushort>([0x190, 0xf0, 0xf0, 0x190]);
-    private static readonly ushort* g_word_A695FE = Table<ushort>([0xffe8, 0xfff4, 0x18, 0xc]);
-    private static readonly ushort* g_word_A69606 = Table<ushort>([0x180, 0x100, 0x100, 0x180]);
-    private static readonly ushort* g_word_A69A48 = Table<ushort>([
+    private static readonly ConstTable<ushort> g_word_A695F6 = Table<ushort>([0x190, 0xf0, 0xf0, 0x190]);
+    private static readonly ConstTable<ushort> g_word_A695FE = Table<ushort>([0xffe8, 0xfff4, 0x18, 0xc]);
+    private static readonly ConstTable<ushort> g_word_A69606 = Table<ushort>([0x180, 0x100, 0x100, 0x180]);
+    private static readonly ConstTable<ushort> g_word_A69A48 = Table<ushort>([
         0xfe00, 0xfb00, 0xfc00, 0xfb00, 0x200, 0xfb00, 0x400, 0xfb00,
     ]);
     private static readonly ushort g_word_A6B288 = 8;
-    private static readonly ushort* g_word_A6BBEB = Table<ushort>([0x40, 0, 0xd0]);
-    private static readonly ushort* g_word_A6BC62 = Table<ushort>([0xb0, 0, 0x50]);
-    private static readonly short* g_word_A6C66E = Table<short>([
+    private static readonly ConstTable<ushort> g_word_A6BBEB = Table<ushort>([0x40, 0, 0xd0]);
+    private static readonly ConstTable<ushort> g_word_A6BC62 = Table<ushort>([0xb0, 0, 0x50]);
+    private static readonly ConstTable<short> g_word_A6C66E = Table<short>([
         -24, -24, -20, 20, 16, -30, 30, -3, 14, -13, -2, 18, -2, -32, -31, 8, -4, -10, 19, 19,
     ]);
-    private static readonly short* g_word_A6CF54 = Table<short>([0x20, 0, -32]);
-    private static readonly byte* g_byte_A6D61F = Table<byte>([
+    private static readonly ConstTable<short> g_word_A6CF54 = Table<short>([0x20, 0, -32]);
+    private static readonly ConstTable<byte> g_byte_A6D61F = Table<byte>([
         0x10, 0xf, 0xe, 0xd, 0xc, 0xb, 0xa, 9, 8, 7, 6, 5, 4, 3, 2, 1,
     ]);
-    private static readonly byte* g_byte_A6D712 = Table<byte>([
+    private static readonly ConstTable<byte> g_byte_A6D712 = Table<byte>([
         0x10, 0xf, 0xe, 0xd, 0xc, 0xb, 0xa, 9, 8, 7, 6, 5, 4, 3, 2, 1,
     ]);
-    private static readonly ushort* g_word_A6D9ED = Table<ushort>([0xc, 0xe, 0x10, 0x12, 0x1c, 0x20, 0x28, 0x30]);
-    private static readonly byte* byte_A6BD04 = Table<byte>([
+    private static readonly ConstTable<ushort> g_word_A6D9ED = Table<ushort>([
+        0xc, 0xe, 0x10, 0x12, 0x1c, 0x20, 0x28, 0x30,
+    ]);
+    private static readonly ConstTable<byte> byte_A6BD04 = Table<byte>([
         0x80, 0x80, 0x80, 0, 0xff, 0x80, 0x80, 0xff, 0xff, 0xff, 0x80, 0, 0, 0x80, 0x80, 0x80, 0x80, 0xff, 0xff, 0xff,
         0x80, 0x80, 0, 0x80, 0x80, 0, 0, 0x80,
     ]);
@@ -1404,7 +1406,7 @@ public static unsafe partial class GameCode
             Ridley_A2F2();
     }
 
-    private static readonly short* g_word_A6A321 = Table<short>([0, -1024, -4, -1]);
+    private static readonly ConstTable<short> g_word_A6A321 = Table<short>([0, -1024, -4, -1]);
     public static void Ridley_A2F2()  // 0xA6A2F2
     {
         if (ceres_status == 0)
@@ -2091,7 +2093,7 @@ public static unsafe partial class GameCode
         ;
     }
 
-    private static readonly ushort* g_word_A6B439 = Table<ushort>([4, 8, 0xa, 0xc]);
+    private static readonly ConstTable<ushort> g_word_A6B439 = Table<ushort>([4, 8, 0xa, 0xc]);
     public static ushort Ridley_Func_7()  // 0xA6B42E
     {
         return g_word_A6B439[Get_Ridley(0)->ridley_var_12];

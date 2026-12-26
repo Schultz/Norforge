@@ -9,7 +9,7 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ushort* kHudTilemaps_Row1to3 = Table<ushort>([
+    private static readonly ConstTable<ushort> kHudTilemaps_Row1to3 = Table<ushort>([
         0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f,
         0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f,
         0x2c12, 0x2c12, 0x2c23, 0x2c12, 0x2c12, 0x2c1e, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f,
@@ -19,14 +19,14 @@ public static unsafe partial class GameCode
         0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c12,
         0x2c12, 0xa824, 0x2815, 0x2c16, 0x2c1e,
     ]);
-    private static readonly ushort* kHudTilemaps_Missiles = Table<ushort>([
+    private static readonly ConstTable<ushort> kHudTilemaps_Missiles = Table<ushort>([
         0x344b, 0x3449, 0x744b, 0x344c, 0x344a, 0x744c, 0x3434, 0x7434, 0x3435, 0x7435, 0x3436, 0x7436, 0x3437,
         0x7437, 0x3438, 0x7438, 0x3439, 0x7439, 0x343a, 0x743a, 0x343b, 0x743b,
     ]);
-    private static readonly ushort* kEnergyTankIconTilemapOffsets = Table<ushort>([
+    private static readonly ConstTable<ushort> kEnergyTankIconTilemapOffsets = Table<ushort>([
         0x42, 0x44, 0x46, 0x48, 0x4a, 0x4c, 0x4e, 2, 4, 6, 8, 0xa, 0xc, 0xe,
     ]);
-    private static readonly ushort* kHudItemTilemapOffsets = Table<ushort>([0x14, 0x1c, 0x22, 0x28, 0x2e]);
+    private static readonly ConstTable<ushort> kHudItemTilemapOffsets = Table<ushort>([0x14, 0x1c, 0x22, 0x28, 0x2e]);
     private static readonly delegate*<byte>[] kTimerProcessFuncs =
     [
         &ProcessTimer_Empty, &ProcessTimer_CeresStart, &ProcessTimer_MotherBrainStart, &ProcessTimer_InitialDelay,
@@ -643,7 +643,7 @@ public static unsafe partial class GameCode
         return result < 0x100;
     }
 
-    private static readonly byte* kTimerCentisecondDecrements = Table<byte>([
+    private static readonly ConstTable<byte> kTimerCentisecondDecrements = Table<byte>([
         1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2,
         2, 1, 2, 2, 1, 2, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1,
         2, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 2, 1, 2,

@@ -25,7 +25,7 @@ $sources = @(Get-ChildItem "$sm\src\*.c" | Where-Object Name -NotIn ($skip + 'sm
            @(Get-ChildItem "$sm\src\snes\*.c" | Where-Object Name -NE 'ppu.c')
 
 $flags = '/nologo /O2 /Zi /MD /MP /W0 /D_CRT_SECURE_NO_WARNINGS /DNDEBUG /DSYSTEM_VOLUME_MIXER_AVAILABLE=0'
-$include = "/I`"$sm`" /I`"$sm\src`""
+$include = "/I`"$sm`" /I`"$sm\src`" /FI`"$here\quiet.h`""
 # ppu.c keeps its code but gives up four names: smref_api.c has functions of those names that record the call, then
 # make it. That is how the PPU's traffic is recorded with no change to sm.
 $rename = '/Dppu_write=ppu_write_org /Dppu_read=ppu_read_org /Dppu_runLine=ppu_runLine_org /Dppu_handleVblank=ppu_handleVblank_org'
@@ -41,7 +41,7 @@ call "$vs\VC\Auxiliary\Build\vcvars64.bat" >nul || exit /b 1
 cd /d "$out"
 cl $flags $include $rename /c "$sm\src\snes\ppu.c" /Foppu_org.obj || exit /b 1
 cl $flags $include $renameRtl /c "$sm\src\sm_rtl.c" /Fosm_rtl_org.obj || exit /b 1
-cl $flags $include /LD /Fe"smref.dll" "$here\smref_api.c" "$here\smref_watch.c" ppu_org.obj sm_rtl_org.obj @sources.rsp /link /DEBUG /INCREMENTAL:NO || exit /b 1
+cl $flags $include /LD /Fe"smref.dll" "$here\smref_api.c" "$here\smref_watch.c" "$here\smref_functions.c" ppu_org.obj sm_rtl_org.obj @sources.rsp /link /DEBUG /INCREMENTAL:NO || exit /b 1
 "@ | Set-Content $bat
 cmd /c $bat
 if ($LASTEXITCODE) { throw 'The C build failed' }

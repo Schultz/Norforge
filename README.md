@@ -58,10 +58,12 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 ## Checks
 
     SmDiff ppu [seed] [frames]                            random pictures, no ROM needed
-    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses]
+    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses] [calls]
 
 `save` starts with made-up saves; `menus` stays in the title and the menus, one button at a time, and lists the steps it went
 through; `intro` plays the intro to its end again and again, in both languages; `play` goes through
-any of the game's rooms with random equipment and buttons, `bosses` through those of the bosses. `SMDIFF_SECONDS` ends a run by the clock. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
+any of the game's rooms with random equipment and buttons, `bosses` through those of the bosses. `SMDIFF_SECONDS` ends a run by the clock. With `calls` after one of
+these two, each function is also called alone, in the C and in C#, from random states (`SMDIFF_ONLY`: just one); a few
+differences and crashes of the C come from values that the game never has. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
 stops at the first difference; `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
 with the ROM's own code; `rom` plays that alone.

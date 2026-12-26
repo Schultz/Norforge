@@ -36,7 +36,7 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_A7CD9F = 0x100;
     private static readonly ushort g_word_A7CDA1 = 0xf000;
     private static readonly ushort g_word_A7CDA3 = 8;
-    private static readonly byte* g_byte_A7CDA5 = Table<byte>([6, 6, 8, 8, 6, 8, 6, 8]);
+    private static readonly ConstTable<byte> g_byte_A7CDA5 = Table<byte>([6, 6, 8, 8, 6, 8, 6, 8]);
     private static readonly ushort g_word_A7E900 = 0xfffd;
     private static readonly ushort g_word_A7E902 = 0;
     private static readonly ushort g_word_A7E906 = 0;
@@ -3665,7 +3665,7 @@ public static unsafe partial class GameCode
         end_3:
             ;
             v10 = (ushort)(NextRandom() & 7);
-            Get_Phantoon(0x40)->phant_var_B = *(g_byte_A7CDA5 + v10);
+            Get_Phantoon(0x40)->phant_var_B = g_byte_A7CDA5[v10];
             Get_Phantoon(0xC0)->phant_parameter_2 = v10;
             E2x = Get_Phantoon(0x80);
             E2x->phant_parameter_2 = 1;

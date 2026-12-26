@@ -8,6 +8,7 @@ using Norforge.Snes;
 //                                               save: made-up saves. menus: stays in the title and the menus, one button at a time
 //                                               intro: the intro to its end, again and again, in both languages
 //                                               play: room after room, any of the game's, with random equipment and buttons
+//                                               calls: with play or bosses, also single functions from random states (SMDIFF_ONLY: one)
 //                                               bosses: the same in the rooms of bosses and the like, with long fights
 // Exit code: 0 all the same, 1 a difference, 2 a wrong command.
 
@@ -23,7 +24,7 @@ switch (args)
     case ["ppu", .. var rest]:
         return RandomPictures(rest.Length > 0 ? int.Parse(rest[0]) : 1, rest.Length > 1 ? int.Parse(rest[1]) : 1000);
     case ["rom", var file, .. var rest]:
-        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"), rest.Contains("play") || rest.Contains("bosses"), rest.Contains("bosses"));
+        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"), rest.Contains("play") || rest.Contains("bosses"), rest.Contains("bosses"), rest.Contains("calls"));
     default:
         Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses]");
         return 2;
@@ -91,7 +92,7 @@ int RandomPictures(int seed, int frames)
     };
 }
 
-int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro, bool play, bool bosses)
+int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro, bool play, bool bosses, bool calls)
 {
     if (RomFile.Problem(file) is { } problem)
     {
@@ -120,13 +121,14 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
     if (bosses)
         doors.Item1 = [.. doors.Item1.Where(d => BossRooms.Contains(BitConverter.ToUInt16(File.ReadAllBytes(file), 0x18000 | d & 0x7FFF)))];
     var rooms = new SortedSet<int>();
-    int stay = 0, held = 0, nextDoor = 0;
+    int stay = 0, held = 0, nextDoor = 0, swing = 0, fight = 0;
     bool codeDone = false;
     int played = 0;
     // SMDIFF_SECONDS: an end by the clock, whatever the frames
     double seconds = double.TryParse(Environment.GetEnvironmentVariable("SMDIFF_SECONDS"), out double limit) ? limit : double.MaxValue;
     long begun = Stopwatch.GetTimestamp();
     ReferenceEngine.Watch();
+    var randomCalls = calls ? new RandomCalls(seed, Environment.GetEnvironmentVariable("SMDIFF_ONLY")) : null;
     var watch = new Thread(() =>
     {
         while (true)
@@ -134,7 +136,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             Thread.Sleep(1000);
             if (Stopwatch.GetElapsedTime(Volatile.Read(ref begun)).TotalSeconds < 8)
                 continue;
-            Console.Error.WriteLine($"STUCK: seed {seed}, game state {ReferenceEngine.Ram[0x998]}, room {Word(0x79B):X4}, in {ReferenceEngine.Where()}");
+            Console.Error.WriteLine($"STUCK: seed {seed}, game state {ReferenceEngine.Ram[0x998]}, room {Word(0x79B):X4}, {randomCalls?.Now} in {ReferenceEngine.Where()}");
             Environment.Exit(4);
         }
     }) { IsBackground = true };
@@ -174,6 +176,12 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             black++;
         ReferenceEngine.RenderAudio(sound);
         loudest = Math.Max(loudest, sound.Max(x => Math.Abs((int)x)));
+        if (rooms.Count > 0 && ReferenceEngine.Ram[0x998] == 8)
+            for (int i = 0; i < 300 && randomCalls is not null; i++)
+            {
+                Volatile.Write(ref begun, Stopwatch.GetTimestamp());
+                randomCalls.Call(1);
+            }
         digest.Append(ReferenceEngine.Ram);
         digest.Append(pixels);
         digest.Append(System.Runtime.InteropServices.MemoryMarshal.AsBytes(sound.AsSpan()));
@@ -211,6 +219,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
     if (codeDone)
         Console.WriteLine("the developers' code was entered");
     Console.WriteLine($"digest of memory, pictures and sound: {digest.GetCurrentHashAsUInt64():x16} (loudest sample {loudest})");
+    bool callsSame = randomCalls?.Report() ?? true;
     if (mode == ReferenceMode.CSharpAndC)
         Console.WriteLine("C# game code: every frame as the C's");
     if (Environment.GetEnvironmentVariable("SMDIFF_COVER") is { } cover && typeof(Norforge.SuperMetroid.GameCode).GetField("Reached") is { } reached)
@@ -220,7 +229,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         Console.WriteLine("FAILED: most frames are black, the pictures were not really compared");
         return 1;
     }
-    return mismatches == 0 ? 0 : 1;
+    return mismatches == 0 && callsSame ? 0 : 1;
 
     int Word(int at) => ReferenceEngine.Ram[at] | ReferenceEngine.Ram[at + 1] << 8;
     void PokeWord(int at, int value)
@@ -300,9 +309,30 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             if (random.Next(8) == 0) held |= L;
             if (random.Next(8) == 0) held |= R;
             if (random.Next(10) == 0) held = Select;
+            if (random.Next(40) == 0) held = Down | L | R | X;   // a crystal flash, if a power bomb is there
             if (random.Next(60) == 0 || now is > 11 and < 27 && random.Next(4) == 0) held = Start;
         }
         buttons = held & (random.Next(6) == 0 ? ~X : ~0);
+        if (now == 8 && swing > 0)
+        {
+            swing--;
+            buttons = X | (swing > 120 ? Up : swing / 25 % 2 == 0 ? Left : Right) | (swing == 1 ? A : 0);
+        }
+        else if (now == 8 && bosses && --fight > 0)
+        {
+            // At the first enemy, from near, whatever it does: mostly missiles
+            int dx = (short)(Word(0xF7A) - Word(0xAF6)), dy = (short)(Word(0xF7E) - Word(0xAFA));
+            buttons = (dx > 0 ? Right : Left) | (dy < -40 ? Up : 0) | (fight % 8 < 4 ? X : 0) | (held & A);
+            if (Math.Abs(dx) < 60 && fight % 3 != 0)
+                buttons &= ~(Left | Right);
+        }
+        else if (now == 8 && bosses && fight < -200 && random.Next(100) == 0)
+        {
+            fight = random.Next(200, 900);
+            if (random.Next(2) == 0)
+                MoveSamus(Word(0xF7A) + random.Next(-130, 130), Word(0xF7E) + random.Next(-20, 60));
+            PokeWord(0x9D2, random.Next(3));
+        }
         away = now is 7 or 8 ? 0 : away + 1;
         if (away > (now == 39 ? 14000 : 1500))
         {
@@ -323,11 +353,33 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             PokeWord(0x9C2, 1499);
             for (int i = 0x9C6; i <= 0x9CE; i += 4)
                 PokeWord(i, 50);
+            PokeWord(0x9CC, 50);
+            PokeWord(0x9C8, 50);
         }
+        // What random buttons rarely do: next to a block that is something, or to an enemy; about to shine; a countdown; ...
+        if (random.Next(bosses ? 500 : 120) == 0)
+            NextToSomething();
+        if (random.Next(400) == 0)
+            PokeWord(0x9D2, random.Next(6));   // hud_item_index
+        if (random.Next(300) == 0)
+            PokeWord(0xA68, 180);   // timer_for_shinesparks_startstop
+        if (random.Next(500) == 0)
+            PokeWord(0xB3E, 0x401);   // speed_boost_counter
+        if (random.Next(2500) == 0 && Word(0x943) == 0)
+            PokeWord(0x943, inCeresNow() ? 1 : 2);   // timer_status
+        if (random.Next(1500) == 0)
+        {
+            PokeWord(0x9C2, 30);   // what a crystal flash asks for
+            PokeWord(0x9D6, 0);
+            PokeWord(0x9C6, 20);
+            PokeWord(0x9CA, 20);
+            PokeWord(0x9CE, 20);
+            PokeWord(0x9D2, 3);
+        }
+        bool inCeresNow() => Word(0x79F) == 6;
         if (random.Next(bosses ? 900 : 300) == 0)
         {
-            PokeWord(0xAF6, random.Next(16, Math.Max(17, Word(0x7A5) * 16 - 16)));   // samus_x_pos in room_width_in_blocks
-            PokeWord(0xAFA, random.Next(16, Math.Max(17, Word(0x7A7) * 16 - 16)));
+            MoveSamus(random.Next(0x10000) % Math.Max(17, Word(0x7A5) * 16), random.Next(0x10000) % Math.Max(17, Word(0x7A7) * 16));   // room_width_in_blocks
         }
         if (--stay > 0)
             return;
@@ -352,6 +404,51 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         PokeWord(0x998, 9);
 
         int frame_() => played++;
+    }
+
+    void NextToSomething()
+    {
+        int wide = Word(0x7A5), high = Word(0x7A7);
+        if (random.Next(3) == 0)
+        {
+            int enemy = 0xF78 + 64 * random.Next(32);
+            if (Word(enemy) == 0)
+                return;
+            MoveSamus(Word(enemy + 2), Word(enemy + 6));
+            return;
+        }
+        var some = new List<int>();
+        for (int i = 0; i < wide * high; i++)
+            if (Word(0x10002 + i * 2) >> 12 is not (0 or 1 or 8))   // level_data: neither air nor a slope nor solid
+                some.Add(i);
+        if (some.Count == 0)
+            return;
+        // Each kind as often as the others
+        var kinds = some.GroupBy(i => Word(0x10002 + i * 2) >> 12).ToArray();
+        int[] of = [.. kinds[random.Next(kinds.Length)]];
+        int kind = of[random.Next(of.Length)];
+        int x = kind % wide + random.Next(-1, 2), y = kind / wide + random.Next(-3, 4);
+        if (Word(0x10002 + of[0] * 2) >> 12 == 0xE && random.Next(4) != 0)
+        {
+            // Below a grapple block: hold on to it, then swing
+            y = kind / wide + random.Next(3, 7);
+            PokeWord(0x9D2, 4);
+            PokeWord(0x9A2, Word(0x9A2) | 0x4000);
+            swing = 150;
+        }
+        MoveSamus(x * 16 + 8, y * 16 + 8);
+    }
+
+    void MoveSamus(int x, int y)
+    {
+        x = Math.Clamp(x, 16, Math.Max(16, Word(0x7A5) * 16 - 16));
+        y = Math.Clamp(y, 16, Math.Max(16, Word(0x7A7) * 16 - 16));
+        PokeWord(0xAF6, x);   // samus_x_pos, then what the camera takes for the last one, and the camera
+        PokeWord(0xAFA, y);
+        PokeWord(0xB10, x);
+        PokeWord(0xB14, y);
+        PokeWord(0x911, Math.Clamp(x - 128, 0, Math.Max(0, Word(0x7A5) * 16 - 256)));
+        PokeWord(0x915, Math.Clamp(y - 112, 0, Math.Max(0, Word(0x7A7) * 16 - 224)));
     }
 
     void Equip(bool ceres)

@@ -46,6 +46,35 @@ public static unsafe partial class ReferenceEngine
     [LibraryImport(Dll)] private static partial int smref_in_c();
     [LibraryImport(Dll)] private static partial byte* smref_where();
 
+    [LibraryImport(Dll)] private static partial byte* smref_scratch();
+    [LibraryImport(Dll)] private static partial int* smref_amount();
+    [LibraryImport(Dll)] private static partial int smref_call_c(int function, ulong* a, ulong* result, ushort* spawn, void* kept);
+    [LibraryImport(Dll)] private static partial void smref_call_end(int compare, void* kept);
+    [LibraryImport(Dll)] private static partial int smref_call_size();
+
+    /// <summary>For tools/SmDiff: one function of the game in the C, then in C# from the same state (native/smref_functions.c).</summary>
+    public static class Calls
+    {
+        /// <summary>0x12000 bytes for what arguments point to.</summary>
+        public static byte* Scratch => smref_scratch();
+        private static readonly void* Kept = NativeMemory.AllocZeroed((nuint)smref_call_size());
+        public static int* Amount => smref_amount();
+        /// <summary>0, or 1: it crashed, 2: it did not end.</summary>
+        public static int InC(int function, ulong* a, out ulong result, ushort* spawn)
+        {
+            ulong r = 0;
+            int how = smref_call_c(function, a, &r, spawn, Kept);
+            result = r;
+            return how;
+        }
+        /// <summary>Puts the state back. What the C# did otherwise, if asked.</summary>
+        public static string End(bool compare)
+        {
+            smref_call_end(compare ? 1 : 0, Kept);
+            return compare ? CMachine.Difference : "";
+        }
+    }
+
     /// <summary>For a test: a crash of the C on this thread ends the program and says where it was.</summary>
     public static void Watch() => smref_watch();
     /// <summary>Where the C is, or "C#", called from another thread.</summary>

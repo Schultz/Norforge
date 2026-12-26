@@ -9,7 +9,7 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly byte* kDeathAnimationFrames = Table<byte>([
+    private static readonly ConstTable<byte> kDeathAnimationFrames = Table<byte>([
         5, 5, 5, 5, 1, 5, 5, 0, 1, 0, 5, 5, 5, 5, 5, 5, 5, 1, 1, 1, 5, 5, 5, 5, 5, 5, 5, 5,
     ]);
     private static readonly ushort g_word_9BC118 = 24;
@@ -17,13 +17,17 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_9BC11C = 5;
     private static readonly ushort g_word_9BC11E = 0x480;
     private static readonly ushort g_word_9BC120 = 0x300;
-    private static readonly ushort* g_word_9BB7BF = Table<ushort>([0x8400, 0x8800, 0x8c00, 0x9000, 0x8000]);
-    private static readonly ushort* g_word_9BB7C9 = Table<ushort>([0x6200, 0x6400, 0x6600, 0x6800, 0x6000]);
-    private static readonly ushort* kShadesOfWhite = Table<ushort>([
+    private static readonly ConstTable<ushort> g_word_9BB7BF = Table<ushort>([
+        0x8400, 0x8800, 0x8c00, 0x9000, 0x8000,
+    ]);
+    private static readonly ConstTable<ushort> g_word_9BB7C9 = Table<ushort>([
+        0x6200, 0x6400, 0x6600, 0x6800, 0x6000,
+    ]);
+    private static readonly ConstTable<ushort> kShadesOfWhite = Table<ushort>([
         0x421, 0xc63, 0x14a5, 0x1ce7, 0x2529, 0x2d6b, 0x35ad, 0x4210, 0x4a52, 0x4e73, 0x5294, 0x56b5, 0x5ad6, 0x5ef7,
         0x6318, 0x6739, 0x6b5a, 0x6f7b, 0x739c, 0x77bd, 0x7bde, 0x7fff,
     ]);
-    private static readonly byte* kIsGrappleBannedForMovementType = Table<byte>([
+    private static readonly ConstTable<byte> kIsGrappleBannedForMovementType = Table<byte>([
         0, 0, 0, 1, 1, 0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 0, 1,
     ]);
     private static byte* g_byte_9BB823 => RomPtr(0x9BB823);

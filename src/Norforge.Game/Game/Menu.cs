@@ -77,7 +77,7 @@ public static unsafe class Menu
     /// <summary>Like <see cref="Sprites.DrawSpritemap"/>, with nothing done at the picture's edges.</summary>
     public static void DrawSprite(int id, ushort x, ushort y, ushort chr)  // 0x81891F
     {
-        byte* p = RomPtr(0x82, RomWord(0x82, 0xc569 + id * 2));
+        byte* p = RomPtr(0x82, ((ushort*)RomPtr(0x82, 0xc569))[(ushort)id]);
         int at = oam_next_ptr;
         int n = Word(p);
         for (p += 2; n > 0; n--, p += 5, at = at + 4 & 0x1FF)

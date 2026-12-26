@@ -9,19 +9,21 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ushort* kUnchargedProjectile_Sfx = Table<ushort>([
+    private static readonly ConstTable<ushort> kUnchargedProjectile_Sfx = Table<ushort>([
         0xb, 0xd, 0xc, 0xe, 0xf, 0x12, 0x10, 0x11, 0x13, 0x16, 0x14, 0x15,
     ]);
-    private static readonly ushort* kChargedProjectile_Sfx = Table<ushort>([
+    private static readonly ConstTable<ushort> kChargedProjectile_Sfx = Table<ushort>([
         0x17, 0x19, 0x18, 0x1a, 0x1b, 0x1e, 0x1c, 0x1d, 0x1f, 0x22, 0x20, 0x21,
     ]);
-    private static readonly ushort* kNonBeamProjectile_Sfx = Table<ushort>([0, 3, 4, 0, 0, 0, 0, 0, 0]);
-    private static readonly byte* kProjectileCooldown_Uncharged = Table<byte>([
+    private static readonly ConstTable<ushort> kNonBeamProjectile_Sfx = Table<ushort>([0, 3, 4, 0, 0, 0, 0, 0, 0]);
+    private static readonly ConstTable<byte> kProjectileCooldown_Uncharged = Table<byte>([
         15, 15, 15, 15, 15, 15, 15, 15, 15, 15, 12, 15, 0, 0, 0, 0, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 0,
         0, 0, 0, 0, 0, 0, 0, 0, 0,
     ]);
-    private static readonly byte* kNonBeamProjectileCooldowns = Table<byte>([0, 0xa, 0x14, 0x28, 0, 0x10, 0, 0, 0]);
-    private static readonly byte* kBeamAutoFireCooldowns = Table<byte>([
+    private static readonly ConstTable<byte> kNonBeamProjectileCooldowns = Table<byte>([
+        0, 0xa, 0x14, 0x28, 0, 0x10, 0, 0, 0,
+    ]);
+    private static readonly ConstTable<byte> kBeamAutoFireCooldowns = Table<byte>([
         0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19, 0x19,
     ]);
     private static readonly delegate*<void>[] kSamusFxHandlers =
@@ -67,14 +69,16 @@ public static unsafe partial class GameCode
         &Samus_CalcSpritemapPos_Default, &Samus_CalcSpritemapPos_Default, &Samus_CalcSpritemapPos_Default,
         &Samus_CalcSpritemapPos_Special,
     ];
-    private static readonly ushort* kSamus_HandleExtraRunspeedX_Tab0 = Table<ushort>([0, 0, 0]);
-    private static readonly ushort* kSamus_HandleExtraRunspeedX_Tab1 = Table<ushort>([0x1000, 0x400, 0x400]);
-    private static readonly ushort* kSamus_HandleExtraRunspeedX_Tab2 = Table<ushort>([7, 4, 4]);
-    private static readonly ushort* kSamus_HandleExtraRunspeedX_Tab3 = Table<ushort>([0, 0, 0]);
-    private static readonly ushort* kSamus_HandleExtraRunspeedX_Tab4 = Table<ushort>([2, 1, 0]);
-    private static readonly ushort* kSamus_HandleExtraRunspeedX_Tab5 = Table<ushort>([0, 0, 0]);
-    private static readonly ushort* kSamus_SetSpeedForKnockback_Y_Speed = Table<ushort>([5, 2, 2]);
-    private static readonly ushort* kSamus_SetSpeedForKnockback_Y_Subspeed = Table<ushort>([0, 0, 0]);
+    private static readonly ConstTable<ushort> kSamus_HandleExtraRunspeedX_Tab0 = Table<ushort>([0, 0, 0]);
+    private static readonly ConstTable<ushort> kSamus_HandleExtraRunspeedX_Tab1 = Table<ushort>([
+        0x1000, 0x400, 0x400,
+    ]);
+    private static readonly ConstTable<ushort> kSamus_HandleExtraRunspeedX_Tab2 = Table<ushort>([7, 4, 4]);
+    private static readonly ConstTable<ushort> kSamus_HandleExtraRunspeedX_Tab3 = Table<ushort>([0, 0, 0]);
+    private static readonly ConstTable<ushort> kSamus_HandleExtraRunspeedX_Tab4 = Table<ushort>([2, 1, 0]);
+    private static readonly ConstTable<ushort> kSamus_HandleExtraRunspeedX_Tab5 = Table<ushort>([0, 0, 0]);
+    private static readonly ConstTable<ushort> kSamus_SetSpeedForKnockback_Y_Speed = Table<ushort>([5, 2, 2]);
+    private static readonly ConstTable<ushort> kSamus_SetSpeedForKnockback_Y_Subspeed = Table<ushort>([0, 0, 0]);
     private static readonly delegate*<void>[] kSamusMovementHandlers =
     [
         &Samus_Movement_00_Standing, &Samus_Movement_01_Running, &Samus_Movement_02_NormalJumping,
@@ -94,8 +98,8 @@ public static unsafe partial class GameCode
         &nullsub_13, &nullsub_13, &nullsub_13, &nullsub_13, &SamusCrouchingEtcFunc, &SamusCrouchingEtcFunc,
         &nullsub_13, &nullsub_13, &nullsub_13, &nullsub_13, &SamusCrouchingEtcFunc, &SamusCrouchingEtcFunc,
     ];
-    private static readonly byte* kShr0x80 = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
-    private static readonly ushort* kShr0xFc00 = Table<ushort>([
+    private static readonly ConstTable<byte> kShr0x80 = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
+    private static readonly ConstTable<ushort> kShr0xFc00 = Table<ushort>([
         0xfc00, 0x7e00, 0x3f00, 0x1f80, 0xfc0, 0x7e0, 0x3f0, 0x1f8,
     ]);
     private static readonly delegate*<ushort, void>[] kKillProjectileFuncs =
@@ -104,8 +108,12 @@ public static unsafe partial class GameCode
         &KillProjectileFunc_4, &KillProjectileFunc_4, &KillProjectileFunc_6, &KillProjectileFunc_7,
         &KillProjectileFunc_8, &KillProjectileFunc_0,
     ];
-    private static readonly short* kDirToVelMult16_X = Table<short>([0, 16, 16, 16, 0, 0, -16, -16, -16, 0]);
-    private static readonly short* kDirToVelMult16_Y = Table<short>([-16, -16, 0, 16, 16, 16, 16, 0, -16, -16]);
+    private static readonly ConstTable<short> kDirToVelMult16_X = Table<short>([
+        0, 16, 16, 16, 0, 0, -16, -16, -16, 0,
+    ]);
+    private static readonly ConstTable<short> kDirToVelMult16_Y = Table<short>([
+        -16, -16, 0, 16, 16, 16, 16, 0, -16, -16,
+    ]);
     private static readonly delegate*<ushort, void>[] kProjPreInstr_Beam_Funcs =
     [
         &ProjPreInstr_Dir0459, &ProjPreInstr_Dir1368, &ProjPreInstr_Dir27, &ProjPreInstr_Dir1368,
@@ -133,36 +141,38 @@ public static unsafe partial class GameCode
         &ProjPreInstr_WavePlasmaEtc_1368, &ProjPreInstr_WavePlasmaEtc_27, &ProjPreInstr_WavePlasmaEtc_1368,
         &ProjPreInstr_WavePlasmaEtc_0459,
     ];
-    private static readonly ushort* kInitializeProjectileSpeed_XY_Diag = Table<ushort>([
+    private static readonly ConstTable<ushort> kInitializeProjectileSpeed_XY_Diag = Table<ushort>([
         0x400, 0x2ab, 0x400, 0x2ab, 0x400, 0x2ab, 0x400, 0x2ab, 0x400, 0x2ab, 0x400, 0x2ab, 0x400, 0x2ab, 0x400,
         0x2ab, 0x400, 0x2ab, 0x400, 0x2ab, 0x400, 0x2ab, 0x400, 0x2ab,
     ]);
-    private static readonly ushort* kProjectileBombPreInstr = Table<ushort>([
+    private static readonly ConstTable<ushort> kProjectileBombPreInstr = Table<ushort>([
         0xaef3, 0xb0e4, 0xaef3, 0xb0e4, 0xaef3, 0xb0c3, 0xaef3, 0xb0c3, 0xaef3, 0xb0c3, 0xaef3, 0xb0c3,
     ]);
-    private static readonly ushort* kFireChargedBeam_Funcs = Table<ushort>([
+    private static readonly ConstTable<ushort> kFireChargedBeam_Funcs = Table<ushort>([
         0xaef3, 0xb0c3, 0xaef3, 0xb0c3, 0xaef3, 0xb0c3, 0xaef3, 0xb0c3, 0xaef3, 0xb0c3, 0xaef3, 0xb0c3,
     ]);
-    private static readonly short* kProjectileOriginOffsets3_X = Table<short>([
+    private static readonly ConstTable<short> kProjectileOriginOffsets3_X = Table<short>([
         2, 13, 11, 13, 2, -5, -14, -11, -19, -2,
     ]);
-    private static readonly short* kProjectileOriginOffsets3_Y = Table<short>([-8, -13, 1, 4, 13, 13, 4, 1, -19, -8]);
-    private static readonly short* kProjectileOriginOffsets4_X = Table<short>([
+    private static readonly ConstTable<short> kProjectileOriginOffsets3_Y = Table<short>([
+        -8, -13, 1, 4, 13, 13, 4, 1, -19, -8,
+    ]);
+    private static readonly ConstTable<short> kProjectileOriginOffsets4_X = Table<short>([
         2, 15, 15, 13, 2, -5, -13, -13, -15, -2,
     ]);
-    private static readonly short* kProjectileOriginOffsets4_Y = Table<short>([
+    private static readonly ConstTable<short> kProjectileOriginOffsets4_Y = Table<short>([
         -8, -16, -2, 1, 13, 13, 1, -2, -16, -8,
     ]);
-    private static readonly short* kProjectileOriginOffsets_X = Table<short>([
+    private static readonly ConstTable<short> kProjectileOriginOffsets_X = Table<short>([
         2, 18, 15, 17, 3, -4, -17, -15, -18, -2, -4, -4, -4,
     ]);
-    private static readonly short* kProjectileOriginOffsets_Y = Table<short>([
+    private static readonly ConstTable<short> kProjectileOriginOffsets_Y = Table<short>([
         -28, -19, 1, 6, 17, 17, 6, 1, -20, -28, -20, -2, 8,
     ]);
-    private static readonly short* kProjectileOriginOffsets2_X = Table<short>([
+    private static readonly ConstTable<short> kProjectileOriginOffsets2_X = Table<short>([
         2, 19, 20, 18, 3, -4, -18, -20, -19, -2,
     ]);
-    private static readonly short* kProjectileOriginOffsets2_Y = Table<short>([
+    private static readonly ConstTable<short> kProjectileOriginOffsets2_Y = Table<short>([
         -32, -22, -3, 6, 25, 25, 6, -3, -20, -32,
     ]);
     private static readonly delegate*<void>[] kCheckBeamCollByDir =
@@ -182,7 +192,9 @@ public static unsafe partial class GameCode
         &SwitchToHudHandler_Nothing, &SwitchToHudHandler_Missiles, &SwitchToHudHandler_SuperMissiles,
         &SwitchToHudHandler_PowerBombs, &SwitchToHudHandler_Grapple, &SwitchToHudHandler_Xray,
     ];
-    private static readonly ushort* kCostOfSbaInPowerBombs = Table<ushort>([0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0]);
+    private static readonly ConstTable<ushort> kCostOfSbaInPowerBombs = Table<ushort>([
+        0, 1, 1, 0, 1, 0, 0, 0, 1, 0, 0, 0,
+    ]);
     private static readonly delegate*<byte>[] kFireSbaFuncs =
     [
         &FireSba_ClearCarry, &FireSba_FireWave, &FireSba_FireIce, &FireSba_ClearCarry, &FireSba_FireSpazer,
@@ -199,10 +211,10 @@ public static unsafe partial class GameCode
         &SamusMoveHandler_CrystalFlashMain_0, &SamusMoveHandler_CrystalFlashMain_1,
         &SamusMoveHandler_CrystalFlashMain_2,
     ];
-    private static readonly ushort* kBombSpread_Tab0 = Table<ushort>([0x78, 0x6e, 0x64, 0x6e, 0x78]);
-    private static readonly ushort* kBombSpread_Tab1 = Table<ushort>([0x8100, 0x8080, 0, 0x80, 0x100]);
-    private static readonly ushort* kBombSpread_Tab2 = Table<ushort>([0, 1, 2, 1, 0]);
-    private static readonly ushort* kBombSpread_Tab3 = Table<ushort>([0, 0, 0x8000, 0, 0]);
+    private static readonly ConstTable<ushort> kBombSpread_Tab0 = Table<ushort>([0x78, 0x6e, 0x64, 0x6e, 0x78]);
+    private static readonly ConstTable<ushort> kBombSpread_Tab1 = Table<ushort>([0x8100, 0x8080, 0, 0x80, 0x100]);
+    private static readonly ConstTable<ushort> kBombSpread_Tab2 = Table<ushort>([0, 1, 2, 1, 0]);
+    private static readonly ConstTable<ushort> kBombSpread_Tab3 = Table<ushort>([0, 0, 0x8000, 0, 0]);
     private static readonly delegate*<ushort, ushort, void>[] kProjPreInstr_SpazerSba_FuncsB =
     [
         &ProjPreInstr_SpazerSba_FuncB_0, &ProjPreInstr_SpazerSba_FuncB_1, &ProjPreInstr_SpazerSba_FuncB_2,
@@ -253,10 +265,10 @@ public static unsafe partial class GameCode
     [
         &Samus_MoveHandler_Knockback_0, &Samus_HorizontalBombJump, &Samus_VerticalBombJump, &Samus_HorizontalBombJump,
     ];
-    private static readonly byte* kSamus_MoveDown_SetPoseCalcInput_Tab0 = Table<byte>([
+    private static readonly ConstTable<byte> kSamus_MoveDown_SetPoseCalcInput_Tab0 = Table<byte>([
         0, 0, 4, 4, 1, 0, 4, 2, 4, 4, 0, 0, 0, 0, 4, 4, 0, 3, 4, 4, 4, 0, 4, 4, 4, 4, 4, 4,
     ]);
-    private static readonly byte* kSamus_MoveDown_SetPoseCalcInput_Tab1 = Table<byte>([
+    private static readonly ConstTable<byte> kSamus_MoveDown_SetPoseCalcInput_Tab1 = Table<byte>([
         4, 4, 0, 0, 4, 4, 0, 4, 1, 2, 0, 4, 4, 0, 4, 4, 4, 4, 3, 3, 0, 4, 4, 4, 4, 0, 4, 4,
     ]);
     private static readonly delegate*<void>[] kSamus_FootstepGraphics =
@@ -265,7 +277,9 @@ public static unsafe partial class GameCode
         &Samus_FootstepGraphics_1, &Samus_FootstepGraphics_Maridia, &Samus_FootstepGraphics_1,
         &Samus_FootstepGraphics_1, &Samus_FootstepGraphics_1,
     ];
-    private static readonly byte* byte_90EDC9 = Table<byte>([1, 0, 0, 0, 0, 2, 0, 4, 0, 4, 4, 4, 4, 0, 4, 0]);
+    private static readonly ConstTable<byte> byte_90EDC9 = Table<byte>([
+        1, 0, 0, 0, 0, 2, 0, 4, 0, 4, 4, 4, 4, 0, 4, 0,
+    ]);
     private static readonly delegate*<byte>[] kSamusCodeHandlers =
     [
         &SamusCode_00_LockSamus, &SamusCode_01_UnlockSamus, &SamusCode_02_ReachCeresElevator, &SamusCode_03,
@@ -364,7 +378,7 @@ public static unsafe partial class GameCode
             Samus_Animate_NoFx();
     }
 
-    private static readonly byte* kWaterSplashTypeTable = Table<byte>([
+    private static readonly ConstTable<byte> kWaterSplashTypeTable = Table<byte>([
         1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
     ]);
     public static void Samus_SpawnWaterSplash(ushort r18)  // 0x9080E6
@@ -1035,7 +1049,9 @@ public static unsafe partial class GameCode
         return MakePairU16(samus_spritemap_x_pos, samus_spritemap_y_pos);
     }
 
-    private static readonly byte* g_byte_908D28 = Table<byte>([3, 6, 0, 0, 3, 6, 0, 0, 3, 3, 6, 0, 3, 3, 6, 0]);
+    private static readonly ConstTable<byte> g_byte_908D28 = Table<byte>([
+        3, 6, 0, 0, 3, 6, 0, 0, 3, 3, 6, 0, 3, 3, 6, 0,
+    ]);
     public static PairU16 Samus_CalcSpritemapPos_Standing(ushort j)  // 0x908CC3
     {
         short v1;
@@ -1052,7 +1068,7 @@ public static unsafe partial class GameCode
         }
         else if (!Sign16(v1 - kPose_A4_FaceR_LandJump) && Sign16(v1 - kPose_A8_FaceR_Grappling))
         {
-            ushort r18 = *(ushort*)&g_byte_908D28[(ushort)(samus_anim_frame + 4 * (v1 - 164))];
+            ushort r18 = *(ushort*)g_byte_908D28.Bytes((ushort)(samus_anim_frame + 4 * (v1 - 164)));
             samus_spritemap_y_pos = (ushort)(samus_y_pos - r18 - layer1_y_pos);
             samus_spritemap_x_pos = (ushort)(samus_x_pos - layer1_x_pos);
             return MakePairU16((ushort)(samus_x_pos - layer1_x_pos), (ushort)(samus_y_pos - r18 - layer1_y_pos));
@@ -1061,7 +1077,7 @@ public static unsafe partial class GameCode
         return MakePairU16(v3.k, v3.j);
     }
 
-    private static readonly sbyte* byte_908D80 = Table<sbyte>([
+    private static readonly ConstTable<sbyte> byte_908D80 = Table<sbyte>([
         -8, 0, -8, 0, -4, -2, -4, -2, 0, 0, 0, 0, -4, 0, -4, 0, 5, 4, 5, 4, 0, 0, 0, 0,
     ]);
     public static PairU16 Samus_CalcSpritemapPos_Crouch(ushort j)  // 0x908D3C
@@ -1079,7 +1095,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly sbyte* byte_908DEF = Table<sbyte>([
+    private static readonly ConstTable<sbyte> byte_908DEF = Table<sbyte>([
         7, 5, -8, -8, -8, -8, -8, -5, 4, 4, 4, 4, 0, 0, 4, -3, -5, 0, 0, 4, -3, -5, -3, 4, 0, 0, 4, 0, 0, 4, 0, 0,
     ]);
     public static PairU16 Samus_CalcSpritemapPos_Special(ushort j)  // 0x908D98
@@ -1621,8 +1637,12 @@ public static unsafe partial class GameCode
             layer1_y_pos = 464;
     }
 
-    private static readonly ushort* kSamus_HandleScroll_X_FaceLeft = Table<ushort>([0xa0, 0x50, 0x20, 0xe0]);
-    private static readonly ushort* kSamus_HandleScroll_X_FaceRight = Table<ushort>([0x60, 0x40, 0x20, 0xe0]);
+    private static readonly ConstTable<ushort> kSamus_HandleScroll_X_FaceLeft = Table<ushort>([
+        0xa0, 0x50, 0x20, 0xe0,
+    ]);
+    private static readonly ConstTable<ushort> kSamus_HandleScroll_X_FaceRight = Table<ushort>([
+        0x60, 0x40, 0x20, 0xe0,
+    ]);
     public static void Samus_HandleScroll_X()  // 0x9095A0
     {
         if (samus_prev_x_pos == samus_x_pos)
@@ -1777,10 +1797,10 @@ public static unsafe partial class GameCode
         SetHiLo(Ptr(ref projectile_init_speed_samus_moved_up), Ptr(ref projectile_init_speed_samus_moved_up_fract), (uint)-amt);
     }
 
-    private static readonly ushort* kSamus_InitJump_Speed_Y = Table<ushort>([4, 1, 2]);
-    private static readonly ushort* kSamus_InitJump_Subspeed_Y = Table<ushort>([0xe000, 0xc000, 0xc000]);
-    private static readonly ushort* kSamus_InitJump_Tab2 = Table<ushort>([6, 2, 3]);
-    private static readonly ushort* kSamus_InitJump_Tab3 = Table<ushort>([0, 0x8000, 0x8000]);
+    private static readonly ConstTable<ushort> kSamus_InitJump_Speed_Y = Table<ushort>([4, 1, 2]);
+    private static readonly ConstTable<ushort> kSamus_InitJump_Subspeed_Y = Table<ushort>([0xe000, 0xc000, 0xc000]);
+    private static readonly ConstTable<ushort> kSamus_InitJump_Tab2 = Table<ushort>([6, 2, 3]);
+    private static readonly ConstTable<ushort> kSamus_InitJump_Tab3 = Table<ushort>([0, 0x8000, 0x8000]);
     public static void Samus_InitJump()  // 0x9098BC
     {
         ushort v0 = 0;
@@ -1827,10 +1847,10 @@ public static unsafe partial class GameCode
         samus_y_dir = 1;
     }
 
-    private static readonly ushort* kSamus_InitWallJump_0 = Table<ushort>([4, 0, 2]);
-    private static readonly ushort* kSamus_InitWallJump_1 = Table<ushort>([0xa000, 0x4000, 0xa000]);
-    private static readonly ushort* kSamus_InitWallJump_2 = Table<ushort>([5, 0, 3]);
-    private static readonly ushort* kSamus_InitWallJump_3 = Table<ushort>([0x8000, 0x8000, 0x8000]);
+    private static readonly ConstTable<ushort> kSamus_InitWallJump_0 = Table<ushort>([4, 0, 2]);
+    private static readonly ConstTable<ushort> kSamus_InitWallJump_1 = Table<ushort>([0xa000, 0x4000, 0xa000]);
+    private static readonly ConstTable<ushort> kSamus_InitWallJump_2 = Table<ushort>([5, 0, 3]);
+    private static readonly ConstTable<ushort> kSamus_InitWallJump_3 = Table<ushort>([0x8000, 0x8000, 0x8000]);
     public static void Samus_InitWallJump()  // 0x909949
     {
         ushort v0 = 0;
@@ -1909,8 +1929,8 @@ public static unsafe partial class GameCode
         samus_y_dir = 1;
     }
 
-    private static readonly ushort* kSamus_InitBombJump_Speed = Table<ushort>([2, 0, 0]);
-    private static readonly ushort* kSamus_InitBombJump_Subspeed = Table<ushort>([0xc000, 0x1000, 0x1000]);
+    private static readonly ConstTable<ushort> kSamus_InitBombJump_Speed = Table<ushort>([2, 0, 0]);
+    private static readonly ConstTable<ushort> kSamus_InitBombJump_Subspeed = Table<ushort>([0xc000, 0x1000, 0x1000]);
     public static void Samus_InitBombJump()  // 0x909A2C
     {
         ushort v0;
@@ -2242,7 +2262,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly byte* kSamusFootstepFrame = Table<byte>([0, 0, 1, 0, 0, 0, 0, 1, 0, 0]);
+    private static readonly ConstTable<byte> kSamusFootstepFrame = Table<byte>([0, 0, 1, 0, 0, 0, 0, 1, 0, 0]);
     public static void Samus_Movement_01_Running()  // 0x90A3E5
     {
         Samus_HandleMovement_X();
@@ -4095,8 +4115,8 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly ushort* word_93A225 = Table<ushort>([0, 0x1e, 0x24]);
-    private static readonly ushort* word_93A22B = Table<ushort>([0, 0x2a, 0x30]);
+    private static readonly ConstTable<ushort> word_93A225 = Table<ushort>([0, 0x1e, 0x24]);
+    private static readonly ConstTable<ushort> word_93A22B = Table<ushort>([0, 0x2a, 0x30]);
     public static void DrawFlareAnimationComponent(ushort k)  // 0x90BBE1
     {
         short v2;
@@ -4660,7 +4680,7 @@ public static unsafe partial class GameCode
         arm_cannon_drawing_mode = RomPtr(0x90, kPlayerPoseToPtr[samus_pose])[1];
     }
 
-    private static readonly sbyte* kFlagShouldArmCannonBeOpen = Table<sbyte>([0, 1, 1, 0, 1, 0]);
+    private static readonly ConstTable<sbyte> kFlagShouldArmCannonBeOpen = Table<sbyte>([0, 1, 1, 0, 1, 0]);
     public static byte UpdateArmCannonIsOpenFlag()  // 0x90C5EB
     {
         if (Sign16(hud_item_changed_this_frame - 2))
@@ -4699,7 +4719,7 @@ public static unsafe partial class GameCode
         *(ushort*)Ptr(ref flag_arm_cannon_open_or_opening) = flag_arm_cannon_open_or_opening;
     }
 
-    private static readonly ushort* kDrawArmCannon_Char = Table<ushort>([
+    private static readonly ConstTable<ushort> kDrawArmCannon_Char = Table<ushort>([
         0x281f, 0x281f, 0x281f, 0x681f, 0xa81f, 0xe81f, 0x281f, 0x681f, 0x681f, 0x681f,
     ]);
     public static void Samus_ArmCannon_Draw()  // 0x90C663
@@ -4764,9 +4784,9 @@ public static unsafe partial class GameCode
 
     public static ushort Projectile_SinLookup_Inner(ushort k, ushort r24)  // 0x90CC8A
     {
-        ushort prod = Mult8x8(*((byte*)&kSinCosTable8bit_Sext[64] + k), (byte)r24);
+        ushort prod = Mult8x8(*(kSinCosTable8bit_Sext.Bytes(128 + k)), (byte)r24);
         ushort r18 = (ushort)(prod >> 8);
-        prod = Mult8x8(*((byte*)&kSinCosTable8bit_Sext[64] + k + 1), (byte)r24);
+        prod = Mult8x8(*(kSinCosTable8bit_Sext.Bytes(128 + k + 1)), (byte)r24);
         return (ushort)(r18 + prod);
     }
 
@@ -4812,8 +4832,8 @@ public static unsafe partial class GameCode
         return 0;
     }
 
-    private static readonly short* kFireSba_FireWave_X = Table<short>([128, 128, -128, -128]);
-    private static readonly short* kFireSba_FireWave_Y = Table<short>([128, -128, -128, 128]);
+    private static readonly ConstTable<short> kFireSba_FireWave_X = Table<short>([128, 128, -128, -128]);
+    private static readonly ConstTable<short> kFireSba_FireWave_Y = Table<short>([128, -128, -128, 128]);
     public static byte FireSba_FireWave()  // 0x90CD1A
     {
         for (int i = 6; i >= 0; i -= 2)
@@ -4839,7 +4859,7 @@ public static unsafe partial class GameCode
         return 1;
     }
 
-    private static readonly ushort* kIcePlasmaSbaProjectileOriginAngles = Table<ushort>([
+    private static readonly ConstTable<ushort> kIcePlasmaSbaProjectileOriginAngles = Table<ushort>([
         0, 0x40, 0x80, 0xc0, 0x20, 0x60, 0xa0, 0xe0,
     ]);
     public static byte FireSba_FireIce()  // 0x90CD9B
@@ -4867,8 +4887,8 @@ public static unsafe partial class GameCode
         return 1;
     }
 
-    private static readonly short* kFireSpazer_Timer = Table<short>([0, 0, 4, 4]);
-    private static readonly short* kFireSpazer_Yspeed = Table<short>([4, -4, 4, -4]);
+    private static readonly ConstTable<short> kFireSpazer_Timer = Table<short>([0, 0, 4, 4]);
+    private static readonly ConstTable<short> kFireSpazer_Yspeed = Table<short>([4, -4, 4, -4]);
     public static byte FireSba_FireSpazer()  // 0x90CE14
     {
         for (int i = 6; i >= 0; i -= 2)
@@ -4901,7 +4921,7 @@ public static unsafe partial class GameCode
         return 1;
     }
 
-    private static readonly ushort* FireSba_FirePlasma_kIcePlasmaSbaProjectileOriginAngles = Table<ushort>([
+    private static readonly ConstTable<ushort> FireSba_FirePlasma_kIcePlasmaSbaProjectileOriginAngles = Table<ushort>([
         0, 0x40, 0x80, 0xc0, 0x20, 0x60, 0xa0, 0xe0,
     ]);
     public static byte FireSba_FirePlasma()  // 0x90CE98
@@ -5243,7 +5263,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly byte* kShinesparkCrashFinish_Tab0 = Table<byte>([
+    private static readonly ConstTable<byte> kShinesparkCrashFinish_Tab0 = Table<byte>([
         0, 0x80, 0, 0x80, 0x40, 0xc0, 0x40, 0xc0, 0xe0, 0x60, 0x20, 0xa0,
     ]);
     public static void Samus_MoveHandler_ShinesparkCrashFinish()  // 0x90D40D
@@ -5667,7 +5687,7 @@ public static unsafe partial class GameCode
         ClearProjectile(2);
     }
 
-    private static readonly short* kProjPreInstr_SpazerSba_Yspeed = Table<short>([2, -2, 2, -2]);
+    private static readonly ConstTable<short> kProjPreInstr_SpazerSba_Yspeed = Table<short>([2, -2, 2, -2]);
     public static void ProjPreInstr_SpazerSba_FuncB_0(ushort j, ushort r22)  // 0x90DB93
     {
         int v1 = j >> 1;
@@ -5683,7 +5703,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly short* kSpazerProjectileYSpeed = Table<short>([-2, 2, -2, 2]);
+    private static readonly ConstTable<short> kSpazerProjectileYSpeed = Table<short>([-2, 2, -2, 2]);
     public static void ProjPreInstr_SpazerSba_FuncB_1(ushort j, ushort r22)  // 0x90DBCF
     {
         ushort v1 = (ushort)(r22 + samus_y_pos - 114);
@@ -5717,7 +5737,7 @@ public static unsafe partial class GameCode
             FireEndOfSpazerSba(j);
     }
 
-    private static readonly short* kFireEndOfSpazerSba = Table<short>([16, 16, -16, -16]);
+    private static readonly ConstTable<short> kFireEndOfSpazerSba = Table<short>([16, 16, -16, -16]);
     public static void FireEndOfSpazerSba(ushort j)  // 0x90DC67
     {
         int v1 = j >> 1;
@@ -5802,7 +5822,7 @@ public static unsafe partial class GameCode
             grapple_beam_function = Low(Fn.GrappleBeamFunc_Cancel);
     }
 
-    private static readonly byte* byte_90DDAA = Table<byte>([0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]);
+    private static readonly ConstTable<byte> byte_90DDAA = Table<byte>([0, 0, 1, 1, 1, 1, 0, 0, 1, 1, 1, 1]);
     public static void HudSelectionHandler_CrouchEtcTrans()  // 0x90DD8C
     {
         if (!Sign16(samus_pose - kPose_F1_FaceR_CrouchTrans_AimU))
@@ -7080,10 +7100,14 @@ public static unsafe partial class GameCode
             }
     }
 
-    private static readonly short* kProjPreInstr_UnknownProj8027_X = Table<short>([-4, -4, 4, 4]);
-    private static readonly short* kProjPreInstr_UnknownProj8027_Y = Table<short>([4, -4, -4, 4]);
-    private static readonly short* kProjPreInstr_UnknownProj8027_X2 = Table<short>([0x80, 0x80, -128, -128]);
-    private static readonly short* kProjPreInstr_UnknownProj8027_Y2 = Table<short>([-128, 0x80, 0x80, -128]);
+    private static readonly ConstTable<short> kProjPreInstr_UnknownProj8027_X = Table<short>([-4, -4, 4, 4]);
+    private static readonly ConstTable<short> kProjPreInstr_UnknownProj8027_Y = Table<short>([4, -4, -4, 4]);
+    private static readonly ConstTable<short> kProjPreInstr_UnknownProj8027_X2 = Table<short>([
+        0x80, 0x80, -128, -128,
+    ]);
+    private static readonly ConstTable<short> kProjPreInstr_UnknownProj8027_Y2 = Table<short>([
+        -128, 0x80, 0x80, -128,
+    ]);
     public static void ProjPreInstr_UnknownProj8027(ushort k)  // 0x90EFD3
     {
         int v1 = k >> 1;
