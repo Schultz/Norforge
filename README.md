@@ -17,10 +17,9 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 
 ## Build and play
 
-Needs the .NET 10 SDK or later, and Visual Studio's C++ tools.
+Needs the .NET 10 SDK or later.
 
-    pwsh native/build.ps1
-    dotnet build Norforge.slnx -c Release
+    dotnet build src/Norforge -c Release
     src/Norforge/bin/Release/net10.0/Norforge.exe "path/to/Super Metroid.smc"
 
 The ROM is Super Metroid (Japan, USA), SHA-1 `da957f0d63d14cb441d215462904c4fa8519c613`. Its place is remembered, or drop
@@ -32,30 +31,33 @@ it on the window. Saves are in `%LOCALAPPDATA%\Norforge\saves`.
 | C, V | L, R |
 | Enter, right Shift | Start, Select |
 | Tab (held) | Fast forward |
-| F1 | sm's own picture, to compare |
 | F11 | Full screen |
 
-A controller works too. `--mode c` plays sm's C alone, `--mode both` the ROM's own code beside it.
+A controller works too.
 
 ## How it works
 
     src/Norforge             the window: pace, buttons, sound
-    src/Norforge.Reference   calls sm's C; plays what it did to the picture chip on the C# one
-    src/Norforge.Game        the game in C#: Snes/Ppu.cs, and in Game/ its code as it is ported
+    src/Norforge.Game        the game in C#: Snes/ has the picture chip and the DMA, Game/ the game's code and SnesConsole
+    src/Norforge.Reference   for the checks only: calls sm's C, and plays what it did to the picture chip on the C# one
     native/                  smref_api.c takes the place of sm's main.c; build.ps1 makes the DLL
     tools/SmDiff             the checks
     tools/SmTrace            lists the C functions that a part of the game really runs
     tools/Translate          makes Game/Banks/, Structs.cs and Constants.cs from sm's C; needs Python with pycparser
     tools/Names              makes Game/Names.cs (variables, registers, addresses) from sm's headers
 
-Each frame, the DLL records every register write and line of the C's PPU. `ReferenceEngine.Replay` plays that list on
-`Ppu`, which draws the picture. When all of the game's code is in C#, it will write to `Ppu` itself.
-
-The C# game code works on the C's memory (`Ram`) and console (`IMachine`). `GameLoop.RunOneFrame` is the frame. `GameCode`,
+`SnesConsole.RunFrame` is a frame: the game's (`GameLoop.RunOneFrame`), then the picture line by line on `Ppu`. The game's code
+works on the console's memory (`Ram`) and registers (`IMachine`), as the original did. `GameCode`,
 in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do not edit these files, but the tool's
 `config.json` (patches, and functions written by hand instead), or replace a function by one of your own.
 
 ## Checks
+
+These need Visual Studio's C++ tools: they compare with sm's C, of which `native/build.ps1` makes a DLL. sm's source is as it is,
+but for one table that a song reads past the end of.
+
+    pwsh native/build.ps1
+    dotnet build Norforge.slnx -c Release
 
     SmDiff ppu [seed] [frames]                            random pictures, no ROM needed
     SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses] [calls|alone]

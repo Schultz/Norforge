@@ -6,6 +6,6 @@
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
-    <ProjectReference Include="..\Norforge.Reference\Norforge.Reference.csproj" />
+    <ProjectReference Include="..\Norforge.Game\Norforge.Game.csproj" />
   </ItemGroup>
 </Project>

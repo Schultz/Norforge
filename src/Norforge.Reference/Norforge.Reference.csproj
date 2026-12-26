@@ -1,6 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The sm C code (native/out/smref.dll, made by native/build.ps1): runs the game until the C# port does, and is what
-       the port is checked against after. -->
+  <!-- The sm C code (native/out/smref.dll, made by native/build.ps1): what the C# is
+       checked against. The game does not need it. -->
   <ItemGroup>
     <ProjectReference Include="..\Norforge.Game\Norforge.Game.csproj" />
     <None Include="..\..\native\out\smref.dll" Link="smref.dll" CopyToOutputDirectory="PreserveNewest" />

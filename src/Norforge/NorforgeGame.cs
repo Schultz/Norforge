@@ -3,14 +3,13 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
-using Norforge.Reference;
 using Norforge.Snes;
+using Norforge.SuperMetroid;
 
 namespace Norforge;
 
 /// <summary>
-/// The window. Each update runs one frame of the game (for now sm's C, <see cref="ReferenceEngine"/>) and plays what it
-/// did to the picture chip on the C# <see cref="Ppu"/>, which draws it.
+/// The window. Each update runs one frame of the game on the <see cref="SnesConsole"/>, whose <see cref="Ppu"/> draws it.
 /// </summary>
 public sealed class NorforgeGame : Game
 {
@@ -18,10 +17,8 @@ public sealed class NorforgeGame : Game
     private const int SamplesPerFrame = 735;   // 44100 Hz at 60 frames a second
 
     private readonly GraphicsDeviceManager _graphics;
-    private readonly ReferenceMode _mode;
     private readonly string? _shot;
     private readonly int _shotFrames;
-    private readonly Ppu _ppu = new();
     private readonly byte[] _pixels = new byte[256 * Ppu.Height * 4];
     private readonly byte[] _sound = new byte[SamplesPerFrame * 4];
 
@@ -30,15 +27,14 @@ public sealed class NorforgeGame : Game
     private DynamicSoundEffectInstance? _speaker;
     private KeyboardState _keysBefore;
     private string? _rom;
-    private bool _playing, _showC;
+    private SnesConsole? _console;   // null: no ROM yet
 
     /// <summary>The picture asked for (--shot) could not be made.</summary>
     public bool Failed { get; private set; }
 
-    public NorforgeGame(string? rom, ReferenceMode mode, string? shot, int shotFrames)
+    public NorforgeGame(string? rom, string? shot, int shotFrames)
     {
         _rom = rom;
-        _mode = mode;
         _shot = shot;
         _shotFrames = shotFrames;
         _graphics = new GraphicsDeviceManager(this) { PreferredBackBufferWidth = 256 * 4, PreferredBackBufferHeight = Ppu.Height * 4 };
@@ -48,7 +44,7 @@ public sealed class NorforgeGame : Game
         Window.AllowUserResizing = true;
         Window.FileDrop += (_, e) =>
         {
-            if (!_playing && e.Files.Length > 0)
+            if (_console == null && e.Files.Length > 0)
                 Start(e.Files[0]);
         };
     }
@@ -57,7 +53,6 @@ public sealed class NorforgeGame : Game
     {
         _batch = new SpriteBatch(GraphicsDevice);
         _picture = new Texture2D(GraphicsDevice, 256, Ppu.Height);
-        _ppu.SetOutput(_pixels, 256 * 4);
         Window.Title = "Norforge: drop your Super Metroid ROM here";
         if (_rom == null && File.Exists(RomNote))
             _rom = File.ReadAllText(RomNote).Trim();
@@ -75,9 +70,10 @@ public sealed class NorforgeGame : Game
             Window.Title = $"Norforge: {problem}. Drop another here";
             return;
         }
-        ReferenceEngine.Start(rom, _mode);
+        _console = new SnesConsole(RomFile.Load(rom), Path.Combine("saves", "sm.srm"));
+        _console.Ppu.SetOutput(_pixels, 256 * 4);
+        Window.Title = "Norforge";
         File.WriteAllText(RomNote, rom);
-        _playing = true;
         if (_shot != null)
             return;
         try
@@ -94,17 +90,13 @@ public sealed class NorforgeGame : Game
     protected override void Update(GameTime gameTime)
     {
         var keys = Keyboard.GetState();
-        if (Pressed(keys, Keys.F1))
-            _showC = !_showC;
         if (Pressed(keys, Keys.F11))
             _graphics.ToggleFullScreen();
-        if (_playing)
+        if (_console != null)
         {
             int buttons = IsActive ? Buttons(keys) : 0;
             for (int i = IsActive && keys.IsKeyDown(Keys.Tab) ? 8 : 1; i > 0; i--)
-                RunFrame(buttons);
-            Window.Title = "Norforge" + (_showC ? " (sm's own picture: F1)" : "")
-                                      + (ReferenceEngine.Mismatch ? " (sm's C and the ROM disagree: see the console)" : "");
+                RunFrame(_console, buttons);
         }
         _keysBefore = keys;
         base.Update(gameTime);
@@ -112,11 +104,10 @@ public sealed class NorforgeGame : Game
 
     private bool Pressed(KeyboardState keys, Keys key) => keys.IsKeyDown(key) && !_keysBefore.IsKeyDown(key);
 
-    private void RunFrame(int buttons)
+    private void RunFrame(SnesConsole console, int buttons)
     {
-        ReferenceEngine.RunFrame(buttons);
-        ReferenceEngine.Replay(_ppu);
-        ReferenceEngine.RenderAudio(MemoryMarshal.Cast<byte, short>(_sound.AsSpan()));
+        console.RunFrame(buttons);
+        console.RenderAudio(MemoryMarshal.Cast<byte, short>(_sound.AsSpan()));
         if (_speaker is { PendingBufferCount: < 6 })   // more: the game runs ahead (Tab), its sound is let go
             _speaker.SubmitBuffer(_sound);
     }
@@ -151,7 +142,7 @@ public sealed class NorforgeGame : Game
     protected override void Draw(GameTime gameTime)
     {
         GraphicsDevice.Clear(Color.Black);
-        if (_playing)
+        if (_console != null)
             DrawPicture(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
         base.Draw(gameTime);
     }
@@ -159,7 +150,7 @@ public sealed class NorforgeGame : Game
     private void DrawPicture(int width, int height)
     {
         // The chip's blue-first pixels to MonoGame's red-first ones, opaque
-        var from = MemoryMarshal.Cast<byte, uint>(_showC ? ReferenceEngine.Pixels : _pixels);
+        var from = MemoryMarshal.Cast<byte, uint>(_pixels.AsSpan());
         var to = new uint[from.Length];
         for (int i = 0; i < to.Length; i++)
             to[i] = 0xff000000 | from[i] & 0xff00 | from[i] >> 16 & 0xff | (from[i] & 0xff) << 16;
@@ -175,11 +166,11 @@ public sealed class NorforgeGame : Game
     // --shot: the frames as fast as they go with no button, the last one through the same drawing, to a file
     private void TakeShot(string file)
     {
-        Failed = !_playing;
-        if (_playing)
+        Failed = _console == null;
+        if (_console != null)
         {
             for (int i = 0; i < _shotFrames; i++)
-                RunFrame(0);
+                RunFrame(_console, 0);
             using var target = new RenderTarget2D(GraphicsDevice, 512, Ppu.Height * 2);
             GraphicsDevice.SetRenderTarget(target);
             DrawPicture(target.Width, target.Height);
