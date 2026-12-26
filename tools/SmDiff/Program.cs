@@ -4,7 +4,8 @@ using Norforge.Snes;
 
 // The C# port against sm's C code.
 //   SmDiff ppu [seed] [frames]                  the PPU alone on random pictures; needs no ROM
-//   SmDiff rom <file> [frames] [both|c|rom] [idle|seed]   the game with random buttons (idle: none), drawn by both PPUs
+//   SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus]   the game with random buttons (idle: none), drawn by both PPUs
+//                                               save: made-up saves. menus: stays in the title and the menus, one button at a time
 // Exit code: 0 all the same, 1 a difference, 2 a wrong command.
 
 byte[] pixels = new byte[ReferenceEngine.PixelsPitch * Ppu.Height];
@@ -16,9 +17,9 @@ switch (args)
     case ["ppu", .. var rest]:
         return RandomPictures(rest.Length > 0 ? int.Parse(rest[0]) : 1, rest.Length > 1 ? int.Parse(rest[1]) : 1000);
     case ["rom", var file, .. var rest]:
-        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1);
+        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"));
     default:
-        Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom] [idle|seed]");
+        Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus]");
         return 2;
 }
 
@@ -84,7 +85,7 @@ int RandomPictures(int seed, int frames)
     };
 }
 
-int Game(string file, int frames, ReferenceMode mode, bool idle, int seed)
+int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus)
 {
     if (RomFile.Problem(file) is { } problem)
     {
@@ -95,20 +96,34 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed)
     string folder = Directory.CreateTempSubdirectory("smdiff").FullName;   // the game's saves: not the player's
     Directory.CreateDirectory(Path.Combine(folder, "saves"));
     Environment.CurrentDirectory = folder;
+    if (save)
+        File.WriteAllBytes(Path.Combine("saves", "sm.srm"), MadeUpSaves(File.ReadAllBytes(file), seed, menus));
     ReferenceEngine.Start(file, mode);
     var random = new Random(seed);
     var clock = Stopwatch.StartNew();
-    int buttons = 0, mismatches = 0, black = 0, state = -1;
+    int buttons = 0, mismatches = 0, black = 0, state = -1, loudest = 0;
     bool mismatched = false;
     var pictures = new HashSet<ulong>();
+    var digest = new System.IO.Hashing.XxHash3();   // to compare separate runs: memory, picture and sound of every frame
+    short[] sound = new short[735 * 2];
     var states = new List<string>();
+    var steps = new SortedDictionary<(int State, int Step), int>();   // of the menus: which were gone through
+    int away = 0;
+    bool codeDone = false;
     for (int frame = 0; frame < frames; frame++)
     {
-        if (idle)
+        if (idle || frame < from)
             buttons = 0;
         else if (frame % 12 == 0)
             buttons = random.Next(3) == 0 ? 1 << 3 : random.Next(0x1000);   // Start often: through the menus
+        if (menus)
+            PlayMenus(frame);
         ReferenceEngine.RunFrame(buttons);
+        if (mode == ReferenceMode.CSharpAndC && CMachine.Difference is { Length: > 0 } wrong)
+        {
+            Console.WriteLine($"DIFFERENT: seed {seed}, frame {frame}, game state {ReferenceEngine.Ram[0x998]}, the C# game code:\n{wrong}");
+            return 1;
+        }
         ReferenceEngine.Replay(ppu);
         if (ReferenceEngine.Compare(ppu, pixels) is { } difference)
         {
@@ -118,10 +133,20 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed)
         // What the run went through: a stuck or black game would pass the comparison too
         if (!pixels.AsSpan().ContainsAnyExcept((byte)0))
             black++;
+        ReferenceEngine.RenderAudio(sound);
+        loudest = Math.Max(loudest, sound.Max(x => Math.Abs((int)x)));
+        digest.Append(ReferenceEngine.Ram);
+        digest.Append(pixels);
+        digest.Append(System.Runtime.InteropServices.MemoryMarshal.AsBytes(sound.AsSpan()));
         pictures.Add(System.IO.Hashing.XxHash3.HashToUInt64(pixels));
         int now = ReferenceEngine.Ram[0x998];   // game_state
         if (now != state)
             states.Add($"{frame}:{state = now}");
+        if (now is 2 or 4)
+        {
+            (int, int) step = (now, ReferenceEngine.Ram[now == 2 ? 0xDE2 : 0x727]);   // game_options_screen_index, menu_index
+            steps[step] = steps.GetValueOrDefault(step) + 1;
+        }
         if (ReferenceEngine.Mismatch && !mismatched)
         {
             Console.WriteLine($"frame {frame}: sm's C and the ROM's own code disagree (see above)");
@@ -131,10 +156,95 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed)
     }
     Console.WriteLine($"PPU OK: {frames} frames, identical, {frames / clock.Elapsed.TotalSeconds:0} a second; sm against the ROM: {(mode == ReferenceMode.Both ? $"{mismatches} mismatches" : "not compared")}");
     Console.WriteLine($"{pictures.Count} different pictures, {black} black frames; game states (frame:state) {string.Join(' ', states)}");
+    foreach (var menu in steps.GroupBy(s => s.Key.State))
+        Console.WriteLine($"menu {menu.Key} (step:frames) {string.Join(' ', menu.Select(s => $"{s.Key.Step}:{s.Value}"))}");
+    if (codeDone)
+        Console.WriteLine("the developers' code was entered");
+    Console.WriteLine($"digest of memory, pictures and sound: {digest.GetCurrentHashAsUInt64():x16} (loudest sample {loudest})");
+    if (mode is ReferenceMode.CSharp or ReferenceMode.CSharpAndC)
+    {
+        Console.WriteLine($"C# game code: {(mode == ReferenceMode.CSharpAndC ? "every frame as the C's" : "not compared")}. Called in the C from startup, title and menus: "
+            + (string.Join(", ", CMachine.CallsToC.Where(c => c.Key.State is 0 or 1 or 2 or 4).Select(c => $"{c.Key.What} {c.Key.Address:X6} x{c.Value}")) is { Length: > 0 } calls ? calls : "nothing"));
+    }
     if (black > frames / 2)
     {
         Console.WriteLine("FAILED: most frames are black, the pictures were not really compared");
         return 1;
     }
     return mismatches == 0 ? 0 : 1;
+
+    // One button at a time, for two frames of four: more of the lines up and down than of those that leave
+    void PlayMenus(int frame)
+    {
+        const int B = 1 << 0, Start = 1 << 3, Up = 1 << 4, Down = 1 << 5, A = 1 << 8;
+        int now = ReferenceEngine.Ram[0x998];
+        if (frame % 4 == 0)
+            buttons = frame < from || idle ? 0 : random.Next(20) switch
+            {
+                < 5 => Down, < 9 => Up, < 13 => A, 13 => Start, 14 => B, < 18 => 1 << random.Next(12), _ => 0,
+            };
+        else if (frame % 4 == 2)
+            buttons = 0;
+        // Every other seed as the developers played: their flag set, and their buttons, held with Select and L or R
+        if (seed % 2 == 0 && now is (1 or 2 or 4))
+        {
+            ReferenceEngine.Poke(0x5D1, 1);   // enable_debug
+            if (frame % 4 == 0 && random.Next(15) == 0)
+                buttons = 1 << 2 | 1 << random.Next(10, 12) | (random.Next(3) == 0 ? 0 : 1 << random.Next(12));
+        }
+        // The others, on the last line of the buttons' page: the developers' code. sm has no second controller, so
+        // its keys (joypad2_new_keys) are written to the memory; now and then a wrong one
+        else if (now == 2 && ReferenceEngine.Ram[0xDE2] == 7 && ReferenceEngine.Ram[0x99E] == 8 && ReferenceEngine.Ram[0xDE0] < 16)
+        {
+            int[] code = [0x20, 0x20, 0x20, 0x20, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x4000, 0x40, 0x40, 0x80, 0x80, 0x80];
+            buttons = 0;
+            int key = random.Next(40) == 0 ? 0x100 : code[ReferenceEngine.Ram[0xDE0]];
+            ReferenceEngine.Poke(0x91, (byte)key);
+            ReferenceEngine.Poke(0x92, (byte)(key >> 8));
+            codeDone |= ReferenceEngine.Ram[0xDE0] == 15 && key == 0x80;
+        }
+        // Elsewhere: soon back to the title
+        away = now is 0 or 1 or 2 or 4 ? 0 : away + 1;
+        if (away > 20)
+            ReferenceEngine.Poke(0x611, 3);   // coroutine_state_0: a soft reset
+    }
+}
+
+// Saves with random maps. The game looks for the first good one: the seed says which that is (the ones before it have no
+// checksum, so they are cleared), and whether its checksum is the one at the start of the memory or the copy at the end.
+static byte[] MadeUpSaves(byte[] rom, int seed, bool varied)
+{
+    var random = new Random(seed);
+    const int Size = 0xDE1C - 0xD7C0, Map = 0xD91C - 0xD7C0;
+    byte[] sram = new byte[0x2000];
+    Span<ushort> words = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, ushort>(sram.AsSpan());
+    for (int slot = 0; slot < 3; slot++)
+    {
+        int at = BitConverter.ToUInt16(rom, 0x812b + slot * 2);   // 81:812B, where each slot is
+        random.NextBytes(sram.AsSpan(at + Map, Size - Map));
+        sram[at + 0x20] = 99;   // some energy: the rest is as a new game
+        if (varied)
+        {
+            void Set(int offset, int value) => BitConverter.TryWriteBytes(sram.AsSpan(at + offset), (ushort)value);
+            for (int i = 0x10; i <= 0x1C; i += 2)
+                Set(i, 1 << random.Next(4, 16));   // the buttons, some that cannot be chosen
+            Set(0x20, random.Next(1500));   // energy, of so much, minutes, hours
+            Set(0x22, random.Next(1500));
+            Set(0x3C, random.Next(60));
+            Set(0x3E, random.Next(100));
+            Set(0x40, random.Next(2));   // Japanese, moon walk, icon cancel
+            Set(0x42, random.Next(2));
+            Set(0x48, random.Next(2));
+            Set(0x154, new[] { 0, 5, 31, 34 }[random.Next(4)]);   // where the game goes on
+        }
+        ushort sum = 0;
+        foreach (ushort word in words.Slice(at / 2, Size / 2))
+            sum += word;
+        if (slot < seed % 3)
+            continue;
+        int sums = seed / 3 % 2 == 0 ? 0 : 0x1FF0;
+        words[sums / 2 + slot] = sum;
+        words[sums / 2 + 4 + slot] = (ushort)~sum;
+    }
+    return sram;
 }

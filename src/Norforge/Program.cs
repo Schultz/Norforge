@@ -1,9 +1,9 @@
 using Norforge;
 using Norforge.Reference;
 
-// Norforge [rom] [--mode c|both|rom] [--data folder] [--shot file.png --frames n]
+// Norforge [rom] [--mode csharp|c|both|rom] [--data folder] [--shot file.png --frames n]
 string? rom = null, data = null, shot = null;
-var mode = ReferenceMode.C;
+var mode = ReferenceMode.CSharp;
 int frames = 0;
 try
 {
@@ -21,7 +21,7 @@ try
 }
 catch (Exception e) when (e is IndexOutOfRangeException or ArgumentException or FormatException)
 {
-    Console.Error.WriteLine("Norforge [rom] [--mode c|both|rom] [--data folder] [--shot file.png --frames n]");
+    Console.Error.WriteLine("Norforge [rom] [--mode csharp|c|both|rom] [--data folder] [--shot file.png --frames n]");
     return 2;
 }
 

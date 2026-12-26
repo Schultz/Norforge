@@ -7,7 +7,8 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 
 | Part | State |
 |---|---|
-| Game logic | [sm](https://github.com/snesrev/sm)'s C code, unmodified, as a DLL. **To be ported to C#.** |
+| Game's frame, startup, title, save and options menus | C#, the same as the C's: memory, saves, and all that goes to the picture and sound chips |
+| Rest of the game | [sm](https://github.com/snesrev/sm)'s C code, unmodified, as a DLL. **Being ported to C#.** |
 | Picture (PPU) | C#, the same as the C's pixel by pixel |
 | Sound | sm's C |
 | Window, buttons | C#, MonoGame |
@@ -33,20 +34,31 @@ it on the window. Saves are in `%LOCALAPPDATA%\Norforge\saves`.
 | F1 | sm's own picture, to compare |
 | F11 | Full screen |
 
-A controller works too. `--mode both` runs the ROM's own code beside the C and reports any difference.
+A controller works too. `--mode c` plays sm's C alone, `--mode both` the ROM's own code beside it.
 
 ## How it works
 
     src/Norforge             the window: pace, buttons, sound
     src/Norforge.Reference   calls sm's C; plays what it did to the picture chip on the C# one
-    src/Norforge.Game        the game in C#: today Snes/Ppu.cs, then its code as it is ported
+    src/Norforge.Game        the game in C#: Snes/Ppu.cs, and in Game/ its code as it is ported
     native/                  smref_api.c takes the place of sm's main.c; build.ps1 makes the DLL
     tools/SmDiff             the checks
+    tools/SmTrace            lists the C functions that a part of the game really runs: what to port next
+    tools/Names              makes Game/Names.cs (variables, registers, addresses) from sm's headers
 
 Each frame, the DLL records every register write and line of the C's PPU. `ReferenceEngine.Replay` plays that list on
-`Ppu`, which draws the picture. When the game's code is in C#, it will write to `Ppu` itself.
+`Ppu`, which draws the picture. When all of the game's code is in C#, it will write to `Ppu` itself.
+
+The C# game code works on the C's memory (`Ram`), so the two can take turns within a frame. `GameLoop.RunOneFrame` is the
+frame; what is not ported is called in the C through `IUnported`, which shrinks as the port goes on. To port a part:
+list its functions with SmTrace, write them, take their calls out of `IUnported`, and run `SmDiff ... csharpandc`.
 
 ## Checks
 
     SmDiff ppu [seed] [frames]                            random pictures, no ROM needed
-    SmDiff rom <file> [frames] [both|c|rom] [idle|seed]   the game itself
+    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus]
+
+`save` starts with made-up saves; `menus` stays in the title and the menus, one button at a time, and lists the steps it went
+through. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
+stops at the first difference; `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
+with the ROM's own code; `rom` plays that alone.

@@ -12,6 +12,10 @@ public enum ReferenceMode
     C = 1,
     /// <summary>The ROM's own code alone, emulated; without its music.</summary>
     Rom = 2,
+    /// <summary>The C# code, with sm's C for what is not ported yet.</summary>
+    CSharp = 3,
+    /// <summary>The same, and sm's C plays each frame too, from the same state: <see cref="CMachine.Difference"/>.</summary>
+    CSharpAndC = 4,
 }
 
 /// <summary>The sm C code (native/smref_api.c). It keeps its state in globals: one game a process.</summary>
@@ -41,11 +45,21 @@ public static unsafe partial class ReferenceEngine
     /// <summary>Loads the ROM. Saves go to "saves" in the current directory.</summary>
     public static void Start(string romPath, ReferenceMode mode)
     {
-        if (smref_init(romPath, (int)mode) != 0)
+        bool csharp = mode is ReferenceMode.CSharp or ReferenceMode.CSharpAndC;
+        if (smref_init(romPath, (int)(csharp ? ReferenceMode.C : mode)) != 0)
             throw new InvalidOperationException($"sm could not load {romPath}");
+        if (csharp)
+            CMachine.TakeOver(mode == ReferenceMode.CSharpAndC);
     }
 
-    public static void RunFrame(int inputs) => smref_run_frame(inputs);
+    public static void RunFrame(int inputs)
+    {
+        smref_run_frame(inputs);
+        CMachine.ThrowPending();
+    }
+
+    /// <summary>Changes the game's memory between two frames, for the checks.</summary>
+    public static void Poke(int address, byte value) => smref_ram()[address] = value;
 
     /// <summary>The frame's sound: 44100 Hz, left and right in turn, 735 of each.</summary>
     public static void RenderAudio(Span<short> buffer)

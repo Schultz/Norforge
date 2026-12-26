@@ -15,3 +15,4 @@ screenshots/
 # Fetched and built locally (native/build.ps1)
 external/
 native/out/
+tools/SmTrace/out/
