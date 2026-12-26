@@ -66,6 +66,12 @@ public sealed class Ppu
     private readonly byte[] _brightness = new byte[32 + 31], _brightnessHalf = new byte[64];
     private int _brightnessOf = -1;
 
+    /// <summary>
+    /// When set: for each pixel of the picture, what is seen there. The low four bits are the layer (0 to 2: BG1 to BG3,
+    /// 4 and 6: sprites, 5: nothing), the high four its priority. With <see cref="Width"/> pixels a line.
+    /// </summary>
+    public byte[]? Layers { get; set; }
+
     private byte[] _pixels = [];
     private int _pitch, _extraSide;
 
@@ -387,14 +393,19 @@ public sealed class Ppu
     private void DrawLine(int y)
     {
         var output = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(_pixels.AsSpan((y - 1) * _pitch, Width * 4));
+        Span<byte> layerOf = Layers != null ? Layers.AsSpan((y - 1) * Width, Width) : default;
         if (ForcedBlank)
         {
             output.Clear();
+            layerOf.Fill(Backdrop >> 8);
             return;
         }
         ushort[] main = _lines[0], sub = _lines[1];
         main.AsSpan().Fill(Backdrop);
         DrawLayers(y, 0);
+
+        for (int i = 0; i < layerOf.Length; i++)
+            layerOf[i] = (byte)(main[i + MaxExtraSide - _extraSide] >> 8);
 
         bool subDrawn = false;
         if (_preventMathMode != 3 && _addSubscreen && _mathEnabled != 0)

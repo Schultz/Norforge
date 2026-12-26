@@ -1,3 +1,4 @@
+using static Norforge.SuperMetroid.Const;
 using static Norforge.SuperMetroid.Ram;
 using static Norforge.SuperMetroid.Rtl;
 
@@ -30,6 +31,24 @@ public static unsafe partial class GameCode
             case 0xA3BB66: Bang_Func_3(); break;
             default: throw new InvalidOperationException($"A Bang's function is {address:X6}");
         }
+    }
+
+    /// <summary>
+    /// For mods: where a shot would leave Samus, from her middle, and which way (0 up, clockwise to 4 down when she faces
+    /// right; 5 down to 9 up when left). As in InitProjectilePositionDirection. Null: her pose cannot shoot.
+    /// </summary>
+    internal static (int X, int Y, int Direction)? Muzzle()
+    {
+        SamusPoseParams* pose = kPoseParams + samus_pose;
+        int direction = pose->direction_shots_fired;
+        if (direction == 16)
+            direction = kPoseParams[samus_last_different_pose].direction_shots_fired;
+        if (direction > 9)
+            return null;
+        bool runs = samus_pose is kPose_75_FaceL_Moonwalk_AimUL or kPose_76_FaceR_Moonwalk_AimUR || samus_movement_type == 1;
+        int x = runs ? kProjectileOriginOffsets4_X[direction] : kProjectileOriginOffsets3_X[direction];
+        int y = runs ? kProjectileOriginOffsets4_Y[direction] : kProjectileOriginOffsets3_Y[direction];
+        return (x, y - (sbyte)pose->y_offset_to_gfx, direction);
     }
 
     // ---- Written by hand elsewhere: sm's names for them ----

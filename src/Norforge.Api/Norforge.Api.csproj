@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- What mods are written against: the game as objects and events, and the lights. No MonoGame here. -->
+  <PropertyGroup>
+    <RootNamespace>Norforge.Api</RootNamespace>
+    <!-- Major: changes that can break mods. Minor: additions. A mod's library records the one it was built with. -->
+    <Version>1.0.0</Version>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);CS1591;CS1573</NoWarn>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\Norforge.Game\Norforge.Game.csproj" />
+    <InternalsVisibleTo Include="Norforge" />
+    <InternalsVisibleTo Include="SmDiff" />
+  </ItemGroup>
+</Project>

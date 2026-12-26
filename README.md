@@ -13,13 +13,16 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Picture (PPU) | C#, the same as the C's pixel by pixel |
 | Sound | C#: the player and the chip translated from sm's C, the queue by hand; the same as the C's sample by sample |
 | Window, buttons | C#, MonoGame |
-| Mods, widescreen, HD | Not started |
+| Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
+| Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
+| Widescreen, HD | Not started |
 
 ## Build and play
 
 Needs the .NET 10 SDK or later.
 
     dotnet build src/Norforge -c Release
+    dotnet build mods/DynamicLights -c Release
     src/Norforge/bin/Release/net10.0/Norforge.exe "path/to/Super Metroid.smc"
 
 The ROM is Super Metroid (Japan, USA), SHA-1 `da957f0d63d14cb441d215462904c4fa8519c613`. Its place is remembered, or drop
@@ -31,14 +34,17 @@ it on the window. Saves are in `%LOCALAPPDATA%\Norforge\saves`.
 | C, V | L, R |
 | Enter, right Shift | Start, Select |
 | Tab (held) | Fast forward |
+| F2 | Dynamic lights on or off |
 | F11 | Full screen |
 
-A controller works too.
+A controller works too. `--no-mods` starts the game as it was.
 
 ## How it works
 
     src/Norforge             the window: pace, buttons, sound
     src/Norforge.Game        the game in C#: Snes/ has the picture chip and the DMA, Game/ the game's code and SnesConsole
+    src/Norforge.Api         what mods are written against: events, objects, lights; and the loader
+    mods/                    the mods, each built into the game's Mods folder
     src/Norforge.Reference   for the checks only: calls sm's C, and plays what it did to the picture chip on the C# one
     native/                  smref_api.c takes the place of sm's main.c; build.ps1 makes the DLL
     tools/SmDiff             the checks
@@ -60,7 +66,7 @@ but for two faults that `native/build.ps1` puts right in copies.
     dotnet build Norforge.slnx -c Release
 
     SmDiff ppu [seed] [frames]                            random pictures, no ROM needed
-    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses] [calls|alone]
+    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses] [calls|alone [mods]]
 
 `save` starts with made-up saves; `menus` stays in the title and the menus, one button at a time, and lists the steps it went
 through; `intro` plays the intro to its end again and again, in both languages; `play` goes through
@@ -68,5 +74,5 @@ any of the game's rooms with random equipment and buttons, `bosses` through thos
 these two, each function is also called alone, in the C and in C#, from random states (`SMDIFF_ONLY`: just one); a few
 differences and crashes of the C come from values that the game never has. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
 stops at the first difference; `c` with `alone` plays the C# console beside the C, each its own game with the same buttons, and
-compares memory, saves, picture and sound; `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
+compares memory, saves, picture and sound (`mods`: with the mods running in it); `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
 with the ROM's own code; `rom` plays that alone.

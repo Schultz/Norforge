@@ -1,3 +1,6 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- The original game: the SNES hardware (Snes/) and, as it is ported, the game's code. No MonoGame here. -->
+  <!-- The original game: the SNES hardware (Snes/) and the game's code (Game/). No MonoGame here. -->
+  <ItemGroup>
+    <InternalsVisibleTo Include="Norforge.Api" />
+  </ItemGroup>
 </Project>

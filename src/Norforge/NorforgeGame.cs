@@ -3,6 +3,7 @@ using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Graphics;
 using Microsoft.Xna.Framework.Input;
+using Norforge.Api.Loading;
 using Norforge.Snes;
 using Norforge.SuperMetroid;
 
@@ -23,7 +24,7 @@ public sealed class NorforgeGame : Game
     private readonly byte[] _sound = new byte[SamplesPerFrame * 4];
 
     private SpriteBatch _batch = null!;
-    private Texture2D _picture = null!;
+    private PictureLayers _picture = null!;
     private DynamicSoundEffectInstance? _speaker;
     private KeyboardState _keysBefore;
     private string? _rom;
@@ -52,7 +53,7 @@ public sealed class NorforgeGame : Game
     protected override void LoadContent()
     {
         _batch = new SpriteBatch(GraphicsDevice);
-        _picture = new Texture2D(GraphicsDevice, 256, Ppu.Height);
+        _picture = new PictureLayers(GraphicsDevice, _batch);
         Window.Title = "Norforge: drop your Super Metroid ROM here";
         if (_rom == null && File.Exists(RomNote))
             _rom = File.ReadAllText(RomNote).Trim();
@@ -72,6 +73,7 @@ public sealed class NorforgeGame : Game
         }
         _console = new SnesConsole(RomFile.Load(rom), Path.Combine("saves", "sm.srm"));
         _console.Ppu.SetOutput(_pixels, 256 * 4);
+        _console.Ppu.Layers = _picture.LayerOfPixels;
         Window.Title = "Norforge";
         File.WriteAllText(RomNote, rom);
         if (_shot != null)
@@ -92,6 +94,9 @@ public sealed class NorforgeGame : Game
         var keys = Keyboard.GetState();
         if (Pressed(keys, Keys.F11))
             _graphics.ToggleFullScreen();
+        foreach (Api.ModKey key in ModLoader.Keys)
+            if (IsActive && Enum.TryParse(key.Key, true, out Keys pressed) && Pressed(keys, pressed))
+                Safely(key);
         if (_console != null)
         {
             int buttons = IsActive ? Buttons(keys) : 0;
@@ -102,11 +107,24 @@ public sealed class NorforgeGame : Game
         base.Update(gameTime);
     }
 
+    private static void Safely(Api.ModKey key)
+    {
+        try
+        {
+            key.Pressed();
+        }
+        catch (Exception e)
+        {
+            key.Mod.Context.LogError($"the key {key.Key} failed", e);
+        }
+    }
+
     private bool Pressed(KeyboardState keys, Keys key) => keys.IsKeyDown(key) && !_keysBefore.IsKeyDown(key);
 
     private void RunFrame(SnesConsole console, int buttons)
     {
-        console.RunFrame(buttons);
+        console.RunFrame(ModHost.BeginFrame(buttons));
+        ModHost.EndFrame();
         console.RenderAudio(MemoryMarshal.Cast<byte, short>(_sound.AsSpan()));
         if (_speaker is { PendingBufferCount: < 6 })   // more: the game runs ahead (Tab), its sound is let go
             _speaker.SubmitBuffer(_sound);
@@ -141,26 +159,19 @@ public sealed class NorforgeGame : Game
 
     protected override void Draw(GameTime gameTime)
     {
+        if (_console != null)
+            _picture.Prepare(_pixels, Place(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
         GraphicsDevice.Clear(Color.Black);
         if (_console != null)
-            DrawPicture(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+            _picture.Draw(Place(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
         base.Draw(gameTime);
     }
 
-    private void DrawPicture(int width, int height)
+    // The largest whole size, in the middle
+    private static Rectangle Place(int width, int height)
     {
-        // The chip's blue-first pixels to MonoGame's red-first ones, opaque
-        var from = MemoryMarshal.Cast<byte, uint>(_pixels.AsSpan());
-        var to = new uint[from.Length];
-        for (int i = 0; i < to.Length; i++)
-            to[i] = 0xff000000 | from[i] & 0xff00 | from[i] >> 16 & 0xff | (from[i] & 0xff) << 16;
-        _picture.SetData(to);
-
         int scale = Math.Max(1, Math.Min(width / 256, height / Ppu.Height));
-        var place = new Rectangle((width - 256 * scale) / 2, (height - Ppu.Height * scale) / 2, 256 * scale, Ppu.Height * scale);
-        _batch.Begin(samplerState: SamplerState.PointClamp, blendState: BlendState.Opaque);
-        _batch.Draw(_picture, place, Color.White);
-        _batch.End();
+        return new Rectangle((width - 256 * scale) / 2, (height - Ppu.Height * scale) / 2, 256 * scale, Ppu.Height * scale);
     }
 
     // --shot: the frames as fast as they go with no button, the last one through the same drawing, to a file
@@ -171,9 +182,10 @@ public sealed class NorforgeGame : Game
         {
             for (int i = 0; i < _shotFrames; i++)
                 RunFrame(_console, 0);
-            using var target = new RenderTarget2D(GraphicsDevice, 512, Ppu.Height * 2);
+            using var target = new RenderTarget2D(GraphicsDevice, 1024, Ppu.Height * 4);
+            _picture.Prepare(_pixels, target.Bounds);
             GraphicsDevice.SetRenderTarget(target);
-            DrawPicture(target.Width, target.Height);
+            _picture.Draw(target.Bounds);
             GraphicsDevice.SetRenderTarget(null);
             using var stream = File.Create(file);
             target.SaveAsPng(stream, target.Width, target.Height);

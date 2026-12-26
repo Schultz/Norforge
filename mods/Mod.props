@@ -1,0 +1,17 @@
+<Project>
+  <!-- What every mod's project shares: a library built against the API, straight into the game's Mods/<project>/ folder.
+       Import it: <Import Project="..\Mod.props" /> -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <OutputPath>$(MSBuildThisFileDirectory)..\src\Norforge\bin\$(Configuration)\net10.0\Mods\$(MSBuildProjectName)\</OutputPath>
+    <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+    <GenerateDependencyFile>false</GenerateDependencyFile>
+    <!-- Only the API: the game's own code under it changes from a version to the next -->
+    <DisableTransitiveProjectReferences>true</DisableTransitiveProjectReferences>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="$(MSBuildThisFileDirectory)..\src\Norforge.Api\Norforge.Api.csproj" Private="false" />
+  </ItemGroup>
+</Project>
