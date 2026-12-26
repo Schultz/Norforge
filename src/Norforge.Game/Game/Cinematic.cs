@@ -12,7 +12,7 @@ namespace Norforge.SuperMetroid;
 /// program in the ROM, whose instructions are the addresses of functions: those here. cinematic_function is what the
 /// scene does now, also as an address.
 /// </remarks>
-public static unsafe class Cinematic
+public static unsafe partial class Cinematic
 {
     // Sprite objects: the texts, one after the other; the name; the copyright; both again when the title is skipped
     private const ushort Text1 = 0xA0EF, Text2 = 0xA0F5, Text3 = 0xA0FB, Text4 = 0xA101;
@@ -53,7 +53,7 @@ public static unsafe class Cinematic
             case Fn.CinematicFunc_Func1: WaitForButton(); return;
             case Fn.CinematicFunc_Func9: FadeToNextState(40); return;   // a demo
             case Fn.CinematicFunc_Func10: FadeToNextState(4); return;   // the saves
-            default: Unported.CinematicFunction(ea); return;
+            default: CallIntroFunction(ea); return;
         }
     }
 
@@ -129,7 +129,7 @@ public static unsafe class Cinematic
         SetFunction(Fn.CinematicFunctionOpening);
         PaletteFx.Disable();
         PaletteFx.ClearObjects();
-        Clear(0x198D, 658);   // all the cinematic's variables, from cinematic_var5 on
+        ClearVariables();
         Clear(Addr16(hdma_table_1), 512);
         game_state = state;
         if (state == 40)
@@ -177,13 +177,12 @@ public static unsafe class Cinematic
 
     private static void ShowWholeTitle()  // 0x8B9A9C
     {
-        new Span<ushort>(cinematicspr_instr_ptr, 16).Clear();
-        new Span<ushort>(cinematicspr_whattodraw, 16).Clear();
+        ClearSprites();
         SpawnSprite(GameNameAtOnce, 0);
         SpawnSprite(CopyrightAtOnce, 0);
         screen_fade_delay = 0;
         screen_fade_counter = 2;
-        PlaceLab(256, 0, 0, 0, 0);
+        PlacePicture(256, 0, 0, 0, 0);
         cinematic_var18 = 3;
         new Span<ushort>(RomPtr(Startup.TitlePalette) + 256, 128).CopyTo(new Span<ushort>(palette_buffer + 128, 128));
         palette_buffer[201] = 0x7FFF;
@@ -208,32 +207,7 @@ public static unsafe class Cinematic
         Decompress.ToMem(0x96FC04, g_ram + 0x14000);   // its tilemap
         Decompress.ToMem(0x9580D8, g_ram + 0x15000);   // the sprites
         Decompress.ToMem(0x95A5E1, g_ram + 0x19000);   // the Metroid
-        WriteReg(VMADDL, 0);
-        WriteReg(VMADDH, 0);
-        WriteReg(VMAIN, 0x80);
-        Nmi.SetupDmaTransfer(1, 0, 0x19, 0x7f0000, 0x4000);
-        WriteReg(MDMAEN, 2);
-        WriteReg(VMAIN, 0);
-        WriteReg(VMADDL, 0);
-        WriteReg(VMADDH, 0);
-        for (int i = 0; i < 0x4000; i++)
-            WriteReg(VMDATAL, 0xFF);
-        WriteReg(VMADDL, 0);
-        WriteReg(VMADDH, 0);
-        WriteReg(VMAIN, 0);
-        Nmi.SetupDmaTransfer(1, 0, 0x18, 0x7f4000, 0x1000);
-        WriteReg(MDMAEN, 2);
-        WriteReg(VMADDL, 0);
-        WriteReg(VMADDH, 0x60);
-        WriteReg(VMAIN, 0x80);
-        Nmi.SetupDmaTransfer(1, 1, 0x18, 0x7f5000, 0x4000);
-        WriteReg(MDMAEN, 2);
-        WriteRegWord(M7A, reg_M7A = 0x100);
-        WriteRegWord(M7B, reg_M7B = 0);
-        WriteRegWord(M7C, reg_M7C = 0);
-        WriteRegWord(M7D, reg_M7D = 0x100);
-        WriteRegWord(M7X, reg_M7X = 0x80);
-        WriteRegWord(M7Y, reg_M7Y = 0x80);
+        CopyMode7Picture(emptyTile: 0xFF, tilemapSize: 0x1000, centreX: 0x80, centreY: 0x80);
         Nmi.EnableNMI();
         screen_fade_delay = 1;
         screen_fade_counter = 1;
@@ -247,23 +221,7 @@ public static unsafe class Cinematic
 
     private static void SetupPpu()  // 0x8B8000
     {
-        WriteReg(INIDISP, ref reg_INIDISP, 0x80);
-        WriteReg(OBSEL, ref reg_OBSEL, 3);
-        WriteReg(BGMODE, ref reg_BGMODE, 7);
-        WriteReg(M7SEL, ref reg_M7SEL, 0x80);
-        WriteReg(BG1SC, ref reg_BG1SC, 0);
-        WriteReg(BG2SC, ref reg_BG2SC, 0);
-        WriteReg(BG3SC, ref reg_BG3SC, 0);
-        WriteReg(BG4SC, ref reg_BG4SC, 0);
-        WriteReg(BG12NBA, ref reg_BG12NBA, 0);
-        WriteReg(BG34NBA, ref reg_BG34NBA, 0);
-        WriteReg(TM, ref reg_TM, 0x10);
-        WriteReg(TS, ref reg_TS, 0);
-        WriteReg(TMW, ref reg_TMW, 0);
-        WriteReg(VMAIN, 0);
-        WriteReg(CGWSEL, ref next_gameplay_CGWSEL, 0);
-        WriteReg(CGADSUB, ref next_gameplay_CGADSUB, 0);
-        WriteReg(COLDATA, 0xE0);
+        SetPpuRegisters(mode: 7, mode7: 0x80, bg1: 0, bg2: 0, bg3: 0, bg3Tiles: 0, layers: 0x10);
         WriteReg(SETINI, ref reg_SETINI, 0);
         Clear(0x3000, 0x7FE);
         oam_next_ptr = 0;
@@ -288,12 +246,63 @@ public static unsafe class Cinematic
         samus_reserve_health = 0;
         samus_reserve_missiles = 0;
         cinematic_var5 = 0;
-        PlaceLab(256, 0, 0, 0, 0);
+        PlacePicture(256, 0, 0, 0, 0);
     }
+
+    /// <summary>From where they were decompressed to video memory: the picture's tiles and tilemap, the sprites.</summary>
+    private static void CopyMode7Picture(byte emptyTile, ushort tilemapSize, ushort centreX, ushort centreY)
+    {
+        WriteReg(VMADDL, 0);
+        WriteReg(VMADDH, 0);
+        WriteReg(VMAIN, 0x80);
+        Nmi.SetupDmaTransfer(1, 0, 0x19, 0x7f0000, 0x4000);
+        WriteReg(MDMAEN, 2);
+        WriteReg(VMAIN, 0);
+        WriteReg(VMADDL, 0);
+        WriteReg(VMADDH, 0);
+        for (int i = 0; i < 0x4000; i++)
+            WriteReg(VMDATAL, emptyTile);
+        WriteReg(VMADDL, 0);
+        WriteReg(VMADDH, 0);
+        WriteReg(VMAIN, 0);
+        Nmi.SetupDmaTransfer(1, 0, 0x18, 0x7f4000, tilemapSize);
+        WriteReg(MDMAEN, 2);
+        Nmi.CopyToVram(0x7f5000, 0x6000, 0x4000);   // the sprites
+        WriteRegWord(M7A, reg_M7A = 0x100);
+        WriteRegWord(M7B, reg_M7B = 0);
+        WriteRegWord(M7C, reg_M7C = 0);
+        WriteRegWord(M7D, reg_M7D = 0x100);
+        WriteRegWord(M7X, reg_M7X = centreX);
+        WriteRegWord(M7Y, reg_M7Y = centreY);
+    }
+
+    /// <summary>The picture off, and all the registers set.</summary>
+    private static void SetPpuRegisters(byte mode, byte mode7, byte bg1, byte bg2, byte bg3, byte bg3Tiles, byte layers)
+    {
+        WriteReg(INIDISP, ref reg_INIDISP, 0x80);
+        WriteReg(OBSEL, ref reg_OBSEL, 3);
+        WriteReg(BGMODE, ref reg_BGMODE, mode);
+        WriteReg(M7SEL, ref reg_M7SEL, mode7);
+        WriteReg(BG1SC, ref reg_BG1SC, bg1);
+        WriteReg(BG2SC, ref reg_BG2SC, bg2);
+        WriteReg(BG3SC, ref reg_BG3SC, bg3);
+        WriteReg(BG4SC, ref reg_BG4SC, 0);
+        WriteReg(BG12NBA, ref reg_BG12NBA, 0);
+        WriteReg(BG34NBA, ref reg_BG34NBA, bg3Tiles);
+        WriteReg(TM, ref reg_TM, layers);
+        WriteReg(TS, ref reg_TS, 0);
+        WriteReg(TMW, ref reg_TMW, 0);
+        WriteReg(VMAIN, 0);
+        WriteReg(CGWSEL, ref next_gameplay_CGWSEL, 0);
+        WriteReg(CGADSUB, ref next_gameplay_CGADSUB, 0);
+        WriteReg(COLDATA, 0xE0);
+    }
+
+    private static void ClearVariables() => Clear(0x198D, 658);   // from cinematic_var5 on
 
     /// <param name="scale">256: as drawn; less: nearer.</param>
     /// <param name="speedX">In 1/65536 of a point a frame.</param>
-    private static void PlaceLab(ushort scale, int x, int y, int speedX, int speedY)
+    private static void PlacePicture(ushort scale, int x, int y, int speedX, int speedY)
     {
         cinematic_var6 = scale;
         cinematic_var8 = (ushort)x;
@@ -362,7 +371,39 @@ public static unsafe class Cinematic
         return done;
     }
 
+    public static bool AdvanceSlowScreenFadeIn()  // 0x8B911B
+    {
+        ref byte delay = ref Lo(ref screen_fade_delay);
+        delay--;
+        if (delay != 0 && !Sign8(delay))
+            return false;
+        int light = reg_INIDISP + 1 & 0x1F;
+        if (Sign8(light - 15))
+        {
+            reg_INIDISP = (byte)light;
+            delay = (byte)screen_fade_counter;
+            return false;
+        }
+        reg_INIDISP = 15;
+        delay = 0;
+        Lo(ref screen_fade_counter) = 0;
+        return true;
+    }
+
     // ---- Sprite objects: sixteen, each with a program ----
+
+    private static ushort* SpriteX => cinematicbg_arr7;
+    private static ushort* SpriteY => cinematicbg_arr8;
+    private static ushort* SpritePalette => cinematicbg_arr9;
+    /// <summary>In 1/65536 of a point.</summary>
+    private static ushort* SpriteSubX => cinematicspr_arr6;
+    private static ushort* SpriteSubY => cinematicspr_arr7;
+
+    private static void ClearSprites()  // 0x8B93DA
+    {
+        new Span<ushort>(cinematicspr_instr_ptr, 16).Clear();
+        new Span<ushort>(cinematicspr_whattodraw, 16).Clear();
+    }
 
     private static void SpawnSprite(ushort definition, ushort parameter)  // 0x8B938A
     {
@@ -371,19 +412,38 @@ public static unsafe class Cinematic
         {
             if (cinematicspr_instr_ptr[i] != 0)
                 continue;
-            cinematicspr_preinstr_func[i] = RomWord(0x8B, definition + 2);
-            cinematicspr_instr_ptr[i] = RomWord(0x8B, definition + 4);
-            cinematicspr_instr_timer[i] = 1;
-            cinematicspr_whattodraw[i] = 0;
-            cinematicspr_goto_timer[i] = 0;
-            cinematicspr_arr6[i] = 0;
-            cinematicspr_arr7[i] = 0;
-            SetupSprite(0x8B0000u | RomWord(0x8B, definition), (ushort)(i * 2));
+            StartSprite(i, definition);
             return;
         }
     }
 
-    private static void SetupSprite(uint ea, ushort j)
+    /// <summary>In place of the object that is there.</summary>
+    private static void SpawnSpriteAt(int i, ushort definition)  // 0x8B93A2
+    {
+        cinematic_spawn_param = 0;
+        StartSprite(i, definition);
+    }
+
+    private static void StartSprite(int i, ushort definition)  // 0x8B93AC
+    {
+        cinematicspr_preinstr_func[i] = RomWord(0x8B, definition + 2);
+        cinematicspr_instr_ptr[i] = RomWord(0x8B, definition + 4);
+        cinematicspr_instr_timer[i] = 1;
+        cinematicspr_whattodraw[i] = 0;
+        cinematicspr_goto_timer[i] = 0;
+        SpriteSubX[i] = 0;
+        SpriteSubY[i] = 0;
+        SetupSprite(0x8B0000u | RomWord(0x8B, definition), i);
+    }
+
+    private static void PlaceSprite(int i, int x, int y, ushort palette)
+    {
+        SpriteX[i] = (ushort)x;
+        SpriteY[i] = (ushort)y;
+        SpritePalette[i] = palette;
+    }
+
+    private static void SetupSprite(uint ea, int i)
     {
         switch (ea)
         {
@@ -401,15 +461,10 @@ public static unsafe class Cinematic
                 return;
             case Fn.CinematicSpriteInit_7: Place(128, 48, 0x400); return;
             case Fn.CinematicSpriteInit_9: Place(128, 196, 0x800); return;
-            default: Unported.CinematicSpriteSetup(ea, j); return;
+            default: SetupIntroSprite(ea, i); return;
         }
 
-        void Place(ushort x, ushort y, ushort palette)
-        {
-            cinematicbg_arr7[j >> 1] = x;
-            cinematicbg_arr8[j >> 1] = y;
-            cinematicbg_arr9[j >> 1] = palette;
-        }
+        void Place(int x, int y, ushort palette) => PlaceSprite(i, x, y, palette);
     }
 
     private static void HandleSprites()  // 0x8B93EF
@@ -429,12 +484,12 @@ public static unsafe class Cinematic
     {
         switch (0x8B0000u | cinematicspr_preinstr_func[k >> 1])
         {
-            case Fn.CinematicSprPreInstr_nullsub_300 or Fn.CinematicFunction_nullsub_116 or Fn.CinematicFunction_nullsub_298: break;
+            case Fn.CinematicSprPreInstr_nullsub_300 or Fn.CinematicFunction_nullsub_116 or Fn.CinematicFunction_nullsub_298 or Fn.nullsub_122: break;
             case Fn.sub_8B9CCF:   // the first text: the light on, once
                 reg_INIDISP = 15;
                 cinematicspr_preinstr_func[k >> 1] = Low(Fn.CinematicFunction_nullsub_116);
                 break;
-            case var other: Unported.CinematicSprPreInstr(other, k); break;
+            case var other: CallIntroSpritePreInstr(other, k >> 1); break;
         }
         k = cinematic_obj_index;
         int i = k >> 1;
@@ -462,7 +517,20 @@ public static unsafe class Cinematic
                 cinematicspr_whattodraw[i] = 0;
                 cinematicspr_instr_ptr[i] = 0;
                 return 0;
+            case Fn.CinematicSprInstr_Sleep:
+                cinematicspr_instr_ptr[i] = (ushort)(j - 2);
+                return 0;
+            case Fn.CinematicSprInstr_SetPreInstr:
+                cinematicspr_preinstr_func[i] = RomWord(0x8B, j);
+                return (ushort)(j + 2);
+            case Fn.CinematicSprInstr_ClearPreInstr:
+                cinematicspr_preinstr_func[i] = Low(Fn.CinematicFunction_nullsub_298);
+                return j;
             case Fn.CinematicSprInstr_Goto: return RomWord(0x8B, j);
+            case Fn.CinematicSprInstr_DecTimerGoto: return cinematicspr_goto_timer[i]-- == 1 ? (ushort)(j + 2) : RomWord(0x8B, j);
+            case Fn.CinematicSprInstr_SetTimer:
+                cinematicspr_goto_timer[i] = RomWord(0x8B, j);
+                return (ushort)(j + 2);
             // At the end of each text, what is shown of the laboratory
             case Fn.CinematicSprInstr_9CE1:
                 ShowLab(Fn.CinematicFunc_Func2);
@@ -475,12 +543,12 @@ public static unsafe class Cinematic
                 return j;
             case Fn.CinematicSprInstr_9DD6:
                 ShowLab(Fn.CinematicFunc_Func5);
-                PlaceLab(96, -177, -160, 0, 0x18000);
+                PlacePicture(96, -177, -160, 0, 0x18000);
                 SetBackdropSomeColor();
                 return j;
             case Fn.CinematicSprInstr_Func8:
                 ShowLab(Fn.CinematicFunc_Func7);
-                PlaceLab(67, 0, 0, 0, 0);
+                PlacePicture(67, 0, 0, 0, 0);
                 Hdma.SpawnTitleScreenGradientObjs();
                 return j;
             case Fn.CinematicSprInstr_Func9:
@@ -490,7 +558,7 @@ public static unsafe class Cinematic
                 demo_timer = 900;
                 SetFunction(Fn.CinematicFunc_Func1);
                 return j;
-            default: return Unported.CinematicSprInstr(ea, k, j);
+            default: return CallIntroSpriteInstr(ea, i, j);
         }
 
         static void ShowLab(uint function)
@@ -501,7 +569,7 @@ public static unsafe class Cinematic
 
         // 1.5 points a frame to the left; the speed downwards is left as it was
         static void PlaceMovingX(ushort scale, int x, int y) =>
-            PlaceLab(scale, x, y, -0x18000, g_word_7E199F << 16 | g_word_7E199D);
+            PlacePicture(scale, x, y, -0x18000, g_word_7E199F << 16 | g_word_7E199D);
     }
 
     private static void DrawSprites()  // 0x8B9746
@@ -511,18 +579,18 @@ public static unsafe class Cinematic
             ushort map = cinematicspr_whattodraw[i];
             if (map == 0)
                 continue;
-            ushort x = (ushort)(cinematicbg_arr7[i] - layer1_x_pos);
-            ushort y = (ushort)(cinematicbg_arr8[i] - layer1_y_pos);
+            ushort x = (ushort)(SpriteX[i] - layer1_x_pos);
+            ushort y = (ushort)(SpriteY[i] - layer1_y_pos);
             if ((ushort)(y + 128) >= 0x1FF)
                 continue;
             if ((y & 0xFF00) != 0)
-                Sprites.DrawSpritemapOffScreen(map, x, y, cinematicbg_arr9[i]);
+                Sprites.DrawSpritemapOffScreen(map, x, y, SpritePalette[i]);
             else
-                Sprites.DrawSpritemap(0x8C, map, x, y, cinematicbg_arr9[i]);
+                Sprites.DrawSpritemap(0x8C, map, x, y, SpritePalette[i]);
         }
     }
 
-    // ---- Mode 7 objects: two, parts of the mode 7 picture that move ----
+    // ---- Mode 7 objects: two, parts of the mode 7 picture that move; and the intro's Japanese pages ----
 
     private static void SpawnMode7Object(ushort definition, ushort parameter)  // 0x8B94E4
     {
@@ -535,9 +603,6 @@ public static unsafe class Cinematic
             mode7_obj_instr_ptr[i] = RomWord(0x8B, definition + 4);
             mode7_obj_instr_timer[i] = 1;
             mode7_obj_goto_timer[i] = 0;
-            uint init = 0x8B0000u | RomWord(0x8B, definition);
-            if (init != Fn.CinematicFunction_nullsub_116)
-                Unported.Mode7ObjectInit(init, (ushort)i);
             return;
         }
     }
@@ -559,7 +624,7 @@ public static unsafe class Cinematic
     {
         uint pre = 0x8B0000u | mode7_obj_preinstr_func[k >> 1];
         if (pre != Fn.CinematicFunction_nullsub_116)
-            Unported.Mode7PreInstr(pre, k);
+            CallPagePreInstr(pre, k >> 1);
         k = mode7_cur_index;
         int i = k >> 1;
         if (mode7_obj_instr_timer[i]-- != 1)
@@ -581,6 +646,9 @@ public static unsafe class Cinematic
         int i = k >> 1;
         switch (ea)
         {
+            case Fn.Mode7Instr_Delete:
+                mode7_obj_instr_ptr[i] = 0;
+                return 0;
             case Fn.Mode7Instr_Goto: return RomWord(0x8B, j);
             case Fn.Mode7Instr_DecTimerAndGoto: return mode7_obj_goto_timer[i]-- == 1 ? (ushort)(j + 2) : RomWord(0x8B, j);
             case Fn.Mode7Instr_SetTimer:
@@ -594,7 +662,7 @@ public static unsafe class Cinematic
             case Fn.CinematicSetPal2: SetTankColors(TankLight1); return j;
             case Fn.CinematicSetPal3: SetTankColors(TankLight2); return j;
             case Fn.CinematicSetPal4: SetTankColors(TankLight3); return j;
-            default: return Unported.Mode7Instr(ea, k, j);
+            default: return CallPageInstr(ea, j);
         }
 
         static void SetTankColors(ReadOnlySpan<ushort> colors) => colors.CopyTo(new Span<ushort>(palette_buffer + 48, 16));

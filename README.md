@@ -7,7 +7,7 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 
 | Part | State |
 |---|---|
-| Game's frame, startup, title, save and options menus | C#, the same as the C's: memory, saves, and all that goes to the picture and sound chips |
+| Game's frame, startup, title, save and options menus, intro | C#, the same as the C's: memory, saves, and all that goes to the picture and sound chips. Samus in the intro's scenes is still the C's |
 | Rest of the game | [sm](https://github.com/snesrev/sm)'s C code, unmodified, as a DLL. **Being ported to C#.** |
 | Picture (PPU) | C#, the same as the C's pixel by pixel |
 | Sound | sm's C |
@@ -56,9 +56,9 @@ list its functions with SmTrace, write them, take their calls out of `IUnported`
 ## Checks
 
     SmDiff ppu [seed] [frames]                            random pictures, no ROM needed
-    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus]
+    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro]
 
 `save` starts with made-up saves; `menus` stays in the title and the menus, one button at a time, and lists the steps it went
-through. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
+through; `intro` plays the intro to its end again and again, in both languages. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
 stops at the first difference; `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
 with the ROM's own code; `rom` plays that alone.

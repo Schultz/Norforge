@@ -23,7 +23,9 @@ public static unsafe class PaletteFx
             palettefx_instr_timers[i] = 1;
             palettefx_timers[i] = 0;
             uint init = 0x8D0000u | RomWord(0x8D, id);
-            if (init != Fn.nullsub_131)
+            if (init == Fn.PalInit_E1BC)
+                palettefx_pre_instr[i] = Low(Fn.PalPreInstr_E1BC);
+            else if (init != Fn.nullsub_131)
                 Unported.PalFxInit(init, 0xffff, (ushort)(i * 2));
             return;
         }
@@ -47,7 +49,16 @@ public static unsafe class PaletteFx
     private static void RunObject(ushort k)  // 0x8DC54A
     {
         uint pre = 0x8D0000u | palettefx_pre_instr[k >> 1];
-        if (pre != Fn.PalPreInstr_nullsub_129)
+        if (pre == Fn.PalPreInstr_E1BC)
+        {
+            // The intro's room of Mother Brain: ends with the scene
+            if (cinematic_function == Low(Fn.CinematicFunction_Intro_Page2))
+            {
+                palettefx_instr_list_ptrs[k >> 1] = 0xE192;
+                palettefx_instr_timers[k >> 1] = 1;
+            }
+        }
+        else if (pre != Fn.PalPreInstr_nullsub_129)
             Unported.PalFxPreInstr(pre, k);
         k = palettefx_index;
         if (palettefx_instr_timers[k >> 1]-- != 1)

@@ -20,18 +20,23 @@ public unsafe interface IUnported
 {
     bool GameState(int state);
     void LayerBlending();
-    void CinematicFunction(uint ea);
-    ushort CinematicSprInstr(uint ea, ushort k, ushort j);
-    void CinematicSprPreInstr(uint ea, ushort j);
-    void CinematicSpriteSetup(uint ea, ushort j);
-    void Mode7ObjectInit(uint ea, ushort j);
-    ushort Mode7Instr(uint ea, ushort k, ushort j);
-    void Mode7PreInstr(uint ea, ushort k);
     void PalFxPreInstr(uint ea, ushort k);
     (ushort K, ushort J) PalFxInstr(uint ea, ushort k, ushort j);
     void PalFxInit(uint ea, ushort k, ushort j);
     void HdmaPreInstr(uint ea, ushort k);
     byte* HdmaInstr(uint ea, ushort k, byte* p);
+
+    // Samus, as the intro's scenes use them
+    void SamusInitialize();
+    void LoadBeam();
+    /// <summary>What goes with samus_pose, which was changed.</summary>
+    void SamusStartPose();
+    void SamusStartAnimation();
+    void SamusReadButtons();
+    void SamusMove();
+    void SamusDraw();
+    void SamusDrawShots();
+    void KillProjectile(ushort k);
 }
 
 /// <summary>The console's memories and helpers, for the game's code: all of it works on these, as the original did.</summary>
@@ -93,6 +98,8 @@ public static unsafe class Rtl
         low = (ushort)sum;
         high = (ushort)(sum >> 16);
     }
+
+    public static void AddToHiLo(ref ushort high, ref ushort low, int add) => AddToHiLo(ref high, ref low, (ushort)(add >> 16), (ushort)add);
 
     public static void Clear(int at, int size) => new Span<byte>(g_ram + at, size).Clear();
 }

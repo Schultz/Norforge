@@ -250,18 +250,20 @@ static Func_V_Coroutine *const kStates[45] = {
 };
 API int smref_c_game_state(int state) { return kStates[state](); }
 API void smref_c_layer_blending(void) { LayerBlendingHandler(); }
-API void smref_c_cinematic_function(uint32 ea) { CallCinematicFunction(ea); }
-API int smref_c_cinematic_spr_instr(uint32 ea, int k, int j) { return CallCinematicSprInstr(ea, k, j); }
-API void smref_c_cinematic_spr_pre_instr(uint32 ea, int j) { CallCinematicSprPreInstr(ea, j); }
-API void smref_c_cinematic_sprite_setup(uint32 ea, int j) { CallCinematicSpriteObjectSetup(ea, j); }
-API void smref_c_mode7_object_init(uint32 ea, int j) { CallCinematicSpriteInit(ea, j); }
-API int smref_c_mode7_instr(uint32 ea, int k, int j) { return CallMode7Instr(ea, k, j); }
-API void smref_c_mode7_pre_instr(uint32 ea, int k) { CallMode7PreInstr(ea, k); }
 API void smref_c_palfx_pre_instr(uint32 ea, int k) { CallPalFxPreInstr(ea, k); }
 API uint32 smref_c_palfx_instr(uint32 ea, int k, int j) { PairU16 r = CallPalInstr(ea, k, j); return r.k << 16 | r.j; }
 API void smref_c_palfx_init(uint32 ea, int k, int j) { CallPalfxFunc(ea, k, j); }
 API void smref_c_hdma_pre_instr(uint32 ea, int k) { CallHdmaobjPreInstr(ea, k); }
 API const uint8 *smref_c_hdma_instr(uint32 ea, int k, const uint8 *j) { return CallHdmaobjInstr(ea, k, j); }
+API void smref_c_samus_initialize(void) { Samus_Initialize(); }
+API void smref_c_load_beam(void) { UpdateBeamTilesAndPalette(); }
+API void smref_c_samus_start_pose(void) { SamusFunc_F433(); }
+API void smref_c_samus_start_animation(void) { Samus_SetAnimationFrameIfPoseChanged(); }
+API void smref_c_samus_read_buttons(void) { HandleControllerInputForGamePhysics(); }
+API void smref_c_samus_move(void) { HandleSamusMovementAndPause(); }
+API void smref_c_samus_draw(void) { DrawSamusAndProjectiles(); }
+API void smref_c_samus_draw_shots(void) { DrawPlayerExplosions2(); }
+API void smref_c_kill_projectile(int k) { KillProjectile(k); }
 
 // ---- The library ----
 

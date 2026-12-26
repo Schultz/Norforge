@@ -4,8 +4,9 @@ using Norforge.Snes;
 
 // The C# port against sm's C code.
 //   SmDiff ppu [seed] [frames]                  the PPU alone on random pictures; needs no ROM
-//   SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus]   the game with random buttons (idle: none), drawn by both PPUs
+//   SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro]   the game with random buttons (idle: none), drawn by both PPUs
 //                                               save: made-up saves. menus: stays in the title and the menus, one button at a time
+//                                               intro: the intro to its end, again and again, in both languages
 // Exit code: 0 all the same, 1 a difference, 2 a wrong command.
 
 byte[] pixels = new byte[ReferenceEngine.PixelsPitch * Ppu.Height];
@@ -17,9 +18,9 @@ switch (args)
     case ["ppu", .. var rest]:
         return RandomPictures(rest.Length > 0 ? int.Parse(rest[0]) : 1, rest.Length > 1 ? int.Parse(rest[1]) : 1000);
     case ["rom", var file, .. var rest]:
-        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"));
+        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"));
     default:
-        Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus]");
+        Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro]");
         return 2;
 }
 
@@ -85,7 +86,7 @@ int RandomPictures(int seed, int frames)
     };
 }
 
-int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus)
+int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro)
 {
     if (RomFile.Problem(file) is { } problem)
     {
@@ -108,7 +109,8 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
     short[] sound = new short[735 * 2];
     var states = new List<string>();
     var steps = new SortedDictionary<(int State, int Step), int>();   // of the menus: which were gone through
-    int away = 0;
+    var introSteps = new SortedDictionary<(bool Japanese, int Step), int>();
+    int away = 0, introsEnded = 0, wait = 0;
     bool codeDone = false;
     for (int frame = 0; frame < frames; frame++)
     {
@@ -118,6 +120,8 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             buttons = random.Next(3) == 0 ? 1 << 3 : random.Next(0x1000);   // Start often: through the menus
         if (menus)
             PlayMenus(frame);
+        if (intro)
+            PlayIntro();
         ReferenceEngine.RunFrame(buttons);
         if (mode == ReferenceMode.CSharpAndC && CMachine.Difference is { Length: > 0 } wrong)
         {
@@ -147,6 +151,11 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             (int, int) step = (now, ReferenceEngine.Ram[now == 2 ? 0xDE2 : 0x727]);   // game_options_screen_index, menu_index
             steps[step] = steps.GetValueOrDefault(step) + 1;
         }
+        if (now == 30)
+        {
+            (bool, int) step = (ReferenceEngine.Ram[0x9E2] != 0, Word(0x1F51));   // japanese_text_flag, cinematic_function
+            introSteps[step] = introSteps.GetValueOrDefault(step) + 1;
+        }
         if (ReferenceEngine.Mismatch && !mismatched)
         {
             Console.WriteLine($"frame {frame}: sm's C and the ROM's own code disagree (see above)");
@@ -158,13 +167,17 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
     Console.WriteLine($"{pictures.Count} different pictures, {black} black frames; game states (frame:state) {string.Join(' ', states)}");
     foreach (var menu in steps.GroupBy(s => s.Key.State))
         Console.WriteLine($"menu {menu.Key} (step:frames) {string.Join(' ', menu.Select(s => $"{s.Key.Step}:{s.Value}"))}");
+    foreach (var language in introSteps.GroupBy(s => s.Key.Japanese))
+        Console.WriteLine($"intro in {(language.Key ? "Japanese" : "English")}, {language.Count()} steps (function:frames) {string.Join(' ', language.Select(s => $"{s.Key.Step:X4}:{s.Value}"))}");
+    if (intro)
+        Console.WriteLine($"intros played to their end: {introsEnded}");
     if (codeDone)
         Console.WriteLine("the developers' code was entered");
     Console.WriteLine($"digest of memory, pictures and sound: {digest.GetCurrentHashAsUInt64():x16} (loudest sample {loudest})");
     if (mode is ReferenceMode.CSharp or ReferenceMode.CSharpAndC)
     {
-        Console.WriteLine($"C# game code: {(mode == ReferenceMode.CSharpAndC ? "every frame as the C's" : "not compared")}. Called in the C from startup, title and menus: "
-            + (string.Join(", ", CMachine.CallsToC.Where(c => c.Key.State is 0 or 1 or 2 or 4).Select(c => $"{c.Key.What} {c.Key.Address:X6} x{c.Value}")) is { Length: > 0 } calls ? calls : "nothing"));
+        Console.WriteLine($"C# game code: {(mode == ReferenceMode.CSharpAndC ? "every frame as the C's" : "not compared")}. Called in the C from startup, title, menus and intro: "
+            + (string.Join(", ", CMachine.CallsToC.Where(c => c.Key.State is 0 or 1 or 2 or 4 or 30).Select(c => $"{c.Key.What} {c.Key.Address:X6} x{c.Value}")) is { Length: > 0 } calls ? calls : "nothing"));
     }
     if (black > frames / 2)
     {
@@ -172,6 +185,45 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         return 1;
     }
     return mismatches == 0 ? 0 : 1;
+
+    int Word(int at) => ReferenceEngine.Ram[at] | ReferenceEngine.Ram[at + 1] << 8;
+    void PokeWord(int at, int value)
+    {
+        ReferenceEngine.Poke(at, (byte)value);
+        ReferenceEngine.Poke(at + 1, (byte)(value >> 8));
+    }
+
+    // The first time through the menus; then from the title at once, as a new game does. Buttons for a frame, now after
+    // a few frames, now after many: the pages' waits, and the scenes, are met at different moments
+    void PlayIntro()
+    {
+        int now = ReferenceEngine.Ram[0x998];
+        buttons = 0;
+        if (idle)
+            return;
+        if (--wait < 0)
+        {
+            wait = random.Next(3) == 0 ? random.Next(200) : random.Next(30);
+            buttons = now is 2 or 4 ? 1 << 8 : 1 << random.Next(12);
+        }
+        if (now == 30)
+            away = 0;
+        else if (introSteps.Count > 0 && now == 1)
+        {
+            PokeWord(0x998, 30);
+            PokeWord(0x1F51, 0xA395);   // cinematic_function: Intro_Initial
+            PokeWord(0x9E2, random.Next(2));
+            for (int i = 0; i < 11; i++)
+                PokeWord(0x9AA + i * 2, 1 << random.Next(4, 16));   // the player's buttons, from button_config_up on
+        }
+        else if (introSteps.Count > 0 && now > 4)
+        {
+            if (away == 0)
+                introsEnded++;
+            if (++away == 20)
+                ReferenceEngine.Poke(0x611, 3);   // coroutine_state_0: a soft reset
+        }
+    }
 
     // One button at a time, for two frames of four: more of the lines up and down than of those that leave
     void PlayMenus(int frame)

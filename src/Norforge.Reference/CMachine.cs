@@ -22,18 +22,20 @@ public static unsafe partial class CMachine
     [LibraryImport(Dll)] private static partial void smref_write_sram();
     [LibraryImport(Dll)] private static partial int smref_c_game_state(int state);
     [LibraryImport(Dll)] private static partial void smref_c_layer_blending();
-    [LibraryImport(Dll)] private static partial void smref_c_cinematic_function(uint ea);
-    [LibraryImport(Dll)] private static partial int smref_c_cinematic_spr_instr(uint ea, int k, int j);
-    [LibraryImport(Dll)] private static partial void smref_c_cinematic_spr_pre_instr(uint ea, int j);
-    [LibraryImport(Dll)] private static partial void smref_c_cinematic_sprite_setup(uint ea, int j);
-    [LibraryImport(Dll)] private static partial void smref_c_mode7_object_init(uint ea, int j);
-    [LibraryImport(Dll)] private static partial int smref_c_mode7_instr(uint ea, int k, int j);
-    [LibraryImport(Dll)] private static partial void smref_c_mode7_pre_instr(uint ea, int k);
     [LibraryImport(Dll)] private static partial void smref_c_palfx_pre_instr(uint ea, int k);
     [LibraryImport(Dll)] private static partial uint smref_c_palfx_instr(uint ea, int k, int j);
     [LibraryImport(Dll)] private static partial void smref_c_palfx_init(uint ea, int k, int j);
     [LibraryImport(Dll)] private static partial void smref_c_hdma_pre_instr(uint ea, int k);
     [LibraryImport(Dll)] private static partial byte* smref_c_hdma_instr(uint ea, int k, byte* j);
+    [LibraryImport(Dll)] private static partial void smref_c_samus_initialize();
+    [LibraryImport(Dll)] private static partial void smref_c_load_beam();
+    [LibraryImport(Dll)] private static partial void smref_c_samus_start_pose();
+    [LibraryImport(Dll)] private static partial void smref_c_samus_start_animation();
+    [LibraryImport(Dll)] private static partial void smref_c_samus_read_buttons();
+    [LibraryImport(Dll)] private static partial void smref_c_samus_move();
+    [LibraryImport(Dll)] private static partial void smref_c_samus_draw();
+    [LibraryImport(Dll)] private static partial void smref_c_samus_draw_shots();
+    [LibraryImport(Dll)] private static partial void smref_c_kill_projectile(int k);
 
     private static ExceptionDispatchInfo? s_exception;
 
@@ -76,13 +78,6 @@ public static unsafe partial class CMachine
 
         public bool GameState(int state) { Count("game state"); return smref_c_game_state(state) != 0; }
         public void LayerBlending() { Count("layer blending"); smref_c_layer_blending(); }
-        public void CinematicFunction(uint ea) { Count("cinematic function", ea); smref_c_cinematic_function(ea); }
-        public ushort CinematicSprInstr(uint ea, ushort k, ushort j) { Count("cinematic sprite", ea); return (ushort)smref_c_cinematic_spr_instr(ea, k, j); }
-        public void CinematicSprPreInstr(uint ea, ushort j) { Count("cinematic sprite", ea); smref_c_cinematic_spr_pre_instr(ea, j); }
-        public void CinematicSpriteSetup(uint ea, ushort j) { Count("cinematic sprite", ea); smref_c_cinematic_sprite_setup(ea, j); }
-        public void Mode7ObjectInit(uint ea, ushort j) { Count("mode 7 object", ea); smref_c_mode7_object_init(ea, j); }
-        public ushort Mode7Instr(uint ea, ushort k, ushort j) { Count("mode 7 object", ea); return (ushort)smref_c_mode7_instr(ea, k, j); }
-        public void Mode7PreInstr(uint ea, ushort k) { Count("mode 7 object", ea); smref_c_mode7_pre_instr(ea, k); }
         public void PalFxPreInstr(uint ea, ushort k) { Count("palette effect", ea); smref_c_palfx_pre_instr(ea, k); }
         public (ushort K, ushort J) PalFxInstr(uint ea, ushort k, ushort j)
         {
@@ -93,5 +88,14 @@ public static unsafe partial class CMachine
         public void PalFxInit(uint ea, ushort k, ushort j) { Count("palette effect", ea); smref_c_palfx_init(ea, k, j); }
         public void HdmaPreInstr(uint ea, ushort k) { Count("HDMA effect", ea); smref_c_hdma_pre_instr(ea, k); }
         public byte* HdmaInstr(uint ea, ushort k, byte* p) { Count("HDMA effect", ea); return smref_c_hdma_instr(ea, k, p); }
+        public void SamusInitialize() { Count("samus initialize"); smref_c_samus_initialize(); }
+        public void LoadBeam() { Count("load beam"); smref_c_load_beam(); }
+        public void SamusStartPose() { Count("samus start pose"); smref_c_samus_start_pose(); }
+        public void SamusStartAnimation() { Count("samus start animation"); smref_c_samus_start_animation(); }
+        public void SamusReadButtons() { Count("samus read buttons"); smref_c_samus_read_buttons(); }
+        public void SamusMove() { Count("samus move"); smref_c_samus_move(); }
+        public void SamusDraw() { Count("samus draw"); smref_c_samus_draw(); }
+        public void SamusDrawShots() { Count("samus draw shots"); smref_c_samus_draw_shots(); }
+        public void KillProjectile(ushort k) { Count("kill projectile"); smref_c_kill_projectile(k); }
     }
 }

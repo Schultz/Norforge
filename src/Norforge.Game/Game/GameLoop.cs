@@ -62,6 +62,7 @@ public static unsafe class GameLoop
             case 1: Cinematic.GameState_1_OpeningCinematic(); return false;
             case 2: OptionsMenu.GameState_2_GameOptionsMenu(); return false;
             case 4: FileSelect.GameState_4_FileSelectMenus(); return false;
+            case 30: Cinematic.GameState_30_Intro(); return false;
             case > 44: return false;   // a soft reset was asked for (0xffff): it begins the next frame
             default: return Unported.GameState(state);
         }

@@ -107,6 +107,10 @@ public static unsafe class Hdma
                 ConfigureTitleSequenceGradientHDMA();
                 EndWithTitle();
                 return;
+            case Fn.HdmaobjPreInstr_IntroCutsceneCrossfade:
+                if (eproj_x_pos[0] == 1)   // cinematic_var13: the scene's last frame
+                    GoOn();
+                return;
             case Fn.HdmaobjPreInstr_ColorMathControlB_TitleGradient: EndWithTitle(); return;
             default: Unported.HdmaPreInstr(ea, k); return;
         }
@@ -159,8 +163,16 @@ public static unsafe class Hdma
     /// <summary>When the title starts again, or a demo begins, the programs go on to their end.</summary>
     private static void EndWithTitle()
     {
-        if (cinematic_function != Low(Fn.CinematicFunctionOpening))
-            return;
+        if (cinematic_function == Low(Fn.CinematicFunctionOpening))
+            GoOn();
+    }
+
+    /// <summary>The intro: its text in front of the scene that comes or goes.</summary>
+    public static void SpawnIntroCrossfade() => SpawnHdmaObject(0x88, 0x00, 0x31, 0xec03);  // 0x88EBF0
+
+    /// <summary>The object that is running does not sleep any more.</summary>
+    private static void GoOn()
+    {
         int i = hdma_object_index >> 1;
         hdma_object_instruction_list_pointers[i] += 2;
         hdma_object_instruction_timers[i] = 1;

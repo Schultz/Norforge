@@ -59,7 +59,21 @@ public static unsafe class Sound
         music_queue_write_pos = (ushort)(music_queue_write_pos + 2 & 0xE);
     }
 
+    /// <param name="delay">Frames before it, at least 8.</param>
+    public static void QueueMusic(ushort entry, int delay)  // 0x808FF7
+    {
+        if (game_state >= 40)
+            return;
+        int at = music_queue_write_pos >> 1;
+        music_queue_track[at] = entry;
+        music_queue_delay[at] = (ushort)Math.Max(delay, 8);
+        music_queue_write_pos = (ushort)(music_queue_write_pos + 2 & 0xE);
+    }
+
+    public static bool HasQueuedMusic => new Span<ushort>(music_queue_delay, 8).ContainsAnyExcept((ushort)0);  // 0x808EF4
+
     public static void QueueSfx1_Max6(byte sound) => QueueSfx(0, sfx1_queue, sound, 6);  // 0x809049
+    public static void QueueSfx2_Max6(byte sound) => QueueSfx(1, sfx2_queue, sound, 6);  // 0x8090CB
     public static void QueueSfx3_Max6(byte sound) => QueueSfx(2, sfx3_queue, sound, 6);  // 0x80914D
 
     /// <param name="channel">Of the three that play sounds side by side.</param>
