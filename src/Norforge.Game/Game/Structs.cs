@@ -4992,6 +4992,245 @@ public unsafe struct Point32
     [FieldOffset(4)] public uint y;
 }
 
+[StructLayout(LayoutKind.Explicit, Size = 79)]
+public unsafe struct DspChannel
+{
+    [FieldOffset(0)] public ushort pitch;
+    [FieldOffset(2)] public ushort pitchCounter;
+    [FieldOffset(4)] public bool pitchModulation;
+    public short* decodeBuffer => (short*)((byte*)Ptr(ref this) + 5);   // 19
+    [FieldOffset(43)] public byte srcn;
+    [FieldOffset(44)] public ushort decodeOffset;
+    [FieldOffset(46)] public byte previousFlags;
+    [FieldOffset(47)] public short old;
+    [FieldOffset(49)] public short older;
+    [FieldOffset(51)] public bool useNoise;
+    public ushort* adsrRates => (ushort*)((byte*)Ptr(ref this) + 52);   // 4
+    [FieldOffset(60)] public ushort rateCounter;
+    [FieldOffset(62)] public byte adsrState;
+    [FieldOffset(63)] public ushort sustainLevel;
+    [FieldOffset(65)] public bool useGain;
+    [FieldOffset(66)] public byte gainMode;
+    [FieldOffset(67)] public bool directGain;
+    [FieldOffset(68)] public ushort gainValue;
+    [FieldOffset(70)] public ushort gain;
+    [FieldOffset(72)] public bool keyOn;
+    [FieldOffset(73)] public bool keyOff;
+    [FieldOffset(74)] public short sampleOut;
+    [FieldOffset(76)] public sbyte volumeL;
+    [FieldOffset(77)] public sbyte volumeR;
+    [FieldOffset(78)] public bool echoEnable;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 2972)]
+public unsafe struct Dsp
+{
+    [FieldOffset(0)] public byte* apu_ram;
+    public byte* ram => (byte*)((byte*)Ptr(ref this) + 8);   // 128
+    public DspChannel* channel => (DspChannel*)((byte*)Ptr(ref this) + 136);   // 8
+    [FieldOffset(768)] public ushort dirPage;
+    [FieldOffset(770)] public bool evenCycle;
+    [FieldOffset(771)] public bool mute;
+    [FieldOffset(772)] public bool reset;
+    [FieldOffset(773)] public sbyte masterVolumeL;
+    [FieldOffset(774)] public sbyte masterVolumeR;
+    [FieldOffset(775)] public short noiseSample;
+    [FieldOffset(777)] public ushort noiseRate;
+    [FieldOffset(779)] public ushort noiseCounter;
+    [FieldOffset(781)] public bool echoWrites;
+    [FieldOffset(782)] public sbyte echoVolumeL;
+    [FieldOffset(783)] public sbyte echoVolumeR;
+    [FieldOffset(784)] public sbyte feedbackVolume;
+    [FieldOffset(785)] public ushort echoBufferAdr;
+    [FieldOffset(787)] public ushort echoDelay;
+    [FieldOffset(789)] public ushort echoRemain;
+    [FieldOffset(791)] public ushort echoBufferIndex;
+    [FieldOffset(793)] public byte firBufferIndex;
+    public sbyte* firValues => (sbyte*)((byte*)Ptr(ref this) + 794);   // 8
+    public short* firBufferL => (short*)((byte*)Ptr(ref this) + 802);   // 8
+    public short* firBufferR => (short*)((byte*)Ptr(ref this) + 818);   // 8
+    public short* sampleBuffer => (short*)((byte*)Ptr(ref this) + 834);   // 1068
+    [FieldOffset(2970)] public ushort sampleOffset;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 516)]
+public unsafe struct DspRegWriteHistory
+{
+    [FieldOffset(0)] public uint count;
+    public byte* addr => (byte*)((byte*)Ptr(ref this) + 4);   // 256
+    public byte* val => (byte*)((byte*)Ptr(ref this) + 260);   // 256
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 58)]
+public unsafe struct Channel
+{
+    [FieldOffset(0)] public ushort pattern_order_ptr_for_chan;
+    [FieldOffset(2)] public byte index;
+    [FieldOffset(3)] public byte note_ticks_left;
+    [FieldOffset(4)] public byte note_keyoff_ticks_left;
+    [FieldOffset(5)] public byte subroutine_num_loops;
+    [FieldOffset(6)] public byte volume_fade_ticks;
+    [FieldOffset(7)] public byte pan_num_ticks;
+    [FieldOffset(8)] public byte pitch_slide_length;
+    [FieldOffset(9)] public byte pitch_slide_delay_left;
+    [FieldOffset(10)] public byte vibrato_hold_count;
+    [FieldOffset(11)] public byte vib_depth;
+    [FieldOffset(12)] public byte tremolo_hold_count;
+    [FieldOffset(13)] public byte tremolo_depth;
+    [FieldOffset(14)] public byte vibrato_change_count;
+    [FieldOffset(15)] public byte note_length;
+    [FieldOffset(16)] public byte note_gate_off_fixedpt;
+    [FieldOffset(17)] public byte channel_volume_master;
+    [FieldOffset(18)] public byte instrument_id;
+    [FieldOffset(19)] public ushort instrument_pitch_base;
+    [FieldOffset(21)] public ushort saved_pattern_ptr;
+    [FieldOffset(23)] public ushort pattern_start_ptr;
+    [FieldOffset(25)] public byte pitch_envelope_num_ticks;
+    [FieldOffset(26)] public byte pitch_envelope_delay;
+    [FieldOffset(27)] public byte pitch_envelope_direction;
+    [FieldOffset(28)] public byte pitch_envelope_slide_value;
+    [FieldOffset(29)] public byte vibrato_count;
+    [FieldOffset(30)] public byte vibrato_rate;
+    [FieldOffset(31)] public byte vibrato_delay_ticks;
+    [FieldOffset(32)] public byte vibrato_fade_num_ticks;
+    [FieldOffset(33)] public byte vibrato_fade_add_per_tick;
+    [FieldOffset(34)] public byte vibrato_depth_target;
+    [FieldOffset(35)] public byte tremolo_count;
+    [FieldOffset(36)] public byte tremolo_rate;
+    [FieldOffset(37)] public byte tremolo_delay_ticks;
+    [FieldOffset(38)] public byte channel_transposition;
+    [FieldOffset(39)] public ushort channel_volume;
+    [FieldOffset(41)] public ushort volume_fade_addpertick;
+    [FieldOffset(43)] public byte volume_fade_target;
+    [FieldOffset(44)] public byte final_volume;
+    [FieldOffset(45)] public ushort pan_value;
+    [FieldOffset(47)] public ushort pan_add_per_tick;
+    [FieldOffset(49)] public byte pan_target_value;
+    [FieldOffset(50)] public byte pan_flag_with_phase_invert;
+    [FieldOffset(51)] public ushort pitch;
+    [FieldOffset(53)] public ushort pitch_add_per_tick;
+    [FieldOffset(55)] public byte pitch_target;
+    [FieldOffset(56)] public byte fine_tune;
+    [FieldOffset(57)] public byte cutk;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 20)]
+public unsafe struct SfxRegs
+{
+    [FieldOffset(0)] public byte priority;
+    [FieldOffset(1)] public byte chan_idx_x2;
+    [FieldOffset(2)] public ushort chan_voice_bitset_ptr;
+    [FieldOffset(4)] public byte cur_sound;
+    [FieldOffset(5)] public ushort chan_voice_mask_ptr;
+    [FieldOffset(7)] public ushort chan_voice_index_ptr;
+    [FieldOffset(9)] public byte some_value;
+    [FieldOffset(10)] public ushort cur_ptr;
+    [FieldOffset(12)] public byte enabled_voices;
+    [FieldOffset(13)] public byte voices_to_setup;
+    [FieldOffset(14)] public byte chan_idx;
+    [FieldOffset(15)] public byte voices_remaining;
+    [FieldOffset(16)] public byte cur_sound_index;
+    [FieldOffset(17)] public byte voice_id;
+    [FieldOffset(18)] public byte init_flag;
+    [FieldOffset(19)] public byte voice_index;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 25)]
+public unsafe struct SfxChan
+{
+    [FieldOffset(0)] public byte voice_bitset;
+    [FieldOffset(1)] public byte instr_timer;
+    [FieldOffset(2)] public byte subnote;
+    [FieldOffset(3)] public byte repeat_pt;
+    [FieldOffset(4)] public byte note;
+    [FieldOffset(5)] public byte ptr_idx;
+    [FieldOffset(6)] public byte voice_index;
+    [FieldOffset(7)] public byte voice_index_mult8;
+    [FieldOffset(8)] public byte release_timer;
+    [FieldOffset(9)] public byte volume;
+    [FieldOffset(10)] public byte target_note;
+    [FieldOffset(11)] public byte phase_invert;
+    [FieldOffset(12)] public ushort ptr;
+    [FieldOffset(14)] public byte repeat_ctr;
+    [FieldOffset(15)] public byte enable_pitch_slide;
+    [FieldOffset(16)] public byte release_flag;
+    [FieldOffset(17)] public byte enable_pitch_slide_legato;
+    [FieldOffset(18)] public ushort adsr_settings;
+    [FieldOffset(20)] public byte channel_mask;
+    [FieldOffset(21)] public byte legato;
+    [FieldOffset(22)] public byte disable;
+    [FieldOffset(23)] public byte subnote_delta;
+    [FieldOffset(24)] public byte update_adsr;
+}
+
+[StructLayout(LayoutKind.Explicit, Size = 66356)]
+public unsafe struct SpcPlayer
+{
+    [FieldOffset(0)] public DspRegWriteHistory* reg_write_history;
+    [FieldOffset(8)] public byte timer_cycles;
+    [FieldOffset(9)] public Dsp* dsp;
+    public byte* port_to_snes => (byte*)((byte*)Ptr(ref this) + 17);   // 4
+    public byte* last_value_from_snes => (byte*)((byte*)Ptr(ref this) + 21);   // 4
+    [FieldOffset(25)] public ushort counter_sf0c;
+    [FieldOffset(27)] public ushort always_zero;
+    [FieldOffset(29)] public ushort temp_accum;
+    [FieldOffset(31)] public byte ttt;
+    [FieldOffset(32)] public byte did_affect_volumepitch_flag;
+    [FieldOffset(33)] public ushort addr0;
+    [FieldOffset(35)] public ushort addr1;
+    [FieldOffset(37)] public ushort lfsr_value;
+    [FieldOffset(39)] public byte is_chan_on;
+    [FieldOffset(40)] public byte fast_forward;
+    [FieldOffset(41)] public ushort word_20;
+    [FieldOffset(43)] public ushort music_ptr_toplevel;
+    [FieldOffset(45)] public byte block_count;
+    [FieldOffset(46)] public byte sfx_timer_accum;
+    [FieldOffset(47)] public byte chn;
+    [FieldOffset(48)] public byte key_ON;
+    [FieldOffset(49)] public byte key_OFF;
+    [FieldOffset(50)] public byte cur_chan_bit;
+    [FieldOffset(51)] public byte reg_FLG;
+    [FieldOffset(52)] public byte reg_NON;
+    [FieldOffset(53)] public byte reg_EON;
+    [FieldOffset(54)] public byte echo_stored_time;
+    [FieldOffset(55)] public byte echo_parameter_EDL;
+    [FieldOffset(56)] public byte reg_EFB;
+    [FieldOffset(57)] public byte global_transposition;
+    [FieldOffset(58)] public byte main_tempo_accum;
+    [FieldOffset(59)] public ushort tempo;
+    [FieldOffset(61)] public byte tempo_fade_num_ticks;
+    [FieldOffset(62)] public byte tempo_fade_final;
+    [FieldOffset(63)] public ushort tempo_fade_add;
+    [FieldOffset(65)] public ushort master_volume;
+    [FieldOffset(67)] public byte master_volume_fade_ticks;
+    [FieldOffset(68)] public byte master_volume_fade_target;
+    [FieldOffset(69)] public ushort master_volume_fade_add_per_tick;
+    [FieldOffset(71)] public byte vol_dirty;
+    [FieldOffset(72)] public byte percussion_base_id;
+    [FieldOffset(73)] public ushort echo_volume_left;
+    [FieldOffset(75)] public ushort echo_volume_right;
+    [FieldOffset(77)] public ushort echo_volume_fade_add_left;
+    [FieldOffset(79)] public ushort echo_volume_fade_add_right;
+    [FieldOffset(81)] public byte echo_volume_fade_ticks;
+    [FieldOffset(82)] public byte echo_volume_fade_target_left;
+    [FieldOffset(83)] public byte echo_volume_fade_target_right;
+    [FieldOffset(84)] public ushort p_echoBuffer;
+    [FieldOffset(86)] public ushort memset_ptr;
+    [FieldOffset(88)] public byte memset_ctr;
+    [FieldOffset(89)] public byte disable_sfx2;
+    [FieldOffset(90)] public byte byte_4B1;
+    public Channel* channel => (Channel*)((byte*)Ptr(ref this) + 91);   // 8
+    [FieldOffset(555)] public SfxRegs sfx1;
+    [FieldOffset(575)] public SfxRegs sfx2;
+    [FieldOffset(595)] public SfxRegs sfx3;
+    public SfxChan* sfx_chans_1 => (SfxChan*)((byte*)Ptr(ref this) + 615);   // 4
+    public SfxChan* sfx_chans_2 => (SfxChan*)((byte*)Ptr(ref this) + 715);   // 2
+    public SfxChan* sfx_chans_3 => (SfxChan*)((byte*)Ptr(ref this) + 765);   // 2
+    [FieldOffset(815)] public byte last_written_edl;
+    public byte* input_ports => (byte*)((byte*)Ptr(ref this) + 816);   // 4
+    public byte* ram => (byte*)((byte*)Ptr(ref this) + 820);   // 65536
+}
+
 [StructLayout(LayoutKind.Explicit, Size = 14)]
 public unsafe struct EprojCollInfo
 {

@@ -21,6 +21,8 @@ public static unsafe partial class CMachine
     [LibraryImport(Dll)] private static partial void smref_apu_upload(uint address);
     [LibraryImport(Dll)] private static partial void smref_write_sram();
 
+    internal static byte* Save => smref_sram();
+
     private static ExceptionDispatchInfo? s_exception;
 
     /// <param name="compare">The C plays each frame first, from the same state: see <see cref="Difference"/>.</param>

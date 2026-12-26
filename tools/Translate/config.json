@@ -20,6 +20,11 @@
   "void Call(u32)"
  ],
  "by hand": [
+  "dsp_init",
+  "dsp_free",
+  "dsp_getSamples",
+  "SpcPlayer_Create",
+  "SpcPlayer_CopyVariablesFromRam",
   "APU_UploadBank",
   "NextRandom",
   "WaitForNMI_Async",
@@ -65,6 +70,10 @@
  "rename": {},
  "hoist": [],
  "roots": [
+  "Vector_IRQ",
+  "SpcPlayer_Initialize",
+  "SpcPlayer_GenerateSamples",
+  "SpcPlayer_Upload",
   "GameState_3_Null",
   "GameState_5_FileSelectMap",
   "InitAndLoadGameData_Async",
@@ -137,6 +146,8 @@
   "Ridley_Func_89"
  ],
  "patches": {
+  "HandleEffect": [["sbyte* ep = kEchoFirParameters + p->ram", "sbyte* ep = (sbyte*)p->ram + 0x1E32 + p->ram"]],
+  "Vector_Reset_Spc": [["        SpcPlayer_CopyVariablesFromRam(p);\n", ""]],
   "DrawPlayerExplosions2": [
    [
     "                v3 = pt.y;\n",

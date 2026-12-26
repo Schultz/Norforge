@@ -115,7 +115,7 @@ public static unsafe partial class ReferenceEngine
             switch (e >> 16)
             {
                 case 0: ppu.Write((byte)(e >> 8), (byte)e); break;
-                case 1: ppu.NoteRead((byte)(e >> 8)); break;
+                case 1: ppu.Read((byte)(e >> 8)); break;
                 case 2: ppu.RunLine((byte)e); break;
                 case 3: ppu.Vblank(); break;
             }
@@ -123,6 +123,11 @@ public static unsafe partial class ReferenceEngine
         smref_log_clear();
     }
 
+    [LibraryImport(Dll)] private static partial byte* smref_sound_ram();
+    [LibraryImport(Dll)] private static partial byte* smref_sound_registers();
+    public static ReadOnlySpan<byte> SoundMemory => new(smref_sound_ram(), 0x10000);
+    public static ReadOnlySpan<byte> SoundRegisters => new(smref_sound_registers(), 0x80);
+    public static ReadOnlySpan<byte> Save => new(CMachine.Save, 0x2000);
     public static ReadOnlySpan<byte> Ram => new(smref_ram(), 0x20000);
     public static ReadOnlySpan<byte> Pixels => new(smref_pixels(), PixelsPitch * Ppu.Height);
 
@@ -139,7 +144,7 @@ public static unsafe partial class ReferenceEngine
             ?? First("picture (byte of 1024 a line)", Pixels, pixels[..Pixels.Length]);
     }
 
-    private static string? First<T>(string what, ReadOnlySpan<T> c, ReadOnlySpan<T> ours) where T : unmanaged, IEquatable<T>
+    public static string? First<T>(string what, ReadOnlySpan<T> c, ReadOnlySpan<T> ours) where T : unmanaged, IEquatable<T>
     {
         int i = c.CommonPrefixLength(ours);
         return i == c.Length ? null : $"{what} at {i}: C {c[i]:x}, C# {ours[i]:x}";

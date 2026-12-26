@@ -333,6 +333,8 @@ API const uint32 *smref_log(int *count) { *count = (int)g_log_size; return g_log
 API void smref_log_clear(void) { g_log_size = 0; }
 
 API uint8 *smref_ram(void) { return g_ram; }
+API const uint8 *smref_sound_ram(void) { return g_spc_player->ram; }
+API const uint8 *smref_sound_registers(void) { return g_spc_player->dsp->ram; }
 API const uint8 *smref_pixels(void) { return g_pixels; }
 API const uint16 *smref_vram(void) { return g_snes->snes_ppu->vram; }
 API const uint16 *smref_cgram(void) { return g_snes->snes_ppu->cgram; }

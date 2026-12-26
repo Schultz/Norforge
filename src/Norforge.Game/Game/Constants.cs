@@ -1278,4 +1278,26 @@ public static class Const
     public const int addr_stru_B4EC1C = 0xec1c;
     public const int addr_kDeadTorizo_TileData = 0xa800;
     public const int addr_kMotherBrain_Misc_TileData = 0xce00;
+    public const int V0VOLL = 0;
+    public const int V0PITCHL = 2;
+    public const int V0PITCHH = 3;
+    public const int V0SRCN = 4;
+    public const int V0ADSR1 = 5;
+    public const int V0ADSR2 = 6;
+    public const int V0GAIN = 7;
+    public const int MVOLL = 12;
+    public const int EFB = 13;
+    public const int FIR0 = 15;
+    public const int MVOLR = 28;
+    public const int EVOLL = 44;
+    public const int PMON = 45;
+    public const int EVOLR = 60;
+    public const int NON = 61;
+    public const int KON = 76;
+    public const int EON = 77;
+    public const int KOF = 92;
+    public const int DIR = 93;
+    public const int FLG = 108;
+    public const int ESA = 109;
+    public const int EDL = 125;
 }

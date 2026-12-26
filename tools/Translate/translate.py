@@ -170,8 +170,18 @@ rtl = re.sub(r'static inline .*?RomPtr.*\n', '', rtl)
 directives(strip(read('variables_extra.h')), None)
 HEAD1 = PRE + TYPES_H + header('sm_rtl.h', rtl) + header('ida_types.h')
 HEAD2 = header('variables.h', re.sub(r'static inline void (AddToHiLo|SetHiLo).*?\n}\n', '', read('variables.h'), flags=re.S)) + header('enemy_types.h') + header('funcs.h')
+# The sound: what plays the music and sounds (spc_player.c), and the chip (dsp.c), a class of their own
+def sound(f):
+    t = read(f)
+    t = re.sub(r'#if (!?)MY_CHANGES\n(.*?)#endif\n', lambda m: '' if m[1] else m[2], t, flags=re.S)
+    t = re.sub(r'typedef struct (MemMap|MemMapSized) \{.*?\} \1;|static const (MemMap|MemMapSized) \w+\[\] = \{.*?\n\};', '', t, flags=re.S)
+    t = re.sub(r'  DspRegWriteHistory \*hist = .*?\n  \}\n', '', t, flags=re.S)   # Dsp_Write's log, for sm's own tests
+    t = re.sub(r'void dsp_saveload\(.*?\n\}\n|void SpcPlayer_CopyVariables\w+\(SpcPlayer \*p\) \{.*?\n\}\n', '', t, flags=re.S)   # for sm's snapshots
+    return re.sub(r'typedef struct (Apu|Dsp|SpcPlayer|Snes) \1;', '', t[:t.index('// =======')] if '// =======' in t else t)
+SOUND = ['snes/dsp.c', 'spc_player.c']
+HEAD2 += 'typedef struct Dsp Dsp; ' + header('dsp', re.sub(r'.*SaveLoadFunc.*', '', sound('snes/dsp.h'))) + header('regs', read('snes/dsp_regs.h')) + header('spc', sound('spc_player.h'))
 # declarations already in funcs.h of spc_player and tracing are not needed
-sources = [f for f in sorted(os.listdir(SM)) if re.fullmatch(r'sm_[89ab]\w\.c', f)]
+sources = [f for f in sorted(os.listdir(SM)) if re.fullmatch(r'sm_[89ab]\w\.c', f)] + SOUND
 
 # ---------------------------------------------------------------- expressions
 class E:
@@ -835,7 +845,7 @@ def restructure(fn):
 # ---------------------------------------------------------------- files
 class Unit:
     def __init__(s, f):
-        s.file, s.bank = f, f[3:5].upper()
+        s.file, s.bank = f, {'snes/dsp.c': 'SoundChip', 'spc_player.c': 'SoundPlayer'}.get(f, f[3:5].upper())
         s.statics, s.funcs, s.fields, s.calls, s.names, s.rom, s.owned, s.meta = {}, {}, [], {}, {}, set(), set(), {}
     def fname(s, k): return nm(s.names.get(k) or CONFIG['rename'].get(k, k))
     def romname(s, k): s.rom.add(k); return k
@@ -930,7 +940,7 @@ units, bodies, addresses = [], [], {}
 TYPENAMES = PRE + ''.join(f'typedef struct {t} {t};\n' for t in typenames if typedefs[t][0] == 's') + \
     '\n'.join(re.findall(r'typedef \w+ \w+\([^)]*\);', HEAD1)) + '\ntypedef int SnesRegs;\n' + ''.join(f'typedef int {t};\n' for t in typenames if typedefs[t] == S32 and t != 'SnesRegs')
 for f in sources:
-    raw = read(f); u = Unit(f); units.append(u)
+    raw = sound(f) if f in SOUND else read(f); u = Unit(f); units.append(u)
     for m in re.finditer(r'^[\w \*]*?\b(\w+)\([^;{]*\) \{[^\S\n]*//\s*(0x[0-9A-Fa-f]{6})\b', raw, re.M): addresses[m[1]] = m[2]
     text = directives(strip(raw), f)
     try: ex = parser.parse(TYPENAMES + text).ext
@@ -1093,10 +1103,10 @@ for u in units:
         parts += own + (['    ' + h.replace('  //', '  //')] + ['    {'] + b + ['    }', ''])
     if not kept and not fl: continue
     while parts and not parts[-1]: parts.pop()
-    name = f'Bank{u.bank}.cs' if u.bank != 'Helpers' else 'Helpers.cs'
+    name = f'Bank{u.bank}.cs' if len(u.bank) == 2 else u.bank + '.cs'
     with open(OUT + name, 'w', encoding='utf-8', newline='\n') as o:
         text = '\n'.join(parts)
-        o.write(HEADER + CONFIG['summaries'].get(u.bank, '') + 'public static unsafe partial class GameCode\n{\n' + text + '\n}\n')
+        o.write(HEADER + CONFIG['summaries'].get(u.bank, '') + f'public static unsafe partial class {"SoundPlayer" if u.file in SOUND else "GameCode"}\n{{\n' + text + '\n}\n')
 
 # A table checks its ends, except where its address is taken
 texts = {f: open(OUT + f, encoding='utf-8').read() for f in os.listdir(OUT)}
@@ -1152,7 +1162,7 @@ C_NAMES = {U8: 'uint8', S8: 'int8', U16: 'uint16', S16: 'int16', U32: 'uint32', 
 c_name = lambda t: C_NAMES.get(t) or ('void *' if t[0] == 'p' and t[1][0] == 's' else c_name(t[1]) + ' *' if t[0] == 'p' else t[1])
 wrap_ = {'v': lambda c: f'{c}; return 0;', 'i': lambda c: f'return (uint32){c};', 'b': lambda c: f'return {c};', 'p': lambda c: f'return (uint64){c};'}
 for u in units:
-    if u is helpers: continue
+    if u is helpers or u.file in SOUND: continue
     for n, own, h, b in u.out:
         fun, (ret, types, static) = u.meta[n]
         if n not in want or static or n in statics or any(t[0] not in 'ip' for t in types) or ret[0] == 's' and ret[1] not in ('PairU16', 'Point16U'): continue

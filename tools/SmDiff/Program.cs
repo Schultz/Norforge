@@ -1,4 +1,5 @@
 using System.Diagnostics;
+using Norforge;
 using Norforge.Reference;
 using Norforge.Snes;
 
@@ -9,6 +10,7 @@ using Norforge.Snes;
 //                                               intro: the intro to its end, again and again, in both languages
 //                                               play: room after room, any of the game's, with random equipment and buttons
 //                                               calls: with play or bosses, also single functions from random states (SMDIFF_ONLY: one)
+//                                               alone: with mode c, the C# console plays beside the C, each its own game
 //                                               bosses: the same in the rooms of bosses and the like, with long fights
 // Exit code: 0 all the same, 1 a difference, 2 a wrong command.
 
@@ -24,7 +26,7 @@ switch (args)
     case ["ppu", .. var rest]:
         return RandomPictures(rest.Length > 0 ? int.Parse(rest[0]) : 1, rest.Length > 1 ? int.Parse(rest[1]) : 1000);
     case ["rom", var file, .. var rest]:
-        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"), rest.Contains("play") || rest.Contains("bosses"), rest.Contains("bosses"), rest.Contains("calls"));
+        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"), rest.Contains("play") || rest.Contains("bosses"), rest.Contains("bosses"), rest.Contains("calls"), rest.Contains("alone"));
     default:
         Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses]");
         return 2;
@@ -92,7 +94,7 @@ int RandomPictures(int seed, int frames)
     };
 }
 
-int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro, bool play, bool bosses, bool calls)
+int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro, bool play, bool bosses, bool calls, bool alone)
 {
     if (RomFile.Problem(file) is { } problem)
     {
@@ -105,7 +107,13 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
     Environment.CurrentDirectory = folder;
     if (save)
         File.WriteAllBytes(Path.Combine("saves", "sm.srm"), MadeUpSaves(File.ReadAllBytes(file), seed, menus));
+    if (save && alone)
+        File.Copy(Path.Combine("saves", "sm.srm"), Path.Combine("saves", "ours.srm"));
     ReferenceEngine.Start(file, mode);
+    var ours = alone ? new Norforge.SuperMetroid.SnesConsole(RomFile.Load(file), Path.Combine("saves", "ours.srm")) : null;
+    byte[] oursPixels = new byte[pixels.Length];
+    short[] oursSound = new short[735 * 2];
+    ours?.Ppu.SetOutput(oursPixels, 256 * 4);
     var random = new Random(seed);
     var clock = Stopwatch.StartNew();
     int buttons = 0, mismatches = 0, black = 0, state = -1, loudest = 0;
@@ -160,6 +168,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         if (play)
             PlayRooms();
         ReferenceEngine.RunFrame(buttons);
+        ours?.RunFrame(buttons);
         if (mode == ReferenceMode.CSharpAndC && CMachine.Difference is { Length: > 0 } wrong)
         {
             Console.WriteLine($"\nDIFFERENT: seed {seed}, frame {frame}, game state {ReferenceEngine.Ram[0x998]}, room {Word(0x79B):X4}, area {Word(0x79F)}, menu {Word(0x727)}, the C# game code:\n{wrong}");
@@ -175,6 +184,18 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         if (!pixels.AsSpan().ContainsAnyExcept((byte)0))
             black++;
         ReferenceEngine.RenderAudio(sound);
+        if (ours != null)
+        {
+            ours.RenderAudio(oursSound);
+            string? other = ReferenceEngine.First("RAM", ReferenceEngine.Ram, ours.Memory) ?? ReferenceEngine.First("save", ReferenceEngine.Save, ours.Save)
+                ?? ReferenceEngine.Compare(ours.Ppu, oursPixels) ?? ReferenceEngine.First("sound chip's registers", ReferenceEngine.SoundRegisters, ours.Sound.Registers)
+                ?? ReferenceEngine.First("sound chip's memory", ReferenceEngine.SoundMemory, ours.Sound.Memory) ?? ReferenceEngine.First<short>("sound", sound, oursSound);
+            if (other != null)
+            {
+                Console.WriteLine($"\nDIFFERENT: seed {seed}, frame {frame}, game state {ReferenceEngine.Ram[0x998]}, room {Word(0x79B):X4}, the C# console: {other}");
+                return 1;
+            }
+        }
         loudest = Math.Max(loudest, sound.Max(x => Math.Abs((int)x)));
         if (rooms.Count > 0 && ReferenceEngine.Ram[0x998] == 8)
             for (int i = 0; i < 300 && randomCalls is not null; i++)
@@ -224,6 +245,8 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         Console.WriteLine("C# game code: every frame as the C's");
     if (Environment.GetEnvironmentVariable("SMDIFF_COVER") is { } cover && typeof(Norforge.SuperMetroid.GameCode).GetField("Reached") is { } reached)
         File.WriteAllLines(cover, ((HashSet<string>)reached.GetValue(null)!).Order());   // of tools/Translate --cover
+    if (ours != null)
+        Console.WriteLine("The C# console alone: every frame and sound as the C's");
     if (black > frames / 2)
     {
         Console.WriteLine("FAILED: most frames are black, the pictures were not really compared");
@@ -232,10 +255,16 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
     return mismatches == 0 && callsSame ? 0 : 1;
 
     int Word(int at) => ReferenceEngine.Ram[at] | ReferenceEngine.Ram[at + 1] << 8;
+    void Poke(int at, byte value)
+    {
+        ReferenceEngine.Poke(at, value);
+        if (ours != null)
+            ours.Memory[at] = value;
+    }
     void PokeWord(int at, int value)
     {
-        ReferenceEngine.Poke(at, (byte)value);
-        ReferenceEngine.Poke(at + 1, (byte)(value >> 8));
+        Poke(at, (byte)value);
+        Poke(at + 1, (byte)(value >> 8));
     }
 
     // The first time through the menus; then from the title at once, as a new game does. Buttons for a frame, now after
@@ -266,7 +295,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             if (away == 0)
                 introsEnded++;
             if (++away == 20)
-                ReferenceEngine.Poke(0x611, 3);   // coroutine_state_0: a soft reset
+                Poke(0x611, 3);   // coroutine_state_0: a soft reset
         }
     }
 
@@ -336,7 +365,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         away = now is 7 or 8 ? 0 : away + 1;
         if (away > (now == 39 ? 14000 : 1500))
         {
-            ReferenceEngine.Poke(0x611, 3);   // coroutine_state_0: a soft reset
+            Poke(0x611, 3);   // coroutine_state_0: a soft reset
             away = 0;
         }
         if (now is 2 or 4 or 5 or >= 19 and <= 26 && Word(0x79F) > 5)
@@ -388,7 +417,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         Equip(inCeres);
         if (bosses)
             for (int i = 0; i < 8; i++)
-                ReferenceEngine.Poke(0xD828 + i, 0);
+                Poke(0xD828 + i, 0);
         switch (random.Next(40))
         {
             case 0: PokeWord(0x9C2, 0); break;   // dead
@@ -470,8 +499,8 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         PokeWord(0xA76, !ceres && random.Next(12) == 0 ? 0x8000 : 0);   // hyper_beam_flag
         for (int i = 0; i < 8; i++)
         {
-            ReferenceEngine.Poke(0xD828 + i, (byte)(random.Next(3) == 0 ? random.Next(8) : 0));   // boss_bits_for_area
-            ReferenceEngine.Poke(0xD820 + i, (byte)(random.Next(3) == 0 && !ceres ? random.Next(256) : 0));   // events_that_happened
+            Poke(0xD828 + i, (byte)(random.Next(3) == 0 ? random.Next(8) : 0));   // boss_bits_for_area
+            Poke(0xD820 + i, (byte)(random.Next(3) == 0 && !ceres ? random.Next(256) : 0));   // events_that_happened
         }
         if (ceres)
             PokeWord(0x93F, random.Next(3) == 0 ? 2 : 0);   // ceres_status: the escape
@@ -492,7 +521,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         // Every other seed as the developers played: their flag set, and their buttons, held with Select and L or R
         if (seed % 2 == 0 && now is (1 or 2 or 4))
         {
-            ReferenceEngine.Poke(0x5D1, 1);   // enable_debug
+            Poke(0x5D1, 1);   // enable_debug
             if (frame % 4 == 0 && random.Next(15) == 0)
                 buttons = 1 << 2 | 1 << random.Next(10, 12) | (random.Next(3) == 0 ? 0 : 1 << random.Next(12));
         }
@@ -503,14 +532,14 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             int[] code = [0x20, 0x20, 0x20, 0x20, 0x10, 0x10, 0x10, 0x10, 0x10, 0x10, 0x4000, 0x40, 0x40, 0x80, 0x80, 0x80];
             buttons = 0;
             int key = random.Next(40) == 0 ? 0x100 : code[ReferenceEngine.Ram[0xDE0]];
-            ReferenceEngine.Poke(0x91, (byte)key);
-            ReferenceEngine.Poke(0x92, (byte)(key >> 8));
+            Poke(0x91, (byte)key);
+            Poke(0x92, (byte)(key >> 8));
             codeDone |= ReferenceEngine.Ram[0xDE0] == 15 && key == 0x80;
         }
         // Elsewhere: soon back to the title
         away = now is 0 or 1 or 2 or 4 ? 0 : away + 1;
         if (away > 20)
-            ReferenceEngine.Poke(0x611, 3);   // coroutine_state_0: a soft reset
+            Poke(0x611, 3);   // coroutine_state_0: a soft reset
     }
 }
 

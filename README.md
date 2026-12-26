@@ -9,9 +9,9 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 |---|---|
 | Game's frame, startup, title, save and options menus, intro | C#, written by hand |
 | Rest of the game: Ceres, Zebes, Samus, enemies, bosses, ending | C#, translated from [sm](https://github.com/snesrev/sm)'s C code by `tools/Translate`, under sm's names. To be made more readable part by part |
-| Console: memory, registers, DMA | sm's C, unmodified, as a DLL |
+| Console: memory, registers, DMA | C#, written by hand (`SnesConsole`); the same as the C's |
 | Picture (PPU) | C#, the same as the C's pixel by pixel |
-| Sound | sm's C |
+| Sound | C#: the player and the chip translated from sm's C, the queue by hand; the same as the C's sample by sample |
 | Window, buttons | C#, MonoGame |
 | Mods, widescreen, HD | Not started |
 
@@ -58,12 +58,13 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 ## Checks
 
     SmDiff ppu [seed] [frames]                            random pictures, no ROM needed
-    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses] [calls]
+    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses] [calls|alone]
 
 `save` starts with made-up saves; `menus` stays in the title and the menus, one button at a time, and lists the steps it went
 through; `intro` plays the intro to its end again and again, in both languages; `play` goes through
 any of the game's rooms with random equipment and buttons, `bosses` through those of the bosses. `SMDIFF_SECONDS` ends a run by the clock. With `calls` after one of
 these two, each function is also called alone, in the C and in C#, from random states (`SMDIFF_ONLY`: just one); a few
 differences and crashes of the C come from values that the game never has. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
-stops at the first difference; `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
+stops at the first difference; `c` with `alone` plays the C# console beside the C, each its own game with the same buttons, and
+compares memory, saves, picture and sound; `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
 with the ROM's own code; `rom` plays that alone.

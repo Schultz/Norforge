@@ -9,6 +9,14 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
+    private static readonly delegate*<void>[] kIrqHandlers =
+    [
+        &IrqHandler_0_Nothing, &IrqHandler_2_DisableIRQ, &IrqHandler_4_Main_BeginHudDraw,
+        &IrqHandler_6_Main_EndHudDraw, &IrqHandler_8_StartOfDoor_BeginHud, &IrqHandler_10_StartOfDoor_EndHud,
+        &IrqHandler_12_Draygon_BeginHud, &IrqHandler_14_Draygon_EndHud, &IrqHandler_16_VerticalDoor_BeginHud,
+        &IrqHandler_18_VerticalDoor_EndHud, &IrqHandler_20_VerticalDoor_EndDraw, &IrqHandler_22_HorizDoor_BeginHud,
+        &IrqHandler_24_HorizDoor_EndHud, &IrqHandler_26_HorizDoor_EndDraw,
+    ];
     private static readonly ConstTable<ushort> kHudTilemaps_Row1to3 = Table<ushort>([
         0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f,
         0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f,
@@ -36,6 +44,10 @@ public static unsafe partial class GameCode
     [
         &DoorTransitionScrollingSetup_Right, &DoorTransitionScrollingSetup_Left, &DoorTransitionScrollingSetup_Down,
         &DoorTransitionScrollingSetup_Up,
+    ];
+    private static readonly delegate*<byte>[] kDoorTransitionFuncs =
+    [
+        &DoorTransition_Right, &DoorTransition_Left, &DoorTransition_Down, &DoorTransition_Up,
     ];
     public static uint decompress_src;
     private static ushort* kLoadStationLists => (ushort*)RomPtr(0x80C4B5);
@@ -332,6 +344,146 @@ public static unsafe partial class GameCode
         WriteReg(INIDISP, 0xF);
     }
 
+    public static void IrqHandler_SetResult(ushort a, ushort y, ushort x)
+    {
+        cur_irq_handler = a;
+        WriteRegWord(VTIMEL, y);
+        WriteRegWord(HTIMEL, x);
+    }
+
+    public static void IrqHandler_0_Nothing()  // 0x80966E
+    {
+        ushort a = irqhandler_next_handler;
+        irqhandler_next_handler = 0;
+        IrqHandler_SetResult(a, 0, 0);
+    }
+
+    public static void IrqHandler_2_DisableIRQ()  // 0x809680
+    {
+        *(ushort*)Ptr(ref reg_NMITIMEN) &= 0xffcf;
+        IrqHandler_SetResult(0, 0, 0);
+    }
+
+    public static void IrqHandler_4_Main_BeginHudDraw()  // 0x80968B
+    {
+        WriteReg(BG3SC, 0x5A);
+        WriteReg(CGWSEL, 0);
+        WriteReg(CGADSUB, 0);
+        WriteReg(TM, 4);
+        IrqHandler_SetResult(6, 31, 152);
+    }
+
+    public static void IrqHandler_6_Main_EndHudDraw()  // 0x8096A9
+    {
+        WriteReg(CGWSEL, gameplay_CGWSEL);
+        WriteReg(CGADSUB, gameplay_CGADSUB);
+        WriteReg(BG3SC, gameplay_BG3SC);
+        WriteReg(TM, gameplay_TM);
+        ushort a = irqhandler_next_handler;
+        irqhandler_next_handler = 0;
+        IrqHandler_SetResult((ushort)(a != 0 ? a : 4), 0, 152);
+    }
+
+    public static void IrqHandler_8_StartOfDoor_BeginHud()  // 0x8096D3
+    {
+        WriteReg(BG3SC, 0x5A);
+        WriteReg(TM, 4);
+        WriteReg(CGWSEL, 0);
+        WriteReg(CGADSUB, 0);
+        IrqHandler_SetResult(10, 31, 152);
+    }
+
+    public static void IrqHandler_10_StartOfDoor_EndHud()  // 0x8096F1
+    {
+        byte v0;
+        if (((previous_cre_bitset | cre_bitset) & 1) != 0)
+            v0 = 16;
+        else
+            v0 = 17;
+        WriteReg(TM, v0);
+        ushort a = irqhandler_next_handler;
+        irqhandler_next_handler = 0;
+        IrqHandler_SetResult((ushort)(a != 0 ? a : 8), 0, 152);
+    }
+
+    public static void IrqHandler_12_Draygon_BeginHud()  // 0x80971A
+    {
+        WriteReg(TM, 4);
+        WriteReg(CGWSEL, 0);
+        WriteReg(CGADSUB, 0);
+        IrqHandler_SetResult(14, 31, 152);
+    }
+
+    public static void IrqHandler_14_Draygon_EndHud()  // 0x809733
+    {
+        WriteReg(BG3SC, gameplay_BG3SC);
+        WriteReg(CGWSEL, gameplay_CGWSEL);
+        WriteReg(CGADSUB, gameplay_CGADSUB);
+        ushort a = irqhandler_next_handler;
+        irqhandler_next_handler = 0;
+        IrqHandler_SetResult((ushort)(a != 0 ? a : 12), 0, 152);
+    }
+
+    public static void IrqHandler_16_VerticalDoor_BeginHud()  // 0x809758
+    {
+        WriteReg(TM, 4);
+        WriteReg(CGWSEL, 0);
+        WriteReg(CGADSUB, 0);
+        IrqHandler_SetResult(18, 31, 152);
+    }
+
+    public static void IrqHandler_18_VerticalDoor_EndHud()  // 0x809771
+    {
+        byte v0;
+        if (((previous_cre_bitset | cre_bitset) & 1) != 0)
+            v0 = 16;
+        else
+            v0 = 17;
+        WriteReg(TM, v0);
+        WriteReg(CGWSEL, 0);
+        WriteReg(CGADSUB, 0);
+        if ((door_transition_flag & 0x8000) == 0)
+            Irq_FollowDoorTransition();
+        IrqHandler_SetResult(20, 216, 152);
+    }
+
+    public static void IrqHandler_20_VerticalDoor_EndDraw()  // 0x8097A9
+    {
+        ushort a = irqhandler_next_handler;
+        irqhandler_next_handler = 0;
+        IrqHandler_SetResult((ushort)(a != 0 ? a : 16), 0, 152);
+    }
+
+    public static void IrqHandler_22_HorizDoor_BeginHud()  // 0x8097C1
+    {
+        WriteReg(TM, 4);
+        WriteReg(CGWSEL, 0);
+        WriteReg(CGADSUB, 0);
+        IrqHandler_SetResult(24, 31, 152);
+    }
+
+    public static void IrqHandler_24_HorizDoor_EndHud()  // 0x8097DA
+    {
+        byte v0;
+        if (((previous_cre_bitset | cre_bitset) & 1) != 0)
+            v0 = 16;
+        else
+            v0 = 17;
+        WriteReg(TM, v0);
+        WriteReg(CGWSEL, 0);
+        WriteReg(CGADSUB, 0);
+        if ((door_transition_flag & 0x8000) == 0)
+            Irq_FollowDoorTransition();
+        IrqHandler_SetResult(26, 160, 152);
+    }
+
+    public static void IrqHandler_26_HorizDoor_EndDraw()  // 0x80980A
+    {
+        ushort a = irqhandler_next_handler;
+        irqhandler_next_handler = 0;
+        IrqHandler_SetResult((ushort)(a != 0 ? a : 22), 0, 152);
+    }
+
     public static void EnableIrqInterrupts()  // 0x80982A
     {
         WriteRegWord(VTIMEL, 0);
@@ -350,6 +502,11 @@ public static unsafe partial class GameCode
     public static void DisableIrqInterrupts()  // 0x80985F
     {
         *(ushort*)Ptr(ref reg_NMITIMEN) &= 0xffcf;
+    }
+
+    public static void Vector_IRQ()
+    {
+        kIrqHandlers[cur_irq_handler >> 1]();
     }
 
     public static void AddMissilesToHudTilemap()
@@ -1582,6 +1739,16 @@ public static unsafe partial class GameCode
         bg1_y_offset = (ushort)(reg_BG1VOFS - layer1_y_pos);
         bg2_x_scroll = (ushort)(reg_BG2HOFS - layer1_x_pos);
         bg2_y_scroll = (ushort)(reg_BG2VOFS - layer1_y_pos);
+    }
+
+    public static void Irq_FollowDoorTransition()
+    {
+        if (kDoorTransitionFuncs[door_direction & 3]() != 0)
+        {
+            layer1_x_pos = door_destination_x_pos;
+            layer1_y_pos = door_destination_y_pos;
+            door_transition_flag |= 0x8000;
+        }
     }
 
     public static byte DoorTransition_Right()  // 0x80AE7E

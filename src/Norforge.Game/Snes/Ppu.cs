@@ -35,6 +35,7 @@ public sealed class Ppu
     private ushort _vramPointer;
     private int _vramIncrement = 1, _vramRemap;
     private bool _vramIncrementOnHigh;
+    private ushort _vramReadAhead;
     private byte _cgramPointer, _cgramBuffer;
     private bool _cgramSecond;
     private byte _oamAdr, _oamAdrWritten, _oamBuffer;
@@ -71,6 +72,8 @@ public sealed class Ppu
     public bool ForcedBlank { get; private set; } = true;
     public int Brightness { get; private set; }
     public int Mode { get; private set; }
+    /// <summary>A picture of 239 lines: its end comes later.</summary>
+    public bool Overscan { get; private set; }
 
     /// <summary>Columns drawn on each side of the SNES's 256 (0 the original). BG3, the HUD's layer, stays in the 256.</summary>
     public int ExtraSide
@@ -468,28 +471,36 @@ public sealed class Ppu
         }
     }
 
-    /// <summary>What reading register 0x2100 + <paramref name="adr"/> changes: the memories' addresses move on. The
-    /// value read is the caller's own business (the C game has it already).</summary>
-    public void NoteRead(byte adr)
+    /// <summary>Reads register 0x2100 + <paramref name="adr"/>. Of those that only count lines and dots, nothing.</summary>
+    public byte Read(byte adr)
     {
+        int value = 0;
         switch (adr)
         {
+            case 0x34 or 0x35 or 0x36:   // a product, made by mode 7's matrix
+                value = _m7[0] * (_m7[1] >> 8) >> 8 * (adr - 0x34);
+                break;
             case 0x38:
+                value = _oamInHigh ? HighOam[(_oamAdr & 0xf) << 1 | (_oamSecond ? 1 : 0)] : Oam[_oamAdr] >> (_oamSecond ? 8 : 0);
                 if (_oamSecond && ++_oamAdr == 0)
                     _oamInHigh = !_oamInHigh;
                 _oamSecond = !_oamSecond;
                 break;
-            case 0x39:
-                if (!_vramIncrementOnHigh) _vramPointer += (ushort)_vramIncrement;
-                break;
-            case 0x3a:
-                if (_vramIncrementOnHigh) _vramPointer += (ushort)_vramIncrement;
+            case 0x39 or 0x3a:   // what was read ahead, when the address was set or by the last read
+                value = _vramReadAhead >> (adr == 0x3a ? 8 : 0);
+                if (_vramIncrementOnHigh == (adr == 0x3a))
+                {
+                    _vramReadAhead = Vram[VramAddress];
+                    _vramPointer += (ushort)_vramIncrement;
+                }
                 break;
             case 0x3b:
+                value = Cgram[_cgramPointer] >> (_cgramSecond ? 8 : 0);
                 if (_cgramSecond) _cgramPointer++;
                 _cgramSecond = !_cgramSecond;
                 break;
         }
+        return (byte)value;
     }
 
     /// <summary>Writes register 0x2100 + <paramref name="adr"/>.</summary>
@@ -559,9 +570,11 @@ public sealed class Ppu
                 break;
             case 0x16:
                 _vramPointer = (ushort)(_vramPointer & 0xff00 | val);
+                _vramReadAhead = Vram[VramAddress];
                 break;
             case 0x17:
                 _vramPointer = (ushort)(_vramPointer & 0x00ff | val << 8);
+                _vramReadAhead = Vram[VramAddress];
                 break;
             case 0x18:
                 Vram[VramAddress] = (ushort)(Vram[VramAddress] & 0xff00 | val);
@@ -621,6 +634,7 @@ public sealed class Ppu
                 break;
             case 0x33:
                 _objInterlace = (val & 2) != 0;
+                Overscan = (val & 4) != 0;
                 break;
         }
     }
