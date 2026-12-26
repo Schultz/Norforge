@@ -54,7 +54,7 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 ## Checks
 
 These need Visual Studio's C++ tools: they compare with sm's C, of which `native/build.ps1` makes a DLL. sm's source is as it is,
-but for one table that a song reads past the end of.
+but for two faults that `native/build.ps1` puts right in copies.
 
     pwsh native/build.ps1
     dotnet build Norforge.slnx -c Release

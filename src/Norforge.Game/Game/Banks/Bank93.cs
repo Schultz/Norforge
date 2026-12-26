@@ -273,8 +273,9 @@ public static unsafe partial class GameCode
             ;
             if ((projectile_type[v1] & 0xF00) == 1280 || (ceres_status & 0x8000) == 0)
                 goto LABEL_9;
-            CalcExplosion_Mode7(v0);
-            v2 = r18;
+            Point16U pt = CalcExplosion_Mode7(v0);
+            r20 = pt.x;
+            v2 = r18 = pt.y;   // sm leaves them unset
         LABEL_12:
             if ((v2 & 0xFF00) != 0)
             { }
