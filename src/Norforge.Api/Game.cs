@@ -11,6 +11,8 @@ public static class Game
     public static Room Room { get; } = new();
     public static Lights Lights { get; } = new();
     public static GameMemory Memory { get; } = new();
+    /// <summary>The levels, tiles, palettes, sounds: to read, or to replace.</summary>
+    public static Assets Assets { get; } = new();
 
     /// <summary>The enemies in the room.</summary>
     public static IEnumerable<Enemy> Enemies

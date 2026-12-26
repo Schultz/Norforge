@@ -146,6 +146,7 @@
   "Ridley_Func_89"
  ],
  "patches": {
+  "DecompressToVRAM": [["        decompress_src = src;\n", "        if (UnpackedToVram(src, dst_addr))\n            return;\n        decompress_src = src;\n"]],
   "DrawBombAndProjectileExplosions": [["            CalcExplosion_Mode7(v0);\n            v2 = r18;", "            Point16U pt = CalcExplosion_Mode7(v0);\n            r20 = pt.x;\n            v2 = r18 = pt.y;   // sm leaves them unset"]],
   "HandleEffect": [["sbyte* ep = kEchoFirParameters + p->ram", "sbyte* ep = (sbyte*)p->ram + 0x1E32 + p->ram"]],
   "Vector_Reset_Spc": [["        SpcPlayer_CopyVariablesFromRam(p);\n", ""]],

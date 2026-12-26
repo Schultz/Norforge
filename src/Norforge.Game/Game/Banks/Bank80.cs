@@ -1876,6 +1876,8 @@ public static unsafe partial class GameCode
 
     public static void DecompressToVRAM(uint src, ushort dst_addr)  // 0x80B271
     {
+        if (UnpackedToVram(src, dst_addr))
+            return;
         decompress_src = src;
         int src_pos;
         int dst_pos = dst_addr;

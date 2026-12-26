@@ -112,7 +112,7 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
     if (save && alone)
         File.Copy(Path.Combine("saves", "sm.srm"), Path.Combine("saves", "ours.srm"));
     ReferenceEngine.Start(file, mode);
-    var ours = alone ? new Norforge.SuperMetroid.SnesConsole(RomFile.Load(file), Path.Combine("saves", "ours.srm")) : null;
+    var ours = alone ? new Norforge.SuperMetroid.SnesConsole(BuiltAssets(file, folder), Path.Combine("saves", "ours.srm")) : null;
     byte[] oursPixels = new byte[pixels.Length];
     short[] oursSound = new short[735 * 2];
     ours?.Ppu.SetOutput(oursPixels, 256 * 4);
@@ -549,6 +549,14 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
 }
 
 // The doors of all rooms, found from the landing site's and from Ceres' first room
+// As the program does: made from the ROM, written, read again
+static GameAssets BuiltAssets(string rom, string folder)
+{
+    string file = Path.Combine(folder, GameAssets.FileName);
+    AssetBuilder.Build(rom).Save(file);
+    return GameAssets.Problem(file) is { } problem ? throw new InvalidDataException(problem) : GameAssets.Load(file);
+}
+
 static (ushort[] Zebes, ushort[] Ceres) AllDoors(byte[] rom)
 {
     int Word(int bank, int at) => BitConverter.ToUInt16(rom, (bank & 0x7F) << 15 | at & 0x7FFF);

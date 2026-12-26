@@ -10,6 +10,7 @@ screenshots/
 *.sfc
 *.smc
 *.srm
+*_assets.dat
 *.sav
 
 # Fetched and built locally (native/build.ps1)

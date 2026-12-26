@@ -14,7 +14,6 @@ namespace Norforge;
 /// </summary>
 public sealed class NorforgeGame : Game
 {
-    private const string RomNote = "rom.txt";
     private const int SamplesPerFrame = 735;   // 44100 Hz at 60 frames a second
 
     private readonly GraphicsDeviceManager _graphics;
@@ -27,15 +26,17 @@ public sealed class NorforgeGame : Game
     private PictureLayers _picture = null!;
     private DynamicSoundEffectInstance? _speaker;
     private KeyboardState _keysBefore;
-    private string? _rom;
-    private SnesConsole? _console;   // null: no ROM yet
+    private readonly string? _rom;
+    private readonly bool _mods;
+    private SnesConsole? _console;   // null: no data yet
 
     /// <summary>The picture asked for (--shot) could not be made.</summary>
     public bool Failed { get; private set; }
 
-    public NorforgeGame(string? rom, string? shot, int shotFrames)
+    public NorforgeGame(string? rom, bool mods, string? shot, int shotFrames)
     {
         _rom = rom;
+        _mods = mods;
         _shot = shot;
         _shotFrames = shotFrames;
         _graphics = new GraphicsDeviceManager(this) { PreferredBackBufferWidth = 256 * 4, PreferredBackBufferHeight = Ppu.Height * 4 };
@@ -54,28 +55,28 @@ public sealed class NorforgeGame : Game
     {
         _batch = new SpriteBatch(GraphicsDevice);
         _picture = new PictureLayers(GraphicsDevice, _batch);
-        Window.Title = "Norforge: drop your Super Metroid ROM here";
-        if (_rom == null && File.Exists(RomNote))
-            _rom = File.ReadAllText(RomNote).Trim();
-        if (_rom != null)
-            Start(_rom);
+        Start(_rom);
         if (_shot != null)
             TakeShot(_shot);
     }
 
-    private void Start(string rom)
+    /// <param name="rom">Only needed when the game's data was not made yet.</param>
+    private void Start(string? rom)
     {
-        if (RomFile.Problem(rom) is { } problem)
+        if (PlayerAssets.Get(rom, out string problem) is not { } assets)
         {
             Console.Error.WriteLine(problem);
-            Window.Title = $"Norforge: {problem}. Drop another here";
+            Window.Title = $"Norforge: {problem}";
             return;
         }
-        _console = new SnesConsole(RomFile.Load(rom), Path.Combine("saves", "sm.srm"));
+        // The mods beside the program, and the player's own: before the game starts, so that they can change its data
+        Api.Assets.Current = assets;
+        if (_mods)
+            ModLoader.LoadAll([Path.Combine(AppContext.BaseDirectory, "Mods"), Path.GetFullPath("Mods")], Environment.CurrentDirectory);
+        _console = new SnesConsole(assets, Path.Combine("saves", "sm.srm"));
         _console.Ppu.SetOutput(_pixels, 256 * 4);
         _console.Ppu.Layers = _picture.LayerOfPixels;
         Window.Title = "Norforge";
-        File.WriteAllText(RomNote, rom);
         if (_shot != null)
             return;
         try

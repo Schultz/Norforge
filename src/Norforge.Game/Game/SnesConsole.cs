@@ -10,6 +10,7 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
     private const int RamSize = 0x20000, SaveSize = 0x2000, Lines = 262, Margin = 0x20000;
 
     private readonly byte* _ram, _save, _rom;
+    private readonly GameAssets _assets;
     private readonly string? _saveFile;
     private readonly Dma _dma;
     private int _workAddress;   // of registers 0x2180 to 0x2183
@@ -23,18 +24,21 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
     public Span<byte> Save => new(_save, SaveSize);
 
     /// <param name="saveFile">Read now, and written when the game saves; null: neither.</param>
-    public SnesConsole(byte[] rom, string? saveFile)
+    public SnesConsole(GameAssets assets, string? saveFile)
     {
         _dma = new Dma(this);
         // Zeros on both sides: with Samus outside of a room, the game looks for blocks up to 64 KB past the end
         _ram = (byte*)NativeMemory.AllocZeroed(Margin + RamSize + Margin) + Margin;
         _save = (byte*)NativeMemory.AllocZeroed(SaveSize);
-        _rom = (byte*)NativeMemory.Alloc((nuint)rom.Length);
-        rom.CopyTo(new Span<byte>(_rom, rom.Length));
+        byte[] banks = assets.MakeImage();
+        _rom = (byte*)NativeMemory.Alloc((nuint)banks.Length);
+        banks.CopyTo(new Span<byte>(_rom, banks.Length));
+        _assets = assets;
         _saveFile = saveFile;
         if (saveFile != null && File.Exists(saveFile) && File.ReadAllBytes(saveFile) is { Length: SaveSize } save)
             save.CopyTo(Save);
         Rtl.Attach(_ram, _save, _rom, this);
+        Rtl.Assets = assets;
         coroutine_state_0 = 1;   // begins with the reset
     }
 
@@ -204,7 +208,13 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
             Sound.Write(port, value);
     }
 
-    public void UploadToApu(uint address) => Sound.Upload(Rtl.RomPtr(address));
+    public void UploadToApu(uint address)
+    {
+        if (_assets.SoundBlock(address) is not { } block)
+            throw new InvalidDataException($"There is no sound at {address:X6}");
+        fixed (byte* data = block)
+            Sound.Upload(data);
+    }
 
     /// <summary>The old file is kept beside the new one, which is whole before it takes its place.</summary>
     public void WriteSaveFile()

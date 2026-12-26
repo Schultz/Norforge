@@ -20,6 +20,8 @@ public static unsafe class Rtl
 {
     public static byte* g_ram, g_sram, g_rom;
     public static IMachine Machine = null!;
+    /// <summary>Null when sm's C lends its memory (tools/SmDiff): everything is read packed, as in the ROM.</summary>
+    public static GameAssets? Assets;
 
     public static void Attach(byte* ram, byte* sram, byte* rom, IMachine machine)
     {
@@ -87,6 +89,15 @@ public static unsafe class Rtl
     public static byte ReadReg(int reg) => Machine.ReadReg((ushort)reg);
     public static void RtlApuWrite(uint port, byte value) => Machine.WriteApu((int)(port & 3), value);
     public static void RtlWriteSram() => Machine.WriteSaveFile();
+    /// <summary>Unpacked tiles straight to the picture chip's memory; false: they are not among the assets.</summary>
+    public static bool UnpackedToVram(uint source, ushort to)
+    {
+        if (Assets?.Unpacked(source) is not { } ready)
+            return false;
+        for (int i = 0; i < ready.Length; i++)
+            WriteReg(Reg.VMDATAL + (to + i & 1), ready[i]);
+        return true;
+    }
     public static uint Load24(LongPtr* p) => (uint)(p->bank << 16 | p->addr);
     public static void mov24(LongPtr* p, uint value)
     {

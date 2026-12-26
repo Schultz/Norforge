@@ -53,7 +53,7 @@ public sealed class RegenerationMod : Mod
 | `Game.Samus` | place, energy, ammunition, items, beams, charge, aim, grapple, power bomb |
 | `Game.Room` | number, area, size, blocks, doors, lava, acid, water, rain, fog |
 | `Game.Enemies`, `Game.Shots`, `Game.EnemyShots` | what is in the room; `Enemy.Kind.Name` is "Fireflea", "Metroid"... |
-| `Game.Lights` | see below |
+| `Game.Lights`, `Game.Assets` | see below |
 | `Game.Memory` | the console's memory by address, for what has no name here |
 | `ModContext` | `Log` (in `mods.log`), `Settings` (a JSON file the player can edit), `AddKey`, `Folder` |
 
@@ -77,6 +77,23 @@ Game.Events.Lighting.Subscribe(lights =>
 
 The room's walls stop a light unless `Shadows` is false. The energy, the map and messages are never darkened. Several mods can
 add lights; the ambient is that of the last one that sets it.
+
+## The game's data
+
+`Game.Assets` has the levels, tile sets, palettes, backgrounds, scenes and sounds by name, unpacked. What a mod puts in the place
+of one is what the game loads next:
+
+```csharp
+byte[] palette = Game.Assets.Get("tilesets/00/palette");   // 128 colors of two bytes: 5 bits each of red, green, blue
+Game.Assets.Replace("tilesets/00/palette", changed);
+```
+
+`Norforge --export folder` writes everything to look at: a picture of each room and tile set, the sound samples as WAV,
+`rooms.json` (each room's states, doors, tile set, level and enemies), and under `raw/` the assets as `Get` gives them. The tables
+that the game reads by address (rooms, enemies, animations, sprites' tiles) are in whole banks, `banks/80` to `banks/DF`: these
+keep their size, and only a change made in `Load` counts.
+
+What is exported is Nintendo's: do not put it in a mod that you share. Read it and change it in `Load` instead.
 
 ## How they are loaded
 

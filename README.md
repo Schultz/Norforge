@@ -13,6 +13,7 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Picture (PPU) | C#, the same as the C's pixel by pixel |
 | Sound | C#: the player and the chip translated from sm's C, the queue by hand; the same as the C's sample by sample |
 | Window, buttons | C#, MonoGame |
+| Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
 | Widescreen, HD | Not started |
@@ -25,8 +26,12 @@ Needs the .NET 10 SDK or later.
     dotnet build mods/DynamicLights -c Release
     src/Norforge/bin/Release/net10.0/Norforge.exe "path/to/Super Metroid.smc"
 
-The ROM is Super Metroid (Japan, USA), SHA-1 `da957f0d63d14cb441d215462904c4fa8519c613`. Its place is remembered, or drop
-it on the window. Saves are in `%LOCALAPPDATA%\Norforge\saves`.
+The ROM is Super Metroid (Japan, USA), SHA-1 `da957f0d63d14cb441d215462904c4fa8519c613`; it can also be dropped on the window.
+It is needed the first time only: Norforge makes `supermetroid_assets.dat` from it, in under a second, and then starts from that
+file. A later version that needs other data makes it again by itself if the ROM is still where it was, or else asks for it.
+
+The data and the saves are in `%LOCALAPPDATA%\Norforge` (`--data folder`: elsewhere). The data is Nintendo's, for you alone: do not
+share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 
 | Keys | |
 |---|---|
@@ -42,7 +47,8 @@ A controller works too. `--no-mods` starts the game as it was.
 ## How it works
 
     src/Norforge             the window: pace, buttons, sound
-    src/Norforge.Game        the game in C#: Snes/ has the picture chip and the DMA, Game/ the game's code and SnesConsole
+    src/Norforge.Game        the game in C#: Snes/ has the picture chip and the DMA, Game/ the game's code and SnesConsole,
+                             Assets/ makes the game's data from the ROM and reads it
     src/Norforge.Api         what mods are written against: events, objects, lights; and the loader
     mods/                    the mods, each built into the game's Mods folder
     src/Norforge.Reference   for the checks only: calls sm's C, and plays what it did to the picture chip on the C# one
