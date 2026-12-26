@@ -186,84 +186,15 @@ API void smref_apu_write(int port, int value) { RtlApuWrite(APUI00 + port, value
 API void smref_apu_upload(uint32 addr) { RtlApuUpload(RomPtr(addr)); }
 API void smref_write_sram(void) { RtlWriteSram(); }
 
-// ---- The C functions the C# still calls: each goes when it is ported ----
-void CallCinematicFunction(uint32 ea);
-uint16 CallCinematicSprInstr(uint32 ea, uint16 k, uint16 j);
-void CallCinematicSprPreInstr(uint32 ea, uint16 j);
-void CallCinematicSpriteObjectSetup(uint32 ea, uint16 j);
-void CallCinematicSpriteInit(uint32 ea, uint16 j);
-uint16 CallMode7Instr(uint32 ea, uint16 k, uint16 j);
-void CallMode7PreInstr(uint32 ea, uint16 k);
-void CallPalFxPreInstr(uint32 ea, uint16 k);
-PairU16 CallPalInstr(uint32 ea, uint16 k, uint16 j);
-void CallPalfxFunc(uint32 ea, uint16 k, uint16 j);
-void CallHdmaobjPreInstr(uint32 ea, uint16 k);
-const uint8 *CallHdmaobjInstr(uint32 ea, uint16 k, const uint8 *j);
-
-// sm_82.c's kGameStateFuncs, which is static there
-static Func_V_Coroutine *const kStates[45] = {
-  GameState_0_Reset_Async,
-  GameState_1_OpeningCinematic,
-  GameState_2_GameOptionsMenu,
-  GameState_3_Null,
-  GameState_4_FileSelectMenus,
-  GameState_5_FileSelectMap,
-  InitAndLoadGameData_Async,
-  GameState_7_MainGameplayFadeIn,
-  GameState_8_MainGameplay,
-  GameState_9_HitDoorBlock,
-  GameState_10_LoadingNextRoom_Async,
-  GameState_11_LoadingNextRoom_Async,
-  GameState_12_Pausing_Darkening_Async,
-  GameState_13_Pausing_Async,
-  GameState_14_Paused_Async,
-  GameState_15_Paused_Async,
-  GameState_16_Unpausing_Async,
-  GameState_17_Unpausing_Async,
-  GameState_18_Unpausing,
-  GameState_19_SamusNoHealth,
-  GameState_20_SamusNoHealth_BlackOut,
-  GameState_21_SamusNoHealth,
-  GameState_22_SamusNoHealth_Dying,
-  GameState_23_SamusNoHealth_Flashing,
-  GameState_24_SamusNoHealth_Explosion,
-  GameState_25_SamusNoHealth_BlackOut,
-  GameState_26_GameOverMenu,
-  GameState_27_ReserveTanksAuto,
-  GameState_28_Unused,
-  GameState_29_DebugGameOverMenu,
-  GameState_37_CeresGoesBoomWithSamus,
-  InitAndLoadGameData_Async,
-  GameState_32_MadeItToCeresElevator,
-  GameState_33_BlackoutFromCeres,
-  GameState_37_CeresGoesBoomWithSamus,
-  GameState_35_TimeUp,
-  GameState_36_WhitingOutFromTimeUp,
-  GameState_37_CeresGoesBoomWithSamus,
-  GameState_38_SamusEscapesFromZebes,
-  GameState_39_EndingAndCredits,
-  InitAndLoadGameData_Async,
-  GameState_41_TransitionToDemo,
-  GameState_42_PlayingDemo_Async,
-  GameState_43_TransitionFromDemo,
-  GameState_44_TransitionFromDemo,
-};
-API int smref_c_game_state(int state) { return kStates[state](); }
-API void smref_c_layer_blending(void) { LayerBlendingHandler(); }
-API void smref_c_palfx_pre_instr(uint32 ea, int k) { CallPalFxPreInstr(ea, k); }
-API uint32 smref_c_palfx_instr(uint32 ea, int k, int j) { PairU16 r = CallPalInstr(ea, k, j); return r.k << 16 | r.j; }
-API void smref_c_palfx_init(uint32 ea, int k, int j) { CallPalfxFunc(ea, k, j); }
-API void smref_c_hdma_pre_instr(uint32 ea, int k) { CallHdmaobjPreInstr(ea, k); }
-API const uint8 *smref_c_hdma_instr(uint32 ea, int k, const uint8 *j) { return CallHdmaobjInstr(ea, k, j); }
-API void smref_c_samus_initialize(void) { Samus_Initialize(); }
-API void smref_c_load_beam(void) { UpdateBeamTilesAndPalette(); }
-API void smref_c_samus_start_pose(void) { SamusFunc_F433(); }
-API void smref_c_samus_start_animation(void) { Samus_SetAnimationFrameIfPoseChanged(); }
-API void smref_c_samus_read_buttons(void) { HandleControllerInputForGamePhysics(); }
-API void smref_c_samus_move(void) { HandleSamusMovementAndPause(); }
-API void smref_c_samus_draw(void) { DrawSamusAndProjectiles(); }
-API void smref_c_samus_draw_shots(void) { DrawPlayerExplosions2(); }
-API void smref_c_kill_projectile(int k) { KillProjectile(k); }
+API int smref_in_c(void) { return g_rehearsal; }
+int WatchedGameState(void) { return game_state; }
+int WatchedRoom(void) { return room_ptr; }
+void WatchedPlms(void) {
+  for (int i = 0; i < 40; i++)
+    if (plm_header_ptr[i])
+      printf("PLM %d: header %04x, instructions %04x, draw %04x, block %04x\n", i, plm_header_ptr[i], plm_instr_list_ptrs[i], plm_instruction_draw_ptr[i], plm_block_indices[i]);
+  printf("current PLM %04x, room %d wide\n", plm_id, room_width_in_blocks);
+}
 
 // ---- The library ----
 

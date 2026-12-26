@@ -9,7 +9,7 @@ namespace Norforge.SuperMetroid;
 // The intro: "The last Metroid is in captivity", five pages of text with a scene after each of the first four (Mother
 // Brain, the Metroid's egg, the scientists twice), then the flight to Ceres.
 //
-// Samus in the first two scenes is the game's Samus, played by a program in place of the buttons: Unported.
+// Samus in the first two scenes is the game's Samus, played by a program in place of the buttons.
 public static unsafe partial class Cinematic
 {
     // Sprite objects
@@ -52,8 +52,8 @@ public static unsafe partial class Cinematic
         ++cinematic_var12;
         if (SamusInScene != 0)  // 0x8B8E0D
         {
-            Unported.SamusReadButtons();
-            Unported.SamusMove();
+            GameCode.HandleControllerInputForGamePhysics();
+            GameCode.HandleSamusMovementAndPause();
             if (samus_invincibility_timer != 0)
                 --samus_invincibility_timer;
             if (samus_knockback_timer != 0)
@@ -74,8 +74,8 @@ public static unsafe partial class Cinematic
             DrawSprites();
         if (SamusInScene == 0)
             return;
-        Unported.SamusDraw();
-        Unported.SamusDrawShots();
+        GameCode.DrawSamusAndProjectiles();
+        GameCode.DrawPlayerExplosions2();
         if (Sign16(SamusInScene))
             DrawSprites();
     }
@@ -215,8 +215,8 @@ public static unsafe partial class Cinematic
         area_index = 0;
         room_width_in_blocks = 16;
         room_height_in_blocks = 16;
-        Unported.SamusInitialize();
-        Unported.LoadBeam();
+        GameCode.Samus_Initialize();
+        GameCode.UpdateBeamTilesAndPalette();
         samus_max_missiles = 900;
         samus_missiles = 900;
         samus_draw_handler = Low(Fn.SamusDrawHandler_Default);
@@ -561,8 +561,8 @@ public static unsafe partial class Cinematic
     private static void PlaceSamus(ushort x, ushort y)
     {
         samus_pose = 2;   // standing, to the left
-        Unported.SamusStartPose();
-        Unported.SamusStartAnimation();
+        GameCode.SamusFunc_F433();
+        GameCode.Samus_SetAnimationFrameIfPoseChanged();
         Copy(ref samus_last_different_pose, ref samus_prev_pose);
         Copy(ref samus_prev_pose, ref samus_pose);
         samus_x_pos = samus_prev_x_pos = x;
@@ -946,7 +946,7 @@ public static unsafe partial class Cinematic
                 return;
         if (!Sign16(projectile_x_pos[shot] - 84))
             return;
-        Unported.KillProjectile((ushort)(shot * 2));
+        GameCode.KillProjectile((ushort)(shot * 2));
         FlashFrames(i) = 8;
         if (++cinematicspr_goto_timer[i] != 4)
             return;

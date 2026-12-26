@@ -64,7 +64,44 @@ public static unsafe class GameLoop
             case 4: FileSelect.GameState_4_FileSelectMenus(); return false;
             case 30: Cinematic.GameState_30_Intro(); return false;
             case > 44: return false;   // a soft reset was asked for (0xffff): it begins the next frame
-            default: return Unported.GameState(state);
+            case 3: return GameCode.GameState_3_Null() != 0;
+            case 5: return GameCode.GameState_5_FileSelectMap() != 0;
+            case 6 or 31 or 40: return GameCode.InitAndLoadGameData_Async() != 0;
+            case 7: return GameCode.GameState_7_MainGameplayFadeIn() != 0;
+            case 8: return GameCode.GameState_8_MainGameplay() != 0;
+            case 9: return GameCode.GameState_9_HitDoorBlock() != 0;
+            case 10: return GameCode.GameState_10_LoadingNextRoom_Async() != 0;
+            case 11: return GameCode.GameState_11_LoadingNextRoom_Async() != 0;
+            case 12: return GameCode.GameState_12_Pausing_Darkening_Async() != 0;
+            case 13: return GameCode.GameState_13_Pausing_Async() != 0;
+            case 14: return GameCode.GameState_14_Paused_Async() != 0;
+            case 15: return GameCode.GameState_15_Paused_Async() != 0;
+            case 16: return GameCode.GameState_16_Unpausing_Async() != 0;
+            case 17: return GameCode.GameState_17_Unpausing_Async() != 0;
+            case 18: return GameCode.GameState_18_Unpausing() != 0;
+            case 19: return GameCode.GameState_19_SamusNoHealth() != 0;
+            case 20: return GameCode.GameState_20_SamusNoHealth_BlackOut() != 0;
+            case 21: return GameCode.GameState_21_SamusNoHealth() != 0;
+            case 22: return GameCode.GameState_22_SamusNoHealth_Dying() != 0;
+            case 23: return GameCode.GameState_23_SamusNoHealth_Flashing() != 0;
+            case 24: return GameCode.GameState_24_SamusNoHealth_Explosion() != 0;
+            case 25: return GameCode.GameState_25_SamusNoHealth_BlackOut() != 0;
+            case 26: return GameCode.GameState_26_GameOverMenu() != 0;
+            case 27: return GameCode.GameState_27_ReserveTanksAuto() != 0;
+            case 28: return GameCode.GameState_28_Unused() != 0;
+            case 29: return GameCode.GameState_29_DebugGameOverMenu() != 0;
+            case 32: return GameCode.GameState_32_MadeItToCeresElevator() != 0;
+            case 33: return GameCode.GameState_33_BlackoutFromCeres() != 0;
+            case 34 or 37: return GameCode.GameState_37_CeresGoesBoomWithSamus() != 0;
+            case 35: return GameCode.GameState_35_TimeUp() != 0;
+            case 36: return GameCode.GameState_36_WhitingOutFromTimeUp() != 0;
+            case 38: return GameCode.GameState_38_SamusEscapesFromZebes() != 0;
+            case 39: return GameCode.GameState_39_EndingAndCredits() != 0;
+            case 41: return GameCode.GameState_41_TransitionToDemo() != 0;
+            case 42: return GameCode.GameState_42_PlayingDemo_Async() != 0;
+            case 43: return GameCode.GameState_43_TransitionFromDemo() != 0;
+            case 44: return GameCode.GameState_44_TransitionFromDemo() != 0;
+            default: throw new InvalidOperationException($"There is no game state {state}");
         }
     }
 

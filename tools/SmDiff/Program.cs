@@ -4,11 +4,16 @@ using Norforge.Snes;
 
 // The C# port against sm's C code.
 //   SmDiff ppu [seed] [frames]                  the PPU alone on random pictures; needs no ROM
-//   SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro]   the game with random buttons (idle: none), drawn by both PPUs
+//   SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses]   the game with random buttons (idle: none), drawn by both PPUs
 //                                               save: made-up saves. menus: stays in the title and the menus, one button at a time
 //                                               intro: the intro to its end, again and again, in both languages
+//                                               play: room after room, any of the game's, with random equipment and buttons
+//                                               bosses: the same in the rooms of bosses and the like, with long fights
 // Exit code: 0 all the same, 1 a difference, 2 a wrong command.
 
+// Torizos, Spore Spawn, Kraid, Crocomire, Phantoon, Botwoon, Draygon, Shaktool, Ridley, Tourian with Mother Brain, the
+// statues, and rooms with something that is nowhere else
+int[] BossRooms = [0x9804, 0x9DC7, 0xA59F, 0xA98D, 0xB283, 0xB32E, 0xCD13, 0xD95E, 0xDA60, 0xD8C5, 0xDD58, 0xDCB1, 0xDC65, 0xDCFF, 0xDAE1, 0xDB31, 0xDB7D, 0xDBCD, 0xDC19, 0xA66A, 0x9879, 0x9CB3, 0x9F11, 0xB6EE, 0xCC27];
 byte[] pixels = new byte[ReferenceEngine.PixelsPitch * Ppu.Height];
 var ppu = new Ppu();
 ppu.SetOutput(pixels, ReferenceEngine.PixelsPitch);
@@ -18,9 +23,9 @@ switch (args)
     case ["ppu", .. var rest]:
         return RandomPictures(rest.Length > 0 ? int.Parse(rest[0]) : 1, rest.Length > 1 ? int.Parse(rest[1]) : 1000);
     case ["rom", var file, .. var rest]:
-        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"));
+        return Game(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"), rest.Contains("play") || rest.Contains("bosses"), rest.Contains("bosses"));
     default:
-        Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro]");
+        Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses]");
         return 2;
 }
 
@@ -86,7 +91,7 @@ int RandomPictures(int seed, int frames)
     };
 }
 
-int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro)
+int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro, bool play, bool bosses)
 {
     if (RomFile.Problem(file) is { } problem)
     {
@@ -111,9 +116,37 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
     var steps = new SortedDictionary<(int State, int Step), int>();   // of the menus: which were gone through
     var introSteps = new SortedDictionary<(bool Japanese, int Step), int>();
     int away = 0, introsEnded = 0, wait = 0;
+    var doors = play ? AllDoors(File.ReadAllBytes(file)) : ([], []);
+    if (bosses)
+        doors.Item1 = [.. doors.Item1.Where(d => BossRooms.Contains(BitConverter.ToUInt16(File.ReadAllBytes(file), 0x18000 | d & 0x7FFF)))];
+    var rooms = new SortedSet<int>();
+    int stay = 0, held = 0, nextDoor = 0;
     bool codeDone = false;
+    int played = 0;
+    // SMDIFF_SECONDS: an end by the clock, whatever the frames
+    double seconds = double.TryParse(Environment.GetEnvironmentVariable("SMDIFF_SECONDS"), out double limit) ? limit : double.MaxValue;
+    long begun = Stopwatch.GetTimestamp();
+    ReferenceEngine.Watch();
+    var watch = new Thread(() =>
+    {
+        while (true)
+        {
+            Thread.Sleep(1000);
+            if (Stopwatch.GetElapsedTime(Volatile.Read(ref begun)).TotalSeconds < 8)
+                continue;
+            Console.Error.WriteLine($"STUCK: seed {seed}, game state {ReferenceEngine.Ram[0x998]}, room {Word(0x79B):X4}, in {ReferenceEngine.Where()}");
+            Environment.Exit(4);
+        }
+    }) { IsBackground = true };
+    watch.Start();
     for (int frame = 0; frame < frames; frame++)
     {
+        Volatile.Write(ref begun, Stopwatch.GetTimestamp());
+        if (clock.Elapsed.TotalSeconds > seconds)
+        {
+            frames = frame;
+            break;
+        }
         if (idle || frame < from)
             buttons = 0;
         else if (frame % 12 == 0)
@@ -122,16 +155,18 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
             PlayMenus(frame);
         if (intro)
             PlayIntro();
+        if (play)
+            PlayRooms();
         ReferenceEngine.RunFrame(buttons);
         if (mode == ReferenceMode.CSharpAndC && CMachine.Difference is { Length: > 0 } wrong)
         {
-            Console.WriteLine($"DIFFERENT: seed {seed}, frame {frame}, game state {ReferenceEngine.Ram[0x998]}, the C# game code:\n{wrong}");
+            Console.WriteLine($"\nDIFFERENT: seed {seed}, frame {frame}, game state {ReferenceEngine.Ram[0x998]}, room {Word(0x79B):X4}, area {Word(0x79F)}, menu {Word(0x727)}, the C# game code:\n{wrong}");
             return 1;
         }
         ReferenceEngine.Replay(ppu);
         if (ReferenceEngine.Compare(ppu, pixels) is { } difference)
         {
-            Console.WriteLine($"DIFFERENT: frame {frame}, {difference}");
+            Console.WriteLine($"\nDIFFERENT: frame {frame}, {difference}");
             return 1;
         }
         // What the run went through: a stuck or black game would pass the comparison too
@@ -163,7 +198,7 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         }
         mismatched = ReferenceEngine.Mismatch;
     }
-    Console.WriteLine($"PPU OK: {frames} frames, identical, {frames / clock.Elapsed.TotalSeconds:0} a second; sm against the ROM: {(mode == ReferenceMode.Both ? $"{mismatches} mismatches" : "not compared")}");
+    Console.WriteLine($"\nPPU OK: {frames} frames, identical, {frames / clock.Elapsed.TotalSeconds:0} a second; sm against the ROM: {(mode == ReferenceMode.Both ? $"{mismatches} mismatches" : "not compared")}");
     Console.WriteLine($"{pictures.Count} different pictures, {black} black frames; game states (frame:state) {string.Join(' ', states)}");
     foreach (var menu in steps.GroupBy(s => s.Key.State))
         Console.WriteLine($"menu {menu.Key} (step:frames) {string.Join(' ', menu.Select(s => $"{s.Key.Step}:{s.Value}"))}");
@@ -171,14 +206,15 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         Console.WriteLine($"intro in {(language.Key ? "Japanese" : "English")}, {language.Count()} steps (function:frames) {string.Join(' ', language.Select(s => $"{s.Key.Step:X4}:{s.Value}"))}");
     if (intro)
         Console.WriteLine($"intros played to their end: {introsEnded}");
+    if (play)
+        Console.WriteLine($"rooms: {rooms.Count} of {doors.Item1.Concat(doors.Item2).Count()} doors: {string.Join(' ', rooms.Select(x => $"{x:X4}"))}");
     if (codeDone)
         Console.WriteLine("the developers' code was entered");
     Console.WriteLine($"digest of memory, pictures and sound: {digest.GetCurrentHashAsUInt64():x16} (loudest sample {loudest})");
-    if (mode is ReferenceMode.CSharp or ReferenceMode.CSharpAndC)
-    {
-        Console.WriteLine($"C# game code: {(mode == ReferenceMode.CSharpAndC ? "every frame as the C's" : "not compared")}. Called in the C from startup, title, menus and intro: "
-            + (string.Join(", ", CMachine.CallsToC.Where(c => c.Key.State is 0 or 1 or 2 or 4 or 30).Select(c => $"{c.Key.What} {c.Key.Address:X6} x{c.Value}")) is { Length: > 0 } calls ? calls : "nothing"));
-    }
+    if (mode == ReferenceMode.CSharpAndC)
+        Console.WriteLine("C# game code: every frame as the C's");
+    if (Environment.GetEnvironmentVariable("SMDIFF_COVER") is { } cover && typeof(Norforge.SuperMetroid.GameCode).GetField("Reached") is { } reached)
+        File.WriteAllLines(cover, ((HashSet<string>)reached.GetValue(null)!).Order());   // of tools/Translate --cover
     if (black > frames / 2)
     {
         Console.WriteLine("FAILED: most frames are black, the pictures were not really compared");
@@ -225,6 +261,125 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         }
     }
 
+    // From the title to a place on Zebes or to Ceres; then through doors taken from the ROM, not from the room. Now and
+    // then Samus is moved in the room, the enemies are made weak, and a state that takes long to reach is entered
+    void PlayRooms()
+    {
+        const int B = 1 << 0, Y = 1 << 1, Select = 1 << 2, Start = 1 << 3, Up = 1 << 4, Down = 1 << 5, Left = 1 << 6, Right = 1 << 7;
+        const int A = 1 << 8, X = 1 << 9, L = 1 << 10, R = 1 << 11;
+        int now = ReferenceEngine.Ram[0x998];
+        if (now == 1 && frame_() > 200)
+        {
+            bool ceres = random.Next(bosses ? 12 : 5) == 0;
+            Equip(ceres);
+            int[] standard = [0x800, 0x400, 0x200, 0x100, 0x40, 0x80, 0x8000, 0x2000, 0x4000, 0x20, 0x10];
+            for (int i = 0; i < standard.Length; i++)
+                PokeWord(0x9AA + i * 2, standard[i]);
+            PokeWord(0x79F, random.Next(6));   // area_index, load_station_index
+            PokeWord(0x78B, 0);
+            PokeWord(0xD914, ceres ? 31 : 5);   // loading_game_state
+            PokeWord(0x998, ceres ? 31 : 6);
+            stay = 0;
+            buttons = 0;
+            return;
+        }
+        if (rooms.Count == 0 && now is 0 or 1)
+        {
+            buttons = 0;
+            return;
+        }
+        if (--wait < 0)
+        {
+            wait = random.Next(3) == 0 ? random.Next(60) : random.Next(12);
+            held = random.Next(10) switch { < 4 => Right, < 8 => Left, 8 => Up, _ => Down };
+            if (random.Next(4) == 0) held |= random.Next(2) == 0 ? Up : Down;
+            if (random.Next(3) == 0) held |= X;
+            if (random.Next(2) == 0) held |= A;
+            if (random.Next(2) == 0) held |= B;
+            if (random.Next(8) == 0) held |= Y;
+            if (random.Next(8) == 0) held |= L;
+            if (random.Next(8) == 0) held |= R;
+            if (random.Next(10) == 0) held = Select;
+            if (random.Next(60) == 0 || now is > 11 and < 27 && random.Next(4) == 0) held = Start;
+        }
+        buttons = held & (random.Next(6) == 0 ? ~X : ~0);
+        away = now is 7 or 8 ? 0 : away + 1;
+        if (away > (now == 39 ? 14000 : 1500))
+        {
+            ReferenceEngine.Poke(0x611, 3);   // coroutine_state_0: a soft reset
+            away = 0;
+        }
+        if (now is 2 or 4 or 5 or >= 19 and <= 26 && Word(0x79F) > 5)
+            PokeWord(0x79F, 0);   // area_index: the map that follows has no Ceres
+        if (now != 8)
+            return;
+        rooms.Add(Word(0x79B));
+        if (random.Next(400) == 0)
+            for (int i = 0; i < 32; i++)
+                if (Word(0xF8C + i * 64) is > 0 and < 0x7000)
+                    PokeWord(0xF8C + i * 64, random.Next(2) == 0 ? 1 : random.Next(1, Word(0xF8C + i * 64) + 1));   // health
+        if (bosses && random.Next(200) == 0)
+        {
+            PokeWord(0x9C2, 1499);
+            for (int i = 0x9C6; i <= 0x9CE; i += 4)
+                PokeWord(i, 50);
+        }
+        if (random.Next(bosses ? 900 : 300) == 0)
+        {
+            PokeWord(0xAF6, random.Next(16, Math.Max(17, Word(0x7A5) * 16 - 16)));   // samus_x_pos in room_width_in_blocks
+            PokeWord(0xAFA, random.Next(16, Math.Max(17, Word(0x7A7) * 16 - 16)));
+        }
+        if (--stay > 0)
+            return;
+        stay = bosses ? random.Next(1000, 7000) : random.Next(4) == 0 ? random.Next(2000) : random.Next(100, 700);
+        bool inCeres = Word(0x79F) == 6;
+        Equip(inCeres);
+        if (bosses)
+            for (int i = 0; i < 8; i++)
+                ReferenceEngine.Poke(0xD828 + i, 0);
+        switch (random.Next(40))
+        {
+            case 0: PokeWord(0x9C2, 0); break;   // dead
+            case 1: PokeWord(0x998, inCeres ? 32 : 35); return;
+            case 2: PokeWord(0x998, 38); return;
+        }
+        ushort[] some = inCeres && random.Next(8) != 0 ? doors.Item2 : doors.Item1;
+        // Each seed goes on where the one before stops, in the one order that all share
+        int door = inCeres ? some[random.Next(some.Length)] : some[(int)((seed * (bosses ? 7L : 24L) + nextDoor++) * 211 % some.Length)];
+        PokeWord(0x78D, door);   // door_def_ptr
+        PokeWord(0x99C, 0xE17D);   // door_transition_function: DoorTransitionFunction_HandleElevator
+        PokeWord(0xE16, 0);        // elevator_flags
+        PokeWord(0x998, 9);
+
+        int frame_() => played++;
+    }
+
+    void Equip(bool ceres)
+    {
+        int energy = random.Next(3) == 0 ? random.Next(1, 200) : 1499, items = ceres ? 0 : random.Next(0x10000) & 0xF32F, beams = ceres ? 0 : random.Next(16) | random.Next(2) << 12;
+        if ((beams & 0xC) == 0xC)
+            beams &= ~4;   // not Spazer and Plasma
+        PokeWord(0x9C2, energy);
+        PokeWord(0x9C4, 1499);
+        for (int i = 0x9C6; i <= 0x9D0; i += 2)
+            PokeWord(i, ceres ? 0 : random.Next(3) == 0 ? 0 : i < 0x9CA ? 230 : 50);
+        PokeWord(0x9D4, ceres ? 0 : random.Next(5) * 100);   // reserve tanks
+        PokeWord(0x9D6, Word(0x9D4));
+        PokeWord(0x9C0, random.Next(3));
+        PokeWord(0x9A2, items);
+        PokeWord(0x9A4, items);
+        PokeWord(0x9A6, beams);
+        PokeWord(0x9A8, beams);
+        PokeWord(0xA76, !ceres && random.Next(12) == 0 ? 0x8000 : 0);   // hyper_beam_flag
+        for (int i = 0; i < 8; i++)
+        {
+            ReferenceEngine.Poke(0xD828 + i, (byte)(random.Next(3) == 0 ? random.Next(8) : 0));   // boss_bits_for_area
+            ReferenceEngine.Poke(0xD820 + i, (byte)(random.Next(3) == 0 && !ceres ? random.Next(256) : 0));   // events_that_happened
+        }
+        if (ceres)
+            PokeWord(0x93F, random.Next(3) == 0 ? 2 : 0);   // ceres_status: the escape
+    }
+
     // One button at a time, for two frames of four: more of the lines up and down than of those that leave
     void PlayMenus(int frame)
     {
@@ -259,6 +414,31 @@ int Game(string file, int frames, ReferenceMode mode, bool idle, int seed, int f
         away = now is 0 or 1 or 2 or 4 ? 0 : away + 1;
         if (away > 20)
             ReferenceEngine.Poke(0x611, 3);   // coroutine_state_0: a soft reset
+    }
+}
+
+// The doors of all rooms, found from the landing site's and from Ceres' first room
+static (ushort[] Zebes, ushort[] Ceres) AllDoors(byte[] rom)
+{
+    int Word(int bank, int at) => BitConverter.ToUInt16(rom, (bank & 0x7F) << 15 | at & 0x7FFF);
+    return (From(0x91F8), From(0xDF45));
+
+    ushort[] From(int first)
+    {
+        var rooms = new HashSet<int> { first };
+        var found = new HashSet<ushort>();
+        var todo = new Queue<int>([first]);
+        while (todo.TryDequeue(out int room))
+            for (int list = Word(0x8F, room + 9); Word(0x8F, list) is >= 0x88FE and < 0xABF0 and int door; list += 2)
+            {
+                int to = Word(0x83, door);
+                if (to is < 0x91F8 or > 0xE82C)
+                    break;   // an elevator's end, or past the list
+                found.Add((ushort)door);
+                if (rooms.Add(to))
+                    todo.Enqueue(to);
+            }
+        return [.. found.Order()];
     }
 }
 

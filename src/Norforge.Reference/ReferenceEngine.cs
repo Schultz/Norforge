@@ -42,6 +42,15 @@ public static unsafe partial class ReferenceEngine
     [LibraryImport(Dll)] private static partial void smref_ppu_line(int line);
     [LibraryImport(Dll)] private static partial void smref_ppu_vblank();
 
+    [LibraryImport(Dll)] private static partial void smref_watch();
+    [LibraryImport(Dll)] private static partial int smref_in_c();
+    [LibraryImport(Dll)] private static partial byte* smref_where();
+
+    /// <summary>For a test: a crash of the C on this thread ends the program and says where it was.</summary>
+    public static void Watch() => smref_watch();
+    /// <summary>Where the C is, or "C#", called from another thread.</summary>
+    public static string Where() => smref_in_c() != 0 ? Marshal.PtrToStringUTF8((nint)smref_where())! : "C#";
+
     /// <summary>Loads the ROM. Saves go to "saves" in the current directory.</summary>
     public static void Start(string romPath, ReferenceMode mode)
     {

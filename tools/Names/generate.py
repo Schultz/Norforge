@@ -7,6 +7,7 @@ read = lambda f: open(SM + f, encoding='utf-8', errors='replace').read().replace
 TYPES = {'uint8': 'byte', 'uint16': 'ushort', 'uint32': 'uint', 'int8': 'sbyte', 'int16': 'short', 'int32': 'int',
          'VoidP': 'ushort', 'LongPtr': 'LongPtr', 'VramWriteEntry': 'VramWriteEntry', 'VramReadQueueEnt': 'VramReadQueueEnt',
          'OamEnt': 'OamEnt'}
+TYPES |= {t: t for t in re.findall(r'^\}\s*(\w+);', read('ida_types.h'), re.M)}
 seen, ram = set(), []
 for name, star, kind, space, at in re.findall(
         r'^#define (\w+) \((\*?)\(?\(?(\w+)\s*\*\)\((g_s?ram)\s*\+\s*(0x[0-9A-Fa-f]+)\)\)',
@@ -20,7 +21,7 @@ for name, star, kind, space, at in re.findall(
 
 regs = re.findall(r'^\s+(\w+) = (0x[0-9A-Fa-f]+),', re.search(r'enum SnesRegs \{(.*?)\}', read('sm_rtl.h'), re.S)[1], re.M)
 fns = {}
-for name, at in re.findall(r'^#define fn(\w+) (0x[0-9A-Fa-f]+)', read('funcs.h'), re.M):
+for name, at in re.findall(r'^#define fn(\w+) (0x[0-9A-Fa-f]+)', read('funcs.h') + read('sm_84.c'), re.M):
     fns.setdefault(name, at)
 
 with open('src/Norforge.Game/Game/Names.cs', 'w', encoding='utf-8', newline='\n') as f:

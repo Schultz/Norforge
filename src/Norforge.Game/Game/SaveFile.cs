@@ -175,7 +175,7 @@ public static unsafe class SaveFile
 
     // In the save, the maps are packed: only the tiles that an area has
 
-    private static void PackMapToSave()  // 0x81834B
+    internal static void PackMapToSave()  // 0x81834B
     {
         byte* unpacked = (byte*)explored_map_tiles_saved;
         for (int area = 0; area < 6; area++)
@@ -187,7 +187,7 @@ public static unsafe class SaveFile
         }
     }
 
-    private static void UnpackMapFromSave()  // 0x8182E4
+    internal static void UnpackMapFromSave()  // 0x8182E4
     {
         for (int i = 896; i >= 0; i--)
             explored_map_tiles_saved[i] = 0;

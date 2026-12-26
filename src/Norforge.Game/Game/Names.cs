@@ -78,6 +78,7 @@ public static unsafe class Ram
     public static ref ushort reg_BG4VOFS => ref *(ushort*)(g_ram + 0xBF);
     public static ushort* g_word_7E00C4 => (ushort*)(g_ram + 0xC4);
     public static VramWriteEntry* vram_write_queue => (VramWriteEntry*)(g_ram + 0xD0);
+    public static Mode7VramWriteQueue* mode7_write_queue => (Mode7VramWriteQueue*)(g_ram + 0x2D0);
     public static ref ushort vram_write_queue_tail => ref *(ushort*)(g_ram + 0x330);
     public static ref ushort mode7_vram_write_queue_tail => ref *(ushort*)(g_ram + 0x334);
     public static VramReadQueueEnt* vram_read_queue => (VramReadQueueEnt*)(g_ram + 0x340);
@@ -737,11 +738,13 @@ public static unsafe class Ram
     public static ref ushort cur_enemy_index => ref *(ushort*)(g_ram + 0xE54);
     public static ref ushort REMOVED_cur_enemy_index_backup => ref *(ushort*)(g_ram + 0xE56);
     public static ref ushort REMOVED_enemy_data_ptr => ref *(ushort*)(g_ram + 0xE58);
+    public static EnemyTileLoadData* enemy_tile_load_data => (EnemyTileLoadData*)(g_ram + 0xE5A);
     public static ref ushort enemy_tile_load_data_write_pos => ref *(ushort*)(g_ram + 0xE7A);
     public static ref ushort enemy_tile_vram_src => ref *(ushort*)(g_ram + 0xE7C);
     public static ref ushort enemy_tile_vram_dst => ref *(ushort*)(g_ram + 0xE7E);
     public static ushort* enemy_drawing_queue => (ushort*)(g_ram + 0xE84);
     public static ushort* enemy_drawing_queue_sizes => (ushort*)(g_ram + 0xF68);
+    public static EnemyData* enemy_data => (EnemyData*)(g_ram + 0xF78);
     public static ref ushort fireflea_flashing_timer => ref *(ushort*)(g_ram + 0x1778);
     public static ref ushort fireflea_flashing_index => ref *(ushort*)(g_ram + 0x177A);
     public static ref ushort UNUSED_word_7E177C => ref *(ushort*)(g_ram + 0x177C);
@@ -922,6 +925,13 @@ public static unsafe class Ram
     public static ref ushort demo_scene => ref *(ushort*)(g_ram + 0x1F57);
     public static ref ushort num_demo_sets => ref *(ushort*)(g_ram + 0x1F59);
     public static ushort* tilemap_stuff => (ushort*)(g_ram + 0x2000);
+    public static ref Ram3000 ram3000 => ref *(Ram3000*)(g_ram + 0x3000);
+    public static ref Ram3800 ram3800 => ref *(Ram3800*)(g_ram + 0x3800);
+    public static ref Ram4000 ram4000 => ref *(Ram4000*)(g_ram + 0x4000);
+    public static EnemySpawnData* enemy_spawn_data => (EnemySpawnData*)(g_ram + 0x7000);
+    public static ExtraEnemyRam7800* enemy_ram7800 => (ExtraEnemyRam7800*)(g_ram + 0x7800);
+    public static ExtraEnemyRam8000* extra_enemy_ram8000 => (ExtraEnemyRam8000*)(g_ram + 0x8000);
+    public static ExtraEnemyRam8800* extra_enemy_ram8800 => (ExtraEnemyRam8800*)(g_ram + 0x8800);
     public static ref ushort kraid_unk9000 => ref *(ushort*)(g_ram + 0x9000);
     public static ref ushort g_word_7E9002 => ref *(ushort*)(g_ram + 0x9002);
     public static ref ushort g_word_7E9004 => ref *(ushort*)(g_ram + 0x9004);
@@ -984,6 +994,8 @@ public static unsafe class Ram
     public static ref ushort g_word_7E9C44 => ref *(ushort*)(g_ram + 0x9C44);
     public static ushort* g_word_7E9C46 => (ushort*)(g_ram + 0x9C46);
     public static ushort* hdma_table_2 => (ushort*)(g_ram + 0x9D00);
+    public static ExpandingSquareTransitionHdma* hdma_window_1_left_pos => (ExpandingSquareTransitionHdma*)(g_ram + 0x9E00);
+    public static ExpandingSquareTransitionHdma* hdma_window_1_right_pos => (ExpandingSquareTransitionHdma*)(g_ram + 0x9E10);
     public static ref ushort expand_sq_topbottom_margin_right_pos => ref *(ushort*)(g_ram + 0x9E20);
     public static ref ushort expand_sq_topbottom_margin_left_pos => ref *(ushort*)(g_ram + 0x9E22);
     public static ref ushort expand_sq_left_subpos => ref *(ushort*)(g_ram + 0x9E30);
@@ -1006,6 +1018,7 @@ public static unsafe class Ram
     public static ushort* g_word_7E9E80 => (ushort*)(g_ram + 0x9E80);
     public static byte* scrolling_sky_bg2_indirect_hdma => (byte*)(g_ram + 0x9F00);
     public static ushort* scrolling_sky_bg2_hdma_data => (ushort*)(g_ram + 0x9F80);
+    public static ref TileTables tile_table => ref *(TileTables*)(g_ram + 0xA000);
     public static ushort* palette_buffer => (ushort*)(g_ram + 0xC000);
     public static ushort* target_palettes => (ushort*)(g_ram + 0xC200);
     public static ref ushort palette_change_num => ref *(ushort*)(g_ram + 0xC400);
@@ -4849,4 +4862,5 @@ public static class Fn
     public const uint SpriteObject_Instr_Goto = 0xB4BD12;
     public const uint locret_828C81 = 0x828C81;
     public const uint locret_8B9585 = 0x8B9585;
+    public const uint PlmPreInstr_Empty4 = 0x848AA6;
 }

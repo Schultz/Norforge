@@ -7,8 +7,9 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 
 | Part | State |
 |---|---|
-| Game's frame, startup, title, save and options menus, intro | C#, the same as the C's: memory, saves, and all that goes to the picture and sound chips. Samus in the intro's scenes is still the C's |
-| Rest of the game | [sm](https://github.com/snesrev/sm)'s C code, unmodified, as a DLL. **Being ported to C#.** |
+| Game's frame, startup, title, save and options menus, intro | C#, written by hand |
+| Rest of the game: Ceres, Zebes, Samus, enemies, bosses, ending | C#, translated from [sm](https://github.com/snesrev/sm)'s C code by `tools/Translate`, under sm's names. To be made more readable part by part |
+| Console: memory, registers, DMA | sm's C, unmodified, as a DLL |
 | Picture (PPU) | C#, the same as the C's pixel by pixel |
 | Sound | sm's C |
 | Window, buttons | C#, MonoGame |
@@ -43,22 +44,24 @@ A controller works too. `--mode c` plays sm's C alone, `--mode both` the ROM's o
     src/Norforge.Game        the game in C#: Snes/Ppu.cs, and in Game/ its code as it is ported
     native/                  smref_api.c takes the place of sm's main.c; build.ps1 makes the DLL
     tools/SmDiff             the checks
-    tools/SmTrace            lists the C functions that a part of the game really runs: what to port next
+    tools/SmTrace            lists the C functions that a part of the game really runs
+    tools/Translate          makes Game/Banks/, Structs.cs and Constants.cs from sm's C; needs Python with pycparser
     tools/Names              makes Game/Names.cs (variables, registers, addresses) from sm's headers
 
 Each frame, the DLL records every register write and line of the C's PPU. `ReferenceEngine.Replay` plays that list on
 `Ppu`, which draws the picture. When all of the game's code is in C#, it will write to `Ppu` itself.
 
-The C# game code works on the C's memory (`Ram`), so the two can take turns within a frame. `GameLoop.RunOneFrame` is the
-frame; what is not ported is called in the C through `IUnported`, which shrinks as the port goes on. To port a part:
-list its functions with SmTrace, write them, take their calls out of `IUnported`, and run `SmDiff ... csharpandc`.
+The C# game code works on the C's memory (`Ram`) and console (`IMachine`). `GameLoop.RunOneFrame` is the frame. `GameCode`,
+in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do not edit these files, but the tool's
+`config.json` (patches, and functions written by hand instead), or replace a function by one of your own.
 
 ## Checks
 
     SmDiff ppu [seed] [frames]                            random pictures, no ROM needed
-    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro]
+    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses]
 
 `save` starts with made-up saves; `menus` stays in the title and the menus, one button at a time, and lists the steps it went
-through; `intro` plays the intro to its end again and again, in both languages. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
+through; `intro` plays the intro to its end again and again, in both languages; `play` goes through
+any of the game's rooms with random equipment and buttons, `bosses` through those of the bosses. `SMDIFF_SECONDS` ends a run by the clock. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
 stops at the first difference; `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
 with the ROM's own code; `rom` plays that alone.

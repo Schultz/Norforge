@@ -26,7 +26,7 @@ public static unsafe class PaletteFx
             if (init == Fn.PalInit_E1BC)
                 palettefx_pre_instr[i] = Low(Fn.PalPreInstr_E1BC);
             else if (init != Fn.nullsub_131)
-                Unported.PalFxInit(init, 0xffff, (ushort)(i * 2));
+                GameCode.CallPalfxFunc(init, 0xffff, (ushort)(i * 2));
             return;
         }
     }
@@ -59,7 +59,7 @@ public static unsafe class PaletteFx
             }
         }
         else if (pre != Fn.PalPreInstr_nullsub_129)
-            Unported.PalFxPreInstr(pre, k);
+            GameCode.CallPalFxPreInstr(pre, k);
         k = palettefx_index;
         if (palettefx_instr_timers[k >> 1]-- != 1)
             return;
@@ -100,7 +100,9 @@ public static unsafe class PaletteFx
             case Fn.PalInstr_SetColorIndex:
                 palettefx_color_indexes[k >> 1] = RomWord(0x8D, j);
                 return (k, (ushort)(j + 2));
-            default: return Unported.PalFxInstr(ea, k, j);
+            default:
+                PairU16 next = GameCode.CallPalInstr(ea, k, j);
+                return (next.k, next.j);
         }
     }
 }

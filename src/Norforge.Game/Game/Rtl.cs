@@ -15,44 +15,18 @@ public interface IMachine
     void WriteSaveFile();
 }
 
-/// <summary>The functions not ported yet, still sm's C. Each goes when it is ported.</summary>
-public unsafe interface IUnported
-{
-    bool GameState(int state);
-    void LayerBlending();
-    void PalFxPreInstr(uint ea, ushort k);
-    (ushort K, ushort J) PalFxInstr(uint ea, ushort k, ushort j);
-    void PalFxInit(uint ea, ushort k, ushort j);
-    void HdmaPreInstr(uint ea, ushort k);
-    byte* HdmaInstr(uint ea, ushort k, byte* p);
-
-    // Samus, as the intro's scenes use them
-    void SamusInitialize();
-    void LoadBeam();
-    /// <summary>What goes with samus_pose, which was changed.</summary>
-    void SamusStartPose();
-    void SamusStartAnimation();
-    void SamusReadButtons();
-    void SamusMove();
-    void SamusDraw();
-    void SamusDrawShots();
-    void KillProjectile(ushort k);
-}
-
 /// <summary>The console's memories and helpers, for the game's code: all of it works on these, as the original did.</summary>
 public static unsafe class Rtl
 {
     public static byte* g_ram, g_sram, g_rom;
     public static IMachine Machine = null!;
-    public static IUnported Unported = null!;
 
-    public static void Attach(byte* ram, byte* sram, byte* rom, IMachine machine, IUnported unported)
+    public static void Attach(byte* ram, byte* sram, byte* rom, IMachine machine)
     {
         g_ram = ram;
         g_sram = sram;
         g_rom = rom;
         Machine = machine;
-        Unported = unported;
     }
 
     public static void WriteReg(int reg, int value) => Machine.WriteReg((ushort)reg, (byte)value);
@@ -101,6 +75,60 @@ public static unsafe class Rtl
 
     public static void AddToHiLo(ref ushort high, ref ushort low, int add) => AddToHiLo(ref high, ref low, (ushort)(add >> 16), (ushort)add);
 
+    public static void AddToHiLo(ushort* high, ushort* low, uint add) => AddToHiLo(ref *high, ref *low, (int)add);
+
+    // ---- What the translated code (Banks/) uses in place of C's own ways ----
+
+    public static bool Sign32(int value) => value < 0;
+    /// <summary>The address of a variable. Only for the console's memory, tables and structures in it, which never move.</summary>
+    public static T* Ptr<T>(ref T variable) where T : unmanaged => (T*)Unsafe.AsPointer(ref variable);
+    public static byte* RomPtrWithBank(byte bank, ushort address) => RomPtr(bank, address);
+    public static byte* RomPtr_RAM(ushort address) => g_ram + address;
+    public static byte ReadReg(int reg) => Machine.ReadReg((ushort)reg);
+    public static void RtlApuWrite(uint port, byte value) => Machine.WriteApu((int)(port & 3), value);
+    public static void RtlWriteSram() => Machine.WriteSaveFile();
+    public static uint Load24(LongPtr* p) => (uint)(p->bank << 16 | p->addr);
+    public static void mov24(LongPtr* p, uint value)
+    {
+        p->addr = (ushort)value;
+        p->bank = (byte)(value >> 16);
+    }
+    public static ushort Mult8x8(byte a, byte b) => (ushort)(a * b);
+    public static ushort SnesDivide(ushort a, byte b) => (ushort)(b == 0 ? 0xffff : a / b);
+    public static ushort SnesModulus(ushort a, byte b) => (ushort)(b == 0 ? a : a % b);
+    /// <summary>sm's mark for what the original can never reach.</summary>
+    public static bool Unreachable()
+    {
+        g_ram[0x1ffff] = 1;
+        return false;
+    }
+    public static void Copy(void* to, void* from, int size) => Buffer.MemoryCopy(from, to, size, size);
+    public static void Fill(void* at, byte value, int size) => new Span<byte>(at, size).Fill(value);
+    public static int Compare(byte* a, byte* b, int size) => new Span<byte>(a, size).SequenceCompareTo(new Span<byte>(b, size));
+    public static byte* Text(string text)
+    {
+        if (!s_texts.TryGetValue(text, out nint p))
+            s_texts[text] = p = Marshal.StringToCoTaskMemUTF8(text);
+        return (byte*)p;
+    }
+    private static readonly Dictionary<string, nint> s_texts = [];
+
+    /// <summary>A table with an address, never freed. count: at least so many entries, the rest 0.</summary>
+    public static T* Table<T>(ReadOnlySpan<T> values, int count = 0) where T : unmanaged
+    {
+        count = Math.Max(count, values.Length);
+        var table = (T*)NativeMemory.AllocZeroed((nuint)count, (nuint)sizeof(T));
+        values.CopyTo(new Span<T>(table, count));
+        return table;
+    }
+    public static T* Table<T>(int count) where T : unmanaged => Table<T>([], count);
+
+    /// <summary>C's comma: does the first ones in order, and is the last.</summary>
+    public static T After<TFirst, T>(TFirst first, T value) => value;
+    public static PairU16 MakePairU16(ushort k, ushort j) => new() { k = k, j = j };
+    public static int Do(delegate*<void> f) { f(); return 0; }
+    public static int Do(delegate*<ushort, void> f, ushort k) { f(k); return 0; }
+
     public static void Clear(int at, int size) => new Span<byte>(g_ram + at, size).Clear();
 }
 
@@ -111,12 +139,15 @@ public struct LongPtr
     public byte bank;
 }
 
-[StructLayout(LayoutKind.Sequential, Pack = 1)]
+[StructLayout(LayoutKind.Explicit, Size = 4)]
 public struct OamEnt
 {
-    public byte xcoord, ycoord;
-    /// <summary>The tile, and in the high byte the palette, priority and flips.</summary>
-    public ushort charnum_flags;
+    [FieldOffset(0)] public byte xcoord;
+    [FieldOffset(1)] public byte ycoord;
+    [FieldOffset(2)] public byte charnum;
+    /// <summary>The palette, priority and flips.</summary>
+    [FieldOffset(3)] public byte flags;
+    [FieldOffset(2)] public ushort charnum_flags;
 }
 
 [StructLayout(LayoutKind.Sequential, Pack = 1)]

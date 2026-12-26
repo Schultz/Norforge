@@ -41,7 +41,7 @@ call "$vs\VC\Auxiliary\Build\vcvars64.bat" >nul || exit /b 1
 cd /d "$out"
 cl $flags $include $rename /c "$sm\src\snes\ppu.c" /Foppu_org.obj || exit /b 1
 cl $flags $include $renameRtl /c "$sm\src\sm_rtl.c" /Fosm_rtl_org.obj || exit /b 1
-cl $flags $include /LD /Fe"smref.dll" "$here\smref_api.c" ppu_org.obj sm_rtl_org.obj @sources.rsp /link /DEBUG /INCREMENTAL:NO || exit /b 1
+cl $flags $include /LD /Fe"smref.dll" "$here\smref_api.c" "$here\smref_watch.c" ppu_org.obj sm_rtl_org.obj @sources.rsp /link /DEBUG /INCREMENTAL:NO || exit /b 1
 "@ | Set-Content $bat
 cmd /c $bat
 if ($LASTEXITCODE) { throw 'The C build failed' }

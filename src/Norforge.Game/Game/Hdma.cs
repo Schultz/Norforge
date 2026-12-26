@@ -72,7 +72,7 @@ public static unsafe class Hdma
             i += 2;
         } while (i != 12);
         if ((fx_layer_blending_config_c & 0xF0FF) != 0)
-            Unported.LayerBlending();
+            GameCode.LayerBlendingHandler();
     }
 
     private static void RunObject(ushort k)  // 0x88851C
@@ -112,7 +112,7 @@ public static unsafe class Hdma
                     GoOn();
                 return;
             case Fn.HdmaobjPreInstr_ColorMathControlB_TitleGradient: EndWithTitle(); return;
-            default: Unported.HdmaPreInstr(ea, k); return;
+            default: GameCode.CallHdmaobjPreInstr(ea, k); return;
         }
     }
 
@@ -139,7 +139,7 @@ public static unsafe class Hdma
                 reg_CGWSEL = 0;
                 ConfigureTitleSequenceGradientHDMA();
                 return p;
-            default: return Unported.HdmaInstr(ea, k, p);
+            default: return GameCode.CallHdmaobjInstr(ea, k, p);
         }
     }
 

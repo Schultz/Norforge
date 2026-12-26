@@ -254,7 +254,7 @@ public static unsafe class Nmi
         vram_write_queue_tail += 7;
     }
 
-    private static void ProcessVramWriteQueue()  // 0x808C83
+    internal static void ProcessVramWriteQueue()  // 0x808C83
     {
         if (vram_write_queue_tail != 0)
         {
