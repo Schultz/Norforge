@@ -1,0 +1,3 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- The original game: the SNES hardware (Snes/) and, as it is ported, the game's code. No MonoGame here. -->
+</Project>

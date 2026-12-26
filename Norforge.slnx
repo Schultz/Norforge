@@ -1,0 +1,10 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Norforge/Norforge.csproj" />
+    <Project Path="src/Norforge.Game/Norforge.Game.csproj" />
+    <Project Path="src/Norforge.Reference/Norforge.Reference.csproj" />
+  </Folder>
+  <Folder Name="/tools/">
+    <Project Path="tools/SmDiff/SmDiff.csproj" />
+  </Folder>
+</Solution>

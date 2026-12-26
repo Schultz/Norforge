@@ -1,0 +1,105 @@
+using System.Runtime.InteropServices;
+using Norforge.Snes;
+
+namespace Norforge.Reference;
+
+/// <summary>Whose code plays the game.</summary>
+public enum ReferenceMode
+{
+    /// <summary>The ROM's own code and sm's C, compared after every frame.</summary>
+    Both = 0,
+    /// <summary>sm's C alone.</summary>
+    C = 1,
+    /// <summary>The ROM's own code alone, emulated; without its music.</summary>
+    Rom = 2,
+}
+
+/// <summary>The sm C code (native/smref_api.c). It keeps its state in globals: one game a process.</summary>
+public static unsafe partial class ReferenceEngine
+{
+    private const string Dll = "smref";
+    public const int PixelsPitch = 256 * 4;
+
+    [LibraryImport(Dll, StringMarshalling = StringMarshalling.Utf8)] private static partial int smref_init(string romPath, int mode);
+    [LibraryImport(Dll)] private static partial void smref_run_frame(int inputs);
+    [LibraryImport(Dll)] private static partial void smref_render_audio(short* buffer, int samples);
+    [LibraryImport(Dll)] private static partial uint* smref_log(out int count);
+    [LibraryImport(Dll)] private static partial void smref_log_clear();
+    [LibraryImport(Dll)] private static partial byte* smref_ram();
+    [LibraryImport(Dll)] private static partial byte* smref_pixels();
+    [LibraryImport(Dll)] private static partial ushort* smref_vram();
+    [LibraryImport(Dll)] private static partial ushort* smref_cgram();
+    [LibraryImport(Dll)] private static partial ushort* smref_oam();
+    [LibraryImport(Dll)] private static partial byte* smref_high_oam();
+    [LibraryImport(Dll)] private static partial int smref_mismatch();
+    [LibraryImport(Dll)] private static partial void smref_ppu_init();
+    [LibraryImport(Dll)] private static partial void smref_ppu_write(int adr, int val);
+    [LibraryImport(Dll)] private static partial void smref_ppu_read(int adr);
+    [LibraryImport(Dll)] private static partial void smref_ppu_line(int line);
+    [LibraryImport(Dll)] private static partial void smref_ppu_vblank();
+
+    /// <summary>Loads the ROM. Saves go to "saves" in the current directory.</summary>
+    public static void Start(string romPath, ReferenceMode mode)
+    {
+        if (smref_init(romPath, (int)mode) != 0)
+            throw new InvalidOperationException($"sm could not load {romPath}");
+    }
+
+    public static void RunFrame(int inputs) => smref_run_frame(inputs);
+
+    /// <summary>The frame's sound: 44100 Hz, left and right in turn, 735 of each.</summary>
+    public static void RenderAudio(Span<short> buffer)
+    {
+        fixed (short* p = buffer)
+            smref_render_audio(p, buffer.Length / 2);
+    }
+
+    /// <summary>Plays what the C did to its PPU since the last call on <paramref name="ppu"/>, which draws the frame.</summary>
+    public static void Replay(Ppu ppu)
+    {
+        uint* log = smref_log(out int count);
+        foreach (uint e in new ReadOnlySpan<uint>(log, count))
+        {
+            switch (e >> 16)
+            {
+                case 0: ppu.Write((byte)(e >> 8), (byte)e); break;
+                case 1: ppu.NoteRead((byte)(e >> 8)); break;
+                case 2: ppu.RunLine((byte)e); break;
+                case 3: ppu.Vblank(); break;
+            }
+        }
+        smref_log_clear();
+    }
+
+    public static ReadOnlySpan<byte> Ram => new(smref_ram(), 0x20000);
+    public static ReadOnlySpan<byte> Pixels => new(smref_pixels(), PixelsPitch * Ppu.Height);
+
+    /// <summary>The C and the ROM's own code disagreed in the last 300 frames (<see cref="ReferenceMode.Both"/>).</summary>
+    public static bool Mismatch => smref_mismatch() != 0;
+
+    /// <summary>What differs between the C's PPU and this one after a <see cref="Replay"/>; null: nothing.</summary>
+    public static string? Compare(Ppu ppu, ReadOnlySpan<byte> pixels)
+    {
+        return First("video memory", new ReadOnlySpan<ushort>(smref_vram(), 0x8000), ppu.Vram)
+            ?? First("colors", new ReadOnlySpan<ushort>(smref_cgram(), 0x100), ppu.Cgram)
+            ?? First("sprites", new ReadOnlySpan<ushort>(smref_oam(), 0x100), ppu.Oam)
+            ?? First("sprites' high bits", new ReadOnlySpan<byte>(smref_high_oam(), 0x20), ppu.HighOam)
+            ?? First("picture (byte of 1024 a line)", Pixels, pixels[..Pixels.Length]);
+    }
+
+    private static string? First<T>(string what, ReadOnlySpan<T> c, ReadOnlySpan<T> ours) where T : unmanaged, IEquatable<T>
+    {
+        int i = c.CommonPrefixLength(ours);
+        return i == c.Length ? null : $"{what} at {i}: C {c[i]:x}, C# {ours[i]:x}";
+    }
+
+    /// <summary>The C's PPU alone, no ROM and no game: for tools/SmDiff.</summary>
+    public static class PpuOnly
+    {
+        public static void Init() => smref_ppu_init();
+        public static void Write(int adr, int val) => smref_ppu_write(adr, val);
+        public static void Read(int adr) => smref_ppu_read(adr);
+        public static void Line(int line) => smref_ppu_line(line);
+        public static void Vblank() => smref_ppu_vblank();
+    }
+}

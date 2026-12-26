@@ -1,0 +1,17 @@
+bin/
+obj/
+.vs/
+*.user
+*.log
+saves/
+screenshots/
+
+# Super Metroid's ROM and anything made from it: never commit
+*.sfc
+*.smc
+*.srm
+*.sav
+
+# Fetched and built locally (native/build.ps1)
+external/
+native/out/
