@@ -107,6 +107,10 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
                 break;
 
             case "mod": ModShelf.Turn(ProfileStore.Chosen, Text("folder") ?? "", asked.GetProperty("on").GetBoolean()); break;
+            case "modOption":
+                RunningGame.MustNotPlay(ProfileStore.Chosen);   // it writes them too
+                ModShelf.Choose(ProfileStore.Chosen, Text("folder") ?? "", Text("name") ?? "", Text("value") ?? "");
+                break;
             case "removeMod":
                 ModShelf.Remove(Text("folder") ?? "");
                 ModShelf.Refresh();
@@ -221,7 +225,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             backups = Backups.Of(chosen),
             options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume },
             controls = Controls.All.Select(c => new { c.Name, key = Controls.Get(settings, c, false), pad = Controls.Get(settings, c, true) }),
-            mods = ModShelf.All.Select(m => new { m.Folder, m.Id, m.Name, m.Version, m.Author, m.Description, m.Needs, m.Problem, m.OfTheGame, on = !settings.ModsOff.Contains(m.Folder, StringComparer.OrdinalIgnoreCase) }),
+            mods = ModShelf.All.Select(m => new { m.Folder, m.Id, m.Name, m.Version, m.Author, m.Description, m.Needs, m.Problem, m.OfTheGame, options = m.Options.Select(o => new { o.Name, o.Title, o.Choices, value = ModShelf.Chosen(chosen, m, o) }), on = !settings.ModsOff.Contains(m.Folder, StringComparer.OrdinalIgnoreCase) }),
             folder = Folders.Player,
         };
     }

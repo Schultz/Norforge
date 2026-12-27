@@ -6,7 +6,7 @@ In the order they are planned. What is done is in the README's table.
 
 - [x] ROM once, profiles (saves, options, mods of their own), mods (add, remove, on or off), options, backups, Play
 - [x] Keys and controller buttons to choose
-- [ ] Each mod's own settings (`ModSettings/`) on its card
+- [x] A mod's choices on its card (`Mod.Options`); others in `ModSettings/` by hand
 - [ ] The controller moves in the launcher
 - [ ] An icon, for the launcher and the game
 - [ ] A package to download (.zip or setup), then updates offered by the launcher
@@ -31,8 +31,8 @@ Mods are told when one is earned. Off until the player signs in.
 - [ ] In the game: a notice when one is earned, the progress, and those earned offline sent later
 - [ ] For mods: an event when one is earned (`Game.Events`)
 - [ ] In the launcher: an Achievements page (earned, to earn, pictures)
-- [ ] Mods that change the game. Their rules say nothing of mods: ask them. Until then, none is earned with a mod that is not
-      known to change only the picture or sound (DynamicLights is one)
+- [x] Mods that change the game: what they call in the API turns achievements off until the game is started again. Their rules
+      say nothing of mods: ask them
 - [ ] Ask RAdmin to add Norforge to the clients they know, or players see an "Unknown Emulator" warning
 - [ ] Before all this: a run of the whole game, start to end. An achievement earned by a fault of the port cannot be taken back
 
@@ -46,7 +46,7 @@ Mods are told when one is earned. Off until the player signs in.
 
 ## 4. Mods
 
-- [ ] More for mods: items and doors, music, new enemies, text, drawing on the screen
+- [ ] More for mods: items and doors, music, new enemies, text
 - [ ] A template for a new mod, and a second example that changes the game
 - [ ] A room editor
 - [ ] Linux and macOS

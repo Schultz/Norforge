@@ -1,3 +1,4 @@
+using Norforge.Api.Loading;
 using Norforge.SuperMetroid;
 
 namespace Norforge.Api;
@@ -10,9 +11,13 @@ public static class Game
     /// <summary>The room Samus is in. Only of use when <see cref="InRoom"/>.</summary>
     public static Room Room { get; } = new();
     public static Lights Lights { get; } = new();
+    /// <summary>Where the game shows a button, and which one that is on the player's controller.</summary>
+    public static ButtonPrompts Prompts { get; } = new();
     public static GameMemory Memory { get; } = new();
     /// <summary>The levels, tiles, palettes, sounds: to read, or to replace.</summary>
     public static Assets Assets { get; } = new();
+
+    internal static ScreenPictures Screen { get; } = new();
 
     /// <summary>The enemies in the room.</summary>
     public static IEnumerable<Enemy> Enemies
@@ -93,10 +98,10 @@ public sealed unsafe class GameMemory
     public byte this[int address]
     {
         get => *At(address, 1);
-        set => *At(address, 1) = value;
+        set { Gameplay.Change(); *At(address, 1) = value; }
     }
     public ushort Word(int address) => *(ushort*)At(address, 2);
-    public void SetWord(int address, int value) => *(ushort*)At(address, 2) = (ushort)value;
+    public void SetWord(int address, int value) { Gameplay.Change(); *(ushort*)At(address, 2) = (ushort)value; }
 
     private static byte* At(int address, int size) =>
         address >= 0 && address <= 0x20000 - size ? Rtl.g_ram + address

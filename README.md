@@ -17,6 +17,7 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
 | Launcher | Profiles, mods, options, keys and controller, backups of the saves |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
+| Your controller's buttons on the screen, Xbox or PlayStation | The mod `mods/ButtonPrompts`; F3: the other kind |
 | Widescreen | The room goes on beside the game's own 256 columns, up to 21:9; F4: on or off |
 | HD | Four times as many pixels, with smooth edges; the turning pictures (title, Ceres) drawn in that size; F5: on or off |
 
@@ -28,6 +29,7 @@ Needs the .NET 10 SDK or later.
 
     dotnet build src/Norforge -c Release
     dotnet build mods/DynamicLights -c Release
+    dotnet build mods/ButtonPrompts -c Release
     dotnet build src/Norforge.Launcher -c Release
     src/Norforge/bin/Release/net10.0/Launcher/NorforgeLauncher.exe
 
@@ -49,6 +51,7 @@ share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 | Enter, right Shift | Start, Select |
 | Tab (held) | Fast forward |
 | F2 | Dynamic lights on or off |
+| F3 | Xbox or PlayStation buttons |
 | F4 | Widescreen on or off |
 | F5 | HD on or off |
 | F11 | Full screen |

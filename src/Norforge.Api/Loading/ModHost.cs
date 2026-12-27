@@ -21,11 +21,11 @@ internal static class ModHost
     /// <summary>What the mods make of the buttons.</summary>
     public static int BeginFrame(int buttons)
     {
-        s_input.Buttons = (Buttons)buttons;
+        s_input.Held = (Buttons)buttons;
         Game.Events.FrameStarting.Raise(s_input);
         // After the mods: what they change is not what the game did
         Remember();
-        return (int)s_input.Buttons & 0xfff;
+        return (int)s_input.Held & 0xfff;
     }
 
     public static void EndFrame()
@@ -52,6 +52,8 @@ internal static class ModHost
         Game.Lights.Reset();
         if (inRoom)
             events.Lighting.Raise(Game.Lights);
+        Game.Screen.All.Clear();
+        events.Drawing.Raise(Game.Screen);
     }
 
     private static void Remember()

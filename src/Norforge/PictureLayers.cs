@@ -12,7 +12,7 @@ namespace Norforge;
 /// times the light, plus the light in the air. In HD the pictures are first made four times as large (<see cref="Smoother"/>).
 /// All is laid at a whole number of times its size, then brought to the window's: so pixels stay even and sharp in any window.
 /// </summary>
-internal sealed class PictureLayers(GraphicsDevice device, SpriteBatch batch, int width, bool hd) : IDisposable
+internal sealed class PictureLayers(GraphicsDevice device, SpriteBatch batch, PictureTextures textures, int width, bool hd) : IDisposable
 {
     private static readonly BlendState s_times = new()
     {
@@ -77,8 +77,20 @@ internal sealed class PictureLayers(GraphicsDevice device, SpriteBatch batch, in
         device.SetRenderTarget(null);
     }
 
-    public void Draw(Rectangle place) =>
+    public void Draw(Rectangle place)
+    {
         Lay(_all!, place, BlendState.Opaque, place.Width == _all!.Width && place.Height == _all.Height ? SamplerState.PointClamp : SamplerState.LinearClamp);
+        if (Game.Screen.All.Count == 0)
+            return;
+        // The mods' pictures, straight at the window's size
+        float across = (float)place.Width / width, down = (float)place.Height / LightMaps.Height;
+        batch.Begin(blendState: BlendState.AlphaBlend, samplerState: SamplerState.LinearClamp);
+        foreach (ScreenPicture picture in Game.Screen.All)
+            if (textures.Of(picture.Picture) is { } texture)
+                batch.Draw(texture, new Vector2(place.X + picture.X * across, place.Y + picture.Y * down), null, Color.White * picture.Opacity, 0, Vector2.Zero,
+                    new Vector2(picture.Width * across / texture.Width, picture.Height * down / texture.Height), SpriteEffects.None, 0);
+        batch.End();
+    }
 
     public void Dispose()
     {

@@ -3,22 +3,27 @@ using System.IO.Compression;
 using System.Reflection.Metadata;
 using System.Reflection.PortableExecutable;
 using System.Text.Json;
+using System.Text.Json.Nodes;
 
 namespace Norforge.Launcher.Model;
 
 /// <param name="Folder">Its name: what a profile's options turn off.</param>
 /// <param name="Problem">Why it cannot run; null: it can.</param>
-internal sealed record InstalledMod(string Folder, string Path, string? Id, string? Name, string? Version, string? Author, string? Description, string[] Needs, string? Problem)
+internal sealed record InstalledMod(string Folder, string Path, string? Id, string? Name, string? Version, string? Author, string? Description, string[] Needs, string? Problem,
+    InstalledModOption[] Options)
 {
     /// <summary>It came with the game.</summary>
     public bool OfTheGame => Path.StartsWith(Folders.GameMods, StringComparison.OrdinalIgnoreCase);
 }
 
+/// <summary>Something of a mod's that the player chooses; the first choice until then.</summary>
+internal sealed record InstalledModOption(string Name, string Title, string[] Choices);
+
 /// <summary>The mods, for every profile: those beside the game and those the player added, in Mods/ of their folder.</summary>
 internal static class ModShelf
 {
     private const long MostBytes = 512L << 20;
-    private static readonly JsonSerializerOptions s_json = new(JsonSerializerDefaults.Web);
+    private static readonly JsonSerializerOptions s_json = new(JsonSerializerDefaults.Web), s_indented = new() { WriteIndented = true };
 
     public static IReadOnlyList<InstalledMod> All { get; private set; } = [];
 
@@ -97,6 +102,36 @@ internal static class ModShelf
         if (!on)
             settings.ModsOff.Add(folder);
         settings.Save(profile.Folder);
+    }
+
+    /// <summary>In the mod's own settings, which a profile has in its folder. What else is there stays.</summary>
+    public static void Choose(Profile profile, string folder, string option, string value)
+    {
+        InstalledMod mod = Get(folder);
+        if (mod.Options.FirstOrDefault(o => o.Name == option)?.Choices.Contains(value) != true)
+            throw new Refusal("That cannot be chosen for this mod.");
+        JsonObject settings = Settings(profile, mod);
+        settings[option] = value;
+        string file = SettingsFile(profile, mod);
+        Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file)!);
+        File.WriteAllText(file, settings.ToJsonString(s_indented));
+    }
+
+    public static string Chosen(Profile profile, InstalledMod mod, InstalledModOption option) =>
+        Settings(profile, mod)[option.Name] is JsonValue value && value.TryGetValue(out string? chosen) && option.Choices.Contains(chosen) ? chosen : option.Choices[0];
+
+    private static string SettingsFile(Profile profile, InstalledMod mod) => System.IO.Path.Combine(profile.Folder, "ModSettings", mod.Id!, "settings.json");
+
+    private static JsonObject Settings(Profile profile, InstalledMod mod)
+    {
+        try
+        {
+            return File.Exists(SettingsFile(profile, mod)) && JsonNode.Parse(File.ReadAllText(SettingsFile(profile, mod))) is JsonObject settings ? settings : [];
+        }
+        catch (JsonException)
+        {
+            return [];   // the game says so in its log, and keeps the file beside
+        }
     }
 
     private static InstalledMod Get(string folder) =>

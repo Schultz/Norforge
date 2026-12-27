@@ -94,9 +94,16 @@ function drawMod(m) {
       el('h3', {}, m.name ?? m.folder, m.version && el('small', {}, `${m.version} by ${m.author}`)),
       m.description && el('p', {}, m.description),
       m.needs.length > 0 && el('p', {}, 'Needs ' + m.needs.join(', ')),
+      m.on && m.options.map(o => el('label.choice', {}, o.title, choices(`mod-${m.folder}-${o.name}`, o.choices, o.value, value => act('modOption', { folder: m.folder, name: o.name, value })))),
       m.problem && el('p.bad', {}, 'Cannot run: ' + m.problem.split('\n')[0])),
     !m.ofTheGame && el('button.quiet.danger', { onclick: () => removeMod(m) }, 'Remove'),
     toggle('mod-' + m.folder, m.name ?? m.folder, m.on, on => act('mod', { folder: m.folder, on })));
+}
+
+function choices(key, all, value, change) {
+  const e = el('select', { 'data-key': key }, all.map(c => el('option', { value: c, selected: c === value }, c)));
+  e.onchange = () => change(e.value);
+  return e;
 }
 
 function toggle(key, label, on, change) {

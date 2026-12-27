@@ -1,4 +1,5 @@
 using System.Reflection;
+using Norforge.Api.Loading;
 using Norforge.SuperMetroid;
 
 namespace Norforge.Api;
@@ -38,15 +39,15 @@ public readonly unsafe record struct Enemy(int Index)
 
     public bool Exists => Data->enemy_ptr != 0;
     public EnemyKind Kind => new(Data->enemy_ptr);
-    public int X { get => Data->x_pos; set => Data->x_pos = (ushort)value; }
-    public int Y { get => Data->y_pos; set => Data->y_pos = (ushort)value; }
+    public int X { get => Data->x_pos; set { Gameplay.Change(); Data->x_pos = (ushort)value; } }
+    public int Y { get => Data->y_pos; set { Gameplay.Change(); Data->y_pos = (ushort)value; } }
     /// <summary>From its middle to its sides.</summary>
     public int HalfWidth => Data->x_width;
     public int HalfHeight => Data->y_height;
-    public int Health { get => Data->health; set => Data->health = (ushort)Math.Clamp(value, 0, 0xffff); }
+    public int Health { get => Data->health; set { Gameplay.Change(); Data->health = (ushort)Math.Clamp(value, 0, 0xffff); } }
     public bool Invisible => (Data->properties & 0x100) != 0;
     /// <summary>For how many frames more the ice beam holds it.</summary>
-    public int Frozen { get => Data->frozen_timer; set => Data->frozen_timer = (ushort)value; }
+    public int Frozen { get => Data->frozen_timer; set { Gameplay.Change(); Data->frozen_timer = (ushort)value; } }
 }
 
 public enum ShotKind { Beam, Missile, SuperMissile, PowerBomb, Bomb, Explosion, Other }
@@ -59,7 +60,7 @@ public readonly unsafe record struct Shot(int Index)
     public bool Exists => Ram.projectile_bomb_instruction_ptr[Index] != 0;
     public int X => Ram.projectile_x_pos[Index];
     public int Y => Ram.projectile_y_pos[Index];
-    public int Damage { get => Ram.projectile_damage[Index]; set => Ram.projectile_damage[Index] = (ushort)value; }
+    public int Damage { get => Ram.projectile_damage[Index]; set { Gameplay.Change(); Ram.projectile_damage[Index] = (ushort)value; } }
     public ShotKind Kind => (Ram.projectile_type[Index] >> 8 & 0xf) switch
     {
         0 => ShotKind.Beam, 1 => ShotKind.Missile, 2 => ShotKind.SuperMissile, 3 => ShotKind.PowerBomb, 5 => ShotKind.Bomb,

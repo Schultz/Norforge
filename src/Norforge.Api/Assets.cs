@@ -1,3 +1,4 @@
+using Norforge.Api.Loading;
 using Norforge.SuperMetroid;
 
 namespace Norforge.Api;
@@ -20,5 +21,22 @@ public sealed class Assets
     /// Puts another in its place, of any size the game has room for: seen when the game next loads it. The banks (tables that the
     /// game reads by address) keep their size, and are to be replaced in <see cref="Mod.Load"/>: later has no effect.
     /// </summary>
-    public void Replace(string name, byte[] data) => All.Replace(name, (byte[])data.Clone());
+    public void Replace(string name, byte[] data)
+    {
+        Gameplay.Change();
+        All.Replace(name, (byte[])data.Clone());
+    }
+
+    /// <summary>
+    /// The same for what is only seen or heard (tilesets/, backgrounds/, scenes/, sound/), with as many bytes as before: achievements
+    /// can still be earned.
+    /// </summary>
+    public void ReplaceArt(string name, byte[] data)
+    {
+        if (!(name.StartsWith("tilesets/") || name.StartsWith("backgrounds/") || name.StartsWith("scenes/") || name.StartsWith("sound/")))
+            throw new ArgumentException($"{name} is not only seen or heard: use Replace", nameof(name));
+        if (All.Get(name).Length is var length && data.Length != length)
+            throw new ArgumentException($"{name} must stay {length} bytes long: or else use Replace", nameof(data));
+        All.Replace(name, (byte[])data.Clone());
+    }
 }

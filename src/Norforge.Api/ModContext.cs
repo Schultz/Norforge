@@ -23,6 +23,14 @@ public sealed class ModContext
     /// <summary>Kept between plays, in the player's folder.</summary>
     public ModSettings Settings { get; }
 
+    /// <summary>Which of a <see cref="Mod.Options"/>' choices the player made.</summary>
+    public string Choice(string option)
+    {
+        ModOption of = _mod.Options.FirstOrDefault(o => o.Name == option) ?? throw new ArgumentException($"The mod has no option {option}", nameof(option));
+        string chosen = Settings.Get(option, of.Choices[0]);
+        return of.Choices.Contains(chosen) ? chosen : of.Choices[0];
+    }
+
     /// <summary>Writes a line in mods.log, under the mod's id.</summary>
     public void Log(string message) => ModLog.Write(_mod.Id, message);
     public void LogWarning(string message) => ModLog.Write(_mod.Id, $"warning: {message}");

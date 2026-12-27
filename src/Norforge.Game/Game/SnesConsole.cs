@@ -23,6 +23,10 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
     public Span<byte> Memory => new(_ram, RamSize);
     public Span<byte> Save => new(_save, SaveSize);
 
+    /// <summary>Around the drawing of each picture, for what shall be seen otherwise: the second puts all back.</summary>
+    public Action<Ppu>? BeforePicture { get; set; }
+    public Action<Ppu>? AfterPicture { get; set; }
+
     /// <param name="saveFile">Read now, and written when the game saves; null: neither.</param>
     public SnesConsole(GameAssets assets, string? saveFile)
     {
@@ -51,7 +55,9 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
         _buttons = buttons;
         bug_fix_counter = 1;
         GameLoop.RunOneFrame();
+        BeforePicture?.Invoke(Ppu);
         DrawPicture();
+        AfterPicture?.Invoke(Ppu);
         if (game_state == 0xffff)
             coroutine_state_0 = 3;   // a soft reset
         Sound.EndFrame(Uploading);

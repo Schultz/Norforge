@@ -7,6 +7,7 @@
     <Project Path="src/Norforge.Reference/Norforge.Reference.csproj" />
   </Folder>
   <Folder Name="/mods/">
+    <Project Path="mods/ButtonPrompts/ButtonPrompts.csproj" />
     <Project Path="mods/DynamicLights/DynamicLights.csproj" />
   </Folder>
   <Folder Name="/tools/">

@@ -31,6 +31,9 @@ public abstract partial class Mod
     /// <summary>The mods this one needs, loaded before it: "OtherMod", or "OtherMod>=1.2" for the oldest that will do.</summary>
     public virtual string[] Dependencies => [];
 
+    /// <summary>What the player chooses for it in the launcher, each from a few choices: read with <see cref="ModContext.Choice"/>.</summary>
+    public virtual ModOption[] Options => [];
+
     /// <summary>Its folder, log, settings and keys; set before <see cref="Load"/>.</summary>
     public ModContext Context { get; internal set; } = null!;
 
@@ -45,6 +48,11 @@ public abstract partial class Mod
     [GeneratedRegex("^[A-Za-z][A-Za-z0-9_]{0,63}$")]
     private static partial Regex IdPattern();
 }
+
+/// <param name="Name">Its name in the mod's settings: never change it.</param>
+/// <param name="Title">What the player reads.</param>
+/// <param name="Choices">The first is what it is before the player chooses.</param>
+public sealed record ModOption(string Name, string Title, params string[] Choices);
 
 /// <summary>The modding API of this build of the game.</summary>
 public static class ModApi

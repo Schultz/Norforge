@@ -42,6 +42,8 @@ public sealed class GameEvents
     public GameEvent<FrameInfo> Frame { get; } = new(nameof(Frame));
     /// <summary>After each frame: time to set <see cref="Game.Lights"/>, which start again from nothing each time.</summary>
     public GameEvent<Lights> Lighting { get; } = new(nameof(Lighting));
+    /// <summary>After each frame: time to draw over the picture, which starts again from nothing each time.</summary>
+    public GameEvent<ScreenPictures> Drawing { get; } = new(nameof(Drawing));
     /// <summary>The game went from one step to another: title, playing, door, paused...</summary>
     public GameEvent<StepChange> StepChanged { get; } = new(nameof(StepChanged));
 
@@ -58,7 +60,7 @@ public sealed class GameEvents
 
     internal void Clear()
     {
-        FrameStarting.Clear(); Frame.Clear(); Lighting.Clear(); StepChanged.Clear(); RoomEntered.Clear(); SamusHurt.Clear();
+        FrameStarting.Clear(); Frame.Clear(); Lighting.Clear(); Drawing.Clear(); StepChanged.Clear(); RoomEntered.Clear(); SamusHurt.Clear();
         SamusHealed.Clear(); ItemCollected.Clear(); BeamCollected.Clear(); ShotFired.Clear(); EnemyHurt.Clear(); EnemyKilled.Clear();
     }
 }
@@ -66,7 +68,8 @@ public sealed class GameEvents
 /// <summary>The buttons of the frame about to be played.</summary>
 public sealed class FrameInput
 {
-    public Buttons Buttons { get; set; }
+    public Buttons Buttons { get => Held; set { Gameplay.Change(); Held = value; } }
+    internal Buttons Held;
 }
 
 /// <param name="Number">How many frames were played since the game was started.</param>

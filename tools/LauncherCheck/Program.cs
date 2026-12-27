@@ -67,13 +67,26 @@ try
     Ask("option", new { name = "hd", value = false });
     Ask("option", new { name = "volume", value = 250 });
     state = Ask("mod", new { folder = "dynamiclights", on = false });
-    Check("options and a mod off are kept", !(bool)state["options"]!["hd"]! && (int)state["options"]!["volume"]! == 100 && !(bool)state["mods"]![0]!["on"]!);
+    Check("options and a mod off are kept", !(bool)state["options"]!["hd"]! && (int)state["options"]!["volume"]! == 100 && !(bool)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "DynamicLights")!["on"]!);
     state = Ask("duplicate", new { profile = second });
     string third = (string)state["chosen"]!;
-    Check("a copy has them", !(bool)state["options"]!["hd"]! && !(bool)state["mods"]![0]!["on"]!);
+    Check("a copy has them", !(bool)state["options"]!["hd"]! && !(bool)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "DynamicLights")!["on"]!);
     state = Ask("choose", new { profile = first });
-    Check("another profile has its own", (bool)state["options"]!["hd"]! && (bool)state["mods"]![0]!["on"]!);
+    Check("another profile has its own", (bool)state["options"]!["hd"]! && (bool)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "DynamicLights")!["on"]!);
     Refused("an option there is not", "option", new { name = "speed", value = true });
+
+    // A mod's own settings
+    string Icons() => (string)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "ButtonPrompts")!["options"]![0]!["value"]!;
+    Check("a mod's setting, as it comes", Icons() == "Xbox");
+    string modSettings = Path.Combine(Folders.Profiles, first, "ModSettings", "ButtonPrompts", "settings.json");
+    Directory.CreateDirectory(Path.GetDirectoryName(modSettings)!);
+    File.WriteAllText(modSettings, """{ "other": 5 }""");
+    state = Ask("modOption", new { folder = "ButtonPrompts", name = "style", value = "PlayStation" });
+    Check("chosen, the rest of its file kept", Icons() == "PlayStation" && File.ReadAllText(modSettings).Contains("\"other\": 5"));
+    Refused("a choice there is not", "modOption", new { folder = "ButtonPrompts", name = "style", value = "Sega" });
+    Refused("a setting there is not", "modOption", new { folder = "ButtonPrompts", name = "../x", value = "Xbox" });
+    File.WriteAllText(modSettings, "{ broken");
+    Check("a broken file: as it comes", (string)(state = Ask("start"))["mods"]!.AsArray().First(m => (string)m!["folder"]! == "ButtonPrompts")!["options"]![0]!["value"]! == "Xbox");
 
     // Controls: of the first profile
     string Set(string name, bool pad) => (string)state["controls"]!.AsArray().First(c => (string)c!["name"]! == name)![pad ? "pad" : "key"]!;
@@ -115,16 +128,16 @@ try
     string light = Path.Combine(Folders.GameMods, "DynamicLights", "DynamicLights.dll");
     Refused("a mod that the game has", "drop", new { name = "m.zip", data = Zip(("DynamicLights/DynamicLights.dll", File.ReadAllBytes(light))) });
     state = Ask("drop", new { name = "m.zip", data = Zip(("a/b/MyMod.dll", File.ReadAllBytes(light)), ("a/b/data/x.txt", [1]), ("readme.txt", [1])) });
-    Check("a mod added from inside its .zip, with its files", File.Exists(Path.Combine(Folders.Mods, "MyMod", "data", "x.txt")) && state["mods"]!.AsArray().Count == 2);
+    Check("a mod added from inside its .zip, with its files", File.Exists(Path.Combine(Folders.Mods, "MyMod", "data", "x.txt")) && state["mods"]!.AsArray().Count == 3);
     state = Ask("drop", new { name = "m.zip", data = Zip(("MyMod.dll", File.ReadAllBytes(light))) });
-    Check("again, alone in it: put in the place of the first", state["mods"]!.AsArray().Count == 2 && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod", "data")));
+    Check("again, alone in it: put in the place of the first", state["mods"]!.AsArray().Count == 3 && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod", "data")));
     Refused("a .zip with no mod", "drop", new { name = "m.zip", data = Zip(("x.dll", [1, 2, 3])) });
     Refused("a .zip that leads out of its folder", "drop", new { name = "m.zip", data = Zip(("../../out.txt", [1]), ("MyMod.dll", File.ReadAllBytes(light))) });
     Check("nothing went out", !File.Exists(Path.Combine(folder, "out.txt")) && !File.Exists(Path.Combine(folder, "..", "out.txt")));
     Refused("a broken .zip", "drop", new { name = "m.zip", data = "AAAA" });
     Refused("the game's mod removed", "removeMod", new { folder = "DynamicLights" });
     state = Ask("removeMod", new { folder = "MyMod" });
-    Check("a mod removed", state["mods"]!.AsArray().Count == 1 && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod")));
+    Check("a mod removed", state["mods"]!.AsArray().Count == 2 && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod")));
     Check("no work left", !Directory.GetFileSystemEntries(Folders.Own).Any(f => Path.GetFileName(f) is var n && (n.StartsWith("installing") || n.StartsWith("dropped") || n.StartsWith("mods-"))));
 
     // Play

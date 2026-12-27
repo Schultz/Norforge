@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <Import Project="..\Mod.props" />
+  <ItemGroup>
+    <!-- Made by icons.py -->
+    <None Include="icons\**\*.png" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

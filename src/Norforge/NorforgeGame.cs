@@ -24,6 +24,7 @@ public sealed class NorforgeGame : Game
     private readonly byte[] _sound = new byte[SamplesPerFrame * 4];
 
     private SpriteBatch _batch = null!;
+    private PictureTextures _textures = null!;
     private PictureLayers? _picture;   // made with the game, and again for another width or HD
     private int _pictureWidth;
     private bool _pictureHd;
@@ -68,6 +69,7 @@ public sealed class NorforgeGame : Game
     protected override void LoadContent()
     {
         _batch = new SpriteBatch(GraphicsDevice);
+        _textures = new PictureTextures(GraphicsDevice);
         Start(_rom);
         if (_shot != null)
             TakeShot(_shot);
@@ -84,9 +86,14 @@ public sealed class NorforgeGame : Game
         }
         // The mods beside the program, and the player's own: before the game starts, so that they can change its data
         Api.Assets.Current = assets;
+        foreach (Control control in Controls.All)
+            if (Enum.TryParse(control.Name, out Api.Buttons button) && Enum.TryParse(Controls.Get(_settings, control, true), out Api.PadButton pad))
+                Api.Game.Prompts.Pads[button] = pad;
         if (_modFolders.Length > 0)
             ModLoader.LoadAll(_modFolders, Environment.CurrentDirectory, _settings.ModsOff);
         _console = new SnesConsole(assets, Path.Combine("saves", "sm.srm"));
+        _console.BeforePicture = Api.Game.Prompts.BeforePicture;
+        _console.AfterPicture = Api.Game.Prompts.AfterPicture;
         ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
         if (_shot != null)
@@ -163,7 +170,7 @@ public sealed class NorforgeGame : Game
         _picture?.Dispose();
         _pictureWidth = View.Width;
         _pictureHd = _settings.Hd;
-        _picture = new PictureLayers(GraphicsDevice, _batch, _pictureWidth, _pictureHd);
+        _picture = new PictureLayers(GraphicsDevice, _batch, _textures, _pictureWidth, _pictureHd);
         Array.Clear(_pixels);
         console.Ppu.SetOutput(_pixels, _pictureWidth * 4);
         console.Ppu.Layers = _picture.LayerOfPixels;

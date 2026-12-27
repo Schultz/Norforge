@@ -85,6 +85,7 @@ internal static class ModLoader
             list.Add(new
             {
                 folder = Path.GetFileName(folder), path = folder, id = mod?.Mod.Id, name = mod?.Mod.Name, version = mod?.Mod.Version.ToString(),
+                options = mod?.Mod.Options.Where(o => o.Choices.Length > 0) ?? [],
                 author = mod?.Mod.Author, description = mod?.Mod.Description, needs = mod?.Mod.Dependencies ?? [], problem,
             });
         }
