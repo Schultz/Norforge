@@ -15,9 +15,12 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Window, buttons | C#, MonoGame |
 | Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
+| Launcher | Profiles, mods, options, backups of the saves |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
 | Widescreen | The room goes on beside the game's own 256 columns, up to 21:9; F4: on or off |
 | HD | Four times as many pixels, with smooth edges; the turning pictures (title, Ceres) drawn in that size; F5: on or off |
+
+What comes next: [TODO.md](TODO.md).
 
 ## Build and play
 
@@ -25,13 +28,18 @@ Needs the .NET 10 SDK or later.
 
     dotnet build src/Norforge -c Release
     dotnet build mods/DynamicLights -c Release
-    src/Norforge/bin/Release/net10.0/Norforge.exe "path/to/Super Metroid.smc"
+    dotnet build src/Norforge.Launcher -c Release
+    src/Norforge/bin/Release/net10.0/Launcher/NorforgeLauncher.exe
 
-The ROM is Super Metroid (Japan, USA), SHA-1 `da957f0d63d14cb441d215462904c4fa8519c613`; it can also be dropped on the window.
+The launcher asks for the ROM, then plays. Its first profile, "My game", begins with a copy of the saves made before there were
+profiles. The game also starts alone, with its own saves: `src/Norforge/bin/Release/net10.0/Norforge.exe "path/to/Super Metroid.smc"`.
+
+The ROM is Super Metroid (Japan, USA), SHA-1 `da957f0d63d14cb441d215462904c4fa8519c613`; it can also be dropped on either window.
 It is needed the first time only: Norforge makes `supermetroid_assets.dat` from it, in under a second, and then starts from that
 file. A later version that needs other data makes it again by itself if the ROM is still where it was, or else asks for it.
 
-The data and the saves are in `%LOCALAPPDATA%\Norforge` (`--data folder`: elsewhere). The data is Nintendo's, for you alone: do not
+The data and the saves are in `%LOCALAPPDATA%\Norforge` (`--data folder`: elsewhere); a profile's saves and options in its `Profiles`
+folder, the mods you add in `Mods`, and what you delete in `Launcher\deleted`. The data is Nintendo's, for you alone: do not
 share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 
 | Keys | |
@@ -55,6 +63,8 @@ F5) and `--no-mods`, the game and its picture are the console's.
 ## How it works
 
     src/Norforge             the window: pace, buttons, sound
+    src/Norforge.Launcher    the launcher: ui/ is its page, Shell/Bridge.cs answers it, Model/ does the work; it starts the game with
+                             --data and --profile, and asks it for the mods with --list-mods
     src/Norforge.Game        the game in C#: Snes/ has the picture chip and the DMA, Game/ the game's code and SnesConsole,
                              Assets/ makes the game's data from the ROM and reads it
     src/Norforge.Api         what mods are written against: events, objects, lights; and the loader
@@ -73,7 +83,11 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 
 ## Checks
 
-These need Visual Studio's C++ tools: they compare with sm's C, of which `native/build.ps1` makes a DLL. sm's source is as it is,
+    LauncherCheck <Norforge.exe> <rom>      all that the launcher's page can ask, in a folder of its own, without a window
+
+The others compare the game with the C:
+
+They need Visual Studio's C++ tools: they compare with sm's C, of which `native/build.ps1` makes a DLL. sm's source is as it is,
 but for two faults that `native/build.ps1` puts right in copies.
 
     pwsh native/build.ps1

@@ -88,3 +88,5 @@ Triforge holds nothing of The Legend of Zelda: A Link to the Past: no ROM, no da
 content belong to Nintendo; Triforge is not affiliated with Nintendo. This license covers Triforge's own code only.
 
 == MonoGame (https://github.com/MonoGame/MonoGame): the window, a NuGet package, under its own license (Ms-PL and MIT)
+
+== Photino (https://github.com/tryphotino/photino.NET): the launcher's window, a NuGet package, under its own license (Apache-2.0)

@@ -1,8 +1,8 @@
 using Norforge;
 using Norforge.Api.Loading;
 
-// Norforge [rom] [--data folder] [--no-mods] [--export folder] [--size 1920x1080] [--shot file.png --frames n]
-string? rom = null, data = null, shot = null, export = null;
+// Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n]
+string? rom = null, data = null, profile = null, modList = null, shot = null, export = null;
 bool mods = true;
 int frames = 0;
 (int Width, int Height)? size = null;
@@ -13,6 +13,8 @@ try
         switch (args[i])
         {
             case "--data": data = args[++i]; break;
+            case "--profile": profile = Path.GetFullPath(args[++i]); break;
+            case "--list-mods": modList = Path.GetFullPath(args[++i]); break;
             case "--no-mods": mods = false; break;
             case "--export": export = Path.GetFullPath(args[++i]); break;
             case "--size": size = args[++i].Split('x') is [var w, var h] ? (int.Parse(w), int.Parse(h)) : throw new FormatException(); break;
@@ -24,18 +26,28 @@ try
 }
 catch (Exception e) when (e is IndexOutOfRangeException or ArgumentException or FormatException)
 {
-    Console.Error.WriteLine("Norforge [rom] [--data folder] [--no-mods] [--export folder] [--size 1920x1080] [--shot file.png --frames n]");
+    Console.Error.WriteLine("Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n]");
     return 2;
 }
 
-// The player's folder: the saves, and the game's data, made once from the ROM
+// The player's folder: the game's data, made once from the ROM, their mods, and the saves and settings; with a profile (the
+// launcher's), these last two are in its own folder
 data = Path.GetFullPath(data ?? Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "Norforge"));
-Directory.CreateDirectory(Path.Combine(data, "saves"));
-Environment.CurrentDirectory = data;
+profile ??= data;
+Directory.CreateDirectory(data);
+Directory.CreateDirectory(Path.Combine(profile, "saves"));
+Environment.CurrentDirectory = profile;
+string[] modFolders = [Path.Combine(AppContext.BaseDirectory, "Mods"), Path.Combine(data, "Mods")];
+
+if (modList != null)
+{
+    ModLoader.WriteList(modFolders, modList);
+    return 0;
+}
 
 if (export != null)
 {
-    if (PlayerAssets.Get(rom, out string problem) is not { } assets)
+    if (PlayerAssets.Get(data, rom, out string problem) is not { } assets)
     {
         Console.Error.WriteLine(problem);
         return 1;
@@ -44,7 +56,7 @@ if (export != null)
     return 0;
 }
 
-using var game = new NorforgeGame(rom, mods, size, shot, frames);
+using var game = new NorforgeGame(data, rom, mods ? modFolders : [], size, shot, frames);
 game.Run();
 ModLoader.UnloadAll();
 return game.Failed ? 1 : 0;

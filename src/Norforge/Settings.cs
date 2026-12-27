@@ -2,7 +2,7 @@ using System.Text.Json;
 
 namespace Norforge;
 
-/// <summary>What the player chose, in settings.json of their folder.</summary>
+/// <summary>What the player chose, in settings.json of their folder: also changed by the launcher, which is built with this file.</summary>
 internal sealed class Settings
 {
     private const string FileName = "settings.json";
@@ -16,19 +16,32 @@ internal sealed class Settings
     /// <summary>Four times as many pixels, with smooth edges.</summary>
     public bool Hd { get; set; } = true;
 
-    public static Settings Load()
+    public bool Fullscreen { get; set; }
+    /// <summary>0 to 100.</summary>
+    public int Volume { get; set; } = 100;
+    /// <summary>The mods not to run, by the names of their folders.</summary>
+    public List<string> ModsOff { get; set; } = [];
+
+    /// <param name="folder">The current one, for the game.</param>
+    public static Settings Load(string folder = "")
     {
+        string file = Path.Combine(folder, FileName);
         try
         {
-            if (File.Exists(FileName))
-                return JsonSerializer.Deserialize<Settings>(File.ReadAllText(FileName), s_json) ?? new();
+            if (File.Exists(file))
+            {
+                Settings read = JsonSerializer.Deserialize<Settings>(File.ReadAllText(file), s_json) ?? new();
+                read.ModsOff ??= [];
+                read.Volume = Math.Clamp(read.Volume, 0, 100);
+                return read;
+            }
         }
-        catch (JsonException e)
+        catch (Exception e) when (e is JsonException or IOException)
         {
-            Console.Error.WriteLine($"{Path.GetFullPath(FileName)} cannot be read: {e.Message}");
+            Console.Error.WriteLine($"{Path.GetFullPath(file)} cannot be read: {e.Message}");
         }
         return new();
     }
 
-    public void Save() => File.WriteAllText(FileName, JsonSerializer.Serialize(this, s_json));
+    public void Save(string folder = "") => File.WriteAllText(Path.Combine(folder, FileName), JsonSerializer.Serialize(this, s_json));
 }

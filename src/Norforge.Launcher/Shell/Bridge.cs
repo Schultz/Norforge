@@ -1,0 +1,209 @@
+using System.Diagnostics;
+using System.Reflection;
+using System.Text.Json;
+using Norforge.Launcher.Model;
+
+namespace Norforge.Launcher.Shell;
+
+/// <summary>
+/// Between the page and the program. The page asks { id, do, ... } and is answered { id, ok, error, state }; what changes
+/// by itself is sent as { state } or { problem }. Every answer has the whole state: the page only draws it.
+/// </summary>
+internal sealed class Bridge(Action<string> send, Func<string, string, string[], string?> openFile)
+{
+    private static readonly JsonSerializerOptions s_json = new(JsonSerializerDefaults.Web);
+    private readonly SemaphoreSlim _oneByOne = new(1);
+    private bool _busy;
+
+    /// <summary>From the window's thread, which must not wait.</summary>
+    public void Receive(string message) => Task.Run(async () =>
+    {
+        await _oneByOne.WaitAsync();
+        try
+        {
+            Answer(message);
+        }
+        finally
+        {
+            _oneByOne.Release();
+        }
+    });
+
+    private void Answer(string message)
+    {
+        int id = 0;
+        string? error = null, picture = null;
+        try
+        {
+            using JsonDocument json = JsonDocument.Parse(message);
+            JsonElement asked = json.RootElement;
+            id = asked.GetProperty("id").GetInt32();
+            if (asked.GetProperty("do").GetString() == "picture")
+                picture = GameData.Picture() is { } png ? "data:image/png;base64," + Convert.ToBase64String(png) : null;
+            else
+                Do(asked.GetProperty("do").GetString(), asked);
+        }
+        catch (Refusal e)
+        {
+            error = e.Message;
+        }
+        catch (Exception e)
+        {
+            Program.Log(e);
+            error = $"That did not work: {e.Message}";
+        }
+        _busy = false;
+        send(JsonSerializer.Serialize(new { id, ok = error == null, error, picture, state = State() }, s_json));
+    }
+
+    private void Do(string? what, JsonElement asked)
+    {
+        string? Text(string name) => asked.TryGetProperty(name, out JsonElement value) ? value.GetString() : null;
+        Profile Asked() => ProfileStore.Get(Text("profile"));
+        switch (what)
+        {
+            case "start":   // the page is there
+                if (!GameData.Ready)
+                    GameData.MakeAgain();
+                ModShelf.Refresh();
+                break;
+            case "play":
+                RunningGame.Start(ProfileStore.Chosen, problem =>
+                {
+                    send(JsonSerializer.Serialize(new { state = State(), problem }, s_json));
+                });
+                break;
+
+            case "chooseRom":
+                if (openFile("Your Super Metroid ROM", "Super Nintendo ROM", ["*.sfc", "*.smc"]) is { } rom)
+                {
+                    Working();
+                    GameData.Make(rom, true);
+                }
+                break;
+            case "chooseMod":
+                if (openFile("A mod", "Norforge mod", ["*.zip"]) is { } mod)
+                    Install(mod);
+                break;
+            case "drop":
+                Dropped(Text("name") ?? "", asked.GetProperty("data").GetBytesFromBase64());
+                break;
+
+            case "choose": ProfileStore.Choose(Asked()); break;
+            case "newProfile": ProfileStore.Choose(ProfileStore.Make(Text("name") ?? "")); break;
+            case "duplicate": ProfileStore.Choose(ProfileStore.Duplicate(Asked())); break;
+            case "rename": ProfileStore.Rename(Asked(), Text("name") ?? ""); break;
+            case "deleteProfile":
+                RunningGame.MustNotPlay(Asked());
+                ProfileStore.Delete(Asked());
+                break;
+            case "backup":
+                if (!Backups.Make(ProfileStore.Chosen))
+                    throw new Refusal("There is nothing new to back up.");
+                break;
+            case "bringBack":
+                RunningGame.MustNotPlay(ProfileStore.Chosen);
+                Backups.BringBack(ProfileStore.Chosen, Text("name") ?? "");
+                break;
+
+            case "mod": ModShelf.Turn(ProfileStore.Chosen, Text("folder") ?? "", asked.GetProperty("on").GetBoolean()); break;
+            case "removeMod":
+                ModShelf.Remove(Text("folder") ?? "");
+                ModShelf.Refresh();
+                break;
+            case "option": SetOption(ProfileStore.Chosen, Text("name"), asked.GetProperty("value")); break;
+
+            case "open":
+                Open(Text("what") switch
+                {
+                    "profile" => ProfileStore.Chosen.Folder,
+                    "mods" => Folders.Mods,
+                    "deleted" => Folders.Deleted,
+                    _ => Folders.Player,
+                });
+                break;
+            default: throw new Refusal($"The launcher does not know '{what}'.");
+        }
+    }
+
+    private static void SetOption(Profile profile, string? name, JsonElement value)
+    {
+        Settings settings = profile.Settings;
+        switch (name)
+        {
+            case "widescreen": settings.Widescreen = value.GetBoolean(); break;
+            case "wideGame": settings.WideGame = value.GetBoolean(); break;
+            case "hd": settings.Hd = value.GetBoolean(); break;
+            case "fullscreen": settings.Fullscreen = value.GetBoolean(); break;
+            case "volume": settings.Volume = Math.Clamp(value.GetInt32(), 0, 100); break;
+            default: throw new Refusal($"There is no option '{name}'.");
+        }
+        settings.Save(profile.Folder);
+    }
+
+    // The page has a dropped file's bytes, not its place
+    private void Dropped(string name, byte[] data)
+    {
+        string folder = Path.Combine(Folders.Own, "dropped"), file = Path.Combine(folder, Path.GetFileName(name));
+        if (name.Length == 0 || name.AsSpan().ContainsAny(Path.GetInvalidFileNameChars()))
+            throw new Refusal("That file's name cannot be used.");
+        Directory.CreateDirectory(folder);
+        File.WriteAllBytes(file, data);
+        try
+        {
+            if (Path.GetExtension(file).ToLowerInvariant() is ".sfc" or ".smc")
+            {
+                if (GameData.Ready)
+                    throw new Refusal("The game's data is already made: the ROM is not needed any more.");
+                Working();
+                GameData.Make(file, false);
+            }
+            else if (Path.GetExtension(file).Equals(".zip", StringComparison.OrdinalIgnoreCase))
+                Install(file);
+            else
+                throw new Refusal($"{name} is neither a ROM (.sfc, .smc) nor a mod (.zip).");
+        }
+        finally
+        {
+            Directory.Delete(folder, true);
+        }
+    }
+
+    private static void Install(string file)
+    {
+        ModShelf.Install(file);
+        ModShelf.Refresh();
+    }
+
+    private void Working()
+    {
+        _busy = true;
+        send(JsonSerializer.Serialize(new { state = State() }, s_json));
+    }
+
+    private static void Open(string folder)
+    {
+        Directory.CreateDirectory(folder);
+        Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true })?.Dispose();
+    }
+
+    /// <summary>All that the page shows.</summary>
+    public object State()
+    {
+        Profile chosen = ProfileStore.Chosen;
+        Settings settings = chosen.Settings;
+        return new
+        {
+            version = Assembly.GetExecutingAssembly().GetName().Version!.ToString(3),
+            busy = _busy,
+            ready = GameData.Ready,
+            playing = RunningGame.Profile?.Id,
+            chosen = chosen.Id,
+            profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile) }),
+            backups = Backups.Of(chosen),
+            options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume },
+            mods = ModShelf.All.Select(m => new { m.Folder, m.Id, m.Name, m.Version, m.Author, m.Description, m.Needs, m.Problem, m.OfTheGame, on = !settings.ModsOff.Contains(m.Folder, StringComparer.OrdinalIgnoreCase) }),
+            folder = Folders.Player,
+        };
+    }
+}

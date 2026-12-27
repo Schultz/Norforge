@@ -16,7 +16,7 @@ internal sealed class ModWatch
 
     public ModWatch(Ppu ppu, string folder, string mods)
     {
-        ModLoader.LoadAll([mods], folder);
+        ModLoader.LoadAll([mods], folder, []);
         if (ModLoader.Loaded.Count == 0)
             throw new InvalidOperationException($"No mod runs from {mods}");
         _ppu = ppu;

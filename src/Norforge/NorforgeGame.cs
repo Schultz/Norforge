@@ -30,20 +30,28 @@ public sealed class NorforgeGame : Game
     private DynamicSoundEffectInstance? _speaker;
     private KeyboardState _keysBefore;
     private readonly string? _rom;
-    private readonly bool _mods;
+    private readonly string _data;
+    private readonly string[] _modFolders;
     private SnesConsole? _console;   // null: no data yet
 
     /// <summary>The picture asked for (--shot) could not be made.</summary>
     public bool Failed { get; private set; }
 
-    public NorforgeGame(string? rom, bool mods, (int Width, int Height)? size, string? shot, int shotFrames)
+    public NorforgeGame(string data, string? rom, string[] modFolders, (int Width, int Height)? size, string? shot, int shotFrames)
     {
         _rom = rom;
-        _mods = mods;
+        _data = data;
+        _modFolders = modFolders;
         _shot = shot;
         _shotFrames = shotFrames;
         var (width, height) = size ?? (_settings.Widescreen ? 398 * 4 : 256 * 4, Ppu.Height * 4);
         _graphics = new GraphicsDeviceManager(this) { PreferredBackBufferWidth = width, PreferredBackBufferHeight = height };
+        if (_settings.Fullscreen && shot == null)
+        {
+            // Of the desktop: the screen keeps its own size
+            _graphics.HardwareModeSwitch = false;
+            _graphics.IsFullScreen = true;
+        }
         View.WidensGame = _settings.WideGame;
         IsFixedTimeStep = true;
         TargetElapsedTime = TimeSpan.FromSeconds(1 / 60.0);
@@ -67,7 +75,7 @@ public sealed class NorforgeGame : Game
     /// <param name="rom">Only needed when the game's data was not made yet.</param>
     private void Start(string? rom)
     {
-        if (PlayerAssets.Get(rom, out string problem) is not { } assets)
+        if (PlayerAssets.Get(_data, rom, out string problem) is not { } assets)
         {
             Console.Error.WriteLine(problem);
             Window.Title = $"Norforge: {problem}";
@@ -75,8 +83,8 @@ public sealed class NorforgeGame : Game
         }
         // The mods beside the program, and the player's own: before the game starts, so that they can change its data
         Api.Assets.Current = assets;
-        if (_mods)
-            ModLoader.LoadAll([Path.Combine(AppContext.BaseDirectory, "Mods"), Path.GetFullPath("Mods")], Environment.CurrentDirectory);
+        if (_modFolders.Length > 0)
+            ModLoader.LoadAll(_modFolders, Environment.CurrentDirectory, _settings.ModsOff);
         _console = new SnesConsole(assets, Path.Combine("saves", "sm.srm"));
         ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
@@ -85,6 +93,7 @@ public sealed class NorforgeGame : Game
         try
         {
             _speaker = new DynamicSoundEffectInstance(44100, AudioChannels.Stereo);
+            _speaker.Volume = _settings.Volume / 100f;
             _speaker.Play();
         }
         catch (NoAudioHardwareException e)

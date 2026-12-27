@@ -108,3 +108,9 @@ A mod built for API 1.0 runs with any 1.x. The game's own code under the API (`N
 
 `SmDiff rom <file> 100000 c 1 play alone mods` plays with the built mods beside sm's C and stops at the first difference: for a
 mod like DynamicLights, which must change nothing in the game.
+
+## Giving it to others
+
+A `.zip` of the mod's folder (`Mods/Regeneration/`, with `Regeneration.dll` and its other files). In the launcher: Mods, then Add a
+mod, or the `.zip` dropped on its window. There is one mod in a `.zip`, and its folder takes the name of its `.dll`. The constructor
+of a mod also runs when the launcher lists the mods, even for one that is off: do nothing there, everything in `Load`.

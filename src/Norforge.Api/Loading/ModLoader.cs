@@ -1,4 +1,5 @@
 using System.Reflection;
+using System.Text.Json;
 using System.Runtime.Loader;
 
 namespace Norforge.Api.Loading;
@@ -19,13 +20,16 @@ internal static class ModLoader
 
     /// <param name="folders">Where the mods are, each in a folder of its own.</param>
     /// <param name="dataFolder">The player's: the log, and the mods' settings.</param>
-    public static void LoadAll(IEnumerable<string> folders, string dataFolder)
+    /// <param name="off">Folders' names of those not to run: nothing of theirs is even read.</param>
+    public static void LoadAll(IEnumerable<string> folders, string dataFolder, IReadOnlyCollection<string> off)
     {
         ModLog.Open(dataFolder);
         var found = new Dictionary<string, Found>(StringComparer.OrdinalIgnoreCase);
-        foreach (string root in folders.Where(Directory.Exists))
-            foreach (string folder in Directory.GetDirectories(root).Order(StringComparer.OrdinalIgnoreCase))
-                Discover(folder, found);
+        foreach (string folder in In(folders))
+            if (off.Contains(Path.GetFileName(folder), StringComparer.OrdinalIgnoreCase))
+                ModLog.Write(Path.GetFileName(folder), "off");
+            else
+                Discover(folder, found, Refuse);
 
         var done = new Dictionary<string, bool>(StringComparer.OrdinalIgnoreCase);   // false: cannot run, or its turn has not ended
         foreach (string id in found.Keys)
@@ -66,18 +70,42 @@ internal static class ModLoader
         }
     }
 
+    /// <summary>What there is, for the launcher, as JSON: each folder with the mod in it, or why there is none.</summary>
+    public static void WriteList(IEnumerable<string> folders, string file)
+    {
+        var list = new List<object>();
+        foreach (string folder in In(folders))
+        {
+            var found = new Dictionary<string, Found>(StringComparer.OrdinalIgnoreCase);
+            string? problem = null;
+            Discover(folder, found, (_, why) => { problem ??= why; return false; });
+            Found? mod = found.Values.FirstOrDefault();
+            if (mod != null)
+                problem ??= ModApi.WhyNot(mod.Built);
+            list.Add(new
+            {
+                folder = Path.GetFileName(folder), path = folder, id = mod?.Mod.Id, name = mod?.Mod.Name, version = mod?.Mod.Version.ToString(),
+                author = mod?.Mod.Author, description = mod?.Mod.Description, needs = mod?.Mod.Dependencies ?? [], problem,
+            });
+        }
+        File.WriteAllText(file, JsonSerializer.Serialize(list));
+    }
+
+    private static IEnumerable<string> In(IEnumerable<string> roots) =>
+        roots.Where(Directory.Exists).SelectMany(root => Directory.GetDirectories(root).Order(StringComparer.OrdinalIgnoreCase));
+
     private static bool Refuse(string id, string why)
     {
         ModLog.Write(id, $"error: not loaded, {why}");
         return false;
     }
 
-    private static void Discover(string folder, Dictionary<string, Found> found)
+    private static void Discover(string folder, Dictionary<string, Found> found, Func<string, string, bool> refuse)
     {
         string name = Path.GetFileName(folder), file = Path.Combine(folder, name + ".dll");
         if (!File.Exists(file))
         {
-            ModLog.Write(name, $"error: not loaded, there is no {name}.dll in its folder");
+            refuse(name, $"there is no {name}.dll in its folder");
             return;
         }
         try
@@ -85,19 +113,19 @@ internal static class ModLoader
             Assembly library = new Context(file).Load(file);
             var types = library.GetTypes().Where(t => t.IsSubclassOf(typeof(Mod)) && !t.IsAbstract).ToList();
             if (types.Count == 0)
-                Refuse(name, ModApi.WhyNot(ModApi.BuiltWith(library)) ?? "it has no class that derives from Mod");
+                refuse(name, ModApi.WhyNot(ModApi.BuiltWith(library)) ?? "it has no class that derives from Mod");
             foreach (Type type in types)
             {
                 var mod = (Mod)Activator.CreateInstance(type, true)!;
                 if (!Mod.IsValidId(mod.Id))
-                    Refuse(name, $"its id '{mod.Id}' must be letters, digits and '_', starting with a letter");
+                    refuse(name, $"its id '{mod.Id}' must be letters, digits and '_', starting with a letter");
                 else if (!found.TryAdd(mod.Id, new(mod, folder, ModApi.BuiltWith(library))))
-                    Refuse(mod.Id, $"{found[mod.Id].Folder} has the same id as {folder}");
+                    refuse(mod.Id, $"{found[mod.Id].Folder} has the same id as {folder}");
             }
         }
         catch (Exception e)
         {
-            Refuse(name, $"its library cannot be read:\n{e}");
+            refuse(name, $"its library cannot be read:\n{e}");
         }
     }
 

@@ -1,0 +1,198 @@
+using System.Buffers.Binary;
+using System.Collections.Concurrent;
+using System.IO.Compression;
+using System.Text.Json;
+using System.Text.Json.Nodes;
+using Norforge.Launcher.Model;
+using Norforge.Launcher.Shell;
+
+// Every request of the launcher's page, sent to its bridge as the page does, in a new folder; and what is on the disk after.
+//   LauncherCheck <Norforge.exe> <rom>
+// Exit code: 0 all right, 1 not.
+
+// Started by the launcher in the game's place
+if (args.Contains("--profile"))
+{
+    string profile = args[Array.IndexOf(args, "--profile") + 1];
+    File.WriteAllText(Path.Combine(profile, "played.txt"), string.Join('\n', args));
+    Thread.Sleep(700);
+    if (!File.Exists(Path.Combine(profile, "crash.txt")))
+        return 0;
+    Console.Error.WriteLine("Unhandled exception: of the check");
+    return 3;
+}
+
+string game = Path.GetFullPath(args[0]), rom = args[1], folder = Path.Combine(Path.GetTempPath(), $"norforge-check-{Environment.ProcessId}");
+int wrong = 0, id = 0;
+var sent = new BlockingCollection<JsonNode>();
+string? chosenFile = null;
+Directory.CreateDirectory(Path.Combine(folder, "saves"));
+try
+{
+    byte[] save = MakeSave();
+    File.WriteAllBytes(Path.Combine(folder, "saves", "sm.srm"), save);
+    Folders.Set(folder, game);
+    ProfileStore.Load();
+
+    JsonNode state = Ask("start");
+    Check("starts with no data, one profile", !(bool)state["ready"]! && state["profiles"]!.AsArray().Count == 1);
+    JsonNode slot = state["profiles"]![0]!["saves"]![0]!;
+    Check("the saves of before are in it, read right", (int)slot["maxEnergy"]! == 899 && (int)slot["percent"]! == 58 && (string)slot["area"]! == "Norfair" && (int)slot["hours"]! == 4);
+    Check("a slot with a wrong sum is empty", state["profiles"]![0]!["saves"]![1] == null && state["profiles"]![0]!["saves"]![2] == null);
+    Check("the game's mod is listed, on", state["mods"]!.AsArray().Any(m => (string)m!["folder"]! == "DynamicLights" && (bool)m["on"]! && (bool)m["ofTheGame"]!));
+    Refused("no game without the ROM", "play");
+
+    // The ROM
+    Refused("a file that is no ROM", "drop", new { name = "x.sfc", data = "AAAA" });
+    Refused("a name that leads elsewhere", "drop", new { name = "../x.zip", data = "AAAA" });
+    Refused("a file of another kind", "drop", new { name = "x.txt", data = "AAAA" });
+    chosenFile = null;
+    Check("no file chosen: nothing", !(bool)Ask("chooseRom")["ready"]!);
+    state = Ask("drop", new { name = "game.smc", data = Convert.ToBase64String(File.ReadAllBytes(rom)) });
+    Check("the ROM dropped makes the data", (bool)state["ready"]! && File.Exists(Path.Combine(folder, "supermetroid_assets.dat")));
+    Check("no copy of the ROM stays", !Directory.GetFiles(folder, "*", SearchOption.AllDirectories).Any(f => new FileInfo(f).Length >= 0x300000));
+    File.Delete(Path.Combine(folder, "supermetroid_assets.dat"));
+    chosenFile = rom;
+    Check("the ROM chosen too", (bool)Ask("chooseRom")["ready"]!);
+
+    // Profiles
+    string first = (string)state["chosen"]!;
+    state = Ask("newProfile", new { name = "  ../Été: 100%?  " });
+    string second = (string)state["chosen"]!;
+    Check("a new profile is chosen, its folder inside", second != first && Path.GetDirectoryName(Path.GetFullPath(Path.Combine(Folders.Profiles, second))) == Folders.Profiles && Directory.Exists(Path.Combine(Folders.Profiles, second)));
+    Check("with its name whole, no saves", (string)Of(state, second)["name"]! == "../Été: 100%?" && Of(state, second)["saves"]![0] == null);
+    Refused("a name of spaces", "newProfile", new { name = "   " });
+    Refused("a long name", "rename", new { profile = first, name = new string('a', 41) });
+    Refused("a profile that is not there", "choose", new { profile = "../.." });
+    Ask("option", new { name = "hd", value = false });
+    Ask("option", new { name = "volume", value = 250 });
+    state = Ask("mod", new { folder = "dynamiclights", on = false });
+    Check("options and a mod off are kept", !(bool)state["options"]!["hd"]! && (int)state["options"]!["volume"]! == 100 && !(bool)state["mods"]![0]!["on"]!);
+    state = Ask("duplicate", new { profile = second });
+    string third = (string)state["chosen"]!;
+    Check("a copy has them", !(bool)state["options"]!["hd"]! && !(bool)state["mods"]![0]!["on"]!);
+    state = Ask("choose", new { profile = first });
+    Check("another profile has its own", (bool)state["options"]!["hd"]! && (bool)state["mods"]![0]!["on"]!);
+    Refused("an option there is not", "option", new { name = "speed", value = true });
+    state = Ask("rename", new { profile = third, name = "Third" });
+    Check("renamed", (string)Of(state, third)["name"]! == "Third");
+    state = Ask("deleteProfile", new { profile = third });
+    Check("deleted, but kept aside", state["profiles"]!.AsArray().Count == 2 && Directory.GetDirectories(Folders.Deleted).Length == 1);
+
+    // Backups
+    string file = Path.Combine(Folders.Profiles, first, "saves", "sm.srm");
+    state = Ask("backup");
+    string backup = (string)state["backups"]![0]!;
+    Refused("the same saves twice", "backup");
+    File.WriteAllBytes(file, new byte[0x2000]);
+    state = Ask("bringBack", new { name = backup });
+    Check("a backup brought back, what was there kept", File.ReadAllBytes(file).AsSpan().SequenceEqual(save) && state["backups"]!.AsArray().Count == 2);
+    Refused("a backup from elsewhere", "bringBack", new { name = "../../x" });
+
+    // Mods: the game's own, under another name, stands for one that the player adds
+    string light = Path.Combine(Folders.GameMods, "DynamicLights", "DynamicLights.dll");
+    Refused("a mod that the game has", "drop", new { name = "m.zip", data = Zip(("DynamicLights/DynamicLights.dll", File.ReadAllBytes(light))) });
+    state = Ask("drop", new { name = "m.zip", data = Zip(("a/b/MyMod.dll", File.ReadAllBytes(light)), ("a/b/data/x.txt", [1]), ("readme.txt", [1])) });
+    Check("a mod added from inside its .zip, with its files", File.Exists(Path.Combine(Folders.Mods, "MyMod", "data", "x.txt")) && state["mods"]!.AsArray().Count == 2);
+    state = Ask("drop", new { name = "m.zip", data = Zip(("MyMod.dll", File.ReadAllBytes(light))) });
+    Check("again, alone in it: put in the place of the first", state["mods"]!.AsArray().Count == 2 && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod", "data")));
+    Refused("a .zip with no mod", "drop", new { name = "m.zip", data = Zip(("x.dll", [1, 2, 3])) });
+    Refused("a .zip that leads out of its folder", "drop", new { name = "m.zip", data = Zip(("../../out.txt", [1]), ("MyMod.dll", File.ReadAllBytes(light))) });
+    Check("nothing went out", !File.Exists(Path.Combine(folder, "out.txt")) && !File.Exists(Path.Combine(folder, "..", "out.txt")));
+    Refused("a broken .zip", "drop", new { name = "m.zip", data = "AAAA" });
+    Refused("the game's mod removed", "removeMod", new { folder = "DynamicLights" });
+    state = Ask("removeMod", new { folder = "MyMod" });
+    Check("a mod removed", state["mods"]!.AsArray().Count == 1 && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod")));
+    Check("no work left", !Directory.GetFileSystemEntries(Folders.Own).Any(f => Path.GetFileName(f) is var n && (n.StartsWith("installing") || n.StartsWith("dropped") || n.StartsWith("mods-"))));
+
+    // Play
+    Folders.Set(folder, Environment.ProcessPath);
+    state = Ask("play");
+    Check("plays", (string?)state["playing"] == first);
+    Refused("not twice", "play");
+    Refused("its saves are the game's", "bringBack", new { name = backup });
+    Refused("nor is it deleted", "deleteProfile", new { profile = first });
+    JsonNode over = Next();
+    Check("over, with no problem", over["state"]!["playing"] == null && over["problem"] == null && Of(over["state"]!, first)["lastPlayed"] != null);
+    Check("it was given its folders", File.ReadAllText(Path.Combine(Folders.Profiles, first, "played.txt")) == $"--data\n{folder}\n--profile\n{Path.Combine(Folders.Profiles, first)}");
+    File.WriteAllText(Path.Combine(Folders.Profiles, first, "crash.txt"), "");
+    Ask("play");
+    Check("a crash is told", ((string?)Next()["problem"])?.Contains("of the check") == true);
+
+    ProfileStore.Load();
+    Check("all of it is there at the next start", ProfileStore.All.Count == 2 && ProfileStore.Chosen.Id == first && ProfileStore.Chosen.LastPlayed != null);
+}
+finally
+{
+    Directory.Delete(folder, true);
+}
+Console.WriteLine(wrong == 0 ? "OK" : $"{wrong} WRONG");
+return wrong == 0 ? 0 : 1;
+
+JsonNode Send(string what, object? more)
+{
+    JsonObject asked = more == null ? [] : JsonSerializer.SerializeToNode(more)!.AsObject();
+    asked["id"] = ++id;
+    asked["do"] = what;
+    new Bridge(text => sent.Add(JsonNode.Parse(text)!), (_, _, _) => chosenFile).Receive(asked.ToJsonString());
+    JsonNode answer;
+    do
+        answer = Next();
+    while ((int?)answer["id"] != id);   // (others: the state while it works)
+    return answer;
+}
+
+JsonNode Next() => sent.TryTake(out JsonNode? next, 60000) ? next : throw new TimeoutException("The launcher did not answer");
+
+JsonNode Ask(string what, object? more = null)
+{
+    JsonNode answer = Send(what, more);
+    if (!(bool)answer["ok"]!)
+        Check($"{what}: {answer["error"]}", false);
+    return answer["state"]!;
+}
+
+void Refused(string name, string what, object? more = null)
+{
+    JsonNode answer = Send(what, more);
+    Check($"refused: {name} ({answer["error"]})", !(bool)answer["ok"]! && !((string)answer["error"]!).StartsWith("That did not work"));
+}
+
+void Check(string name, bool right)
+{
+    Console.WriteLine($"{(right ? "ok   " : "WRONG")} {name}");
+    if (!right)
+        wrong++;
+}
+
+static JsonNode Of(JsonNode state, string profile) => state["profiles"]!.AsArray().First(p => (string)p!["id"]! == profile)!;
+
+static string Zip(params (string Name, byte[] Data)[] files)
+{
+    using var all = new MemoryStream();
+    using (var zip = new ZipArchive(all, ZipArchiveMode.Create, true))
+        foreach (var (name, data) in files)
+        {
+            using Stream entry = zip.CreateEntry(name).Open();
+            entry.Write(data);
+        }
+    return Convert.ToBase64String(all.ToArray());
+}
+
+// The first slot good, the second with a wrong sum
+static byte[] MakeSave()
+{
+    byte[] save = new byte[0x2000];
+    foreach (var (slot, offset) in new[] { (0, 0x10), (1, 0x66C) })
+    {
+        Span<byte> data = save.AsSpan(offset, 0x65C);
+        foreach (var (address, value) in new[] { (0x9A4, 0xF32F), (0x9A8, 0x1007), (0x9C2, 634), (0x9C4, 899), (0x9D4, 200), (0x9C8, 120), (0x9CC, 25), (0x9D0, 20), (0x9DE, 37), (0x9E0, 4), (0x9A2 + 0x158, 2) })
+            BinaryPrimitives.WriteUInt16LittleEndian(data[(address - 0x9A2)..], (ushort)value);
+        ushort sum = (ushort)slot;
+        for (int i = 0; i < data.Length; i += 2)
+            sum += BinaryPrimitives.ReadUInt16LittleEndian(data[i..]);
+        BinaryPrimitives.WriteUInt16LittleEndian(save.AsSpan(slot * 2), sum);
+        BinaryPrimitives.WriteUInt16LittleEndian(save.AsSpan(8 + slot * 2), (ushort)~sum);
+    }
+    return save;
+}
