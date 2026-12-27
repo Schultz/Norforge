@@ -4,7 +4,7 @@ namespace Norforge;
 
 /// <summary>
 /// Makes the <see cref="GameAssets"/> from the player's ROM: goes through all the rooms by their doors, unpacks their levels,
-/// backgrounds and tile sets, then the scenes, and takes out the music. What it found is no longer in the banks.
+/// backgrounds and tile sets, then the scenes, and takes out the music. The banks stay whole: in rare cases the game reads a packed thing as a table.
 /// </summary>
 public sealed class AssetBuilder
 {
@@ -21,16 +21,11 @@ public sealed class AssetBuilder
     ];
     private static readonly Dictionary<uint, string> s_named = new() { [0xB98000] = "tilesets/common/tiles", [0xB9A09D] = "tilesets/common/table" };
 
-    private readonly byte[] _rom;   // the ROM, from which what is found is taken out
-    private readonly byte[] _whole;
+    private readonly byte[] _rom;
     private readonly SortedDictionary<string, byte[]> _files = new(StringComparer.Ordinal);
     private readonly Dictionary<uint, string> _packed = [], _sound = [];
 
-    private AssetBuilder(byte[] rom)
-    {
-        _whole = rom;
-        _rom = (byte[])rom.Clone();
-    }
+    private AssetBuilder(byte[] rom) => _rom = rom;
 
     /// <param name="romFile">Checked before by <see cref="RomFile.Problem"/>.</param>
     public static GameAssets Build(string romFile) => new AssetBuilder(RomFile.Load(romFile)).Build();
@@ -44,10 +39,10 @@ public sealed class AssetBuilder
             Unpack(Long(0x8F, at + 3), $"tilesets/{i:X2}/tiles");
             Unpack(Long(0x8F, at + 6), $"tilesets/{i:X2}/palette");
         }
-        foreach (int room in Rooms(_whole))
+        foreach (int room in Rooms(_rom))
         {
             int level = 0, background = 0;
-            foreach (int state in States(_whole, room))
+            foreach (int state in States(_rom, room))
             {
                 if (Unpack(Long(0x8F, state), $"levels/{room:X4}-{level}"))
                     level++;
@@ -69,18 +64,17 @@ public sealed class AssetBuilder
         return new(_files, _packed, _sound);
     }
 
-    private int Word(int bank, int at) => Word(_whole, bank, at);
+    private int Word(int bank, int at) => Word(_rom, bank, at);
     private static int Word(byte[] rom, int bank, int at) => BitConverter.ToUInt16(rom, (bank & 0x7f) << 15 | at & 0x7fff);
-    private uint Long(int bank, int at) => (uint)(Word(bank, at) | _whole[(bank & 0x7f) << 15 | at + 2 & 0x7fff] << 16);
+    private uint Long(int bank, int at) => (uint)(Word(bank, at) | _rom[(bank & 0x7f) << 15 | at + 2 & 0x7fff] << 16);
 
     /// <summary>False: it was there already.</summary>
     private bool Unpack(uint address, string name)
     {
         if (_packed.ContainsKey(address))
             return false;
-        _files[name] = Decompress.Unpack(_whole, address, out int end);
+        _files[name] = Decompress.Unpack(_rom, address);
         _packed[address] = name;
-        TakeOut(address, end);
         return true;
     }
 
@@ -89,16 +83,14 @@ public sealed class AssetBuilder
         if (address >> 16 < 0xCF || _sound.ContainsKey(address))
             return;
         int at = Offset(address), end = at;
-        while (BitConverter.ToUInt16(_whole, end) is var size && size != 0)
+        while (BitConverter.ToUInt16(_rom, end) is var size && size != 0)
             end += size + 4;
         end += 2;
-        _files[name] = _whole[at..end];
+        _files[name] = _rom[at..end];
         _sound[address] = name;
-        TakeOut(address, end);
     }
 
     private static int Offset(uint address) => (int)((address >> 16 & 0x7f) << 15 | address & 0x7fff);
-    private void TakeOut(uint address, int end) => _rom.AsSpan(Offset(address)..end).Clear();
 
     /// <summary>All the rooms (their addresses in bank 8F), going through the doors.</summary>
     public static SortedSet<int> Rooms(byte[] rom)

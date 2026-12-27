@@ -16,22 +16,20 @@ public static unsafe class Decompress
             ready.CopyTo(new Span<byte>(to, ready.Length));
         }
         else
-            Unpack(g_rom, ref source, to, int.MaxValue);
+            Unpack(g_rom, source, to, int.MaxValue);
     }
 
-    /// <param name="end">Where it ends in the ROM.</param>
-    public static byte[] Unpack(byte[] rom, uint address, out int end)
+    public static byte[] Unpack(byte[] rom, uint address)
     {
         byte[] to = new byte[0x20000];
         fixed (byte* from = rom, start = to)
         {
-            int size = Unpack(from, ref address, start, to.Length);
-            end = (int)((address >> 16 & 0x7f) << 15 | address & 0x7fff);
+            int size = Unpack(from, address, start, to.Length);
             return to[..size];
         }
     }
 
-    private static int Unpack(byte* rom, ref uint address, byte* to, int most)
+    private static int Unpack(byte* rom, uint address, byte* to, int most)
     {
         uint source = address;
         int at = 0;
@@ -39,10 +37,7 @@ public static unsafe class Decompress
         {
             int b = Next();
             if (b == 0xFF)
-            {
-                address = source;
                 return at;
-            }
             int command = b & 0xE0, length = (b & 0x1F) + 1;
             if (command == 0xE0)
             {

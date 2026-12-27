@@ -12,7 +12,7 @@ public sealed class GameAssets
 {
     public const string FileName = "supermetroid_assets.dat";
     /// <summary>One more each time the builder makes something else: files made before are made again.</summary>
-    public const int Version = 1;
+    public const int Version = 2;
     private const string IndexName = "index.json";
 
     /// <param name="Packed">Where the ROM has each unpacked thing: the game asks for them by these addresses.</param>
@@ -42,7 +42,7 @@ public sealed class GameAssets
         _files[name] = data;
     }
 
-    /// <summary>The unpacked thing that the ROM has at this address; null: it is not known, and is still packed in its bank.</summary>
+    /// <summary>The unpacked thing that the ROM has at this address; null: it is not known, and is read packed from its bank.</summary>
     public byte[]? Unpacked(uint address) => _packed.TryGetValue(address, out string? name) ? _files[name] : null;
     public byte[]? SoundBlock(uint address) => _sound.TryGetValue(address, out string? name) ? _files[name] : null;
 
