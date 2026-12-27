@@ -13,6 +13,9 @@ internal sealed class Settings
     /// <summary>In widescreen, enemies move and shots go on as far as is seen; else only near the console's own screen.</summary>
     public bool WideGame { get; set; } = true;
 
+    /// <summary>Four times as many pixels, with smooth edges.</summary>
+    public bool Hd { get; set; } = true;
+
     public static Settings Load()
     {
         try

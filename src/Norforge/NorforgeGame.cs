@@ -24,8 +24,9 @@ public sealed class NorforgeGame : Game
     private readonly byte[] _sound = new byte[SamplesPerFrame * 4];
 
     private SpriteBatch _batch = null!;
-    private PictureLayers? _picture;   // made with the game, and again for another width
+    private PictureLayers? _picture;   // made with the game, and again for another width or HD
     private int _pictureWidth;
+    private bool _pictureHd;
     private DynamicSoundEffectInstance? _speaker;
     private KeyboardState _keysBefore;
     private readonly string? _rom;
@@ -77,7 +78,7 @@ public sealed class NorforgeGame : Game
         if (_mods)
             ModLoader.LoadAll([Path.Combine(AppContext.BaseDirectory, "Mods"), Path.GetFullPath("Mods")], Environment.CurrentDirectory);
         _console = new SnesConsole(assets, Path.Combine("saves", "sm.srm"));
-        ChooseWidth(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
+        ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
         if (_shot != null)
             return;
@@ -97,9 +98,10 @@ public sealed class NorforgeGame : Game
         var keys = Keyboard.GetState();
         if (Pressed(keys, Keys.F11))
             _graphics.ToggleFullScreen();
-        if (Pressed(keys, Keys.F4))
+        if (Pressed(keys, Keys.F4) || Pressed(keys, Keys.F5))
         {
-            _settings.Widescreen = !_settings.Widescreen;
+            _settings.Widescreen ^= Pressed(keys, Keys.F4);
+            _settings.Hd ^= Pressed(keys, Keys.F5);
             _settings.Save();
         }
         foreach (Api.ModKey key in ModLoader.Keys)
@@ -107,10 +109,13 @@ public sealed class NorforgeGame : Game
                 Safely(key);
         if (_console != null)
         {
-            ChooseWidth(_console, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+            ChoosePicture(_console, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
             int buttons = IsActive ? Buttons(keys) : 0;
             for (int i = IsActive && keys.IsKeyDown(Keys.Tab) ? 8 : 1; i > 0; i--)
+            {
+                _console.Ppu.Fine = i == 1 ? _picture!.Fine : null;   // only for the frame that is shown
                 RunFrame(_console, buttons);
+            }
         }
         _keysBefore = keys;
         base.Update(gameTime);
@@ -167,19 +172,24 @@ public sealed class NorforgeGame : Game
     }
 
     /// <summary>As wide as the window's shape asks for: between frames, so that the next one is all of that width.</summary>
-    private void ChooseWidth(SnesConsole console, int windowWidth, int windowHeight)
+    private void ChoosePicture(SnesConsole console, int windowWidth, int windowHeight)
     {
-        // Pixels of a whole size: as many as the window has room for, beside those that the height allows
-        int scale = Math.Max(1, Math.Min(windowWidth / 256, windowHeight / Ppu.Height));
-        View.Width = _settings.Widescreen ? windowWidth / scale : 256;
-        if (_picture != null && _pictureWidth == View.Width)
+        if (windowWidth <= 0 || windowHeight <= 0)
+            return;   // minimized
+        View.Width = _settings.Widescreen ? (int)Math.Round((double)Ppu.Height * windowWidth / windowHeight / 2) * 2 : 256;
+        if (_picture != null && _pictureWidth == View.Width && _pictureHd == _settings.Hd)
             return;
         _picture?.Dispose();
         _pictureWidth = View.Width;
-        _picture = new PictureLayers(GraphicsDevice, _batch, _pictureWidth);
+        _pictureHd = _settings.Hd;
+        _picture = new PictureLayers(GraphicsDevice, _batch, _pictureWidth, _pictureHd);
         Array.Clear(_pixels);
         console.Ppu.SetOutput(_pixels, _pictureWidth * 4);
         console.Ppu.Layers = _picture.LayerOfPixels;
+        console.Ppu.Fine = _picture.Fine;
+        console.Ppu.FineShown = _picture.FineShown;
+        // The console leaves sprites out when a line has too many, in turns: they blink
+        console.Ppu.ChipSprites = !_settings.Hd && !_settings.Widescreen;
     }
 
     protected override void Draw(GameTime gameTime)
@@ -192,11 +202,15 @@ public sealed class NorforgeGame : Game
         base.Draw(gameTime);
     }
 
-    // The largest whole size, in the middle
+    // As large as the window has room for, in the middle
     private Rectangle Place(int width, int height)
     {
-        int scale = Math.Max(1, Math.Min(width / _pictureWidth, height / Ppu.Height));
-        return new Rectangle((width - _pictureWidth * scale) / 2, (height - Ppu.Height * scale) / 2, _pictureWidth * scale, Ppu.Height * scale);
+        double scale = Math.Min((double)width / _pictureWidth, (double)height / Ppu.Height);
+        int w = (int)Math.Round(_pictureWidth * scale), h = (int)Math.Round(Ppu.Height * scale);
+        // The width is even: a pixel or two may be missing
+        if (width - w is > 0 and < 8 && _settings.Widescreen)
+            w = width;
+        return new Rectangle((width - w) / 2, (height - h) / 2, w, h);
     }
 
     // --shot: the frames as fast as they go with no button, the last one through the same drawing, to a file
@@ -207,10 +221,12 @@ public sealed class NorforgeGame : Game
         {
             for (int i = 0; i < _shotFrames; i++)
                 RunFrame(_console, 0);
-            using var target = new RenderTarget2D(GraphicsDevice, _pictureWidth * 4, Ppu.Height * 4);
-            _picture!.Prepare(_pixels, target.Bounds);
+            using var target = new RenderTarget2D(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
+            Rectangle place = Place(target.Width, target.Height);
+            _picture!.Prepare(_pixels, place);
             GraphicsDevice.SetRenderTarget(target);
-            _picture.Draw(target.Bounds);
+            GraphicsDevice.Clear(Color.Black);
+            _picture.Draw(place);
             GraphicsDevice.SetRenderTarget(null);
             using var stream = File.Create(file);
             target.SaveAsPng(stream, target.Width, target.Height);

@@ -82,6 +82,14 @@ public sealed class Ppu
     /// </summary>
     public byte[]? Layers { get; set; }
 
+    /// <summary>
+    /// When set: mode 7's picture (the title, Ceres, the ending) with 4 x 4 pixels for each of the SNES's, which its turned and
+    /// stretched tiles are worth. Only where <see cref="FineShown"/> says so: elsewhere another layer is in front.
+    /// </summary>
+    public uint[]? Fine { get; set; }
+    /// <summary>With <see cref="Fine"/>: for each pixel of the picture.</summary>
+    public bool[] FineShown { get; set; } = [];
+
     private byte[] _pixels = [];
     private int _pitch, _width = 256, _left, _right, _origin;   // of the sides that are drawn; where the 256 begin
     private readonly ushort[] _shade = new ushort[BufferWidth];
@@ -456,6 +464,8 @@ public sealed class Ppu
     {
         var output = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(_pixels.AsSpan((y - 1) * _pitch, _width * 4));
         Span<byte> layerOf = Layers != null ? Layers.AsSpan((y - 1) * _width, _width) : default;
+        if (Fine != null)
+            FineShown.AsSpan((y - 1) * _width, _width).Clear();
         if (ForcedBlank)
         {
             output.Clear();
@@ -531,6 +541,8 @@ public sealed class Ppu
                 output[x + _origin] = (uint)(map[b] | map[g] << 8 | map[r] << 16);
             }
         }
+        if (Fine != null && Mode == 7 && (_screenEnabled[0] & 1) != 0 && (_screenWindowed[0] & 1) == 0)
+            DrawFine(y, spans, clip, math, subDrawn, output);
         if (_width == 256)
             return;
         if (y <= HudLines)
@@ -553,6 +565,90 @@ public sealed class Ppu
                 if (shade[i] != 256)
                     output[i] = (output[i] & 0xff00ff) * shade[i] >> 8 & 0xff00ff | (output[i] & 0xff00) * shade[i] >> 8 & 0xff00;
         }
+    }
+
+    // The line's mode 7 again, between the SNES's pixels too, with the same color math
+    private void DrawFine(int y, in Spans spans, int clip, int math, bool subDrawn, ReadOnlySpan<uint> output)
+    {
+        const int Part = 4;
+        int h = Signed13(_m7[6]), v = Signed13(_m7[7]), cx = Signed13(_m7[4]), cy = Signed13(_m7[5]);
+        int dh = Clip(h - cx), dv = Clip(v - cy), ry = _m7YFlip ? 255 - y : y;
+        // In quarters of the chip's own steps
+        int startX = ((_m7[0] * dh & ~63) + (_m7[1] * ry & ~63) + (_m7[1] * dv & ~63) + (cx << 8)) * Part;
+        int startY = ((_m7[2] * dh & ~63) + (_m7[3] * ry & ~63) + (_m7[3] * dv & ~63) + (cy << 8)) * Part;
+        uint outside = _m7LargeField ? 0x3ffffu : uint.MaxValue;
+        bool sprites = _lineHasSprites && (_screenEnabled[0] & 0x10) != 0 && (_screenWindowed[0] & 0x10) == 0;
+        ushort[] main = _lines[0];
+        int pitch = _width * Part, top = (y - 1) * Part * pitch;
+
+        for (int span = 0; span < spans.Count; span++)
+        {
+            int mask = (clip & 1 << span) != 0 ? 0x1f : 0, layers = (math & 1 << span) != 0 ? _mathEnabled : 0;
+            for (int x = spans.Edges[span]; x < spans.Edges[span + 1]; x++)
+            {
+                int own = main[x + MaxExtraSide];
+                if ((own >> 8 & 0xf) is not (0 or 5))
+                    continue;   // a sprite is in front
+                FineShown[(y - 1) * _width + x + _origin] = true;
+                int behind = sprites ? Math.Max(Backdrop, (int)_objLine[x + MaxExtraSide]) : Backdrop, at = top + (x + _origin) * Part;
+                int rx = (_m7XFlip ? 255 - x : x) * Part;
+                uint plain = output[x + _origin], color = plain;
+                int colorOf = own;
+                for (int i = 0; i < Part * Part; i++)
+                {
+                    int partX = rx + (_m7XFlip ? Part - 1 - (i & 3) : i & 3), partY = _m7YFlip ? Part - 1 - (i >> 2) : i >> 2;
+                    int px = startX + _m7[0] * partX + _m7[1] * partY >> 2, py = startY + _m7[2] * partX + _m7[3] * partY >> 2;
+                    int pixel = Mode7Pixel(px, py, outside);
+                    // Near a corner of the tile's pixel, where the two beside it are alike: the slanted edge goes through it
+                    int cornerX = px & 0xff, cornerY = py & 0xff, towardsX = cornerX < 128 ? -256 : 256, towardsY = cornerY < 128 ? -256 : 256;
+                    if (Math.Min(cornerX, 255 - cornerX) + Math.Min(cornerY, 255 - cornerY) < 128)
+                    {
+                        int besideX = Mode7Pixel(px + towardsX, py, outside);
+                        if (besideX != pixel && besideX == Mode7Pixel(px, py + towardsY, outside)
+                            && besideX != Mode7Pixel(px - towardsX, py, outside) && besideX != Mode7Pixel(px, py - towardsY, outside))
+                            pixel = besideX;
+                    }
+                    int seen = pixel != 0 ? 0x5000 + pixel : behind;
+                    if (seen != colorOf)
+                    {
+                        colorOf = seen;
+                        color = seen == own ? plain : Finish(seen, x + MaxExtraSide, mask, layers, subDrawn);
+                    }
+                    Fine![at + (i >> 2) * pitch + (i & 3)] = color;
+                }
+            }
+        }
+    }
+
+    private int Mode7Pixel(int x, int y, uint outside)
+    {
+        int tile = 0;
+        if ((uint)(x | y) <= outside)
+            tile = Vram[(y >> 11 & 0x7f) * 128 + (x >> 11 & 0x7f)] & 0xff;
+        else if (!_m7CharFill)
+            return 0;
+        return Vram[tile * 64 + (y >> 8 & 7) * 8 + (x >> 8 & 7)] >> 8;
+    }
+
+    // One pixel as DrawLine finishes it
+    private uint Finish(int seen, int i, int mask, int layers, bool subDrawn)
+    {
+        int color = Cgram[seen & 0xff], r = color & mask, g = color >> 5 & mask, b = color >> 10 & mask;
+        byte[] map = _brightness;
+        if ((layers & 1 << (seen >> 8 & 0xf)) != 0)
+        {
+            int other = _fixedR | _fixedG << 5 | _fixedB << 10;
+            bool ofSub = _addSubscreen && subDrawn && (_lines[1][i] & 0xff) != 0;
+            if (ofSub)
+                other = Cgram[_lines[1][i] & 0xff];
+            if (_halfColor && (ofSub || !_addSubscreen))
+                map = _brightnessHalf;
+            int sign = _subtractColor ? -1 : 1;
+            r = Math.Max(r + sign * (other & 0x1f), 0);
+            g = Math.Max(g + sign * (other >> 5 & 0x1f), 0);
+            b = Math.Max(b + sign * (other >> 10 & 0x1f), 0);
+        }
+        return (uint)(map[b] | map[g] << 8 | map[r] << 16);
     }
 
     /// <summary>The energy and what Samus carries, 26 tiles, to the picture's left; the map to its right.</summary>

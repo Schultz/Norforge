@@ -16,7 +16,8 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
-| Widescreen, HD | Not started |
+| Widescreen | The room goes on beside the game's own 256 columns, up to 21:9; F4: on or off |
+| HD | Four times as many pixels, with smooth edges; the turning pictures (title, Ceres) drawn in that size; F5: on or off |
 
 ## Build and play
 
@@ -40,9 +41,16 @@ share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 | Enter, right Shift | Start, Select |
 | Tab (held) | Fast forward |
 | F2 | Dynamic lights on or off |
+| F4 | Widescreen on or off |
+| F5 | HD on or off |
 | F11 | Full screen |
 
-A controller works too. `--no-mods` starts the game as it was.
+A controller works too. `--no-mods` starts the game without mods, `--size 1920x1080` in a window of that size.
+
+In widescreen nothing is shown past the ends of a room, nor of a part of it that the game keeps hidden: it is black there, as beside
+rooms of one screen, the menus and the title. Enemies move and shots go on as far as is seen; `"wideGame": false` in `settings.json`, beside the
+saves, keeps that to the console's screen. With widescreen or HD on, sprites no longer blink when there are many. With both off (F4,
+F5) and `--no-mods`, the game and its picture are the console's.
 
 ## How it works
 
@@ -72,7 +80,7 @@ but for two faults that `native/build.ps1` puts right in copies.
     dotnet build Norforge.slnx -c Release
 
     SmDiff ppu [seed] [frames]                            random pictures, no ROM needed
-    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses] [calls|alone [mods]]
+    SmDiff rom <file> [frames] [mode] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses] [calls|alone [mods] [wide|widegame]]
 
 `save` starts with made-up saves; `menus` stays in the title and the menus, one button at a time, and lists the steps it went
 through; `intro` plays the intro to its end again and again, in both languages; `play` goes through
@@ -80,5 +88,6 @@ any of the game's rooms with random equipment and buttons, `bosses` through thos
 these two, each function is also called alone, in the C and in C#, from random states (`SMDIFF_ONLY`: just one); a few
 differences and crashes of the C come from values that the game never has. Modes: `csharpandc` plays each frame in the C, then again from the same state in C#, and
 stops at the first difference; `c` with `alone` plays the C# console beside the C, each its own game with the same buttons, and
-compares memory, saves, picture and sound (`mods`: with the mods running in it); `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
+compares memory, saves, picture and sound (`mods`: with the mods running in it; `wide`: in widescreen, whose middle must be the C's picture; `widegame`: with enemies and shots going on as far as is seen, where
+nothing is compared; `SMDIFF_WIDTH` is the width, `SMDIFF_PICTURES=folder,n` keeps every nth picture); `csharp` and `c` play one alone, and their digests must be the same; `both` compares the C
 with the ROM's own code; `rom` plays that alone.

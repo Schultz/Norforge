@@ -144,7 +144,8 @@ public static unsafe class View
         int target = Math.Clamp(camera - view, 0, extra);
         // Through a door the 256 go from one side of the view to the other, in the time of the game's own scrolling
         float step = Door ? extra / 60f : 8;
-        s_left = atOnce ? target : s_left + Math.Clamp(target - s_left, -step, step);
+        // (The clamp: the window was made narrower meanwhile)
+        s_left = atOnce ? target : Math.Clamp(s_left + Math.Clamp(target - s_left, -step, step), 0, extra);
     }
 
     private static void UpdateShown(bool atOnce)

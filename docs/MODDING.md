@@ -53,6 +53,7 @@ public sealed class RegenerationMod : Mod
 | `Game.Samus` | place, energy, ammunition, items, beams, charge, aim, grapple, power bomb |
 | `Game.Room` | number, area, size, blocks, doors, lava, acid, water, rain, fog |
 | `Game.Enemies`, `Game.Shots`, `Game.EnemyShots` | what is in the room; `Enemy.Kind.Name` is "Fireflea", "Metroid"... |
+| `Game.Camera`, `Game.ScreenWidth` | the room's place at the screen's top left corner; how wide the screen is: 256, more in widescreen (always 224 high). Do not count on 256 |
 | `Game.Lights`, `Game.Assets` | see below |
 | `Game.Memory` | the console's memory by address, for what has no name here |
 | `ModContext` | `Log` (in `mods.log`), `Settings` (a JSON file the player can edit), `AddKey`, `Folder` |
