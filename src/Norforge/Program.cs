@@ -1,8 +1,8 @@
 using Norforge;
 using Norforge.Api.Loading;
 
-// Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n]
-string? rom = null, data = null, profile = null, modList = null, shot = null, export = null;
+// Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n] [--achievements-host http://127.0.0.1:port]
+string? rom = null, data = null, profile = null, modList = null, shot = null, export = null, host = null;
 bool mods = true;
 int frames = 0;
 (int Width, int Height)? size = null;
@@ -19,6 +19,7 @@ try
             case "--export": export = Path.GetFullPath(args[++i]); break;
             case "--size": size = args[++i].Split('x') is [var w, var h] ? (int.Parse(w), int.Parse(h)) : throw new FormatException(); break;
             case "--shot": shot = Path.GetFullPath(args[++i]); break;
+            case "--achievements-host": host = args[++i]; break;   // for the checks
             case "--frames": frames = int.Parse(args[++i]); break;
             default: rom = Path.GetFullPath(args[i]); break;
         }
@@ -26,7 +27,7 @@ try
 }
 catch (Exception e) when (e is IndexOutOfRangeException or ArgumentException or FormatException)
 {
-    Console.Error.WriteLine("Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n]");
+    Console.Error.WriteLine("Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n] [--achievements-host http://127.0.0.1:port]");
     return 2;
 }
 
@@ -56,7 +57,7 @@ if (export != null)
     return 0;
 }
 
-using var game = new NorforgeGame(data, rom, mods ? modFolders : [], size, shot, frames);
+using var game = new NorforgeGame(data, rom, mods ? modFolders : [], size, shot, frames, host);
 game.Run();
 ModLoader.UnloadAll();
 return game.Failed ? 1 : 0;

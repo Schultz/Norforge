@@ -1,6 +1,7 @@
 using System.Diagnostics;
 using System.Reflection;
 using System.Text.Json;
+using Norforge.Achievements;
 using Norforge.Launcher.Model;
 
 namespace Norforge.Launcher.Shell;
@@ -33,6 +34,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
     {
         int id = 0;
         string? error = null, picture = null;
+        object? achievements = null;
         try
         {
             using JsonDocument json = JsonDocument.Parse(message);
@@ -40,6 +42,8 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             id = asked.GetProperty("id").GetInt32();
             if (asked.GetProperty("do").GetString() == "picture")
                 picture = GameData.Picture() is { } png ? "data:image/png;base64," + Convert.ToBase64String(png) : null;
+            else if (asked.GetProperty("do").GetString() == "achievements")
+                achievements = PlayerAccount.List();
             else
                 Do(asked.GetProperty("do").GetString(), asked);
         }
@@ -53,7 +57,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             error = $"That did not work: {e.Message}";
         }
         _busy = false;
-        send(JsonSerializer.Serialize(new { id, ok = error == null, error, picture, state = State() }, s_json));
+        send(JsonSerializer.Serialize(new { id, ok = error == null, error, picture, achievements, state = State() }, s_json));
     }
 
     private void Do(string? what, JsonElement asked)
@@ -125,6 +129,10 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
                 settings.Save(ProfileStore.Chosen.Folder);
                 break;
 
+            case "signIn": PlayerAccount.SignIn((Text("name") ?? "").Trim(), Text("password") ?? ""); break;
+            case "signOut": PlayerAccount.SignOut(); break;
+
+            case "retroAchievements": Process.Start(new ProcessStartInfo("https://retroachievements.org") { UseShellExecute = true })?.Dispose(); break;
             case "open":
                 Open(Text("what") switch
                 {
@@ -147,6 +155,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             case "wideGame": settings.WideGame = value.GetBoolean(); break;
             case "hd": settings.Hd = value.GetBoolean(); break;
             case "fullscreen": settings.Fullscreen = value.GetBoolean(); break;
+            case "achievements": settings.Achievements = value.GetBoolean(); break;
             case "volume": settings.Volume = Math.Clamp(value.GetInt32(), 0, 100); break;
             default: throw new Refusal($"There is no option '{name}'.");
         }
@@ -223,9 +232,10 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             chosen = chosen.Id,
             profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile) }),
             backups = Backups.Of(chosen),
-            options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume },
+            options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume, settings.Achievements },
             controls = Controls.All.Select(c => new { c.Name, key = Controls.Get(settings, c, false), pad = Controls.Get(settings, c, true) }),
             mods = ModShelf.All.Select(m => new { m.Folder, m.Id, m.Name, m.Version, m.Author, m.Description, m.Needs, m.Problem, m.OfTheGame, options = m.Options.Select(o => new { o.Name, o.Title, o.Choices, value = ModShelf.Chosen(chosen, m, o) }), on = !settings.ModsOff.Contains(m.Folder, StringComparer.OrdinalIgnoreCase) }),
+            achievements = new { user = PlayerAccount.Name, possible = AchievementClient.Available },
             folder = Folders.Player,
         };
     }

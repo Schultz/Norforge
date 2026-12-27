@@ -12,18 +12,21 @@ public sealed class GameAssets
 {
     public const string FileName = "supermetroid_assets.dat";
     /// <summary>One more each time the builder makes something else: files made before are made again.</summary>
-    public const int Version = 2;
+    public const int Version = 3;
     private const string IndexName = "index.json";
 
     /// <param name="Packed">Where the ROM has each unpacked thing: the game asks for them by these addresses.</param>
     /// <param name="Sound">The same for the blocks for the sound chip.</param>
-    private sealed record Index(int Version, SortedDictionary<string, string> Packed, SortedDictionary<string, string> Sound);
+    /// <param name="RomHash">The MD5 of the ROM without a copier's header: how RetroAchievements knows the game.</param>
+    private sealed record Index(int Version, string RomHash, SortedDictionary<string, string> Packed, SortedDictionary<string, string> Sound);
 
     private readonly SortedDictionary<string, byte[]> _files;
     private readonly Dictionary<uint, string> _packed, _sound;
 
-    internal GameAssets(SortedDictionary<string, byte[]> files, Dictionary<uint, string> packed, Dictionary<uint, string> sound) =>
-        (_files, _packed, _sound) = (files, packed, sound);
+    internal GameAssets(string romHash, SortedDictionary<string, byte[]> files, Dictionary<uint, string> packed, Dictionary<uint, string> sound) =>
+        (RomHash, _files, _packed, _sound) = (romHash, files, packed, sound);
+
+    public string RomHash { get; }
 
     public IEnumerable<string> Names => _files.Keys;
 
@@ -91,7 +94,7 @@ public sealed class GameAssets
             stream.ReadExactly(data);
             files[Path.ChangeExtension(entry.FullName, null)] = data;
         }
-        return new(files, ByAddress(index.Packed), ByAddress(index.Sound));
+        return new(index.RomHash, files, ByAddress(index.Packed), ByAddress(index.Sound));
 
         static Dictionary<uint, string> ByAddress(SortedDictionary<string, string> from) => from.ToDictionary(p => Convert.ToUInt32(p.Key, 16), p => p.Value);
     }
@@ -110,7 +113,7 @@ public sealed class GameAssets
         using (var zip = new ZipArchive(file, ZipArchiveMode.Create))
         {
             using (Stream stream = NewEntry(zip, IndexName))
-                JsonSerializer.Serialize(stream, new Index(Version, ByText(_packed), ByText(_sound)), new JsonSerializerOptions { WriteIndented = true });
+                JsonSerializer.Serialize(stream, new Index(Version, RomHash, ByText(_packed), ByText(_sound)), new JsonSerializerOptions { WriteIndented = true });
             foreach (var (name, data) in _files)
             {
                 using Stream stream = NewEntry(zip, name + ".bin");

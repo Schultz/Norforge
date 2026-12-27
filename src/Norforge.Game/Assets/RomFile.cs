@@ -7,7 +7,8 @@ public static class RomFile
 {
     /// <summary>SHA-1 of Super Metroid (Japan, USA), the only version sm knows, without a copier's header.</summary>
     public const string Sha1 = "da957f0d63d14cb441d215462904c4fa8519c613";
-    private const int Size = 0x300000, HeaderSize = 0x200;
+    public const int Size = 0x300000;
+    private const int HeaderSize = 0x200;
 
     /// <summary>The ROM as the console sees it: 4 MB, the last one twice.</summary>
     public static byte[] Load(string path)

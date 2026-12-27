@@ -23,7 +23,8 @@ internal static class RunningGame
                 throw new Refusal("The game needs your ROM first.");
             Backups.Make(profile);
             var said = new Queue<string>();
-            var start = new ProcessStartInfo(Folders.Game, ["--data", Folders.Player, "--profile", profile.Folder])
+            string[] host = PlayerAccount.Host is { } h ? ["--achievements-host", h] : [];
+            var start = new ProcessStartInfo(Folders.Game, ["--data", Folders.Player, "--profile", profile.Folder, .. host])
                 { UseShellExecute = false, CreateNoWindow = true, RedirectStandardError = true, RedirectStandardOutput = true };
             var game = new Process { StartInfo = start, EnableRaisingEvents = true };
             game.OutputDataReceived += (_, _) => { };

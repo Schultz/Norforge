@@ -22,19 +22,21 @@ library's ([rcheevos](https://github.com/RetroAchievements/rcheevos), MIT), neve
 Built into Norforge, not a mod: it must know which mods run, keep the player's token away from them, and sign in from the launcher.
 Mods are told when one is earned. Off until the player signs in.
 
-- [ ] Build rcheevos as a native library, called from C# (`rc_client`), hardcore turned off as soon as it is made
-- [ ] Its `read_memory` on the console's memory: Norforge keeps the SNES's own layout, so no table of addresses is needed. To
+- [x] Build rcheevos as a native library, called from C# (`rc_client`), hardcore turned off as soon as it is made
+- [x] Its `read_memory` on the console's memory: Norforge keeps the SNES's own layout, so no table of addresses is needed. To
       check against rcheevos' `consoleinfo.c`: work memory first, then the save memory
-- [ ] The ROM's RetroAchievements hash kept when the data is made (data version 3): the game is found by it, never by a fixed number
-- [ ] Requests over HTTPS from C#, always as `Norforge/<version> (<system>)`
-- [ ] Signing in, in the launcher: the password is used once and never kept, only the name and the token, protected by the system
-- [ ] In the game: a notice when one is earned, the progress, and those earned offline sent later
-- [ ] For mods: an event when one is earned (`Game.Events`)
-- [ ] In the launcher: an Achievements page (earned, to earn, pictures)
+- [x] The ROM's RetroAchievements hash kept when the data is made (data version 3): the game is found by it, never by a fixed number
+- [x] Requests over HTTPS from C#, always as `Norforge/<version> (<system>)`
+- [x] Signing in, in the launcher: the password is used once and never kept, only the name and the token, protected by the system
+- [x] In the game: a notice when one is earned, the progress, and what could not be sent is sent later, while the game is open
+- [x] For mods: an event when one is earned (`Game.Events`)
+- [x] In the launcher: an Achievements page (earned, to earn, pictures)
 - [x] Mods that change the game: what they call in the API turns achievements off until the game is started again. Their rules
       say nothing of mods: ask them
+- [ ] Try it with a real account: so far only with a server of the checks' own
+- [ ] What was earned with no connection is lost if the game is closed before it is back: keep it, if their rules allow
 - [ ] Ask RAdmin to add Norforge to the clients they know, or players see an "Unknown Emulator" warning
-- [ ] Before all this: a run of the whole game, start to end. An achievement earned by a fault of the port cannot be taken back
+- [ ] Before it is given to others: a run of the whole game, start to end. An achievement earned by a fault of the port cannot be taken back
 
 ## 3. The game
 

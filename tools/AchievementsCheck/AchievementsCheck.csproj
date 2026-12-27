@@ -1,0 +1,9 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks the achievements against a server of its own in RetroAchievements' place: see Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Norforge.Achievements\Norforge.Achievements.csproj" />
+  </ItemGroup>
+</Project>

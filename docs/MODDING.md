@@ -49,7 +49,7 @@ public sealed class RegenerationMod : Mod
 
 | | |
 |---|---|
-| `Game.Events` | `FrameStarting` (the buttons can be changed), `Frame`, `Lighting`, `Drawing`, `StepChanged`, `RoomEntered`, `SamusHurt`, `SamusHealed`, `ItemCollected`, `BeamCollected`, `ShotFired`, `EnemyHurt`, `EnemyKilled` |
+| `Game.Events` | `FrameStarting` (the buttons can be changed), `Frame`, `Lighting`, `Drawing`, `StepChanged`, `RoomEntered`, `SamusHurt`, `SamusHealed`, `ItemCollected`, `BeamCollected`, `ShotFired`, `EnemyHurt`, `EnemyKilled`, `AchievementEarned` |
 | `Game.Samus` | place, energy, ammunition, items, beams, charge, aim, grapple, power bomb |
 | `Game.Room` | number, area, size, blocks, doors, lava, acid, water, rain, fog |
 | `Game.Enemies`, `Game.Shots`, `Game.EnemyShots` | what is in the room; `Enemy.Kind.Name` is "Fireflea", "Metroid"... |

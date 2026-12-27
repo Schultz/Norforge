@@ -76,7 +76,7 @@ select { padding: 6px 10px; background: var(--rock); border: 1px solid var(--lin
 .switch[aria-checked=true] { background: #3f6b22; }
 .switch[aria-checked=true]::after { left: 26px; background: var(--visor); }
 input[type=range] { width: 200px; accent-color: var(--magma); }
-input[type=text] { width: 100%; padding: 10px 12px; background: var(--rock); border: 1px solid var(--line); }
+input[type=text], input[type=password] { width: 100%; padding: 10px 12px; background: var(--rock); border: 1px solid var(--line); }
 
 section { margin-top: 34px; max-width: 860px; }
 section h3 { font-size: 20px; margin-bottom: 10px; }
@@ -88,6 +88,10 @@ section h3 { font-size: 20px; margin-bottom: 10px; }
 .controls button:hover { background: var(--line); }
 
 .setup { max-width: 640px; padding: 34px 38px; background: #1d1420f0; clip-path: var(--cut); }
+.setup input { margin-bottom: 10px; }
+.card img, .card .badge { flex: none; width: 56px; height: 56px; background: var(--rock3); }
+.card .when { flex: none; color: var(--dim); }
+.card.earned { background: linear-gradient(90deg, #2c4020, var(--rock2) 70%); }
 .setup p { margin: 10px 0 22px; color: var(--dim); }
 
 #say { position: fixed; right: 28px; bottom: 24px; max-width: 440px; padding: 12px 20px; background: var(--rock3); border-left: 4px solid var(--visor); opacity: 0; transform: translateY(12px); transition: .18s; pointer-events: none; }

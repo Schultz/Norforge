@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- RetroAchievements: their library (native/rcheevos.ps1 builds it) called from C#, and the player's account. For the game and the launcher. -->
+  <ItemGroup>
+    <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.*" />
+    <None Include="..\..\native\out\rcheevos.dll" Condition="Exists('..\..\native\out\rcheevos.dll')" Link="rcheevos.dll" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+</Project>

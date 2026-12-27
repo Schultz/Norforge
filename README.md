@@ -15,7 +15,8 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Window, buttons | C#, MonoGame |
 | Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
-| Launcher | Profiles, mods, options, keys and controller, backups of the saves |
+| Achievements | RetroAchievements' own, in their casual mode, with the player's account; off once a mod changes how the game plays |
+| Launcher | Profiles, mods, options, keys and controller, achievements, backups of the saves |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
 | Your controller's buttons on the screen, Xbox or PlayStation | The mod `mods/ButtonPrompts`; F3: the other kind |
 | Widescreen | The room goes on beside the game's own 256 columns, up to 21:9; F4: on or off |
@@ -25,8 +26,9 @@ What comes next: [TODO.md](TODO.md).
 
 ## Build and play
 
-Needs the .NET 10 SDK or later.
+Needs the .NET 10 SDK or later. The first line is for the achievements, and needs Visual Studio's C++ tools: without it all the rest works.
 
+    pwsh native/rcheevos.ps1
     dotnet build src/Norforge -c Release
     dotnet build mods/DynamicLights -c Release
     dotnet build mods/ButtonPrompts -c Release
@@ -41,7 +43,7 @@ It is needed the first time only: Norforge makes `supermetroid_assets.dat` from 
 file. A later version that needs other data makes it again by itself if the ROM is still where it was, or else asks for it.
 
 The data and the saves are in `%LOCALAPPDATA%\Norforge` (`--data folder`: elsewhere); a profile's saves and options in its `Profiles`
-folder, the mods you add in `Mods`, and what you delete in `Launcher\deleted`. The data is Nintendo's, for you alone: do not
+folder, the mods you add in `Mods`, and what you delete in `Launcher\deleted`; the RetroAchievements account (never the password) is in `Achievements`. The data is Nintendo's, for you alone: do not
 share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 
 | Keys, unless changed in the launcher | |
@@ -72,6 +74,7 @@ F5) and `--no-mods`, the game and its picture are the console's.
                              Assets/ makes the game's data from the ROM and reads it
     src/Norforge.Api         what mods are written against: events, objects, lights; and the loader
     mods/                    the mods, each built into the game's Mods folder
+    src/Norforge.Achievements  RetroAchievements' library (rcheevos) called from C#, the account and the list, for the game and the launcher
     src/Norforge.Reference   for the checks only: calls sm's C, and plays what it did to the picture chip on the C# one
     native/                  smref_api.c takes the place of sm's main.c; build.ps1 makes the DLL
     tools/SmDiff             the checks
@@ -87,6 +90,8 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 ## Checks
 
     LauncherCheck <Norforge.exe> <rom>      all that the launcher's page can ask, in a folder of its own, without a window
+    AchievementsCheck                       the achievements, against a server of its own: RetroAchievements is asked nothing
+    AchievementsCheck serve <port>          that server alone, for the game or the launcher with --achievements-host http://127.0.0.1:<port>
 
 The others compare the game with the C:
 

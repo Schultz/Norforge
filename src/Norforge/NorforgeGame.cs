@@ -33,13 +33,17 @@ public sealed class NorforgeGame : Game
     private readonly string? _rom;
     private readonly string _data;
     private readonly string[] _modFolders;
+    private readonly string? _achievementsHost;
+    private Notices _notices = null!;
+    private PlayerAchievements? _achievements;
     private SnesConsole? _console;   // null: no data yet
 
     /// <summary>The picture asked for (--shot) could not be made.</summary>
     public bool Failed { get; private set; }
 
-    public NorforgeGame(string data, string? rom, string[] modFolders, (int Width, int Height)? size, string? shot, int shotFrames)
+    public NorforgeGame(string data, string? rom, string[] modFolders, (int Width, int Height)? size, string? shot, int shotFrames, string? achievementsHost)
     {
+        _achievementsHost = achievementsHost;
         _rom = rom;
         _data = data;
         _modFolders = modFolders;
@@ -70,6 +74,7 @@ public sealed class NorforgeGame : Game
     {
         _batch = new SpriteBatch(GraphicsDevice);
         _textures = new PictureTextures(GraphicsDevice);
+        _notices = new Notices(GraphicsDevice, _batch, _textures, _settings.Volume);
         Start(_rom);
         if (_shot != null)
             TakeShot(_shot);
@@ -96,6 +101,7 @@ public sealed class NorforgeGame : Game
         _console.AfterPicture = Api.Game.Prompts.AfterPicture;
         ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
+        _achievements = PlayerAchievements.Start(_data, _settings, _console, assets.RomHash, _notices, _achievementsHost);
         if (_shot != null)
             return;
         try
@@ -113,6 +119,7 @@ public sealed class NorforgeGame : Game
     protected override void Update(GameTime gameTime)
     {
         _input.Read();
+        _achievements?.Pump();
         if (_input.Pressed("FullScreen"))
             _graphics.ToggleFullScreen();
         bool widescreen = _input.Pressed("Widescreen"), hd = _input.Pressed("Hd");
@@ -155,6 +162,7 @@ public sealed class NorforgeGame : Game
     {
         console.RunFrame(ModHost.BeginFrame(buttons));
         ModHost.EndFrame();
+        _achievements?.Frame();
         console.RenderAudio(MemoryMarshal.Cast<byte, short>(_sound.AsSpan()));
         if (_speaker is { PendingBufferCount: < 6 })   // more: the game runs ahead (Tab), its sound is let go
             _speaker.SubmitBuffer(_sound);
@@ -188,6 +196,7 @@ public sealed class NorforgeGame : Game
         GraphicsDevice.Clear(Color.Black);
         if (_picture != null)
             _picture.Draw(Place(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
+        _notices.Draw();
         base.Draw(gameTime);
     }
 
@@ -202,20 +211,38 @@ public sealed class NorforgeGame : Game
         return new Rectangle((width - w) / 2, (height - h) / 2, w, h);
     }
 
+    protected override void UnloadContent()
+    {
+        _achievements?.Dispose();
+        _achievements = null;
+        _notices.Dispose();
+        base.UnloadContent();
+    }
+
     // --shot: the frames as fast as they go with no button, the last one through the same drawing, to a file
     private void TakeShot(string file)
     {
         Failed = _console == null;
         if (_console != null)
         {
+            // Signed in first, for the achievements to be in it
+            for (int i = 0; i < 500 && _achievements is { Settled: false }; i++)
+            {
+                _achievements.Pump();
+                Thread.Sleep(20);
+            }
             for (int i = 0; i < _shotFrames; i++)
+            {
                 RunFrame(_console, 0);
+                _achievements?.Pump();
+            }
             using var target = new RenderTarget2D(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
             Rectangle place = Place(target.Width, target.Height);
             _picture!.Prepare(_pixels, place);
             GraphicsDevice.SetRenderTarget(target);
             GraphicsDevice.Clear(Color.Black);
             _picture.Draw(place);
+            _notices.Draw(true);
             GraphicsDevice.SetRenderTarget(null);
             using var stream = File.Create(file);
             target.SaveAsPng(stream, target.Width, target.Height);

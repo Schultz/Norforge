@@ -7,7 +7,7 @@ using Photino.NET;
 
 namespace Norforge.Launcher;
 
-/// <summary>NorforgeLauncher [--data folder] [--game Norforge.exe] [--page file.html: the page as it would be, without a window] [--devport n]</summary>
+/// <summary>NorforgeLauncher [--data folder] [--game Norforge.exe] [--page file.html: the page as it would be, without a window] [--devport n] [--achievements-host http://127.0.0.1:port]</summary>
 internal static partial class Program
 {
     [STAThread]
@@ -17,6 +17,7 @@ internal static partial class Program
         try
         {
             Folders.Set(Option("--data"), Option("--game"));
+            PlayerAccount.Host = Option("--achievements-host");
             ProfileStore.Load();
             if (Option("--page") is { } file)
                 WritePage(file);
@@ -72,7 +73,7 @@ internal static partial class Program
             ModShelf.Refresh();
         string state = JsonSerializer.Serialize(new Bridge(_ => { }, (_, _, _) => null).State(), new JsonSerializerOptions(JsonSerializerDefaults.Web));
         string picture = GameData.Picture() is { } png ? $"data:image/png;base64,{Convert.ToBase64String(png)}" : "";
-        File.WriteAllText(file, Page().Replace("/*shown*/", $"window.shown = {{ state: {state}, picture: '{picture}' }};"));
+        File.WriteAllText(file, Page().Replace("/*shown*/", $"window.shown = {{ state: {state}, picture: '{picture}', achievements: {JsonSerializer.Serialize(PlayerAccount.List(), new JsonSerializerOptions(JsonSerializerDefaults.Web))} }};"));
     }
 
     private static string Text(string name)

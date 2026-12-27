@@ -1,3 +1,4 @@
+using System.Security.Cryptography;
 using Norforge.SuperMetroid;
 
 namespace Norforge;
@@ -61,7 +62,7 @@ public sealed class AssetBuilder
         for (int bank = 0; bank < 0x60; bank++)
             if (_rom.AsSpan(bank << 15, 0x8000) is var data && data.ContainsAnyExcept((byte)0))
                 _files[$"banks/{bank | 0x80:X2}"] = data.ToArray();
-        return new(_files, _packed, _sound);
+        return new(Convert.ToHexStringLower(MD5.HashData(_rom.AsSpan(0, RomFile.Size))), _files, _packed, _sound);
     }
 
     private int Word(int bank, int at) => Word(_rom, bank, at);

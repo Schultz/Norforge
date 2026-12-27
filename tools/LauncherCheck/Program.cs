@@ -75,6 +75,28 @@ try
     Check("another profile has its own", (bool)state["options"]!["hd"]! && (bool)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "DynamicLights")!["on"]!);
     Refused("an option there is not", "option", new { name = "speed", value = true });
 
+    // RetroAchievements: a server of the check's own
+    using (var server = new FakeServer(18000 + Environment.ProcessId % 2000))
+    {
+        PlayerAccount.Host = server.Address;
+        Check("not signed in", (bool)state["achievements"]!["possible"]! && state["achievements"]!["user"] == null);
+        Refused("a wrong password", "signIn", new { name = "Tester", password = "x" });
+        Refused("no password", "signIn", new { name = "Tester", password = "" });
+        state = Ask("signIn", new { name = " Tester ", password = FakeServer.Password });
+        Check("signed in", (string?)state["achievements"]!["user"] == "Tester");
+        Check("the password is nowhere", !Directory.GetFiles(folder, "*", SearchOption.AllDirectories).Where(f => new FileInfo(f).Length < 1 << 20).Any(f => File.ReadAllText(f).Contains(FakeServer.Password)));
+        Check("no list before it was played", Send("achievements", null)["achievements"] == null);
+        new Norforge.Achievements.AchievementShelf("Tester", DateTime.Now, [new(1, "One", "x", 5, "", 0, 10, DateTimeOffset.Now, "001", "", "")]).Save(folder);
+        Check("then there is", (string?)Send("achievements", null)["achievements"]?["all"]?[0]?["title"] == "One");
+        Check("off for a profile", !(bool)Ask("option", new { name = "achievements", value = false })["options"]!["achievements"]!);
+        Ask("option", new { name = "achievements", value = true });
+        state = Ask("signOut");
+        Check("signed out, nothing left", state["achievements"]!["user"] == null && Send("achievements", null)["achievements"] == null);
+        PlayerAccount.Host = "http://127.0.0.1:1";
+        Refused("a server that is not there", "signIn", new { name = "Tester", password = "x" });
+        PlayerAccount.Host = null;
+    }
+
     // A mod's own settings
     string Icons() => (string)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "ButtonPrompts")!["options"]![0]!["value"]!;
     Check("a mod's setting, as it comes", Icons() == "Xbox");
