@@ -71,6 +71,7 @@ public static unsafe partial class GameCode
             ushort x = (ushort)(x_pos + Word(pp));
             OamEnt* v9 = gOamEnt(idx);
             v9->xcoord = (byte)x;
+            View.Sprite(v9, x, Word(pp));
             oam_ext[idx >> 5] |= (ushort)(((x & 0x100) >> 8 | (*(short*)pp < 0 ? 1 : 0) * 2) << 2 * (idx >> 2 & 7));
             v9->ycoord = (byte)(y_pos + pp[2]);
             *(ushort*)&v9->charnum = Word(pp + 3);
@@ -100,6 +101,7 @@ public static unsafe partial class GameCode
             ushort x = (ushort)(x_r20 + Word(pp));
             OamEnt* v4 = gOamEnt(idx);
             v4->xcoord = (byte)x;
+            View.Sprite(v4, x, Word(pp));
             oam_ext[idx >> 5] |= (ushort)(((x & 0x100) >> 8 | (*(short*)pp < 0 ? 1 : 0) * 2) << 2 * (idx >> 2 & 7));
             v4->ycoord = (byte)(y_r18 + pp[2]);
             *(ushort*)&v4->charnum = Word(pp + 3);
@@ -122,6 +124,7 @@ public static unsafe partial class GameCode
             OamEnt* oam = gOamEnt(idx);
             ushort x = (ushort)(r20_x + Word(pp + 0));
             oam->xcoord = (byte)x;
+            View.Sprite(oam, x, Word(pp + 0));
             oam_ext[idx >> 5] |= (ushort)(((x & 0x100) >> 8 | (*(short*)pp < 0 ? 1 : 0) * 2) << 2 * (idx >> 2 & 7));
             oam->ycoord = (byte)(r18_y + pp[2]);
             *(ushort*)&oam->charnum = (ushort)(r3 | r0 + Word(pp + 3));
@@ -142,6 +145,7 @@ public static unsafe partial class GameCode
             OamEnt* oam = gOamEnt(idx);
             ushort x = (ushort)(r20_x + Word(pp));
             oam->xcoord = (byte)x;
+            View.Sprite(oam, x, Word(pp));
             oam_ext[idx >> 5] |= (ushort)(((x & 0x100) >> 8 | (*(short*)pp < 0 ? 1 : 0) * 2) << 2 * (idx >> 2 & 7));
             int y = pp[2] + (byte)r18_y;
             oam->ycoord = (byte)(((y & 0x100) == 0 ? 1 : 0) == (!Sign8(pp[2]) ? 1 : 0) ? y : 0xf0);
@@ -163,6 +167,7 @@ public static unsafe partial class GameCode
             OamEnt* oam = gOamEnt(idx);
             int x = r20_x + Word(pp);
             oam->xcoord = (byte)x;
+            View.Sprite(oam, x, Word(pp));
             oam_ext[idx >> 5] |= (ushort)(((x & 0x100) >> 8 | (*(short*)pp < 0 ? 1 : 0) * 2) << 2 * (idx >> 2 & 7));
             int y = pp[2] + (byte)r18_y;
             oam->ycoord = (byte)(((y & 0x100) == 0 ? 1 : 0) != (!Sign8(pp[2]) ? 1 : 0) ? y : 0xf0);
@@ -184,6 +189,7 @@ public static unsafe partial class GameCode
             OamEnt* oam = gOamEnt(idx);
             ushort x = (ushort)(x_r20 + Word(pp));
             oam->xcoord = (byte)x;
+            View.Sprite(oam, x, Word(pp));
             oam_ext[idx >> 5] |= (ushort)(((x & 0x100) >> 8 | (*(short*)pp < 0 ? 1 : 0) * 2) << 2 * (idx >> 2 & 7));
             int y = pp[2] + (byte)y_r18;
             oam->ycoord = (byte)(((y & 0x100) == 0 ? 1 : 0) == (!Sign8(pp[2]) ? 1 : 0) ? y : 0xf0);
@@ -205,6 +211,7 @@ public static unsafe partial class GameCode
             OamEnt* oam = gOamEnt(idx);
             ushort x = (ushort)(x_r20 + Word(pp));
             oam->xcoord = (byte)x;
+            View.Sprite(oam, x, Word(pp));
             oam_ext[idx >> 5] |= (ushort)(((x & 0x100) >> 8 | (*(short*)pp < 0 ? 1 : 0) * 2) << 2 * (idx >> 2 & 7));
             int y = pp[2] + (byte)y_r18;
             oam->ycoord = (byte)(((y & 0x100) == 0 ? 1 : 0) != (!Sign8(pp[2]) ? 1 : 0) ? y : 0xf0);

@@ -264,7 +264,7 @@ public static unsafe partial class GameCode
             ;
             v3 = (ushort)(projectile_x_pos[v1] - layer1_x_pos);
             r20 = v3;
-            if (!Sign16(v3 - 304) || Sign16(v3 + 48))
+            if (!Sign16(v3 - 304 - View.ReachRight) || Sign16(v3 + 48 + View.ReachLeft))
                 goto LABEL_16;
             v2 = (ushort)(projectile_y_pos[v1] - layer1_y_pos);
             r18 = v2;

@@ -1005,6 +1005,12 @@ def do(u, nodes):
             t = '\n'.join(body)
             if t.count(old) != 1: raise SystemExit(f'patch of {n}: {t.count(old)} places')
             body = t.replace(old, new).split('\n')
+        # Where each sprite is, for the wide picture: the console keeps nine bits of it
+        if body:
+            t = '\n'.join(body)
+            offset = re.search(r'^ *(?:ushort|int) x = .*(Word\(\w+(?: \+ 0)?\))', t, re.M)   # of a list's sprite from its centre
+            body = re.sub(r'^( *)(?:\*\(ushort\*\)&)?(\w+)->xcoord = \((?:byte|ushort)\)(.+);$',
+                          lambda m: f'{m[0]}\n{m[1]}View.Sprite({m[2]}, {m[3]}{", " + offset[1] if offset else ""});', t, flags=re.M).split('\n')
         if '--cover' in sys.argv: body = cover(n, body)
         u.meta[n] = (fun, types_of(x))
         out.append((n, own, head + (f'  // {addresses[n]}' if n in addresses else ''), body))

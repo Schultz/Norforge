@@ -1,4 +1,5 @@
 using Norforge.Snes;
+using Norforge.SuperMetroid;
 
 namespace Norforge.Api;
 
@@ -9,7 +10,8 @@ namespace Norforge.Api;
 /// </summary>
 internal sealed class LightMaps
 {
-    public const int Width = 256, Height = Ppu.Height, HalfWidth = Width / 2, HalfHeight = Height / 2;
+    public const int Height = Ppu.Height, HalfHeight = Height / 2;
+    public readonly int Width, HalfWidth;
     /// <summary>Lines of the picture with the energy and the map.</summary>
     public const int HudLines = 31;
 
@@ -18,14 +20,29 @@ internal sealed class LightMaps
     private const int Rays = 512;
 
     /// <summary>The picture in the room's own dark, the energy and messages as they are.</summary>
-    public readonly uint[] Shaded = new uint[Width * Height];
+    public readonly uint[] Shaded;
     /// <summary>The picture without them.</summary>
-    public readonly uint[] Unlit = new uint[Width * Height];
-    public readonly uint[] Light = new uint[HalfWidth * HalfHeight];
-    public readonly uint[] Haze = new uint[HalfWidth * HalfHeight];
+    public readonly uint[] Unlit;
+    public readonly uint[] Light;
+    public readonly uint[] Haze;
 
-    private readonly float[] _light = new float[HalfWidth * HalfHeight * 3], _haze = new float[HalfWidth * HalfHeight * 3];
+    private readonly float[] _light, _haze;
+    private readonly ushort[] _shade;
     private readonly float[] _reach = new float[Rays + 1];
+
+    /// <param name="width">Of the picture, even.</param>
+    public LightMaps(int width)
+    {
+        Width = width;
+        HalfWidth = width / 2;
+        Shaded = new uint[Width * Height];
+        Unlit = new uint[Width * Height];
+        Light = new uint[HalfWidth * HalfHeight];
+        Haze = new uint[HalfWidth * HalfHeight];
+        _light = new float[HalfWidth * HalfHeight * 3];
+        _haze = new float[HalfWidth * HalfHeight * 3];
+        _shade = new ushort[Width];
+    }
 
     /// <param name="picture">The game's, blue first.</param>
     /// <param name="layers">What each pixel is of: <see cref="Ppu.Layers"/>.</param>
@@ -40,7 +57,22 @@ internal sealed class LightMaps
         Pack(_light, Light);
         // None over the energy, nor half of it from the smoothing
         Array.Clear(_haze, 0, (HudLines / 2 + 1) * HalfWidth * 3);
+        if (Width != 256)
+            HideHaze();
         Pack(_haze, Haze);
+    }
+
+    // The light in the air of what is not shown beside the game's 256 columns
+    private void HideHaze()
+    {
+        for (int row = HudLines / 2 + 1; row < HalfHeight; row++)
+        {
+            View.ShadeLine(row * 2, _shade);
+            for (int i = 0; i < HalfWidth; i++)
+                if (_shade[i * 2] != 256)
+                    for (int c = 0; c < 3; c++)
+                        _haze[(row * HalfWidth + i) * 3 + c] *= _shade[i * 2] / 256f;
+        }
     }
 
     private void Shade(ReadOnlySpan<uint> picture, ReadOnlySpan<byte> layers, Lights lights, bool message)

@@ -27,6 +27,7 @@ public static unsafe class Nmi
         if (waiting_for_nmi != 0)
         {
             UpdatePalettesAndOam();
+            View.SendSprites();
             TransferSamusToVram();
             ProcessAnimtilesVramTransfers();
             UpdateIoRegisters();

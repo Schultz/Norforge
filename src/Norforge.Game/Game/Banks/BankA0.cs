@@ -522,7 +522,7 @@ public static unsafe partial class GameCode
                     ushort properties = v1->properties;
                     if ((properties & 0x200) != 0)
                         v1->enemy_ptr = 0;
-                    else if ((properties & 0x800) != 0 || (v1->ai_handler_bits & 4) != 0 || (short)(v1->x_width + v1->x_pos - layer1_x_pos) >= 0 && (short)(v1->x_width + layer1_x_pos + 256 - v1->x_pos) >= 0 && (short)(v1->y_pos + 8 - layer1_y_pos) >= 0 && (short)(layer1_y_pos + 248 - v1->y_pos) >= 0)
+                    else if ((properties & 0x800) != 0 || (v1->ai_handler_bits & 4) != 0 || (short)(v1->x_width + v1->x_pos - layer1_x_pos + View.ReachLeft) >= 0 && (short)(v1->x_width + layer1_x_pos + 256 + View.ReachRight - v1->x_pos) >= 0 && (short)(v1->y_pos + 8 - layer1_y_pos) >= 0 && (short)(layer1_y_pos + 248 - v1->y_pos) >= 0)
                     {
                         ushort v3 = active_enemy_indexes_write_ptr;
                         active_enemy_indexes[active_enemy_indexes_write_ptr >> 1] = cur_enemy_index;
@@ -1934,7 +1934,7 @@ public static unsafe partial class GameCode
                 {
                     x = (ushort)(x2 + ext->xpos);
                     y = (ushort)(y2 + ext->ypos);
-                    if ((x + 128 & 0xFE00) == 0 && (y + 128 & 0xFE00) == 0)
+                    if (View.Near(x) && (y + 128 & 0xFE00) == 0)
                         if ((byte)(y >> 8) != 0)
                             DrawSpritemapWithBaseTileOffscreen(E->bank, ext->spritemap, x, y, r3, r0);
                         else
@@ -1976,6 +1976,7 @@ public static unsafe partial class GameCode
             Copy(g_ram + v2, p, n * 2);
             p += n * 2;
         }
+        View.EnemyOnBackground();
         ++nmi_flag_bg2_enemy_vram_transfer;
     }
 
@@ -3081,19 +3082,19 @@ public static unsafe partial class GameCode
     public static ushort CheckIfEnemyIsOnScreen()  // 0xA0AD70
     {
         EnemyData* v0 = gEnemyData(cur_enemy_index);
-        return (ushort)((short)(v0->x_pos - layer1_x_pos) < 0 || (short)(layer1_x_pos + 256 - v0->x_pos) < 0 || (short)(v0->y_pos - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - v0->y_pos) < 0 ? 1 : 0);
+        return (ushort)((short)(v0->x_pos - layer1_x_pos + View.ReachLeft) < 0 || (short)(layer1_x_pos + 256 + View.ReachRight - v0->x_pos) < 0 || (short)(v0->y_pos - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - v0->y_pos) < 0 ? 1 : 0);
     }
 
     public static ushort EnemyFunc_ADA3(ushort a)  // 0xA0ADA3
     {
         EnemyData* E = gEnemyData(cur_enemy_index);
-        return (ushort)((short)(a + E->x_pos - layer1_x_pos) < 0 || (short)(a + layer1_x_pos + 256 - E->x_pos) < 0 || (short)(a + E->y_pos - layer1_y_pos) < 0 || (short)(a + layer1_y_pos + 256 - E->y_pos) < 0 ? 1 : 0);
+        return (ushort)((short)(a + E->x_pos - layer1_x_pos + View.ReachLeft) < 0 || (short)(a + layer1_x_pos + 256 + View.ReachRight - E->x_pos) < 0 || (short)(a + E->y_pos - layer1_y_pos) < 0 || (short)(a + layer1_y_pos + 256 - E->y_pos) < 0 ? 1 : 0);
     }
 
     public static ushort EnemyWithNormalSpritesIsOffScreen()  // 0xA0ADE7
     {
         EnemyData* E = gEnemyData(cur_enemy_index);
-        return (ushort)((short)(E->x_width + E->x_pos - layer1_x_pos) < 0 || (short)(E->x_width + layer1_x_pos + 256 - E->x_pos) < 0 || (short)(E->y_pos + 8 - layer1_y_pos) < 0 || (short)(layer1_y_pos + 248 - E->y_pos) < 0 ? 1 : 0);
+        return (ushort)((short)(E->x_width + E->x_pos - layer1_x_pos + View.ReachLeft) < 0 || (short)(E->x_width + layer1_x_pos + 256 + View.ReachRight - E->x_pos) < 0 || (short)(E->y_pos + 8 - layer1_y_pos) < 0 || (short)(layer1_y_pos + 248 - E->y_pos) < 0 ? 1 : 0);
     }
 
     public static ushort DetermineDirectionOfSamusFromEnemy()  // 0xA0AE29

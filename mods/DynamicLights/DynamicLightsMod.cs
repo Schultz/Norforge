@@ -147,7 +147,7 @@ public sealed class DynamicLightsMod : Mod
         LightColor color = room.Effect == RoomEffect.Lava ? Lava : Acid;
         const int Apart = 64;
         int first = (Game.Camera.X - 128) / Apart * Apart;
-        for (int x = first; x < Game.Camera.X + 256 + 128; x += Apart)
+        for (int x = first; x < Game.Camera.X + Game.ScreenWidth + 128; x += Apart)
             Add(lights, new(x, y + 6, 120, color * (0.42f * Flicker(x / Apart))) { Haze = 0.12f, Shadows = false });
     }
 

@@ -7,7 +7,7 @@ using Norforge.Snes;
 /// <summary>The mods, run as the program does, with a count of what they were told and what their lights cost.</summary>
 internal sealed class ModWatch
 {
-    private readonly LightMaps _maps = new();
+    private readonly LightMaps _maps = new(256);
     private readonly Ppu _ppu;
     private readonly SortedDictionary<string, int> _heard = [];
     private readonly HashSet<string> _killed = [];

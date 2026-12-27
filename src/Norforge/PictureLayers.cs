@@ -11,7 +11,7 @@ namespace Norforge;
 /// Puts the game's picture on the screen, with the mods' lights when there are any: the dark picture, plus the picture
 /// times the light, plus the light in the air. The light is stretched smoothly to the screen's own size.
 /// </summary>
-internal sealed class PictureLayers(GraphicsDevice device, SpriteBatch batch)
+internal sealed class PictureLayers(GraphicsDevice device, SpriteBatch batch, int width) : IDisposable
 {
     private static readonly BlendState s_times = new()
     {
@@ -24,15 +24,15 @@ internal sealed class PictureLayers(GraphicsDevice device, SpriteBatch batch)
         AlphaSourceBlend = Blend.Zero, AlphaDestinationBlend = Blend.One,
     };
 
-    private readonly LightMaps _maps = new();
-    private readonly uint[] _plain = new uint[LightMaps.Width * LightMaps.Height];
-    private readonly Texture2D _picture = new(device, LightMaps.Width, LightMaps.Height), _unlit = new(device, LightMaps.Width, LightMaps.Height);
-    private readonly Texture2D _light = new(device, LightMaps.HalfWidth, LightMaps.HalfHeight), _haze = new(device, LightMaps.HalfWidth, LightMaps.HalfHeight);
+    private readonly LightMaps _maps = new(width);
+    private readonly uint[] _plain = new uint[width * LightMaps.Height];
+    private readonly Texture2D _picture = new(device, width, LightMaps.Height), _unlit = new(device, width, LightMaps.Height);
+    private readonly Texture2D _light = new(device, width / 2, LightMaps.HalfHeight), _haze = new(device, width / 2, LightMaps.HalfHeight);
     private RenderTarget2D? _lit;   // the picture times the light, at the screen's size
     private bool _lights;
 
     /// <summary>For the picture chip to fill: <see cref="Ppu.Layers"/>.</summary>
-    public byte[] LayerOfPixels { get; } = new byte[LightMaps.Width * LightMaps.Height];
+    public byte[] LayerOfPixels { get; } = new byte[width * LightMaps.Height];
 
     /// <summary>To be called before what is drawn on is cleared: it draws elsewhere first.</summary>
     /// <param name="pixels">The game's picture, blue first.</param>
@@ -72,6 +72,12 @@ internal sealed class PictureLayers(GraphicsDevice device, SpriteBatch batch)
             return;
         Lay(_lit!, place, s_plus, SamplerState.PointClamp);
         Lay(_haze, place, s_plus, SamplerState.LinearClamp);
+    }
+
+    public void Dispose()
+    {
+        foreach (Texture2D? texture in (ReadOnlySpan<Texture2D?>)[_picture, _unlit, _light, _haze, _lit])
+            texture?.Dispose();
     }
 
     private void Lay(Texture2D what, Rectangle place, BlendState blend, SamplerState sampler)

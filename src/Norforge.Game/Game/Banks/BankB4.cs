@@ -107,8 +107,8 @@ public static unsafe partial class GameCode
             if (sprite_instr_list_ptrs[v1] != 0)
             {
                 ushort x = (ushort)(sprite_x_pos[v1] - layer1_x_pos);
-                if ((short)(x + 16) >= 0)
-                    if (Sign16(x - 272))
+                if ((short)(x + 16 + View.ReachLeft) >= 0)
+                    if (Sign16(x - 272 - View.ReachRight))
                     {
                         short y = (short)(sprite_y_pos[v1] - layer1_y_pos);
                         if (y >= 0)

@@ -1,5 +1,15 @@
 namespace Norforge.Snes;
 
+/// <summary>What a background has beside the SNES's 256 columns: its own tile map again, the tiles of its two ends, other tiles, or nothing.</summary>
+public enum SideKind { Repeats, Ends, Tiles, None }
+
+public sealed class SideLayer
+{
+    public SideKind Kind;
+    /// <summary>128 x 32 tiles, as in the chip's tile maps: all the columns that its scroll can say.</summary>
+    public readonly ushort[] Map = new ushort[128 * 32];
+}
+
 /// <summary>
 /// The SNES's picture chip, a line at a time. A port of sm's ppu.c (its "new" renderer), in the way of Triforge's Ppu:
 /// each layer writes color and priority into a line buffer, the highest priority wins, then the color math is done.
@@ -7,11 +17,11 @@ namespace Norforge.Snes;
 /// </summary>
 /// <remarks>
 /// As in the C: modes 1 and 7 only (every other mode is drawn as mode 7), no mosaic, and a layer's two windows are
-/// always joined with OR. <see cref="ExtraSide"/> is the port's: columns past the SNES's 256, for widescreen.
+/// always joined with OR. The sides are the port's: columns past the SNES's 256, for widescreen (<see cref="SetSides"/>).
 /// </remarks>
 public sealed class Ppu
 {
-    public const int MaxExtraSide = 160;
+    public const int MaxExtraSide = 272;
     public const int BufferWidth = 256 + MaxExtraSide * 2;
     public const int Height = 224;
 
@@ -73,7 +83,8 @@ public sealed class Ppu
     public byte[]? Layers { get; set; }
 
     private byte[] _pixels = [];
-    private int _pitch, _extraSide;
+    private int _pitch, _width = 256, _left, _right, _origin;   // of the sides that are drawn; where the 256 begin
+    private readonly ushort[] _shade = new ushort[BufferWidth];
 
     public bool ForcedBlank { get; private set; } = true;
     public int Brightness { get; private set; }
@@ -81,14 +92,32 @@ public sealed class Ppu
     /// <summary>A picture of 239 lines: its end comes later.</summary>
     public bool Overscan { get; private set; }
 
-    /// <summary>Columns drawn on each side of the SNES's 256 (0 the original). BG3, the HUD's layer, stays in the 256.</summary>
-    public int ExtraSide
+    /// <summary>Of the picture: 256, or more for widescreen.</summary>
+    public int Width
     {
-        get => _extraSide;
-        set => _extraSide = Math.Clamp(value, 0, MaxExtraSide);
+        get => _width;
+        set => _width = Math.Clamp(value, 256, 256 + MaxExtraSide);
     }
 
-    public int Width => 256 + _extraSide * 2;
+    /// <param name="origin">Where in the picture the SNES's 256 columns begin.</param>
+    /// <param name="left">Columns drawn before them; what is left of the picture is black.</param>
+    public void SetSides(int origin, int left, int right) => (_origin, _left, _right) = (origin, left, right);
+
+    /// <summary>BG1 to BG3, beside the 256.</summary>
+    public readonly SideLayer[] Sides = [new(), new(), new()];
+    /// <summary>Where each sprite is, for those known: the chip's nine bits do not say on which side.</summary>
+    public readonly short[] SpriteX = new short[128];
+    public readonly bool[] SpriteXKnown = new bool[128];
+    /// <summary>The first lines, with nothing beside the 256; or <see cref="SpreadsHud"/>: the energy at the left end, the map at the right.</summary>
+    public int HudLines { get; set; }
+    /// <summary>How much is seen of the sides, 0 to 256, for a line from 0.</summary>
+    public Action<int, Span<ushort>>? SideShade { get; set; }
+    public bool SpreadsHud { get; set; } = true;
+    /// <summary>
+    /// The sprites as the chip has them: 32 and 34 of their tiles on a line, and those far away seen at the wrong side of the 256.
+    /// False: all of them (none blinks), where they are.
+    /// </summary>
+    public bool ChipSprites { get; set; } = true;
 
     /// <summary>Where the next lines are drawn: 32 bits a pixel, blue first, the fourth byte 0.</summary>
     public void SetOutput(byte[] pixels, int pitch)
@@ -144,10 +173,9 @@ public sealed class Ppu
 
     private Spans WholeLine(int layer)
     {
-        int extra = layer != 2 ? _extraSide : 0;
         var s = new Spans { Count = 1 };
-        s.Edges[0] = -extra;
-        s.Edges[1] = 256 + extra;
+        s.Edges[0] = -_left;
+        s.Edges[1] = 256 + _right;
         return s;
     }
 
@@ -161,27 +189,30 @@ public sealed class Ppu
         uint flags = _windowSel >> layer * 4;   // bits: 0 window 1 inverted, 1 enabled, 2 window 2 inverted, 3 enabled
         bool one = (flags & 2) != 0 && _window1Left <= _window1Right;
         bool two = (flags & 8) != 0 && _window2Left <= _window2Right;
+        // A window up to the end of the 256 goes on beside them
+        int left1 = _window1Left == 0 ? -_left : _window1Left, right1 = _window1Right == 255 ? 255 + _right : _window1Right;
+        int left2 = _window2Left == 0 ? -_left : _window2Left, right2 = _window2Right == 255 ? 255 + _right : _window2Right;
         if (one)
         {
-            if (_window1Left > s.Edges[0])
+            if (left1 > s.Edges[0])
             {
-                s.Edges[n] = _window1Left;
+                s.Edges[n] = left1;
                 s.Edges[++n] = right;
             }
-            if (_window1Right + 1 < right)
+            if (right1 + 1 < right)
             {
-                s.Edges[n] = _window1Right + 1;
+                s.Edges[n] = right1 + 1;
                 s.Edges[++n] = right;
             }
         }
         if (two)
         {
-            int i = Insert(ref s, ref n, 0, _window2Left);
-            Insert(ref s, ref n, i, _window2Right + 1);
+            int i = Insert(ref s, ref n, 0, left2);
+            Insert(ref s, ref n, i, right2 + 1);
         }
         s.Count = n;
-        int bits1 = one ? Covered(s, _window1Left, _window1Right + 1) : 0;
-        int bits2 = two ? Covered(s, _window2Left, _window2Right + 1) : 0;
+        int bits1 = one ? Covered(s, left1, right1 + 1) : 0;
+        int bits2 = two ? Covered(s, left2, right2 + 1) : 0;
         if ((flags & 3) == 3) bits1 = ~bits1;
         if ((flags & 12) == 12) bits2 = ~bits2;
         s.Bits = (bits1 | bits2) & 0xff;
@@ -247,6 +278,8 @@ public sealed class Ppu
         int map = bg.TilemapAdr + ((y >> 3 & 0x1f) << 5);
         if ((y & 0x100) != 0 && bg.Higher)
             map += bg.Wider ? 0x800 : 0x400;
+        SideLayer side = Sides[layer];
+        bool own = side.Kind == SideKind.Tiles && (_left | _right) != 0;
         int row = bg.TileAdr + (y & 7), flippedRow = bg.TileAdr + 7 - (y & 7);
 
         for (int span = 0; span < spans.Count; span++)
@@ -254,10 +287,20 @@ public sealed class Ppu
             if ((spans.Bits & 1 << span) != 0)
                 continue;
             int at = spans.Edges[span], end = spans.Edges[span + 1];
+            if (side.Kind == SideKind.None)
+                (at, end) = (Math.Max(at, 0), Math.Min(end, 256));
             while (at < end)
             {
                 int x = at + bg.HScroll, first = x & 7, count = Math.Min(8 - first, end - at);
-                int tile = vram[map + (bg.Wider && (x & 0x100) != 0 ? 0x400 : 0) + (x >> 3 & 0x1f) & 0x7fff];
+                if (side.Kind == SideKind.Ends && (uint)at >= 256)
+                    x = (at < 0 ? 0 : 255) + bg.HScroll;
+                bool beside = own && (uint)at >= 256;
+                if (own && at < 0)
+                    count = Math.Min(count, -at);
+                else if (own && at < 256)
+                    count = Math.Min(count, 256 - at);
+                int tile = beside ? side.Map[(y >> 3 & 0x1f) << 7 | x >> 3 & 0x7f]
+                    : vram[map + (bg.Wider && (x & 0x100) != 0 ? 0x400 : 0) + (x >> 3 & 0x1f) & 0x7fff];
                 int adr = ((tile & 0x8000) != 0 ? flippedRow : row) + (tile & 0x3ff) * tileWords & 0x7fff;
                 uint bits = vram[adr];
                 if (depth == 4)
@@ -338,6 +381,7 @@ public sealed class Ppu
     {
         byte index = (byte)(_objPriority ? _oamAdr & 0xfe : 0);
         int sprites = 0, tiles = 0;
+        bool sides = (_left | _right) != 0, full = false, any = false;
         for (int i = 0; i < 128; i++, index += 2)
         {
             int high = HighOam[index >> 3] >> (index & 7);
@@ -346,12 +390,24 @@ public sealed class Ppu
             if (row >= (_objInterlace ? size / 2 : size))
                 continue;
             int x = Oam[index] & 0xff | (high & 1) << 8;
-            if (x >= 256 + _extraSide)
+            if (x >= 256)
                 x -= 512;
-            if (x <= -(size + _extraSide))
+            bool seen = x > -size;   // in the 256: only these count
+            if (sides && !(ChipSprites && seen) && SpriteXKnown[index >> 1] && (byte)SpriteX[index >> 1] == (byte)x)
+            {
+                x = SpriteX[index >> 1];
+                if (ChipSprites && x > -size && x < 256)
+                    continue;   // the chip has it elsewhere
+            }
+            if (x <= -(size + _left) || x >= 256 + _right || full && (!sides || seen && x > -size && x < 256))
                 continue;
-            if (++sprites > 32)
-                break;
+            if (seen && ++sprites > 32 && ChipSprites)
+            {
+                full = true;
+                if (!sides)
+                    break;
+                continue;
+            }
             if (_objInterlace)
                 row = row * 2 + (_evenFrame ? 0 : 1);
             int attr = Oam[index + 1];
@@ -365,10 +421,16 @@ public sealed class Ppu
             for (int col = 0; col < size; col += 8)
             {
                 int at = col + x;
-                if (at <= -8 - _extraSide || at >= 256 + _extraSide)
+                if (at <= -8 - _left || at >= 256 + _right)
                     continue;
-                if (++tiles > 34)
-                    return true;
+                any = true;
+                if (at > -8 && at < 256 && (full || ++tiles > 34 && ChipSprites))
+                {
+                    full = true;
+                    if (!sides)
+                        return true;
+                    continue;
+                }
                 int usedCol = flip ? size - 1 - col : col;
                 int tile = ((attr & 0xff) >> 4) + (row >> 3) << 4 | (attr & 0xf) + (usedCol >> 3) & 0xf;
                 int adr = chars + tile * 16 + (row & 7) & 0x7fff;
@@ -385,15 +447,15 @@ public sealed class Ppu
                 }
             }
         }
-        return tiles != 0;
+        return any;
     }
 
     // ------------------------------------------------------------------ the finished line
 
     private void DrawLine(int y)
     {
-        var output = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(_pixels.AsSpan((y - 1) * _pitch, Width * 4));
-        Span<byte> layerOf = Layers != null ? Layers.AsSpan((y - 1) * Width, Width) : default;
+        var output = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(_pixels.AsSpan((y - 1) * _pitch, _width * 4));
+        Span<byte> layerOf = Layers != null ? Layers.AsSpan((y - 1) * _width, _width) : default;
         if (ForcedBlank)
         {
             output.Clear();
@@ -404,8 +466,14 @@ public sealed class Ppu
         main.AsSpan().Fill(Backdrop);
         DrawLayers(y, 0);
 
-        for (int i = 0; i < layerOf.Length; i++)
-            layerOf[i] = (byte)(main[i + MaxExtraSide - _extraSide] >> 8);
+        if (_width != 256)
+            output.Clear();
+        if (!layerOf.IsEmpty)
+        {
+            layerOf.Fill(Backdrop >> 8);
+            for (int x = -_left; x < 256 + _right; x++)
+                layerOf[x + _origin] = (byte)(main[x + MaxExtraSide] >> 8);
+        }
 
         bool subDrawn = false;
         if (_preventMathMode != 3 && _addSubscreen && _mathEnabled != 0)
@@ -460,9 +528,42 @@ public sealed class Ppu
                         b += b2;
                     }
                 }
-                output[x + _extraSide] = (uint)(map[b] | map[g] << 8 | map[r] << 16);
+                output[x + _origin] = (uint)(map[b] | map[g] << 8 | map[r] << 16);
             }
         }
+        if (_width == 256)
+            return;
+        if (y <= HudLines)
+        {
+            if (SpreadsHud)
+                SpreadHud(output, 0u);
+            else
+            {
+                output[.._origin].Clear();
+                output[(_origin + 256)..].Clear();
+            }
+            if (SpreadsHud && !layerOf.IsEmpty)
+                SpreadHud(layerOf, layerOf[_origin]);
+        }
+        else if ((_left | _right) != 0 && SideShade != null)
+        {
+            var shade = _shade.AsSpan(0, _width);
+            SideShade(y - 1, shade);
+            for (int i = 0; i < output.Length; i++)
+                if (shade[i] != 256)
+                    output[i] = (output[i] & 0xff00ff) * shade[i] >> 8 & 0xff00ff | (output[i] & 0xff00) * shade[i] >> 8 & 0xff00;
+        }
+    }
+
+    /// <summary>The energy and what Samus carries, 26 tiles, to the picture's left; the map to its right.</summary>
+    private void SpreadHud<T>(Span<T> line, T empty) where T : unmanaged
+    {
+        const int Map = 26 * 8;
+        Span<T> own = stackalloc T[256];
+        line.Slice(_origin, 256).CopyTo(own);
+        line.Fill(empty);
+        own[..Map].CopyTo(line);
+        own[Map..].CopyTo(line[(_width - 256 + Map)..]);
     }
 
     // ------------------------------------------------------------------ registers

@@ -14,7 +14,11 @@ public static unsafe class Sprites
         oam_next_ptr = 0;
     }
 
-    public static void ClearOamExt() => Clear(Addr16(oam_ext), 32);  // 0x808B1A
+    public static void ClearOamExt()  // 0x808B1A
+    {
+        Clear(Addr16(oam_ext), 32);
+        View.ForgetSprites();
+    }
 
     /// <summary>Adds an object of several sprites; those that wrap round from the picture's bottom to its top are left out.</summary>
     public static void DrawSpritemap(int bank, ushort map, ushort x, ushort y, ushort chr) => Draw(bank, map, x, y, chr, false);  // 0x81879F

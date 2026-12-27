@@ -1,10 +1,11 @@
 using Norforge;
 using Norforge.Api.Loading;
 
-// Norforge [rom] [--data folder] [--no-mods] [--export folder] [--shot file.png --frames n]
+// Norforge [rom] [--data folder] [--no-mods] [--export folder] [--size 1920x1080] [--shot file.png --frames n]
 string? rom = null, data = null, shot = null, export = null;
 bool mods = true;
 int frames = 0;
+(int Width, int Height)? size = null;
 try
 {
     for (int i = 0; i < args.Length; i++)
@@ -14,6 +15,7 @@ try
             case "--data": data = args[++i]; break;
             case "--no-mods": mods = false; break;
             case "--export": export = Path.GetFullPath(args[++i]); break;
+            case "--size": size = args[++i].Split('x') is [var w, var h] ? (int.Parse(w), int.Parse(h)) : throw new FormatException(); break;
             case "--shot": shot = Path.GetFullPath(args[++i]); break;
             case "--frames": frames = int.Parse(args[++i]); break;
             default: rom = Path.GetFullPath(args[i]); break;
@@ -22,7 +24,7 @@ try
 }
 catch (Exception e) when (e is IndexOutOfRangeException or ArgumentException or FormatException)
 {
-    Console.Error.WriteLine("Norforge [rom] [--data folder] [--no-mods] [--export folder] [--shot file.png --frames n]");
+    Console.Error.WriteLine("Norforge [rom] [--data folder] [--no-mods] [--export folder] [--size 1920x1080] [--shot file.png --frames n]");
     return 2;
 }
 
@@ -42,7 +44,7 @@ if (export != null)
     return 0;
 }
 
-using var game = new NorforgeGame(rom, mods, shot, frames);
+using var game = new NorforgeGame(rom, mods, size, shot, frames);
 game.Run();
 ModLoader.UnloadAll();
 return game.Failed ? 1 : 0;

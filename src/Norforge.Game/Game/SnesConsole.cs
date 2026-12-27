@@ -65,6 +65,7 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
     private void DrawPicture()
     {
         _inVblank = false;
+        View.Prepare(Ppu);
         _dma.BeginPicture();
         for (int line = 0; line < Lines && !_inVblank; line++)
         {

@@ -27,7 +27,7 @@ switch (args)
     case ["ppu", .. var rest]:
         return RandomPictures(rest.Length > 0 ? int.Parse(rest[0]) : 1, rest.Length > 1 ? int.Parse(rest[1]) : 1000);
     case ["rom", var file, .. var rest]:
-        return PlayGame(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"), rest.Contains("play") || rest.Contains("bosses"), rest.Contains("bosses"), rest.Contains("calls"), rest.Contains("alone"), rest.Contains("mods"));
+        return PlayGame(file, rest.Length > 0 ? int.Parse(rest[0]) : 3600, rest.Length > 1 ? Enum.Parse<ReferenceMode>(rest[1], true) : ReferenceMode.Both, rest.Contains("idle"), rest.Length > 2 && int.TryParse(rest[2], out int seed) ? seed : 1, rest.Length > 3 && int.TryParse(rest[3], out int from) ? from : 0, rest.Contains("save"), rest.Contains("menus"), rest.Contains("intro"), rest.Contains("play") || rest.Contains("bosses"), rest.Contains("bosses"), rest.Contains("calls"), rest.Contains("alone"), rest.Contains("mods"), rest.Contains("wide") || rest.Contains("widegame"), rest.Contains("widegame"));
     default:
         Console.Error.WriteLine("SmDiff ppu [seed] [frames]  |  SmDiff rom <file> [frames] [both|c|rom|csharp|csharpandc] [idle|seed] [first frame with buttons] [save] [menus|intro|play|bosses]");
         return 2;
@@ -95,7 +95,7 @@ int RandomPictures(int seed, int frames)
     };
 }
 
-int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro, bool play, bool bosses, bool calls, bool alone, bool mods)
+int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, int from, bool save, bool menus, bool intro, bool play, bool bosses, bool calls, bool alone, bool mods, bool wide, bool wideGame)
 {
     if (RomFile.Problem(file) is { } problem)
     {
@@ -117,6 +117,7 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
     short[] oursSound = new short[735 * 2];
     ours?.Ppu.SetOutput(oursPixels, 256 * 4);
     ModWatch? modWatch = mods && ours != null ? new ModWatch(ours.Ppu, folder, builtMods) : null;
+    WideWatch? wideWatch = wide && ours != null ? new WideWatch(ours.Ppu, wideGame) : null;
     var random = new Random(seed);
     var clock = Stopwatch.StartNew();
     int buttons = 0, mismatches = 0, black = 0, state = -1, loudest = 0;
@@ -172,6 +173,7 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
             PlayRooms();
         ReferenceEngine.RunFrame(buttons);
         ours?.RunFrame(modWatch?.Begin(buttons) ?? buttons);
+        wideWatch?.End(oursPixels);
         modWatch?.End(oursPixels);
         if (mode == ReferenceMode.CSharpAndC && CMachine.Difference is { Length: > 0 } wrong)
         {
@@ -194,8 +196,9 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
             string? other = ReferenceEngine.First("RAM", ReferenceEngine.Ram, ours.Memory) ?? ReferenceEngine.First("save", ReferenceEngine.Save, ours.Save)
                 ?? ReferenceEngine.Compare(ours.Ppu, oursPixels) ?? ReferenceEngine.First("sound chip's registers", ReferenceEngine.SoundRegisters, ours.Sound.Registers)
                 ?? ReferenceEngine.First("sound chip's memory", ReferenceEngine.SoundMemory, ours.Sound.Memory) ?? ReferenceEngine.First<short>("sound", sound, oursSound);
-            if (other != null)
+            if (other != null && !wideGame)
             {
+                wideWatch?.SaveDifference(ReferenceEngine.Pixels, oursPixels);
                 Console.WriteLine($"\nDIFFERENT: seed {seed}, frame {frame}, game state {ReferenceEngine.Ram[0x998]}, room {Word(0x79B):X4}, the C# console: {other}");
                 return 1;
             }
@@ -250,6 +253,7 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
     if (Environment.GetEnvironmentVariable("SMDIFF_COVER") is { } cover && typeof(Norforge.SuperMetroid.GameCode).GetField("Reached") is { } reached)
         File.WriteAllLines(cover, ((HashSet<string>)reached.GetValue(null)!).Order());   // of tools/Translate --cover
     modWatch?.Report();
+    wideWatch?.Report();
     if (ours != null)
         Console.WriteLine("The C# console alone: every frame and sound as the C's");
     if (black > frames / 2)

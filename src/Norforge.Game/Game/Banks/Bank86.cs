@@ -622,7 +622,7 @@ public static unsafe partial class GameCode
         ushort r26 = (byte)eproj_gfx_idx[v1];
         ushort R28 = (ushort)(eproj_gfx_idx[v1] & 0xFF00);
         ushort r20 = (ushort)(pt.x + eproj_x_pos[v1] - layer1_x_pos);
-        if ((r20 + 128 & 0xFE00) == 0)
+        if (View.Near(r20))
         {
             ushort v3 = (ushort)(pt.y + eproj_y_pos[v1] - layer1_y_pos);
             ushort r18 = v3;
@@ -3131,7 +3131,7 @@ public static unsafe partial class GameCode
     public static ushort EprojPreInstr_NorfairLavaquakeRocks_Inner2(ushort k)  // 0x86BD2A
     {
         int v1 = k >> 1;
-        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos) < 0 || (short)(layer1_x_pos + 256 - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
+        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos + View.ReachLeft) < 0 || (short)(layer1_x_pos + 256 + View.ReachRight - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
     }
 
     public static void EprojPreInstr_NorfairLavaquakeRocks_Inner(ushort k)  // 0x86BD1E
@@ -4490,7 +4490,7 @@ public static unsafe partial class GameCode
     public static ushort EprojPreInstrHelper_SpikeShootingPlantSpikes_Func2(ushort k)  // 0x86DACE
     {
         int v1 = k >> 1;
-        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos) < 0 || (short)(layer1_x_pos + 256 - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
+        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos + View.ReachLeft) < 0 || (short)(layer1_x_pos + 256 + View.ReachRight - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
     }
 
     public static void EprojInit_DBF2(ushort j)  // 0x86DB18
@@ -4536,7 +4536,7 @@ public static unsafe partial class GameCode
     public static ushort EprojPreInstrHelper_DBF2_Func2(ushort k)  // 0x86DBC2
     {
         int v1 = k >> 1;
-        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos) < 0 || (short)(layer1_x_pos + 256 - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
+        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos + View.ReachLeft) < 0 || (short)(layer1_x_pos + 256 + View.ReachRight - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
     }
 
     public static byte* EprojInstr_DC5A(ushort k, byte* epjp)  // 0x86DC5A
@@ -4734,7 +4734,7 @@ public static unsafe partial class GameCode
     public static ushort sub_86E0B0(ushort k)  // 0x86E0B0
     {
         int v1 = k >> 1;
-        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos) < 0 || (short)(layer1_x_pos + 256 - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
+        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos + View.ReachLeft) < 0 || (short)(layer1_x_pos + 256 + View.ReachRight - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
     }
 
     public static void EprojInit_DustCloudOrExplosion(ushort v0)  // 0x86E468
@@ -4822,8 +4822,8 @@ public static unsafe partial class GameCode
     public static ushort CheckIfEprojIsOffScreen(ushort k)  // 0x86E6E0
     {
         int v1 = k >> 1;
-        if ((short)(eproj_x_pos[v1] - layer1_x_pos) >= 0)
-            if ((short)(eproj_x_pos[v1] - (layer1_x_pos + 256)) < 0 && (short)(eproj_y_pos[v1] - layer1_y_pos) >= 0)
+        if ((short)(eproj_x_pos[v1] - layer1_x_pos + View.ReachLeft) >= 0)
+            if ((short)(eproj_x_pos[v1] - (layer1_x_pos + 256 + View.ReachRight)) < 0 && (short)(eproj_y_pos[v1] - layer1_y_pos) >= 0)
                 if ((short)(eproj_y_pos[v1] - (layer1_y_pos + 256)) < 0)
                     return 0;
         return 1;
@@ -5024,7 +5024,7 @@ public static unsafe partial class GameCode
     public static ushort sub_86EC18(ushort k)  // 0x86EC18
     {
         int v1 = k >> 1;
-        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos) < 0 || (short)(layer1_x_pos + 256 - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
+        return (ushort)((short)(eproj_x_pos[v1] - layer1_x_pos + View.ReachLeft) < 0 || (short)(layer1_x_pos + 256 + View.ReachRight - eproj_x_pos[v1]) < 0 || (short)(eproj_y_pos[v1] - layer1_y_pos) < 0 || (short)(layer1_y_pos + 256 - eproj_y_pos[v1]) < 0 ? 1 : 0);
     }
 
     public static void EprojInit_YappingMawsBody(ushort j)  // 0x86EC62

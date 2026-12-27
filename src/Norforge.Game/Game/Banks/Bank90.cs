@@ -709,6 +709,7 @@ public static unsafe partial class GameCode
             ushort v0 = oam_next_ptr;
             v1 = gOamEnt(oam_next_ptr);
             *(ushort*)&v1->xcoord = (ushort)(samus_x_pos - 7 - layer1_x_pos);
+            View.Sprite(v1, (samus_x_pos - 7 - layer1_x_pos));
             *(ushort*)&v1->ycoord = (ushort)(samus_y_pos - 17 - layer1_y_pos);
             *(ushort*)&v1->charnum = 14369;
             oam_next_ptr = (ushort)(v0 + 4);
@@ -973,6 +974,7 @@ public static unsafe partial class GameCode
             {
                 v5 = gOamEnt(oam_next_ptr);
                 v5->xcoord = (byte)v4;
+                View.Sprite(v5, v4);
                 v6 = (short)(atmospheric_gfx_y_pos[v2] - layer1_y_pos - 4);
                 if (v6 >= 0)
                     if (Sign16(atmospheric_gfx_y_pos[v2] - layer1_y_pos - 260))
@@ -3338,8 +3340,8 @@ public static unsafe partial class GameCode
         short v0;
         short v2;
         v0 = (short)(projectile_x_pos[projectile_index >> 1] - layer1_x_pos);
-        if (!Sign16(v0 + 64))
-            if (Sign16(v0 - 320))
+        if (!Sign16(v0 + 64 + View.ReachLeft))
+            if (Sign16(v0 - 320 - View.ReachRight))
             {
                 v2 = (short)(projectile_y_pos[projectile_index >> 1] - layer1_y_pos);
                 if (!Sign16(v2 + 64))
@@ -3698,10 +3700,11 @@ public static unsafe partial class GameCode
                 {
                     v21 = v0 >> 1;
                     v22 = (short)(projectiletrail_right_x_pos[v21] - layer1_x_pos);
-                    if ((v22 & 0xFF00) == 0)
+                    if (View.Shows(v22))
                     {
                         v23 = gOamEnt(oam_next_ptr);
                         *(ushort*)&v23->xcoord = (ushort)v22;
+                        View.Sprite(v23, v22);
                         v24 = (short)(projectiletrail_right_y_pos[v21] - layer1_y_pos);
                         if ((v24 & 0xFF00) == 0)
                         {
@@ -3729,10 +3732,11 @@ public static unsafe partial class GameCode
             {
                 v9 = v0 >> 1;
                 v10 = (short)(projectiletrail_left_x_pos[v9] - layer1_x_pos);
-                if ((v10 & 0xFF00) == 0)
+                if (View.Shows(v10))
                 {
                     v11 = gOamEnt(oam_next_ptr);
                     *(ushort*)&v11->xcoord = (ushort)v10;
+                    View.Sprite(v11, v10);
                     v12 = (short)(projectiletrail_left_y_pos[v9] - layer1_y_pos);
                     if ((v12 & 0xFF00) == 0)
                     {
@@ -3753,10 +3757,11 @@ public static unsafe partial class GameCode
                 if (projectiletrail_left_instr_timer[v27] != 0)
                 {
                     v28 = (short)(projectiletrail_left_x_pos[v27] - layer1_x_pos);
-                    if ((v28 & 0xFF00) == 0)
+                    if (View.Shows(v28))
                     {
                         v29 = gOamEnt(oam_next_ptr);
                         *(ushort*)&v29->xcoord = (ushort)v28;
+                        View.Sprite(v29, v28);
                         v30 = (short)(projectiletrail_left_y_pos[v27] - layer1_y_pos);
                         if ((v30 & 0xFF00) == 0)
                         {
@@ -3774,10 +3779,11 @@ public static unsafe partial class GameCode
                 if (projectiletrail_right_instr_timer[v32] != 0)
                 {
                     v33 = (short)(projectiletrail_right_x_pos[v32] - layer1_x_pos);
-                    if ((v33 & 0xFF00) == 0)
+                    if (View.Shows(v33))
                     {
                         v34 = gOamEnt(oam_next_ptr);
                         *(ushort*)&v34->xcoord = (ushort)v33;
+                        View.Sprite(v34, v33);
                         v35 = (short)(projectiletrail_right_y_pos[v32] - layer1_y_pos);
                         if ((v35 & 0xFF00) == 0)
                         {
@@ -4756,6 +4762,7 @@ public static unsafe partial class GameCode
                 {
                     OamEnt* v9 = gOamEnt(oam_next_ptr);
                     v9->xcoord = (byte)v8;
+                    View.Sprite(v9, v8);
                     short v10 = (short)(r20 + samus_y_pos - r22 - layer1_y_pos);
                     if (v10 >= 0)
                         if (Sign16(v10 - 256))

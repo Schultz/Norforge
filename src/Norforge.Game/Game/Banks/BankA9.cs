@@ -1366,6 +1366,7 @@ public static unsafe partial class GameCode
                 OamEnt* oam = gOamEnt(idx);
                 ushort x = (ushort)(r18 + Word(p) - layer1_x_pos);
                 oam->xcoord = (byte)x;
+                View.Sprite(oam, x, Word(p));
                 oam->ycoord = (byte)y;
                 *(ushort*)&oam->charnum = (ushort)(r22 | Word(p + 3));
                 oam_ext[idx >> 5] |= (ushort)(((x & 0x100) >> 8 | (*(short*)p < 0 ? 1 : 0) * 2) << 2 * (idx >> 2 & 7));

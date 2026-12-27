@@ -2432,6 +2432,7 @@ public static unsafe partial class GameCode
         ushort v1 = oam_next_ptr;
         OamEnt* v2 = gOamEnt(oam_next_ptr);
         v2->xcoord = (byte)x_r20;
+        View.Sprite(v2, x_r20);
         v2->ycoord = (byte)y_r24;
         *(ushort*)&v2->charnum = chr_r38;
         oam_next_ptr = (ushort)(v1 + 4);
@@ -2443,6 +2444,7 @@ public static unsafe partial class GameCode
         OamEnt* v2 = gOamEnt(idx);
         ushort x = (ushort)(grapple_beam_end_x_pos - layer1_x_pos - 4);
         v2->xcoord = (byte)x;
+        View.Sprite(v2, x);
         v2->ycoord = (byte)(grapple_beam_end_y_pos - layer1_y_pos - 4);
         *(ushort*)&v2->charnum = 14880;
         oam_ext[idx >> 5] |= (ushort)((x & 0x100) >> 8 << 2 * (idx >> 2 & 7));

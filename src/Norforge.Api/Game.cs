@@ -68,7 +68,9 @@ public static class Game
     public static bool MessageShown => Ram.message_box_index != 0;
 
     /// <summary>The place in the room of the screen's top left corner.</summary>
-    public static (int X, int Y) Camera => (Ram.layer1_x_pos, Ram.layer1_y_pos);
+    public static (int X, int Y) Camera => ((short)Ram.layer1_x_pos - View.Origin, (short)Ram.layer1_y_pos);
+    /// <summary>Of the screen, in the game's pixels: 256, more in widescreen. It is always 224 high.</summary>
+    public static int ScreenWidth => View.Width;
 }
 
 public enum GameStep { Title, Menu, Loading, Playing, Door, Pausing, Paused, Dying, Demo, Cinematic }
