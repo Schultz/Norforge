@@ -113,6 +113,14 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
                 break;
             case "option": SetOption(ProfileStore.Chosen, Text("name"), asked.GetProperty("value")); break;
 
+            case "control": SetControl(ProfileStore.Chosen, Text("name"), asked.GetProperty("pad").GetBoolean(), Text("value") ?? ""); break;
+            case "resetControls":
+                Settings settings = ProfileStore.Chosen.Settings;
+                settings.Keys.Clear();
+                settings.Pad.Clear();
+                settings.Save(ProfileStore.Chosen.Folder);
+                break;
+
             case "open":
                 Open(Text("what") switch
                 {
@@ -138,6 +146,16 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             case "volume": settings.Volume = Math.Clamp(value.GetInt32(), 0, 100); break;
             default: throw new Refusal($"There is no option '{name}'.");
         }
+        settings.Save(profile.Folder);
+    }
+
+    private static void SetControl(Profile profile, string? name, bool pad, string value)
+    {
+        Control control = Array.Find(Controls.All, c => c.Name == name) ?? throw new Refusal($"There is no control '{name}'.");
+        if (!Controls.CanBe(value, pad))
+            throw new Refusal("The game cannot use that one.");
+        Settings settings = profile.Settings;
+        Controls.Set(settings, control, pad, value);
         settings.Save(profile.Folder);
     }
 
@@ -202,6 +220,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile) }),
             backups = Backups.Of(chosen),
             options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume },
+            controls = Controls.All.Select(c => new { c.Name, key = Controls.Get(settings, c, false), pad = Controls.Get(settings, c, true) }),
             mods = ModShelf.All.Select(m => new { m.Folder, m.Id, m.Name, m.Version, m.Author, m.Description, m.Needs, m.Problem, m.OfTheGame, on = !settings.ModsOff.Contains(m.Folder, StringComparer.OrdinalIgnoreCase) }),
             folder = Folders.Player,
         };

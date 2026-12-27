@@ -28,7 +28,7 @@ public sealed class NorforgeGame : Game
     private int _pictureWidth;
     private bool _pictureHd;
     private DynamicSoundEffectInstance? _speaker;
-    private KeyboardState _keysBefore;
+    private readonly PlayerInput _input;
     private readonly string? _rom;
     private readonly string _data;
     private readonly string[] _modFolders;
@@ -52,6 +52,7 @@ public sealed class NorforgeGame : Game
             _graphics.HardwareModeSwitch = false;
             _graphics.IsFullScreen = true;
         }
+        _input = new PlayerInput(_settings);
         View.WidensGame = _settings.WideGame;
         IsFixedTimeStep = true;
         TargetElapsedTime = TimeSpan.FromSeconds(1 / 60.0);
@@ -104,29 +105,29 @@ public sealed class NorforgeGame : Game
 
     protected override void Update(GameTime gameTime)
     {
-        var keys = Keyboard.GetState();
-        if (Pressed(keys, Keys.F11))
+        _input.Read();
+        if (_input.Pressed("FullScreen"))
             _graphics.ToggleFullScreen();
-        if (Pressed(keys, Keys.F4) || Pressed(keys, Keys.F5))
+        bool widescreen = _input.Pressed("Widescreen"), hd = _input.Pressed("Hd");
+        if (widescreen || hd)
         {
-            _settings.Widescreen ^= Pressed(keys, Keys.F4);
-            _settings.Hd ^= Pressed(keys, Keys.F5);
+            _settings.Widescreen ^= widescreen;
+            _settings.Hd ^= hd;
             _settings.Save();
         }
         foreach (Api.ModKey key in ModLoader.Keys)
-            if (IsActive && Enum.TryParse(key.Key, true, out Keys pressed) && Pressed(keys, pressed))
+            if (IsActive && Enum.TryParse(key.Key, true, out Keys pressed) && _input.Pressed(pressed))
                 Safely(key);
         if (_console != null)
         {
             ChoosePicture(_console, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
-            int buttons = IsActive ? Buttons(keys) : 0;
-            for (int i = IsActive && keys.IsKeyDown(Keys.Tab) ? 8 : 1; i > 0; i--)
+            int buttons = IsActive ? _input.Snes() : 0;
+            for (int i = IsActive && _input.FastForward ? 8 : 1; i > 0; i--)
             {
                 _console.Ppu.Fine = i == 1 ? _picture!.Fine : null;   // only for the frame that is shown
                 RunFrame(_console, buttons);
             }
         }
-        _keysBefore = keys;
         base.Update(gameTime);
     }
 
@@ -142,8 +143,6 @@ public sealed class NorforgeGame : Game
         }
     }
 
-    private bool Pressed(KeyboardState keys, Keys key) => keys.IsKeyDown(key) && !_keysBefore.IsKeyDown(key);
-
     private void RunFrame(SnesConsole console, int buttons)
     {
         console.RunFrame(ModHost.BeginFrame(buttons));
@@ -151,33 +150,6 @@ public sealed class NorforgeGame : Game
         console.RenderAudio(MemoryMarshal.Cast<byte, short>(_sound.AsSpan()));
         if (_speaker is { PendingBufferCount: < 6 })   // more: the game runs ahead (Tab), its sound is let go
             _speaker.SubmitBuffer(_sound);
-    }
-
-    // The SNES's order from bit 0: B Y Select Start Up Down Left Right A X L R. The keys are sm's own.
-    private static int Buttons(KeyboardState keys)
-    {
-        var pad = GamePad.GetState(PlayerIndex.One);
-        var stick = pad.ThumbSticks.Left;
-        ReadOnlySpan<bool> down =
-        [
-            keys.IsKeyDown(Keys.Z) || pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.A),
-            keys.IsKeyDown(Keys.A) || pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.X),
-            keys.IsKeyDown(Keys.RightShift) || pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.Back),
-            keys.IsKeyDown(Keys.Enter) || pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.Start),
-            keys.IsKeyDown(Keys.Up) || pad.DPad.Up == ButtonState.Pressed || stick.Y > 0.5f,
-            keys.IsKeyDown(Keys.Down) || pad.DPad.Down == ButtonState.Pressed || stick.Y < -0.5f,
-            keys.IsKeyDown(Keys.Left) || pad.DPad.Left == ButtonState.Pressed || stick.X < -0.5f,
-            keys.IsKeyDown(Keys.Right) || pad.DPad.Right == ButtonState.Pressed || stick.X > 0.5f,
-            keys.IsKeyDown(Keys.X) || pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.B),
-            keys.IsKeyDown(Keys.S) || pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.Y),
-            keys.IsKeyDown(Keys.C) || pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.LeftShoulder),
-            keys.IsKeyDown(Keys.V) || pad.IsButtonDown(Microsoft.Xna.Framework.Input.Buttons.RightShoulder),
-        ];
-        int buttons = 0;
-        for (int i = 0; i < down.Length; i++)
-            if (down[i])
-                buttons |= 1 << i;
-        return buttons;
     }
 
     /// <summary>As wide as the window's shape asks for: between frames, so that the next one is all of that width.</summary>

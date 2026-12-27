@@ -15,7 +15,7 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Window, buttons | C#, MonoGame |
 | Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
-| Launcher | Profiles, mods, options, backups of the saves |
+| Launcher | Profiles, mods, options, keys and controller, backups of the saves |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
 | Widescreen | The room goes on beside the game's own 256 columns, up to 21:9; F4: on or off |
 | HD | Four times as many pixels, with smooth edges; the turning pictures (title, Ceres) drawn in that size; F5: on or off |
@@ -42,7 +42,7 @@ The data and the saves are in `%LOCALAPPDATA%\Norforge` (`--data folder`: elsewh
 folder, the mods you add in `Mods`, and what you delete in `Launcher\deleted`. The data is Nintendo's, for you alone: do not
 share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 
-| Keys | |
+| Keys, unless changed in the launcher | |
 |---|---|
 | Arrows, Z, X, A, S | D-pad, B, A, Y, X |
 | C, V | L, R |

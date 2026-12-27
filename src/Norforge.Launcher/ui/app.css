@@ -1,4 +1,5 @@
 :root {
+  color-scheme: dark;
   --rock: #120c14; --rock2: #1d1420; --rock3: #2b1e2e; --line: #46324a;
   --text: #f1e8ea; --dim: #b3a0ae; --magma: #ff7434; --ember: #c43a1d; --visor: #a4ec6a; --tank: #ff5fa8;
   --cut: polygon(14px 0, 100% 0, 100% calc(100% - 14px), calc(100% - 14px) 100%, 0 100%, 0 14px);
@@ -77,9 +78,12 @@ input[type=text] { width: 100%; padding: 10px 12px; background: var(--rock); bor
 
 section { margin-top: 34px; max-width: 860px; }
 section h3 { font-size: 20px; margin-bottom: 10px; }
-table { border-collapse: collapse; }
-td { padding: 5px 26px 5px 0; }
-td:first-child { color: var(--visor); white-space: nowrap; }
+.controls { display: grid; grid-template-columns: 1fr 190px 190px; gap: 8px 12px; align-items: center; max-width: 860px; margin-bottom: 24px; }
+.controls h3 { font-size: 20px; padding-top: 14px; }
+.controls span { color: var(--dim); padding: 14px 16px 0; }
+.controls small { margin-left: 10px; color: var(--dim); }
+.controls button { text-align: left; background: var(--rock2); padding: 9px 16px; }
+.controls button:hover { background: var(--line); }
 
 .setup { max-width: 640px; padding: 34px 38px; background: #1d1420f0; clip-path: var(--cut); }
 .setup p { margin: 10px 0 22px; color: var(--dim); }

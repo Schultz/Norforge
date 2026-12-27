@@ -74,6 +74,28 @@ try
     state = Ask("choose", new { profile = first });
     Check("another profile has its own", (bool)state["options"]!["hd"]! && (bool)state["mods"]![0]!["on"]!);
     Refused("an option there is not", "option", new { name = "speed", value = true });
+
+    // Controls: of the first profile
+    string Set(string name, bool pad) => (string)state["controls"]!.AsArray().First(c => (string)c!["name"]! == name)![pad ? "pad" : "key"]!;
+    Check("the controls are as they come", Set("A", false) == "X" && Set("A", true) == "B" && Set("FastForward", true) == "");
+    state = Ask("control", new { name = "A", pad = false, value = "Space" });
+    Check("a key chosen, the controller as before", Set("A", false) == "Space" && Set("A", true) == "B");
+    state = Ask("control", new { name = "A", pad = false, value = "Z" });
+    Check("one that another had: exchanged", Set("A", false) == "Z" && Set("B", false) == "Space");
+    state = Ask("control", new { name = "FastForward", pad = true, value = "Y" });
+    Check("exchanged with none", Set("FastForward", true) == "Y" && Set("X", true) == "");
+    state = Ask("control", new { name = "L", pad = false, value = "" });
+    Check("none", Set("L", false) == "");
+    Refused("a key there is not", "control", new { name = "A", pad = false, value = "LeftWindows" });
+    Refused("a controller's button as a key", "control", new { name = "A", pad = false, value = "LeftShoulder" });
+    Refused("a control there is not", "control", new { name = "Fly", pad = false, value = "Z" });
+    state = Ask("choose", new { profile = second });
+    Check("another profile has its own controls", Set("A", false) == "X");
+    state = Ask("choose", new { profile = first });
+    Check("kept", Set("A", false) == "Z" && Set("B", false) == "Space" && Set("L", false) == "" && (bool)state["options"]!["hd"]!);
+    state = Ask("resetControls");
+    Check("reset", Norforge.Controls.All.All(c => Set(c.Name, false) == c.Key && Set(c.Name, true) == c.Pad));
+
     state = Ask("rename", new { profile = third, name = "Third" });
     Check("renamed", (string)Of(state, third)["name"]! == "Third");
     state = Ask("deleteProfile", new { profile = third });

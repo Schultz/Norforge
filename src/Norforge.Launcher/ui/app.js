@@ -38,11 +38,11 @@ function el(kind, more = {}, ...children) {
     if (name.startsWith('on')) e[name] = value;
     else if (value === true) e.setAttribute(name, '');
     else if (value !== false && value != null) e.setAttribute(name, value);
-  e.append(...children.flat().filter(c => c != null && c !== false));
+  e.append(...children.flat(Infinity).filter(c => c != null && c !== false));
   return e;
 }
 
-const tabs = { play: ['Play', drawPlay], mods: ['Mods', drawMods], options: ['Options', drawOptions], profiles: ['Profiles', drawProfiles], about: ['About', drawAbout] };
+const tabs = { play: ['Play', drawPlay], mods: ['Mods', drawMods], options: ['Options', drawOptions], controls: ['Controls', drawControls], profiles: ['Profiles', drawProfiles], about: ['About', drawAbout] };
 const chosen = () => state.profiles.find(p => p.id === state.chosen);
 
 function draw() {
@@ -114,10 +114,10 @@ async function removeMod(m) {
 }
 
 const options = [
-  ['widescreen', 'Widescreen', 'Shows the room beside the original picture, up to 21:9. F4 in the game.'],
-  ['hd', 'HD', 'Four times the resolution, with smooth edges. F5 in the game. Turn it off if the game is slow.'],
+  ['widescreen', 'Widescreen', 'Shows the room beside the original picture, up to 21:9.'],
+  ['hd', 'HD', 'Four times the resolution, with smooth edges. Turn it off if the game is slow.'],
   ['wideGame', 'Enemies move across the wide picture', 'Off: only near the original screen, as on the console.'],
-  ['fullscreen', 'Start in full screen', 'F11 in the game.'],
+  ['fullscreen', 'Start in full screen', 'Off: in a window.'],
 ];
 
 function drawOptions() {
@@ -128,6 +128,101 @@ function drawOptions() {
     el('div.list', {}, options.map(([name, title, help]) =>
       el('div.card', {}, el('div', {}, el('h3', {}, title), el('p', {}, help)), toggle('option-' + name, title, state.options[name], value => act('option', { name, value })))),
       el('div.card', {}, el('div', {}, el('h3', {}, 'Volume')), volume))];
+}
+
+// ---- Controls. The game's names for keys and buttons are MonoGame's
+
+const controls = [
+  ['Moving', [['Up', 'Up'], ['Down', 'Down'], ['Left', 'Left'], ['Right', 'Right']]],
+  ['Samus', [['A', 'Jump', 'A'], ['X', 'Shoot', 'X'], ['B', 'Run', 'B'], ['Select', 'Next item', 'Select'], ['Y', 'Put the item away', 'Y'], ['L', 'Aim down', 'L'], ['R', 'Aim up', 'R'], ['Start', 'Map and equipment', 'Start']]],
+  ['Norforge', [['FastForward', 'Fast forward, held'], ['Widescreen', 'Widescreen on or off'], ['Hd', 'HD on or off'], ['FullScreen', 'Full screen']]],
+];
+const signs = { "'": 'OemQuotes', ',': 'OemComma', '-': 'OemMinus', '.': 'OemPeriod', '/': 'OemQuestion', ';': 'OemSemicolon', '=': 'OemPlus', '[': 'OemOpenBrackets', '\\': 'OemPipe', ']': 'OemCloseBrackets', '`': 'OemTilde' };
+const places = {
+  Backspace: 'Back', Tab: 'Tab', Enter: 'Enter', NumpadEnter: 'Enter', Space: 'Space', Delete: 'Delete', Insert: 'Insert', Home: 'Home', End: 'End', PageUp: 'PageUp', PageDown: 'PageDown',
+  ArrowUp: 'Up', ArrowDown: 'Down', ArrowLeft: 'Left', ArrowRight: 'Right', CapsLock: 'CapsLock', ShiftLeft: 'LeftShift', ShiftRight: 'RightShift', ControlLeft: 'LeftControl', ControlRight: 'RightControl',
+  AltLeft: 'LeftAlt', AltRight: 'RightAlt', Pause: 'Pause', ScrollLock: 'Scroll', NumLock: 'NumLock', ContextMenu: 'Apps',
+  NumpadDivide: 'Divide', NumpadMultiply: 'Multiply', NumpadSubtract: 'Subtract', NumpadAdd: 'Add', NumpadDecimal: 'Decimal',
+};
+const padButtons = ['A', 'B', 'X', 'Y', 'LeftShoulder', 'RightShoulder', 'LeftTrigger', 'RightTrigger', 'Back', 'Start', 'LeftStick', 'RightStick', 'DPadUp', 'DPadDown', 'DPadLeft', 'DPadRight', 'BigButton'];
+const shown = {
+  Back: 'Backspace', LeftShift: 'Left Shift', RightShift: 'Right Shift', LeftControl: 'Left Ctrl', RightControl: 'Right Ctrl', LeftAlt: 'Left Alt', RightAlt: 'Right Alt', PageUp: 'Page Up', PageDown: 'Page Down',
+  Scroll: 'Scroll Lock', NumLock: 'Num Lock', CapsLock: 'Caps Lock', Apps: 'Menu', Divide: 'Num /', Multiply: 'Num *', Subtract: 'Num -', Add: 'Num +', Decimal: 'Num .',
+  ...Object.fromEntries(Object.entries(signs).map(([sign, name]) => [name, sign])),
+};
+const shownPad = {
+  LeftShoulder: 'LB', RightShoulder: 'RB', LeftTrigger: 'LT', RightTrigger: 'RT', LeftStick: 'Left stick, pressed', RightStick: 'Right stick, pressed', BigButton: 'Guide',
+  DPadUp: 'D-pad up', DPadDown: 'D-pad down', DPadLeft: 'D-pad left', DPadRight: 'D-pad right',
+};
+const labelOf = (value, pad) => value === '' ? 'None' : (pad ? shownPad : shown)[value] ?? value.replace(/^NumPad/, 'Num ').replace(/^D(\d)$/, '$1');
+
+// As the game sees it: letters and signs by what the keyboard writes, the others by their place. Null: one that it cannot see
+function keyOf(e) {
+  if (places[e.code]) return places[e.code];
+  if (/^Numpad\d$/.test(e.code)) return 'NumPad' + e.code.slice(6);
+  if (/^F\d+$/.test(e.key)) return e.key;
+  if (/^[a-z]$/i.test(e.key)) return e.key.toUpperCase();
+  if (/^\d$/.test(e.key)) return 'D' + e.key;
+  return signs[e.key] ?? null;
+}
+
+function drawControls() {
+  const set = Object.fromEntries(state.controls.map(c => [c.name, c]));
+  const choice = (name, title, pad) => el('button.quiet', { 'data-key': `control-${name}-${pad}`, 'aria-label': `${title}, ${pad ? 'controller' : 'keyboard'}: ${labelOf(set[name][pad ? 'pad' : 'key'], pad)}`, onclick: () => listen(name, title, pad) },
+    labelOf(set[name][pad ? 'pad' : 'key'], pad));
+  return [
+    el('div.row', {}, el('h2', {}, 'Controls'), el('button.quiet.push', { onclick: resetControls }, 'Reset to defaults')),
+    el('p.lead', {}, `For ${chosen().name}. Click one to change it. Changes take effect the next time the game starts.`),
+    el('div.controls', {}, controls.map(([group, lines]) => [
+      el('h3', {}, group), el('span', {}, 'Keyboard'), el('span', {}, 'Controller'),
+      lines.map(([name, title, snes]) => [el('div', {}, title, snes && el('small', {}, `SNES ${snes}`)), choice(name, title, false), choice(name, title, true)])])),
+    el('p.lead', {}, 'Controller names are those of an Xbox one. The left stick always moves Samus too. What each does is as the game begins: its own options menu can change that too.')];
+}
+
+let listening = null;
+
+async function listen(name, title, pad) {
+  let value = null;
+  const take = found => { value = found; $('ask').close('yes'); };
+  const note = el('p', {}, pad ? 'Press a button on the controller. Escape cancels.' : 'Press a key. Escape cancels.');
+  const none = el('button.quiet', { type: 'button', onclick: () => take('') }, 'Use none');
+  const cancel = el('button.quiet', { type: 'button', onclick: () => $('ask').close('') }, 'Cancel');
+  let before = null;
+  listening = e => {
+    if (e.code === 'Escape') return $('ask').close('');
+    if (pad || e.repeat) return;
+    const key = keyOf(e);
+    if (key) take(key); else note.textContent = 'The game cannot use that key. Press another, or Escape to cancel.';
+  };
+  const look = () => {
+    // Pressed since the dialog opened: one still held from before does not count
+    const now = [...navigator.getGamepads()].filter(p => p?.mapping === 'standard').map(p => p.buttons.map(b => b.pressed || b.value > .5));
+    const found = before && padButtons.findIndex((_, i) => now.some((p, n) => p[i] && before[n] && !before[n][i]));
+    before = now;
+    if (found != null && found >= 0) take(padButtons[found]);
+  };
+  const looking = pad && setInterval(look, 16);
+  const answer = await dialog(el('h2', {}, title), note, el('div.row', {}, none, cancel));
+  listening = null;
+  clearInterval(looking);
+  if (answer !== 'yes') return;
+  const other = value && state.controls.find(c => c.name !== name && c[pad ? 'pad' : 'key'] === value);
+  if (await act('control', { name, pad, value }) && other) {
+    const its = controls.flatMap(g => g[1]).find(c => c[0] === other.name)[1];
+    say(`${its} had it: it is now ${labelOf(state.controls.find(c => c.name === other.name)[pad ? 'pad' : 'key'], pad)}.`);
+  }
+}
+
+// First of all: a key being chosen does nothing else. And the web view never loads its page again
+addEventListener('keydown', e => {
+  if (listening) { e.preventDefault(); e.stopPropagation(); listening(e); }
+  else if (e.key === 'F5' || e.ctrlKey && /^r$/i.test(e.key)) e.preventDefault();
+}, true);
+addEventListener('keyup', e => { if (listening || e.key === 'Alt') e.preventDefault(); }, true);
+
+async function resetControls() {
+  if (await confirmed('Reset the controls?', 'The keyboard and the controller go back to the way they came, for this profile.', 'Reset'))
+    act('resetControls', {}, 'Reset.');
 }
 
 function drawProfiles() {
@@ -164,11 +259,9 @@ async function bringBack(name) {
 }
 
 function drawAbout() {
-  const keys = [['Arrows', 'D-pad'], ['Z, X, A, S', 'B, A, Y, X'], ['C, V', 'L, R'], ['Enter, right Shift', 'Start, Select'], ['Tab, held', 'Fast forward'], ['F2', 'Dynamic lights'], ['F4, F5', 'Widescreen, HD'], ['F11', 'Full screen']];
   return [
     el('h2', {}, 'Norforge ' + state.version),
     el('p.lead', {}, 'Super Metroid on the PC from your own ROM, in C#, open to mods. Fan-made, with no link to Nintendo.'),
-    el('section', {}, el('h3', {}, 'Keys'), el('table', {}, keys.map(([key, what]) => el('tr', {}, el('td', {}, key), el('td', {}, what)))), el('p', {}, 'A controller works too.')),
     el('section', {}, el('h3', {}, 'Files'), el('p.lead', {}, state.folder),
       el('div.row', {}, el('button.quiet', { onclick: () => act('open', { what: 'player' }) }, 'Open folder'), el('button.quiet', { onclick: () => act('open', { what: 'deleted' }) }, 'Open deleted things')))];
 }

@@ -19,7 +19,7 @@
     <PackageReference Include="System.IO.Hashing" Version="10.0.*" />
     <!-- Makes the game's data from the ROM, and the picture behind the page from that data -->
     <ProjectReference Include="..\Norforge.Game\Norforge.Game.csproj" />
-    <Compile Include="..\Norforge\Settings.cs;..\Norforge\PlayerAssets.cs;..\Norforge\Png.cs" LinkBase="Shared" />
+    <Compile Include="..\Norforge\Settings.cs;..\Norforge\Controls.cs;..\Norforge\PlayerAssets.cs;..\Norforge\Png.cs" LinkBase="Shared" />
     <EmbeddedResource Include="ui\*" LogicalName="%(Filename)%(Extension)" />
   </ItemGroup>
 </Project>

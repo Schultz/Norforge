@@ -22,6 +22,10 @@ internal sealed class Settings
     /// <summary>The mods not to run, by the names of their folders.</summary>
     public List<string> ModsOff { get; set; } = [];
 
+    /// <summary>The keys and controller buttons that are not as they come: see <see cref="Controls"/>.</summary>
+    public Dictionary<string, string> Keys { get; set; } = [];
+    public Dictionary<string, string> Pad { get; set; } = [];
+
     /// <param name="folder">The current one, for the game.</param>
     public static Settings Load(string folder = "")
     {
@@ -32,6 +36,8 @@ internal sealed class Settings
             {
                 Settings read = JsonSerializer.Deserialize<Settings>(File.ReadAllText(file), s_json) ?? new();
                 read.ModsOff ??= [];
+                read.Keys ??= [];
+                read.Pad ??= [];
                 read.Volume = Math.Clamp(read.Volume, 0, 100);
                 return read;
             }
