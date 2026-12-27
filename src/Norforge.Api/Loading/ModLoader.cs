@@ -56,6 +56,7 @@ internal static class ModLoader
                         return Refuse(id, $"it needs the mod {parts[0]}, which cannot run (or needs this one)");
                 }
                 mod.Context = new ModContext(mod, folder, Path.Combine(dataFolder, "ModSettings"));
+                Gameplay.Running = mod.Load;
                 mod.Load(mod.Context);
             }
             catch (Exception e)

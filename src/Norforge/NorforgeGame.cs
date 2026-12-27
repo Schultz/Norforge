@@ -142,6 +142,7 @@ public sealed class NorforgeGame : Game
     {
         try
         {
+            Gameplay.Running = key.Pressed;
             key.Pressed();
         }
         catch (Exception e)

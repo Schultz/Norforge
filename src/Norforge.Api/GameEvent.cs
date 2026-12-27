@@ -18,6 +18,7 @@ public sealed class GameEvent<T>(string name)
         {
             try
             {
+                Gameplay.Running = handler;
                 handler(what);
             }
             catch (Exception e)
