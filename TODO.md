@@ -58,7 +58,32 @@ Mods are told when one is earned. Off until the player signs in.
 - [ ] The title and other mode 7 scenes in widescreen
 - [ ] The translated code (`Game/Banks`) made readable, part by part
 
-## 4. Mods
+## 4. Randomizers
+
+Seeds of [VARIA](https://varia.run/) ([code](https://github.com/theonlydude/RandomMetroidSolver), Python, MIT) and of
+[Map Rando](https://maprando.com) ([code](https://github.com/blkerby/MapRandomizer), Rust, MIT but for the folders with a license of
+their own), played exactly as they are made. Read on 2026-12-27.
+
+What makes it hard: a seed is a changed ROM, and not only its data (items, doors, rooms). Both put in dozens of patches of the
+SNES's own machine code (new items, door colors, the map, saves, the escape, fast doors), and Map Rando makes the ROM 4 MB. Norforge
+runs C# made from the unchanged game: it would never run those patches. Writing each again in C# is a second game to keep up with, and one
+that is nearly right makes a seed that cannot be finished.
+
+The plan: for a seed, the ROM's own code runs, on a 65816 processor in C#, over the console that is there already (memory, DMA,
+picture, sound). New versions of the randomizers then work with nothing to do. The unchanged game stays C#.
+
+- [ ] The 65816 in C#, checked instruction by instruction with public tests, then with the unchanged ROM against the C# game, frame by frame
+- [ ] Time as the console has it, as far as the patches need it: interrupts in the middle of the picture, slowdown
+- [ ] Maps for ROMs up to 4 MB, and the save memory's size as the seed says
+- [ ] Open a seed: a .sfc from their sites, or a patch (.ips, .bps) on the player's own ROM. Kept in the player's folder, never shared
+- [ ] In the launcher: a page of seeds, each with its own saves
+- [ ] Checks: seeds of both with many different settings, against an accurate emulator with the same buttons; then some finished by hand
+- [ ] HD, widescreen, lights and prompts with a seed: they read the game's memory, and some of it is elsewhere. Off where it is not sure
+- [ ] Mods with a seed: those that only look and draw first
+- [ ] Achievements with a seed: RetroAchievements off (another game to them); of Norforge's own, those that still mean something
+- [ ] Later: make seeds from the launcher, with their own programs, and the same seed as their sites give for the same settings and version
+
+## 5. Mods
 
 - [ ] More for mods: items and doors, music, new enemies, text
 - [ ] A template for a new mod, and a second example that changes the game
