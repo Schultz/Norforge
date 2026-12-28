@@ -73,7 +73,7 @@ internal static partial class Program
             ModShelf.Refresh();
         string state = JsonSerializer.Serialize(new Bridge(_ => { }, (_, _, _) => null).State(), new JsonSerializerOptions(JsonSerializerDefaults.Web));
         string picture = GameData.Picture() is { } png ? $"data:image/png;base64,{Convert.ToBase64String(png)}" : "";
-        File.WriteAllText(file, Page().Replace("/*shown*/", $"window.shown = {{ state: {state}, picture: '{picture}', achievements: {JsonSerializer.Serialize(PlayerAccount.List(), new JsonSerializerOptions(JsonSerializerDefaults.Web))} }};"));
+        File.WriteAllText(file, Page().Replace("/*shown*/", $"window.shown = {{ state: {state}, picture: '{picture}', achievements: {JsonSerializer.Serialize(Bridge.Achievements(), new JsonSerializerOptions(JsonSerializerDefaults.Web))} }};"));
     }
 
     private static string Text(string name)

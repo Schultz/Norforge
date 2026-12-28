@@ -1,4 +1,5 @@
 using System.Text.Json;
+using Norforge.Achievements;
 
 namespace Norforge.Launcher.Model;
 
@@ -52,9 +53,9 @@ internal static class ProfileStore
         foreach (string name in (string[])["saves", "ModSettings"])
             if (Directory.Exists(Path.Combine(Folders.Player, name)))
                 Folders.Copy(Path.Combine(Folders.Player, name), Path.Combine(first.Folder, name));
-        string settings = Path.Combine(Folders.Player, "settings.json");
-        if (File.Exists(settings))
-            File.Copy(settings, Path.Combine(first.Folder, "settings.json"));
+        foreach (string name in (string[])["settings.json", AchievementBook.FileName])
+            if (File.Exists(Path.Combine(Folders.Player, name)))
+                File.Copy(Path.Combine(Folders.Player, name), Path.Combine(first.Folder, name));
     }
 
     public static Profile Get(string? id) => s_all.Find(p => p.Id == id) ?? throw new Refusal("That profile is not there any more.");
@@ -84,6 +85,8 @@ internal static class ProfileStore
         foreach (string part in (string[])["saves", "ModSettings"])
             if (Directory.Exists(Path.Combine(from.Folder, part)))
                 Folders.Copy(Path.Combine(from.Folder, part), Path.Combine(copy.Folder, part));
+        if (File.Exists(Path.Combine(from.Folder, AchievementBook.FileName)))
+            File.Copy(Path.Combine(from.Folder, AchievementBook.FileName), Path.Combine(copy.Folder, AchievementBook.FileName));
         from.Settings.Save(copy.Folder);
         return copy;
     }

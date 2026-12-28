@@ -12,7 +12,18 @@ In the order they are planned. What is done is in the README's table.
 - [ ] A package to download (.zip or setup), then updates offered by the launcher
 - [ ] A catalogue of mods to browse, once there are mods to put in it
 
-## 2. Achievements (RetroAchievements)
+## 2. Achievements
+
+### Norforge's own
+
+For everyone, with no account, in each profile (`achievements.json`). `GameSet.cs` has them all, in words of our own: not RetroAchievements'.
+
+- [x] The story, bosses (also with no energy lost), items, collections, skills, challenges, secrets; those that a save had already done are given at once
+- [x] In the launcher: the list by profile, before it was ever played too
+- [ ] For mods: achievements of their own, as Triforge has
+- [ ] In the game: a page of them in a menu
+
+### RetroAchievements, for who has an account
 
 The player's own RetroAchievements account and the official Super Metroid set. Their rules for
 [decompilations](https://docs.retroachievements.org/general/recomps-and-decomps), read on 2026-12-27: allowed in **casual mode

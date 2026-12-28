@@ -59,7 +59,7 @@ public sealed class GameEvents
     public GameEvent<EnemyHurt> EnemyHurt { get; } = new(nameof(EnemyHurt));
     public GameEvent<EnemyKilled> EnemyKilled { get; } = new(nameof(EnemyKilled));
 
-    /// <summary>One of RetroAchievements', by the player.</summary>
+    /// <summary>The player earned one: Norforge's own, or one of RetroAchievements'.</summary>
     public GameEvent<Achievement> AchievementEarned { get; } = new(nameof(AchievementEarned));
 
     internal void Clear()
@@ -82,6 +82,7 @@ public readonly record struct FrameInfo(long Number);
 public readonly record struct StepChange(GameStep From, GameStep To);
 public readonly record struct AmountEvent(int Amount);
 public readonly record struct EnemyHurt(Enemy Enemy, int Amount);
-public readonly record struct Achievement(uint Id, string Title, string Description, int Points);
+/// <param name="Id">"kraid", or "retro." and RetroAchievements' number.</param>
+public readonly record struct Achievement(string Id, string Title, string Description, bool OfRetroAchievements);
 /// <summary>It is gone: what it was, and where.</summary>
 public readonly record struct EnemyKilled(EnemyKind Kind, int X, int Y);

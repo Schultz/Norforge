@@ -101,7 +101,7 @@ public sealed class NorforgeGame : Game
         _console.AfterPicture = Api.Game.Prompts.AfterPicture;
         ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
-        _achievements = PlayerAchievements.Start(_data, _settings, _console, assets.RomHash, _notices, _achievementsHost);
+        _achievements = new PlayerAchievements(_data, _settings, _console, assets.RomHash, _notices, _achievementsHost);
         if (_shot != null)
             return;
         try

@@ -1,7 +1,8 @@
 using System.Diagnostics;
 using Norforge.Achievements;
 
-// The achievements' library, account and requests, against a server of its own: RetroAchievements is never asked anything.
+// Norforge's own achievements on a memory made up; then RetroAchievements' library, account and requests, against a server of its
+// own: RetroAchievements is never asked anything.
 //   AchievementsCheck              all the checks. Exit code: 0 all right, 1 not
 //   AchievementsCheck serve port   only the server, for Norforge --achievements-host http://127.0.0.1:port; writes what it is asked
 
@@ -20,6 +21,7 @@ string folder = Path.Combine(Path.GetTempPath(), $"norforge-achievements-{Enviro
 using var server = new FakeServer(18000 + Environment.ProcessId % 2000);
 try
 {
+    OwnSet.Run(Path.Combine(folder, "own"), Check);
     Check("the library is there", AchievementClient.Available);
     byte[] memory = new byte[0x22000];
     var heard = new List<(Happening What, AchievementInfo? Of, string Text)>();

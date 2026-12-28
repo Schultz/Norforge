@@ -1,7 +1,12 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- RetroAchievements: their library (native/rcheevos.ps1 builds it) called from C#, and the player's account. For the game and the launcher. -->
+  <!--
+    For the game and the launcher. Own/: Norforge's achievements, for everyone, kept in each profile. Retro/: those of RetroAchievements,
+    their library (native/rcheevos.ps1 builds it) called from C#, and the player's account there.
+  -->
   <ItemGroup>
     <PackageReference Include="System.Security.Cryptography.ProtectedData" Version="10.0.*" />
+    <ProjectReference Include="..\Norforge.Game\Norforge.Game.csproj" />
+    <None Update="Own\Pictures\*.png" Link="AchievementPictures\%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" />
     <None Include="..\..\native\out\rcheevos.dll" Condition="Exists('..\..\native\out\rcheevos.dll')" Link="rcheevos.dll" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

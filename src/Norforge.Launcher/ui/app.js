@@ -24,10 +24,10 @@ async function act(what, more, said) {
 function receive(text) {
   const message = JSON.parse(text);
   if (message.state) {
-    const over = state?.playing && !message.state.playing;
+    const other = state && (state.chosen !== message.state.chosen || state.playing && !message.state.playing);
     state = message.state;
     draw();
-    if (over && tab === 'achievements') showAchievements();
+    if (other && tab === 'achievements') showAchievements();
   }
   if (message.problem) showCrash(message.problem);
   const done = waiting.get(message.id);
@@ -237,40 +237,65 @@ async function resetControls() {
     act('resetControls', {}, 'Reset.');
 }
 
-// ---- Achievements. The game writes the list, each time it is played
+// ---- Achievements: Norforge's own, by profile, and RetroAchievements' for who has an account there
 
-let shelf = null, typedName = '';
+let achievements = null, retroShown = false, typedName = '';
+const groups = { Story: 'Story', Bosses: 'Bosses', Items: 'Items', Collection: 'Collection', Skills: 'Skills', Challenges: 'Challenges', Secrets: 'Secrets' };
 
 async function showAchievements() {
-  shelf = (await ask('achievements')).achievements;
+  achievements = (await ask('achievements')).achievements;
   if (tab === 'achievements') draw();
 }
 
 function drawAchievements() {
-  const { user, possible } = state.achievements;
+  const part = (retro, name) => el('button.quiet', { 'aria-pressed': String(retro === retroShown), 'data-key': 'part-' + retro, onclick: () => { retroShown = retro; draw(); } }, name);
+  return [
+    el('div.row', {}, el('h2', {}, 'Achievements'), el('span.push', {}), part(false, 'Norforge'), part(true, 'RetroAchievements')),
+    ...(retroShown ? drawRetro() : drawOwn())];
+}
+
+function earnedCard(a, picture, count) {
+  return el(a.earned ? 'div.card.earned' : 'div.card', {},
+    picture ? el('img', { src: picture, alt: '' }) : el('span.badge', {}),
+    el('div', {}, el('h3', {}, a.title ?? 'Secret', a.points != null && el('small', {}, `${a.points} ${a.points === 1 ? 'point' : 'points'}`)), el('p', {}, a.description ?? 'Shown once you earn it.'), count),
+    el('span.when', {}, a.earned ? day(a.earned) : a.rarity > 0 ? `${a.rarity.toFixed(0)} % have it` : ''));
+}
+
+function drawOwn() {
+  const all = achievements?.own.all ?? [], had = list => list.filter(a => a.earned).length;
+  return [
+    el('p.lead', {}, `${had(all)} of ${all.length} earned in ${chosen().name}, with any of its saves. No account needed.`),
+    el('div.list', {}, el('div.card', {}, el('div', {}, el('h3', {}, 'Earn achievements'), el('p', {}, 'A mod that changes how the game plays turns them off until the game is started again.')),
+      toggle('option-achievements', 'Earn achievements', state.options.achievements, value => act('option', { name: 'achievements', value })))),
+    ...Object.entries(groups).map(([group, name]) => {
+      const list = all.filter(a => a.group === group);
+      return el('section', {}, el('h3', {}, name, el('small', {}, ` ${had(list)} of ${list.length}`)),
+        el('div.list.two', {}, list.map(a => earnedCard(a, achievements.own.pictures[group],
+          !a.earned && a.goal > 1 && el('p.count', {}, el('progress', { max: a.goal, value: a.best, 'aria-label': a.title }), `${a.best} of ${a.goal}`)))));
+    })];
+}
+
+function drawRetro() {
+  const { user, possible } = state.retro, site = () => el('button.quiet', { type: 'button', onclick: () => act('retroAchievements') }, 'Open retroachievements.org');
+  if (!possible) return [el('p.lead', {}, 'This Norforge was built without RetroAchievements\' library.')];
   if (!user) {
     const name = el('input', { type: 'text', required: true, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'RetroAchievements name', placeholder: 'Name', value: typedName, 'data-key': 'ra-name' });
     const password = el('input', { type: 'password', required: true, autocomplete: 'off', 'aria-label': 'Password', placeholder: 'Password' });
     const button = el('button.quiet', {}, 'Sign in');
     return [
-      el('h2', {}, 'Achievements'),
-      el('p.lead', {}, 'Earn the Super Metroid achievements of RetroAchievements while you play, with your own free account. Norforge counts for their casual mode.'),
-      possible ? el('form.setup', { onsubmit: e => { e.preventDefault(); signIn(name.value, password.value, button); } }, name, password,
-        el('p', {}, 'Your password is sent to RetroAchievements once and never saved.'), el('div.row', {}, button, el('button.quiet', { type: 'button', onclick: () => act('retroAchievements') }, 'Open retroachievements.org')))
-        : el('p.lead', {}, 'This Norforge was built without RetroAchievements\' library.')];
+      el('p.lead', {}, 'A bonus if you have a free RetroAchievements account: their Super Metroid achievements count there too, in their casual mode.'),
+      el('form.setup', { onsubmit: e => { e.preventDefault(); signIn(name.value, password.value, button); } }, name, password,
+        el('p', {}, 'Your password is sent to RetroAchievements once and never saved.'), el('div.row', {}, button, site()))];
   }
-  const all = shelf?.all ?? [], had = all.filter(a => a.earned), points = list => list.reduce((sum, a) => sum + a.points, 0);
-  const line = a => el(a.earned ? 'div.card.earned' : 'div.card', {},
-    a.picture ? el('img', { src: a.picture, alt: '' }) : el('span.badge', {}),
-    el('div', {}, el('h3', {}, a.title, el('small', {}, `${a.points} ${a.points === 1 ? 'point' : 'points'}`)), el('p', {}, a.description), !a.earned && a.progress && el('p', {}, a.progress)),
-    el('span.when', {}, a.earned ? day(a.earned) : a.rarity > 0 ? `${a.rarity.toFixed(0)} % have it` : ''));
+  const all = achievements?.retro?.all ?? [], had = all.filter(a => a.earned), points = list => list.reduce((sum, a) => sum + a.points, 0);
+  const card = a => earnedCard(a, a.picture, !a.earned && a.progress && el('p', {}, a.progress));
   return [
-    el('div.row', {}, el('h2', {}, 'Achievements'), el('button.quiet.push', { onclick: () => act('retroAchievements') }, 'Open retroachievements.org'), el('button.quiet', { onclick: signOut }, 'Sign out')),
-    el('p.lead', {}, `Signed in as ${user}. ` + (all.length ? `${had.length} of ${all.length} earned, ${points(had)} of ${points(all)} points.` : 'The list appears here after you play once.')),
-    el('div.list', {},
-      el('div.card', {}, el('div', {}, el('h3', {}, `Earn achievements in ${chosen().name}`), el('p', {}, 'A mod that changes how the game plays turns them off until the game is started again.')),
-        toggle('option-achievements', 'Earn achievements', state.options.achievements, value => act('option', { name: 'achievements', value }))),
-      had.sort((a, b) => b.earned.localeCompare(a.earned)).map(line), all.filter(a => !a.earned).map(line))];
+    el('p.lead', {}, `Signed in as ${user}, for every profile. ` + (all.length ? `${had.length} of ${all.length} earned, ${points(had)} of ${points(all)} points.` : 'The list appears here after you play once.')),
+    el('div.row', {}, site(), el('button.quiet', { onclick: signOut }, 'Sign out')),
+    el('div.list.after', {},
+      el('div.card', {}, el('div', {}, el('h3', {}, `Use it in ${chosen().name}`), el('p', {}, 'Off: only Norforge\'s own achievements are earned in this profile.')),
+        toggle('option-retro', 'Use RetroAchievements', state.options.retroAchievements, value => act('option', { name: 'retroAchievements', value }))),
+      had.sort((a, b) => b.earned.localeCompare(a.earned)).map(card), all.filter(a => !a.earned).map(card))];
 }
 
 async function signIn(name, password, button) {
@@ -281,7 +306,7 @@ async function signIn(name, password, button) {
 }
 
 async function signOut() {
-  if (await confirmed('Sign out of RetroAchievements?', 'What you earned stays on your account there.', 'Sign out')) { shelf = null; act('signOut', {}, 'Signed out.'); }
+  if (await confirmed('Sign out of RetroAchievements?', 'What you earned stays on your account there.', 'Sign out')) { if (await act('signOut', {}, 'Signed out.')) showAchievements(); }
 }
 
 function drawProfiles() {
@@ -289,7 +314,7 @@ function drawProfiles() {
     el('div.row', {}, el('h2', {}, 'Profiles'), el('button.quiet.push', { onclick: newProfile }, 'New profile')),
     el('p.lead', {}, 'Each has its own saves, options and choice of mods.'),
     el('div.list', {}, state.profiles.map(p => el(p.id === state.chosen ? 'div.card.chosen' : 'div.card', {},
-      el('div', {}, el('h3', {}, p.name), el('p', {}, p.lastPlayed ? `Last played ${day(p.lastPlayed)}, ${long(p.secondsPlayed)} in all` : 'Not played yet')),
+      el('div', {}, el('h3', {}, p.name), el('p', {}, p.lastPlayed ? `Last played ${day(p.lastPlayed)}, ${long(p.secondsPlayed)} in all` : 'Not played yet'), el('p', {}, `${p.achievements.earned} of ${p.achievements.all} achievements`)),
       el('button.quiet', { onclick: () => rename(p) }, 'Rename'),
       el('button.quiet', { onclick: () => act('duplicate', { profile: p.id }, 'Copied, with its saves.') }, 'Duplicate'),
       state.profiles.length > 1 && el('button.quiet.danger', { onclick: () => deleteProfile(p) }, 'Delete'),
@@ -393,7 +418,7 @@ async function showPicture() { cover((await ask('picture')).picture); }
 
 if (window.shown) {   // a picture of the page, without the program
   state = window.shown.state;
-  shelf = window.shown.achievements;
+  achievements = window.shown.achievements;
   tab = location.hash.slice(1) || 'play';
   draw();
   cover(window.shown.picture);

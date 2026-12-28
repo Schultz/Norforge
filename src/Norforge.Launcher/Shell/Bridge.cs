@@ -43,7 +43,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             if (asked.GetProperty("do").GetString() == "picture")
                 picture = GameData.Picture() is { } png ? "data:image/png;base64," + Convert.ToBase64String(png) : null;
             else if (asked.GetProperty("do").GetString() == "achievements")
-                achievements = PlayerAccount.List();
+                achievements = Achievements();
             else
                 Do(asked.GetProperty("do").GetString(), asked);
         }
@@ -156,6 +156,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             case "hd": settings.Hd = value.GetBoolean(); break;
             case "fullscreen": settings.Fullscreen = value.GetBoolean(); break;
             case "achievements": settings.Achievements = value.GetBoolean(); break;
+            case "retroAchievements": settings.RetroAchievements = value.GetBoolean(); break;
             case "volume": settings.Volume = Math.Clamp(value.GetInt32(), 0, 100); break;
             default: throw new Refusal($"There is no option '{name}'.");
         }
@@ -218,6 +219,9 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
         Process.Start(new ProcessStartInfo(folder) { UseShellExecute = true })?.Dispose();
     }
 
+    /// <summary>Of the profile chosen, and what RetroAchievements has for the player.</summary>
+    public static object Achievements() => new { own = ProfileAchievements.List(ProfileStore.Chosen), retro = PlayerAccount.List() };
+
     /// <summary>All that the page shows.</summary>
     public object State()
     {
@@ -230,12 +234,12 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             ready = GameData.Ready,
             playing = RunningGame.Profile?.Id,
             chosen = chosen.Id,
-            profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile) }),
+            profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile), achievements = ProfileAchievements.Count(p) }),
             backups = Backups.Of(chosen),
-            options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume, settings.Achievements },
+            options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume, settings.Achievements, settings.RetroAchievements },
             controls = Controls.All.Select(c => new { c.Name, key = Controls.Get(settings, c, false), pad = Controls.Get(settings, c, true) }),
             mods = ModShelf.All.Select(m => new { m.Folder, m.Id, m.Name, m.Version, m.Author, m.Description, m.Needs, m.Problem, m.OfTheGame, options = m.Options.Select(o => new { o.Name, o.Title, o.Choices, value = ModShelf.Chosen(chosen, m, o) }), on = !settings.ModsOff.Contains(m.Folder, StringComparer.OrdinalIgnoreCase) }),
-            achievements = new { user = PlayerAccount.Name, possible = AchievementClient.Available },
+            retro = new { user = PlayerAccount.Name, possible = AchievementClient.Available },
             folder = Folders.Player,
         };
     }

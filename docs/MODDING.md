@@ -111,6 +111,8 @@ nothing to say or do for that: it is part of what it calls.
 | Writing to `Game.Memory` | `Game.Assets.ReplaceArt`: tile sets, backgrounds, scenes, sounds, with their size kept |
 | `Game.Assets.Replace` | Settings, keys, the log |
 
+It is so for Norforge's own achievements and for RetroAchievements'. `Game.Events.AchievementEarned` tells of both.
+
 `mods.log` says which mod did. Do not go around the API to change the game: that is not seen, and what is earned then is not earned.
 
 ## The game's data

@@ -75,23 +75,46 @@ try
     Check("another profile has its own", (bool)state["options"]!["hd"]! && (bool)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "DynamicLights")!["on"]!);
     Refused("an option there is not", "option", new { name = "speed", value = true });
 
+    // Norforge's own achievements: with no account, and before a game was played
+    {
+        JsonNode own = Send("achievements", null)["achievements"]!["own"]!;
+        int count = own["all"]!.AsArray().Count;
+        Check($"{count} achievements of its own, none earned", count > 50 && own["all"]!.AsArray().All(a => a!["earned"] == null));
+        Check("the secret ones are not told", own["all"]!.AsArray().Where(a => (string?)a!["group"] == "Secrets").All(a => a!["title"] == null && a["description"] == null));
+        Check("a picture for each group", own["all"]!.AsArray().All(a => own["pictures"]![(string)a!["group"]!] != null));
+        string book = Path.Combine(ProfileStore.Chosen.Folder, "achievements.json");
+        File.WriteAllText(book, """{ "earned": { "kraid": "2026-12-01T10:00:00" }, "best": { "energy_7": 3 } }""");
+        own = Send("achievements", null)["achievements"]!["own"]!;
+        Check("one earned, and how far another is", own["all"]!.AsArray().Count(a => a!["earned"] != null) == 1 && own["all"]!.AsArray().Any(a => (int)a!["best"]! == 3 && (int)a["goal"]! == 7));
+        string was = ProfileStore.Chosen.Id;
+        state = Ask("newProfile", new { name = "Achieved nothing" });
+        string other = (string)state["profiles"]!.AsArray().First(p => (string?)p!["name"] == "Achieved nothing")!["id"]!;
+        Check("counted for each profile", (int)state["profiles"]!.AsArray().First(p => (string?)p!["id"] == was)!["achievements"]!["earned"]! == 1 && (int)state["profiles"]!.AsArray().First(p => (string?)p!["id"] == other)!["achievements"]!["earned"]! == 0);
+        Ask("choose", new { profile = was });
+        Ask("deleteProfile", new { profile = other });
+        File.Delete(book);
+        Directory.Delete(Folders.Deleted, true);
+        Check("off for a profile, RetroAchievements still on", Ask("option", new { name = "achievements", value = false })["options"] is { } o && !(bool)o["achievements"]! && (bool)o["retroAchievements"]!);
+        Ask("option", new { name = "achievements", value = true });
+    }
+
     // RetroAchievements: a server of the check's own
     using (var server = new FakeServer(18000 + Environment.ProcessId % 2000))
     {
         PlayerAccount.Host = server.Address;
-        Check("not signed in", (bool)state["achievements"]!["possible"]! && state["achievements"]!["user"] == null);
+        Check("not signed in", (bool)state["retro"]!["possible"]! && state["retro"]!["user"] == null);
         Refused("a wrong password", "signIn", new { name = "Tester", password = "x" });
         Refused("no password", "signIn", new { name = "Tester", password = "" });
         state = Ask("signIn", new { name = " Tester ", password = FakeServer.Password });
-        Check("signed in", (string?)state["achievements"]!["user"] == "Tester");
+        Check("signed in", (string?)state["retro"]!["user"] == "Tester");
         Check("the password is nowhere", !Directory.GetFiles(folder, "*", SearchOption.AllDirectories).Where(f => new FileInfo(f).Length < 1 << 20).Any(f => File.ReadAllText(f).Contains(FakeServer.Password)));
-        Check("no list before it was played", Send("achievements", null)["achievements"] == null);
+        Check("no list before it was played", Send("achievements", null)["achievements"]!["retro"] == null);
         new Norforge.Achievements.AchievementShelf("Tester", DateTime.Now, [new(1, "One", "x", 5, "", 0, 10, DateTimeOffset.Now, "001", "", "")]).Save(folder);
-        Check("then there is", (string?)Send("achievements", null)["achievements"]?["all"]?[0]?["title"] == "One");
-        Check("off for a profile", !(bool)Ask("option", new { name = "achievements", value = false })["options"]!["achievements"]!);
-        Ask("option", new { name = "achievements", value = true });
+        Check("then there is", (string?)Send("achievements", null)["achievements"]?["retro"]?["all"]?[0]?["title"] == "One");
+        Check("off for a profile", !(bool)Ask("option", new { name = "retroAchievements", value = false })["options"]!["retroAchievements"]!);
+        Ask("option", new { name = "retroAchievements", value = true });
         state = Ask("signOut");
-        Check("signed out, nothing left", state["achievements"]!["user"] == null && Send("achievements", null)["achievements"] == null);
+        Check("signed out, nothing left", state["retro"]!["user"] == null && Send("achievements", null)["achievements"]!["retro"] == null);
         PlayerAccount.Host = "http://127.0.0.1:1";
         Refused("a server that is not there", "signIn", new { name = "Tester", password = "x" });
         PlayerAccount.Host = null;

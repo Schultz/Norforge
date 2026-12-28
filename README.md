@@ -15,7 +15,7 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Window, buttons | C#, MonoGame |
 | Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
-| Achievements | RetroAchievements' own, in their casual mode, with the player's account; off once a mod changes how the game plays |
+| Achievements | 69 of its own in each profile, no account needed; RetroAchievements' too for who has an account there (casual mode). Off once a mod changes how the game plays |
 | Launcher | Profiles, mods, options, keys and controller, achievements, backups of the saves |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
 | Your controller's buttons on the screen, Xbox or PlayStation | The mod `mods/ButtonPrompts`; F3: the other kind |
@@ -26,7 +26,7 @@ What comes next: [TODO.md](TODO.md).
 
 ## Build and play
 
-Needs the .NET 10 SDK or later. The first line is for the achievements, and needs Visual Studio's C++ tools: without it all the rest works.
+Needs the .NET 10 SDK or later. The first line is for RetroAchievements, and needs Visual Studio's C++ tools: without it all the rest works.
 
     pwsh native/rcheevos.ps1
     dotnet build src/Norforge -c Release
@@ -74,7 +74,7 @@ F5) and `--no-mods`, the game and its picture are the console's.
                              Assets/ makes the game's data from the ROM and reads it
     src/Norforge.Api         what mods are written against: events, objects, lights; and the loader
     mods/                    the mods, each built into the game's Mods folder
-    src/Norforge.Achievements  RetroAchievements' library (rcheevos) called from C#, the account and the list, for the game and the launcher
+    src/Norforge.Achievements  Norforge's achievements (Own/), and RetroAchievements' library (rcheevos) called from C# with the account there (Retro/); for the game and the launcher
     src/Norforge.Reference   for the checks only: calls sm's C, and plays what it did to the picture chip on the C# one
     native/                  smref_api.c takes the place of sm's main.c; build.ps1 makes the DLL
     tools/SmDiff             the checks
@@ -90,7 +90,7 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 ## Checks
 
     LauncherCheck <Norforge.exe> <rom>      all that the launcher's page can ask, in a folder of its own, without a window
-    AchievementsCheck                       the achievements, against a server of its own: RetroAchievements is asked nothing
+    AchievementsCheck                       Norforge's achievements, and RetroAchievements against a server of its own: they are asked nothing
     AchievementsCheck serve <port>          that server alone, for the game or the launcher with --achievements-host http://127.0.0.1:<port>
 
 The others compare the game with the C:

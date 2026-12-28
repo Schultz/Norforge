@@ -117,6 +117,11 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
     short[] oursSound = new short[735 * 2];
     ours?.Ppu.SetOutput(oursPixels, 256 * 4);
     ModWatch? modWatch = mods && ours != null ? new ModWatch(ours.Ppu, folder, builtMods) : null;
+    // The achievements look only: the frames stay as the C's
+    var earned = new List<string>();
+    int nowFrame = 0;
+    var achievements = ours != null ? new Norforge.Achievements.GameWatch(new(folder, true), (list, fromSave) =>
+        earned.AddRange(list.Select(a => $"{a.Id}{(fromSave ? " (from a save)" : "")} at {nowFrame}, state {ReferenceEngine.Ram[0x998]}, room {Word(0x79B):X4}"))) : null;
     WideWatch? wideWatch = wide && ours != null ? new WideWatch(ours.Ppu, wideGame) : null;
     var random = new Random(seed);
     var clock = Stopwatch.StartNew();
@@ -173,6 +178,8 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
             PlayRooms();
         ReferenceEngine.RunFrame(buttons);
         ours?.RunFrame(modWatch?.Begin(buttons) ?? buttons);
+        nowFrame = frame;
+        achievements?.Frame();
         wideWatch?.End(oursPixels);
         modWatch?.End(oursPixels);
         if (mode == ReferenceMode.CSharpAndC && CMachine.Difference is { Length: > 0 } wrong)
@@ -252,6 +259,8 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
         Console.WriteLine("C# game code: every frame as the C's");
     if (Environment.GetEnvironmentVariable("SMDIFF_COVER") is { } cover && typeof(Norforge.SuperMetroid.GameCode).GetField("Reached") is { } reached)
         File.WriteAllLines(cover, ((HashSet<string>)reached.GetValue(null)!).Order());   // of tools/Translate --cover
+    if (achievements != null)
+        Console.WriteLine($"achievements: {(earned.Count == 0 ? "none" : string.Join("; ", earned))}");
     modWatch?.Report();
     wideWatch?.Report();
     if (ours != null)
