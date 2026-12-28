@@ -14,15 +14,12 @@ internal sealed record Notice(string Title, string Text, Func<Picture?>? Badge =
 /// Words of Norforge's own over the game: one at a time at the bottom right, each a few seconds. Above them, small, the
 /// badges of what is being tried, and how far something has come.
 /// </summary>
-internal sealed class Notices(GraphicsDevice device, SpriteBatch batch, PictureTextures textures, int volume) : IDisposable
+internal sealed class Notices(GraphicsDevice device, SpriteBatch batch, Pen pen, int volume) : IDisposable
 {
     private const double Shown = 5, Slides = 0.25, ProgressShown = 2;   // seconds
-    private static readonly Color s_ground = new(18, 12, 20, 235), s_edge = new(255, 116, 52), s_words = new(241, 232, 234), s_dim = new(190, 172, 186);
 
     private readonly Queue<Notice> _next = new();
     private readonly Stopwatch _clock = Stopwatch.StartNew();
-    private readonly FontSystem _font = LoadFont();
-    private readonly Texture2D _white = White(device);
     private readonly Dictionary<uint, Func<Picture?>> _tried = [];
     private Notice? _now;
     private double _since, _progressSince = -ProgressShown;
@@ -68,16 +65,16 @@ internal sealed class Notices(GraphicsDevice device, SpriteBatch batch, PictureT
         if (progress)
         {
             var (text, of) = _progress!.Value;
-            SpriteFontBase font = _font.GetFont(unit * 2.6f);
+            SpriteFontBase font = pen.Font(unit * 2.6f);
             int width = (int)font.MeasureString(text).X + badge + unit * 3;
-            Fill(new(x - width, bottom - badge, width, badge), s_ground);
-            DrawBadge(of(), new(x - width, bottom - badge, badge, badge), 1);
-            batch.DrawString(font, text, new Vector2(x - width + badge + unit, bottom - badge / 2 - font.LineHeight / 2), s_words);
+            pen.Fill(new(x - width, bottom - badge, width, badge), Pen.Ground);
+            pen.DrawPicture(of(), new(x - width, bottom - badge, badge, badge), 1);
+            batch.DrawString(font, text, new Vector2(x - width + badge + unit, bottom - badge / 2 - font.LineHeight / 2), Pen.Words);
             x -= width + unit;
         }
         foreach (Func<Picture?> of in _tried.Values)
         {
-            DrawBadge(of(), new(x - badge, bottom - badge, badge, badge), 0.85f);
+            pen.DrawPicture(of(), new(x - badge, bottom - badge, badge, badge), 0.85f);
             x -= badge + unit;
         }
         batch.End();
@@ -86,82 +83,33 @@ internal sealed class Notices(GraphicsDevice device, SpriteBatch batch, PictureT
     /// <returns>Its top.</returns>
     private int DrawNotice(Notice notice, int right, int bottom, int unit, float there)
     {
-        SpriteFontBase title = _font.GetFont(unit * 3), text = _font.GetFont(unit * 2.4f);
+        SpriteFontBase title = pen.Font(unit * 3), text = pen.Font(unit * 2.4f);
         int badge = notice.Badge != null ? unit * 10 : 0, widest = Math.Min(unit * 62, device.Viewport.Width - unit * 6 - badge);
-        List<string> titles = Lines(title, notice.Title, widest, 1), texts = Lines(text, notice.Text, widest, 3);
+        List<string> titles = Pen.Lines(title, notice.Title, widest, 1), texts = Pen.Lines(text, notice.Text, widest, 3);
         int words = (int)Math.Ceiling(Math.Max(titles.Max(l => title.MeasureString(l).X), texts.Count == 0 ? 0 : texts.Max(l => text.MeasureString(l).X)));
         int height = Math.Max(badge, titles.Count * title.LineHeight + texts.Count * text.LineHeight) + unit * 3;
         int width = badge + words + unit * (badge > 0 ? 5 : 4);
         int top = bottom - height, left = right - width + (int)((1 - there) * unit * 8);
-        Fill(new(left, top, width, height), s_ground * there);
-        Fill(new(left, top, Math.Max(2, unit / 2), height), s_edge * there);
+        pen.Fill(new(left, top, width, height), Pen.Ground * there);
+        pen.Fill(new(left, top, Math.Max(2, unit / 2), height), Pen.Edge * there);
         int x = left + unit * 2;
         if (badge > 0)
         {
-            DrawBadge(notice.Badge!(), new(x, top + (height - badge) / 2, badge, badge), there);
+            pen.DrawPicture(notice.Badge!(), new(x, top + (height - badge) / 2, badge, badge), there);
             x += badge + unit;
         }
         int y = top + (height - titles.Count * title.LineHeight - texts.Count * text.LineHeight) / 2;
         foreach (string line in titles)
         {
-            batch.DrawString(title, line, new Vector2(x, y), s_words * there);
+            batch.DrawString(title, line, new Vector2(x, y), Pen.Words * there);
             y += title.LineHeight;
         }
         foreach (string line in texts)
         {
-            batch.DrawString(text, line, new Vector2(x, y), s_dim * there);
+            batch.DrawString(text, line, new Vector2(x, y), Pen.Dim * there);
             y += text.LineHeight;
         }
         return top;
-    }
-
-    private void DrawBadge(Picture? picture, Rectangle place, float opacity)
-    {
-        if (picture != null && textures.Of(picture) is { } texture)
-            batch.Draw(texture, place, Color.White * opacity);
-        else
-            Fill(place, new Color(70, 50, 74) * opacity);   // not there yet
-    }
-
-    private void Fill(Rectangle place, Color color) => batch.Draw(_white, place, Color.FromNonPremultiplied(color.R, color.G, color.B, 255) * (color.A / 255f));
-
-    private static List<string> Lines(SpriteFontBase font, string text, int width, int most)
-    {
-        var lines = new List<string>();
-        string line = "";
-        foreach (string word in text.Split(' ', StringSplitOptions.RemoveEmptyEntries))
-        {
-            string longer = line.Length == 0 ? word : $"{line} {word}";
-            if (line.Length > 0 && font.MeasureString(longer).X > width)
-            {
-                lines.Add(line);
-                line = word;
-            }
-            else
-                line = longer;
-        }
-        if (line.Length > 0)
-            lines.Add(line);
-        if (lines.Count > most)
-        {
-            lines.RemoveRange(most, lines.Count - most);
-            lines[^1] += "...";
-        }
-        return lines;
-    }
-
-    private static FontSystem LoadFont()
-    {
-        var font = new FontSystem();
-        font.AddFont(File.ReadAllBytes(Path.Combine(AppContext.BaseDirectory, "Fonts", "Inter.ttf")));
-        return font;
-    }
-
-    private static Texture2D White(GraphicsDevice device)
-    {
-        var white = new Texture2D(device, 1, 1);
-        white.SetData([Color.White]);
-        return white;
     }
 
     // Two notes that fade
@@ -190,8 +138,6 @@ internal sealed class Notices(GraphicsDevice device, SpriteBatch batch, PictureT
 
     public void Dispose()
     {
-        _font.Dispose();
-        _white.Dispose();
         _chime?.Dispose();
     }
 }

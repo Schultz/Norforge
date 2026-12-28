@@ -147,7 +147,7 @@ function drawOptions() {
 const controls = [
   ['Moving', [['Up', 'Up'], ['Down', 'Down'], ['Left', 'Left'], ['Right', 'Right']]],
   ['Samus', [['A', 'Jump', 'A'], ['X', 'Shoot', 'X'], ['B', 'Run', 'B'], ['Select', 'Next item', 'Select'], ['Y', 'Put the item away', 'Y'], ['L', 'Aim down', 'L'], ['R', 'Aim up', 'R'], ['Start', 'Map and equipment', 'Start']]],
-  ['Norforge', [['FastForward', 'Fast forward, held'], ['Widescreen', 'Widescreen on or off'], ['Hd', 'HD on or off'], ['FullScreen', 'Full screen']]],
+  ['Norforge', [['FastForward', 'Fast forward, held'], ['Widescreen', 'Widescreen on or off'], ['Hd', 'HD on or off'], ['FullScreen', 'Full screen'], ['Achievements', 'List of achievements']]],
 ];
 const signs = { "'": 'OemQuotes', ',': 'OemComma', '-': 'OemMinus', '.': 'OemPeriod', '/': 'OemQuestion', ';': 'OemSemicolon', '=': 'OemPlus', '[': 'OemOpenBrackets', '\\': 'OemPipe', ']': 'OemCloseBrackets', '`': 'OemTilde' };
 const places = {
@@ -240,7 +240,6 @@ async function resetControls() {
 // ---- Achievements: Norforge's own, by profile, and RetroAchievements' for who has an account there
 
 let achievements = null, retroShown = false, typedName = '';
-const groups = { Story: 'Story', Bosses: 'Bosses', Items: 'Items', Collection: 'Collection', Skills: 'Skills', Challenges: 'Challenges', Secrets: 'Secrets' };
 
 async function showAchievements() {
   achievements = (await ask('achievements')).achievements;
@@ -262,17 +261,15 @@ function earnedCard(a, picture, count) {
 }
 
 function drawOwn() {
-  const all = achievements?.own.all ?? [], had = list => list.filter(a => a.earned).length;
+  const groups = achievements?.own ?? [], all = groups.flatMap(g => g.all), had = list => list.filter(a => a.earned).length;
+  const part = g => el('section', {}, el('h3', {}, g.name, el('small', {}, ` ${had(g.all)} of ${g.all.length}`)),
+    el('div.list.two', {}, g.all.map(a => earnedCard(a, a.picture ?? g.picture,
+      a.told && !a.earned && a.goal > 1 && el('p.count', {}, el('progress', { max: a.goal, value: a.best, 'aria-label': a.title }), `${a.best} of ${a.goal}`)))));
   return [
-    el('p.lead', {}, `${had(all)} of ${all.length} earned in ${chosen().name}, with any of its saves. No account needed.`),
-    el('div.list', {}, el('div.card', {}, el('div', {}, el('h3', {}, 'Earn achievements'), el('p', {}, 'A mod that changes how the game plays turns them off until the game is started again.')),
+    el('p.lead', {}, `${had(all)} of ${all.length} earned in ${chosen().name}, with any of its saves. No account needed. In the game, ${state.controls.find(c => c.name === 'Achievements').key || 'a key you choose in Controls'} opens this list.`),
+    el('div.list', {}, el('div.card', {}, el('div', {}, el('h3', {}, 'Earn achievements'), el('p', {}, 'Norforge\'s own, and those of your mods.')),
       toggle('option-achievements', 'Earn achievements', state.options.achievements, value => act('option', { name: 'achievements', value })))),
-    ...Object.entries(groups).map(([group, name]) => {
-      const list = all.filter(a => a.group === group);
-      return el('section', {}, el('h3', {}, name, el('small', {}, ` ${had(list)} of ${list.length}`)),
-        el('div.list.two', {}, list.map(a => earnedCard(a, achievements.own.pictures[group],
-          !a.earned && a.goal > 1 && el('p.count', {}, el('progress', { max: a.goal, value: a.best, 'aria-label': a.title }), `${a.best} of ${a.goal}`)))));
-    })];
+    ...groups.filter(g => !g.mod).map(part), ...groups.filter(g => g.mod).map(part)];
 }
 
 function drawRetro() {
@@ -293,7 +290,7 @@ function drawRetro() {
     el('p.lead', {}, `Signed in as ${user}, for every profile. ` + (all.length ? `${had.length} of ${all.length} earned, ${points(had)} of ${points(all)} points.` : 'The list appears here after you play once.')),
     el('div.row', {}, site(), el('button.quiet', { onclick: signOut }, 'Sign out')),
     el('div.list.after', {},
-      el('div.card', {}, el('div', {}, el('h3', {}, `Use it in ${chosen().name}`), el('p', {}, 'Off: only Norforge\'s own achievements are earned in this profile.')),
+      el('div.card', {}, el('div', {}, el('h3', {}, `Use it in ${chosen().name}`), el('p', {}, 'A mod that changes how the game plays turns it off until the game is started again. Norforge\'s own achievements go on.')),
         toggle('option-retro', 'Use RetroAchievements', state.options.retroAchievements, value => act('option', { name: 'retroAchievements', value }))),
       had.sort((a, b) => b.earned.localeCompare(a.earned)).map(card), all.filter(a => !a.earned).map(card))];
 }

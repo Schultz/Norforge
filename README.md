@@ -15,7 +15,7 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Window, buttons | C#, MonoGame |
 | Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
-| Achievements | 69 of its own in each profile, no account needed; RetroAchievements' too for who has an account there (casual mode). Off once a mod changes how the game plays |
+| Achievements | 69 of its own in each profile, no account needed; mods can add theirs; F6: the list, in the game. RetroAchievements' too for who has an account there (casual mode), off once a mod changes how the game plays |
 | Launcher | Profiles, mods, options, keys and controller, achievements, backups of the saves |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
 | Your controller's buttons on the screen, Xbox or PlayStation | The mod `mods/ButtonPrompts`; F3: the other kind |
@@ -56,6 +56,7 @@ share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 | F3 | Xbox or PlayStation buttons |
 | F4 | Widescreen on or off |
 | F5 | HD on or off |
+| F6 | The list of achievements; the game waits |
 | F11 | Full screen |
 
 A controller works too. `--no-mods` starts the game without mods, `--size 1920x1080` in a window of that size.

@@ -44,7 +44,10 @@ public static class GameSet
 
     public static IReadOnlyList<GameAchievement> All { get; } = [.. Make()];
 
-    public static string PictureOf(AchievementGroup group) => Path.Combine(AppContext.BaseDirectory, "AchievementPictures", $"{group.ToString().ToLowerInvariant()}.png");
+    public static string PictureOf(AchievementGroup group) => Picture(group.ToString().ToLowerInvariant());
+    /// <summary>Of a mod's that brings none.</summary>
+    public static string ModPicture => Picture("mods");
+    private static string Picture(string name) => Path.Combine(AppContext.BaseDirectory, "AchievementPictures", name + ".png");
 
     private static GameAchievement If(string id, AchievementGroup group, string title, string description, Func<GameWatch, bool> done) =>
         new(id, group, title, description) { Measure = w => done(w) ? 1 : 0 };

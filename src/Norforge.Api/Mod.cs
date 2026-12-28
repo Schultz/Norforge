@@ -34,6 +34,9 @@ public abstract partial class Mod
     /// <summary>What the player chooses for it in the launcher, each from a few choices: read with <see cref="ModContext.Choice"/>.</summary>
     public virtual ModOption[] Options => [];
 
+    /// <summary>What the player can earn with it. Earning them never needs an account, and is not turned off by what mods change.</summary>
+    public virtual ModAchievement[] Achievements => [];
+
     /// <summary>Its folder, log, settings and keys; set before <see cref="Load"/>.</summary>
     public ModContext Context { get; internal set; } = null!;
 

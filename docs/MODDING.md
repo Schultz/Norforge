@@ -101,17 +101,38 @@ The launcher shows it with the mod; `ctx.Choice("style")` is what was chosen.
 
 ## Achievements
 
-A mod that changes how the game plays turns achievements off, from the first time it does until the game is started again. It has
-nothing to say or do for that: it is part of what it calls.
+A mod can have its own:
 
-| Turns them off | Does not |
+```csharp
+public override ModAchievement[] Achievements =>
+[
+    new("first_hit", "Ouch", "Be hurt for the first time."),
+    new("hits", "Glutton", "Be hurt 100 times.") { Goal = 100, Picture = "pictures/hits.png" },   // a square PNG in the mod's folder
+    new("secret", "You Found It", "Stand where nobody stands.") { Hidden = true },   // not told before it is earned
+];
+
+public override void Load(ModContext ctx) => Game.Events.SamusHurt.Subscribe(_ =>
+{
+    ctx.Earn("first_hit");   // again: nothing happens
+    ctx.SetProgress("hits", ctx.Progress("hits") + 1);   // the most is kept; earned at the goal
+});
+```
+
+They are in the launcher and in the game's list (F6) while the mod is on, and are kept in the player's profile, also when the mod is
+removed: never change an id. When the player turned achievements off, `Earn` and `SetProgress` do nothing, and `Progress` is 0.
+`Game.Events.AchievementEarned` tells of every one: Norforge's, the mods' ("MyMod.first_hit") and RetroAchievements'.
+
+### RetroAchievements
+
+A mod that changes how the game plays turns RetroAchievements off, from the first time it does until the game is started again.
+Norforge's own achievements and the mods' go on. The mod has nothing to say or do for that: it is part of what it calls.
+
+| Turns RetroAchievements off | Does not |
 |---|---|
 | Writing anything of `Game.Samus`, an `Enemy`, a `Shot` | Reading them |
-| Changing the buttons in `FrameStarting` | Lights, pictures, prompts |
+| Changing the buttons in `FrameStarting` | Lights, pictures, prompts, achievements |
 | Writing to `Game.Memory` | `Game.Assets.ReplaceArt`: tile sets, backgrounds, scenes, sounds, with their size kept |
 | `Game.Assets.Replace` | Settings, keys, the log |
-
-It is so for Norforge's own achievements and for RetroAchievements'. `Game.Events.AchievementEarned` tells of both.
 
 `mods.log` says which mod did. Do not go around the API to change the game: that is not seen, and what is earned then is not earned.
 
@@ -140,7 +161,7 @@ fails is no longer called: `mods.log` says why. `--no-mods` starts without any.
 
 A mod is a program like any other, with all of the player's rights on the computer: only install those you trust.
 
-A mod built for API 1.0 runs with any 1.x (this is 1.1). The game's own code under the API (`Norforge.Game`) promises nothing: it changes.
+A mod built for API 1.0 runs with any 1.x (this is 1.2). The game's own code under the API (`Norforge.Game`) promises nothing: it changes.
 
 `SmDiff rom <file> 100000 c 1 play alone mods` plays with the built mods beside sm's C and stops at the first difference: for a
 mod like DynamicLights, which must change nothing in the game.

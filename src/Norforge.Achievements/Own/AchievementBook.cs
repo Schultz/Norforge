@@ -2,7 +2,8 @@ using System.Text.Json;
 
 namespace Norforge.Achievements;
 
-/// <summary>What was earned in a profile, with any of its saves: achievements.json of its folder. Once earned, it stays.</summary>
+/// <summary>What was earned in a profile, with any of its saves: achievements.json of its folder. Once earned, it stays.
+/// The mods' are there too, as "mod.id": also while the mod is not.</summary>
 public sealed class AchievementBook
 {
     public const string FileName = "achievements.json";
@@ -37,21 +38,23 @@ public sealed class AchievementBook
 
     public bool Has(string id) => _earned.ContainsKey(id);
     public DateTime? When(string id) => _earned.TryGetValue(id, out DateTime when) ? when : null;
-    public int Best(GameAchievement of) => Has(of.Id) ? of.Goal : _best.GetValueOrDefault(of.Id);
+    public int Best(string id, int goal) => Has(id) ? goal : _best.GetValueOrDefault(id);
     public int Earned => GameSet.All.Count(a => Has(a.Id));
 
     /// <returns>It is earned by that.</returns>
-    internal bool Reached(GameAchievement of, int count)
+    public bool Reached(string id, int goal, int count)
     {
-        if (count >= of.Goal)
+        if (Has(id))
+            return false;
+        if (count >= goal)
         {
-            _earned[of.Id] = DateTime.Now;
-            _best.Remove(of.Id);
+            _earned[id] = DateTime.Now;
+            _best.Remove(id);
             return _changed = true;
         }
-        if (count > _best.GetValueOrDefault(of.Id))
+        if (count > _best.GetValueOrDefault(id))
         {
-            _best[of.Id] = count;
+            _best[id] = count;
             _changed = true;
         }
         return false;

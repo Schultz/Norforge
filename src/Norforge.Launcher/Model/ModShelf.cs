@@ -10,7 +10,7 @@ namespace Norforge.Launcher.Model;
 /// <param name="Folder">Its name: what a profile's options turn off.</param>
 /// <param name="Problem">Why it cannot run; null: it can.</param>
 internal sealed record InstalledMod(string Folder, string Path, string? Id, string? Name, string? Version, string? Author, string? Description, string[] Needs, string? Problem,
-    InstalledModOption[] Options)
+    InstalledModOption[] Options, InstalledAchievement[] Achievements)
 {
     /// <summary>It came with the game.</summary>
     public bool OfTheGame => Path.StartsWith(Folders.GameMods, StringComparison.OrdinalIgnoreCase);
@@ -18,6 +18,10 @@ internal sealed record InstalledMod(string Folder, string Path, string? Id, stri
 
 /// <summary>Something of a mod's that the player chooses; the first choice until then.</summary>
 internal sealed record InstalledModOption(string Name, string Title, string[] Choices);
+
+/// <summary>One that can be earned with a mod.</summary>
+/// <param name="Picture">In its folder; null: none of its own.</param>
+internal sealed record InstalledAchievement(string Id, string Title, string Description, int Goal, bool Hidden, string? Picture);
 
 /// <summary>The mods, for every profile: those beside the game and those the player added, in Mods/ of their folder.</summary>
 internal static class ModShelf

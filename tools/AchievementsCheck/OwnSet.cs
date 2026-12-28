@@ -48,7 +48,7 @@ internal static unsafe class OwnSet
         check("away from Ceres, told as new", told.SequenceEqual([("ceres", false)]));
         Ram.samus_max_health = 399;
         Frame(8);
-        check("a count kept, not earned", !told.Any(t => t.Id == "energy_7") && book.Best(all.First(a => a.Id == "energy_7")) == 3);
+        check("a count kept, not earned", !told.Any(t => t.Id == "energy_7") && book.Best("energy_7", 7) == 3);
         Ram.collected_items |= 4;
         Frame(8);
         check("an item", Told("morph_ball"));
@@ -110,6 +110,11 @@ internal static unsafe class OwnSet
         Frame(38);
         string[] missing = [.. all.Where(a => !book.Has(a.Id)).Select(a => a.Id)];
         check($"all can be earned{(missing.Length > 0 ? " but " + string.Join(", ", missing) : "")}", missing.Length == 0);
+
+        int before = book.Earned;
+        check("a mod's: a count, then earned, once", !book.Reached("MyMod.ten", 10, 4) && !book.Reached("MyMod.ten", 10, 2) && book.Best("MyMod.ten", 10) == 4 && book.Reached("MyMod.ten", 10, 12) && !book.Reached("MyMod.ten", 10, 12));
+        book.Save();
+        check("kept beside Norforge's own, not counted with them", new AchievementBook(folder, false) is var again && again.Has("MyMod.ten") && again.Earned == before);
 
         string file = Path.Combine(folder, AchievementBook.FileName);
         File.WriteAllText(file, "{ damaged");

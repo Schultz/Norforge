@@ -35,14 +35,19 @@ public sealed class NorforgeGame : Game
     private readonly string[] _modFolders;
     private readonly string? _achievementsHost;
     private Notices _notices = null!;
+    private Pen _pen = null!;
     private PlayerAchievements? _achievements;
+    private AchievementsScreen? _list;   // open: the game waits
+    private bool _letGo;   // what closed it is still held: not for the game
+    private readonly int? _shotList;
     private SnesConsole? _console;   // null: no data yet
 
     /// <summary>The picture asked for (--shot) could not be made.</summary>
     public bool Failed { get; private set; }
 
-    public NorforgeGame(string data, string? rom, string[] modFolders, (int Width, int Height)? size, string? shot, int shotFrames, string? achievementsHost)
+    public NorforgeGame(string data, string? rom, string[] modFolders, (int Width, int Height)? size, string? shot, int shotFrames, int? shotList, string? achievementsHost)
     {
+        _shotList = shotList;
         _achievementsHost = achievementsHost;
         _rom = rom;
         _data = data;
@@ -74,7 +79,7 @@ public sealed class NorforgeGame : Game
     {
         _batch = new SpriteBatch(GraphicsDevice);
         _textures = new PictureTextures(GraphicsDevice);
-        _notices = new Notices(GraphicsDevice, _batch, _textures, _settings.Volume);
+        _notices = new Notices(GraphicsDevice, _batch, _pen = new Pen(GraphicsDevice, _batch, _textures), _settings.Volume);
         Start(_rom);
         if (_shot != null)
             TakeShot(_shot);
@@ -94,6 +99,7 @@ public sealed class NorforgeGame : Game
         foreach (Control control in Controls.All)
             if (Enum.TryParse(control.Name, out Api.Buttons button) && Enum.TryParse(Controls.Get(_settings, control, true), out Api.PadButton pad))
                 Api.Game.Prompts.Pads[button] = pad;
+        _achievements = new PlayerAchievements(_data, _settings, _notices);
         if (_modFolders.Length > 0)
             ModLoader.LoadAll(_modFolders, Environment.CurrentDirectory, _settings.ModsOff);
         _console = new SnesConsole(assets, Path.Combine("saves", "sm.srm"));
@@ -101,7 +107,7 @@ public sealed class NorforgeGame : Game
         _console.AfterPicture = Api.Game.Prompts.AfterPicture;
         ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
-        _achievements = new PlayerAchievements(_data, _settings, _console, assets.RomHash, _notices, _achievementsHost);
+        _achievements.Begin(_console, assets.RomHash, _achievementsHost);
         if (_shot != null)
             return;
         try
@@ -129,13 +135,27 @@ public sealed class NorforgeGame : Game
             _settings.Hd ^= hd;
             _settings.Save();
         }
+        if (_list != null)
+        {
+            UseList(_list);
+            base.Update(gameTime);
+            return;
+        }
+        if (_console != null && _input.Pressed("Achievements"))
+        {
+            _list = new AchievementsScreen(GraphicsDevice, _batch, _pen, _achievements!);
+            _speaker?.Pause();
+        }
         foreach (Api.ModKey key in ModLoader.Keys)
             if (IsActive && Enum.TryParse(key.Key, true, out Keys pressed) && _input.Pressed(pressed))
                 Safely(key);
-        if (_console != null)
+        if (_console != null && _list == null)
         {
             ChoosePicture(_console, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
             int buttons = IsActive ? _input.Snes() : 0;
+            _letGo &= buttons != 0;
+            if (_letGo)
+                buttons = 0;
             for (int i = IsActive && _input.FastForward ? 8 : 1; i > 0; i--)
             {
                 _console.Ppu.Fine = i == 1 ? _picture!.Fine : null;   // only for the frame that is shown
@@ -143,6 +163,22 @@ public sealed class NorforgeGame : Game
             }
         }
         base.Update(gameTime);
+    }
+
+    private void UseList(AchievementsScreen list)
+    {
+        if (_console != null)
+            ChoosePicture(_console, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+        if (!IsActive)
+            return;
+        var (x, y) = _input.Steps();
+        list.Move(x, y);
+        if (_input.Pressed("Achievements") || _input.Pressed(Keys.Escape) || _input.Pressed("A") || _input.Pressed("B"))
+        {
+            _list = null;
+            _letGo = true;
+            _speaker?.Resume();
+        }
     }
 
     private static void Safely(Api.ModKey key)
@@ -196,9 +232,12 @@ public sealed class NorforgeGame : Game
         GraphicsDevice.Clear(Color.Black);
         if (_picture != null)
             _picture.Draw(Place(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
+        _list?.Draw(CloseKey);
         _notices.Draw();
         base.Draw(gameTime);
     }
+
+    private string CloseKey => Controls.Get(_settings, Controls.All.First(c => c.Name == "Achievements"), false) is { Length: > 0 } key ? key : "Escape";
 
     // As large as the window has room for, in the middle
     private Rectangle Place(int width, int height)
@@ -216,6 +255,7 @@ public sealed class NorforgeGame : Game
         _achievements?.Dispose();
         _achievements = null;
         _notices.Dispose();
+        _pen.Dispose();
         base.UnloadContent();
     }
 
@@ -242,6 +282,12 @@ public sealed class NorforgeGame : Game
             GraphicsDevice.SetRenderTarget(target);
             GraphicsDevice.Clear(Color.Black);
             _picture.Draw(place);
+            if (_shotList is { } section)
+            {
+                var list = new AchievementsScreen(GraphicsDevice, _batch, _pen, _achievements!);
+                list.Choose(section);
+                list.Draw(CloseKey);
+            }
             _notices.Draw(true);
             GraphicsDevice.SetRenderTarget(null);
             using var stream = File.Create(file);

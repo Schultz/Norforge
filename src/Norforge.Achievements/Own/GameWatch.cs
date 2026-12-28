@@ -40,7 +40,7 @@ public sealed unsafe class GameWatch(AchievementBook book, Action<IReadOnlyList<
 
         List<GameAchievement>? done = null;
         foreach (GameAchievement a in GameSet.All)
-            if (!book.Has(a.Id) && book.Reached(a, a.Measure(this)))
+            if (!book.Has(a.Id) && book.Reached(a.Id, a.Goal, a.Measure(this)))
                 (done ??= []).Add(a);
         if (done != null)
         {

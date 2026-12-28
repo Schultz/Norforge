@@ -21,10 +21,16 @@ internal sealed class RetroPlay : IDisposable
     private readonly Dictionary<string, Picture?> _badges = [];
     private Account _account;
     private long _tryAt;
-    private bool _toldOffline, _over, _loaded;
+    private bool _toldOffline, _loaded;
 
     /// <summary>The game was found, and is looked at.</summary>
     public bool Ready { get; private set; }
+    /// <summary>For the list in the game; empty until the game was found.</summary>
+    public List<AchievementInfo> All => _loaded ? _client.All() : [];
+    public Picture? PictureOf(AchievementInfo of) => Badge(of, of.Earned != null);
+
+    /// <summary>Nothing more is earned.</summary>
+    public bool Stopped { get; private set; }
     /// <summary>There is nothing more to wait for.</summary>
     public bool Settled { get; private set; }
 
@@ -73,7 +79,7 @@ internal sealed class RetroPlay : IDisposable
     /// <summary>No more are earned; what was is still sent.</summary>
     public void Stop()
     {
-        _over = true;
+        Stopped = true;
         Ready = false;
         _notices.HideAllTried();
     }
@@ -82,7 +88,7 @@ internal sealed class RetroPlay : IDisposable
     public void Pump()
     {
         _client.Pump();   // when stopped too
-        if (_tryAt != 0 && !_over && Stopwatch.GetTimestamp() > _tryAt)
+        if (_tryAt != 0 && !Stopped && Stopwatch.GetTimestamp() > _tryAt)
             SignIn();
     }
 
@@ -110,12 +116,12 @@ internal sealed class RetroPlay : IDisposable
             return;
         }
         List<AchievementInfo> all = _client.All();
-        Ready = !_over;
+        Ready = !Stopped;
         _loaded = true;
         Settled = true;
         Keep(all);
         string text = all.Count == 0 ? "RetroAchievements has none for this game" : $"{all.Count(a => a.Earned != null)} of {all.Count} earned on RetroAchievements";
-        if (!_over)
+        if (!Stopped)
             _notices.Say($"Signed in as {_account.DisplayName}", text);
         _ = GetBadges(all);
     }

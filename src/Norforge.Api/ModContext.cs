@@ -9,11 +9,16 @@ public sealed class ModContext
 {
     private readonly Mod _mod;
     internal readonly List<ModKey> Keys = [];
+    internal readonly ModAchievement[] Achievements;
+
+    /// <summary>Null: the player turned achievements off, or there is no game.</summary>
+    internal static IAchievementKeeper? Keeper { get; set; }
 
     internal ModContext(Mod mod, string folder, string dataFolder)
     {
         _mod = mod;
         Folder = folder;
+        Achievements = mod.Achievements;
         Settings = new ModSettings(Path.Combine(dataFolder, mod.Id, "settings.json"), LogWarning);
     }
 
@@ -30,6 +35,19 @@ public sealed class ModContext
         string chosen = Settings.Get(option, of.Choices[0]);
         return of.Choices.Contains(chosen) ? chosen : of.Choices[0];
     }
+
+    /// <summary>One of <see cref="Mod.Achievements"/> is earned: the player is told, once ever. Calling it again does nothing.</summary>
+    public void Earn(string achievement) => Keeper?.Reach(_mod, Of(achievement), Of(achievement).Goal);
+
+    /// <summary>How far the player is with one that has a <see cref="ModAchievement.Goal"/>: earned when it is reached. The most is kept.</summary>
+    public void SetProgress(string achievement, int count) => Keeper?.Reach(_mod, Of(achievement), count);
+
+    /// <summary>The most that was reached in this profile; 0 while the player has achievements turned off.</summary>
+    public int Progress(string achievement) => Keeper?.Best(_mod, Of(achievement)) ?? 0;
+    public bool HasEarned(string achievement) => Keeper?.HasEarned(_mod, Of(achievement)) ?? false;
+
+    private ModAchievement Of(string achievement) =>
+        Achievements.FirstOrDefault(a => a.Id == achievement) ?? throw new ArgumentException($"The mod has no achievement {achievement}", nameof(achievement));
 
     /// <summary>Writes a line in mods.log, under the mod's id.</summary>
     public void Log(string message) => ModLog.Write(_mod.Id, message);

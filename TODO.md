@@ -20,8 +20,9 @@ For everyone, with no account, in each profile (`achievements.json`). `GameSet.c
 
 - [x] The story, bosses (also with no energy lost), items, collections, skills, challenges, secrets; those that a save had already done are given at once
 - [x] In the launcher: the list by profile, before it was ever played too
-- [ ] For mods: achievements of their own, as Triforge has
-- [ ] In the game: a page of them in a menu
+- [x] For mods: achievements of their own (`Mod.Achievements`)
+- [x] In the game: the list, over the game (F6, or a button chosen in Controls)
+- [x] Never turned off by what mods change: only RetroAchievements is
 
 ### RetroAchievements, for who has an account
 
@@ -42,7 +43,7 @@ Mods are told when one is earned. Off until the player signs in.
 - [x] In the game: a notice when one is earned, the progress, and what could not be sent is sent later, while the game is open
 - [x] For mods: an event when one is earned (`Game.Events`)
 - [x] In the launcher: an Achievements page (earned, to earn, pictures)
-- [x] Mods that change the game: what they call in the API turns achievements off until the game is started again. Their rules
+- [x] Mods that change the game: what they call in the API turns RetroAchievements off until the game is started again. Their rules
       say nothing of mods: ask them
 - [ ] Try it with a real account: so far only with a server of the checks' own
 - [ ] What was earned with no connection is lost if the game is closed before it is back: keep it, if their rules allow

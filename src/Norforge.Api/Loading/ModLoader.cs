@@ -56,6 +56,8 @@ internal static class ModLoader
                         return Refuse(id, $"it needs the mod {parts[0]}, which cannot run (or needs this one)");
                 }
                 mod.Context = new ModContext(mod, folder, Path.Combine(dataFolder, "ModSettings"));
+                if (ModAchievement.ProblemOf(mod.Context.Achievements) is { } wrong)
+                    return Refuse(id, wrong);
                 Gameplay.Running = mod.Load;
                 mod.Load(mod.Context);
             }
@@ -82,11 +84,12 @@ internal static class ModLoader
             Discover(folder, found, (_, why) => { problem ??= why; return false; });
             Found? mod = found.Values.FirstOrDefault();
             if (mod != null)
-                problem ??= ModApi.WhyNot(mod.Built);
+                problem ??= ModApi.WhyNot(mod.Built) ?? ModAchievement.ProblemOf(mod.Mod.Achievements);
             list.Add(new
             {
                 folder = Path.GetFileName(folder), path = folder, id = mod?.Mod.Id, name = mod?.Mod.Name, version = mod?.Mod.Version.ToString(),
                 options = mod?.Mod.Options.Where(o => o.Choices.Length > 0) ?? [],
+                achievements = problem == null ? mod?.Mod.Achievements ?? [] : [],
                 author = mod?.Mod.Author, description = mod?.Mod.Description, needs = mod?.Mod.Dependencies ?? [], problem,
             });
         }

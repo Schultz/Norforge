@@ -77,15 +77,14 @@ try
 
     // Norforge's own achievements: with no account, and before a game was played
     {
-        JsonNode own = Send("achievements", null)["achievements"]!["own"]!;
-        int count = own["all"]!.AsArray().Count;
-        Check($"{count} achievements of its own, none earned", count > 50 && own["all"]!.AsArray().All(a => a!["earned"] == null));
-        Check("the secret ones are not told", own["all"]!.AsArray().Where(a => (string?)a!["group"] == "Secrets").All(a => a!["title"] == null && a["description"] == null));
-        Check("a picture for each group", own["all"]!.AsArray().All(a => own["pictures"]![(string)a!["group"]!] != null));
+        JsonArray Own() => Send("achievements", null)["achievements"]!["own"]!.AsArray();
+        JsonNode[] All() => [.. Own().SelectMany(g => g!["all"]!.AsArray()).Select(a => a!)];
+        Check($"{All().Length} achievements of its own, none earned", All().Length > 50 && All().All(a => a["earned"] == null));
+        Check("the secret ones are not told", Own().First(g => (string?)g!["name"] == "Secrets")!["all"]!.AsArray().All(a => a!["title"] == null && a["description"] == null));
+        Check("a picture for each group", Own().All(g => g!["picture"] != null));
         string book = Path.Combine(ProfileStore.Chosen.Folder, "achievements.json");
         File.WriteAllText(book, """{ "earned": { "kraid": "2026-12-01T10:00:00" }, "best": { "energy_7": 3 } }""");
-        own = Send("achievements", null)["achievements"]!["own"]!;
-        Check("one earned, and how far another is", own["all"]!.AsArray().Count(a => a!["earned"] != null) == 1 && own["all"]!.AsArray().Any(a => (int)a!["best"]! == 3 && (int)a["goal"]! == 7));
+        Check("one earned, and how far another is", All().Count(a => a["earned"] != null) == 1 && All().Any(a => (int)a["best"]! == 3 && (int)a["goal"]! == 7));
         string was = ProfileStore.Chosen.Id;
         state = Ask("newProfile", new { name = "Achieved nothing" });
         string other = (string)state["profiles"]!.AsArray().First(p => (string?)p!["name"] == "Achieved nothing")!["id"]!;

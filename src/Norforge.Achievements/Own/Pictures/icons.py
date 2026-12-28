@@ -1,4 +1,4 @@
-"""Draws the pictures of Norforge's own achievements, one for each group. Needs Pillow. Plain signs of our own.
+"""Draws the pictures of Norforge's own achievements, one for each group, and one for the mods'. Needs Pillow. Plain signs of our own.
 
     python icons.py
 """
@@ -69,5 +69,12 @@ def secrets(d, ink, ground):    # a keyhole
     d.polygon(P((.44, .44), (.56, .44), (.64, .8), (.36, .8)), ink)
 
 
-for sign, ground in ((story, '#a8452b'), (bosses, '#7d2340'), (items, '#2f6f8f'), (collection, '#3f7a34'), (skills, '#8a6a1c'), (challenges, '#b0721a'), (secrets, '#563a86')):
+def mods(d, ink, ground):       # a piece of a puzzle
+    d.rectangle(P((.24, .34), (.66, .76)), ink)
+    d.ellipse(P((.37, .2), (.53, .38)), ink)
+    d.ellipse(P((.62, .47), (.8, .63)), ink)
+    d.ellipse(P((.2, .47), (.36, .63)), ground)
+
+
+for sign, ground in ((story, '#a8452b'), (bosses, '#7d2340'), (items, '#2f6f8f'), (collection, '#3f7a34'), (skills, '#8a6a1c'), (challenges, '#b0721a'), (secrets, '#563a86'), (mods, '#3b5a6e')):
     draw(sign.__name__, ground, sign)
