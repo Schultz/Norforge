@@ -115,5 +115,17 @@ dialog h2 { font-size: 22px; margin-bottom: 10px; }
 dialog p { color: var(--dim); margin-bottom: 18px; }
 dialog pre { max-height: 260px; overflow: auto; margin-bottom: 18px; padding: 12px; background: var(--rock); font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; user-select: text; }
 dialog .row { justify-content: flex-end; margin-top: 20px; }
+#hints { position: fixed; left: 276px; bottom: 8px; display: none; align-items: center; gap: 8px; padding: 3px 12px 3px 6px; color: var(--dim); background: #120c14e0; pointer-events: none; }
+#hints b { min-width: 24px; padding: 0 7px; text-align: center; color: var(--text); background: var(--rock3); border-radius: 12px; }
+#hints b:not(:first-child) { margin-left: 10px; }
+#hints b + b { margin-left: 0; }
+.pad #hints { display: flex; }
+.pad :focus { outline: 3px solid var(--visor); outline-offset: 2px; }
+.pad .quiet:focus, .pad .switch:focus, .pad #who button:focus { background: #4d7a2c; color: var(--text); }
+.pad .go:focus { filter: brightness(1.2); box-shadow: none; }
+#keys { width: min(660px, 94vw); }
+.typed { min-height: 44px; margin-bottom: 14px; padding: 8px 12px; font-size: 18px; background: var(--rock); border: 1px solid var(--line); overflow-wrap: anywhere; }
+.keys { display: flex; gap: 6px; margin-top: 6px; }
+.keys button { flex: 1; padding: 9px 4px; }
 @media (max-width: 1000px) { main { padding: 28px; } .tanks { grid-template-columns: repeat(7, 9px); } }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }

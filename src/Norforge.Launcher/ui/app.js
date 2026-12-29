@@ -191,7 +191,7 @@ function drawControls() {
     el('p.lead', {}, 'Controller names are those of an Xbox one. The left stick always moves Samus too. What each does is as the game begins: its own options menu can change that too.')];
 }
 
-let listening = null;
+let listening = null, padChoosing = false;   // a button of the controller is being chosen: it does nothing else (pad.js)
 
 async function listen(name, title, pad) {
   let value = null;
@@ -214,8 +214,10 @@ async function listen(name, title, pad) {
     if (found != null && found >= 0) take(padButtons[found]);
   };
   const looking = pad && setInterval(look, 16);
+  padChoosing = pad;
   const answer = await dialog(el('h2', {}, title), note, el('div.row', {}, none, cancel));
   listening = null;
+  padChoosing = false;
   clearInterval(looking);
   if (answer !== 'yes') return;
   const other = value && state.controls.find(c => c.name !== name && c[pad ? 'pad' : 'key'] === value);
@@ -277,7 +279,7 @@ function drawRetro() {
   if (!possible) return [el('p.lead', {}, 'This Norforge was built without RetroAchievements\' library.')];
   if (!user) {
     const name = el('input', { type: 'text', required: true, autocomplete: 'off', spellcheck: 'false', 'aria-label': 'RetroAchievements name', placeholder: 'Name', value: typedName, 'data-key': 'ra-name' });
-    const password = el('input', { type: 'password', required: true, autocomplete: 'off', 'aria-label': 'Password', placeholder: 'Password' });
+    const password = el('input', { type: 'password', required: true, autocomplete: 'off', 'aria-label': 'Password', placeholder: 'Password', 'data-key': 'ra-password' });
     const button = el('button.quiet', {}, 'Sign in');
     return [
       el('p.lead', {}, 'A bonus if you have a free RetroAchievements account: their Super Metroid achievements count there too, in their casual mode.'),

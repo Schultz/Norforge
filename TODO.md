@@ -7,8 +7,8 @@ In the order they are planned. What is done is in the README's table.
 - [x] ROM once, profiles (saves, options, mods of their own), mods (add, remove, on or off), options, backups, Play
 - [x] Keys and controller buttons to choose
 - [x] A mod's choices on its card (`Mod.Options`); others in `ModSettings/` by hand
-- [ ] The controller moves in the launcher
-- [ ] An icon, for the launcher and the game
+- [x] The controller moves in the launcher (`ui/pad.js`), with a keyboard on the screen for names. To try with a real one
+- [x] An icon, for the launcher and the game (`tools/Icon/icon.py`)
 - [ ] A package to download (.zip or setup), then updates offered by the launcher
 - [ ] A catalogue of mods to browse, once there are mods to put in it
 
@@ -52,6 +52,11 @@ Mods are told when one is earned. Off until the player signs in.
 
 ## 3. The game
 
+- [ ] The whole game played by itself, to 100 %: a tool-assisted run ([Sniq's](https://tasvideos.org/6381S), 222788 frames, made for the
+      very ROM that Norforge takes; it uses no memory corruption and never leaves the rooms). Its buttons as they are part from the game
+      in Ceres: they count the frames where the console was late, and Norforge has none. To do: play it in an accurate emulator (lsnes),
+      note the buttons of each frame that the game did play and what its memory was, then give Norforge these, and compare room by room;
+      where they part, say so and go on from the emulator's state
 - [ ] Play it from start to end by hand: sound, controller, bosses, doors, X-ray and power bombs in widescreen
 - [ ] HD with less work for the processor (shaders), for slower computers
 - [ ] HD water and reflections; motion smoother than 60 pictures a second

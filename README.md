@@ -16,7 +16,7 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
 | Achievements | 69 of its own in each profile, no account needed; mods can add theirs; F6: the list, in the game. RetroAchievements' too for who has an account there (casual mode), off once a mod changes how the game plays |
-| Launcher | Profiles, mods, options, keys and controller, achievements, backups of the saves |
+| Launcher | Profiles, mods, options, keys and controller, achievements, backups of the saves; with the mouse, the keyboard or a controller |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
 | Your controller's buttons on the screen, Xbox or PlayStation | The mod `mods/ButtonPrompts`; F3: the other kind |
 | Widescreen | The room goes on beside the game's own 256 columns, up to 21:9; F4: on or off |

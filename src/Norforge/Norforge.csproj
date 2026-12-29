@@ -3,11 +3,13 @@
   <PropertyGroup>
     <OutputType>Exe</OutputType>
     <RootNamespace>Norforge</RootNamespace>
+    <ApplicationIcon>Icon.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
     <PackageReference Include="MonoGame.Framework.DesktopGL" Version="3.8.*" />
     <PackageReference Include="FontStashSharp.MonoGame" Version="1.*" />
     <PackageReference Include="System.IO.Hashing" Version="10.0.*" />
+    <EmbeddedResource Include="Icon.bmp" LogicalName="Icon.bmp" />   <!-- MonoGame looks for it there: the window's -->
     <None Include="Fonts\*" CopyToOutputDirectory="PreserveNewest" />
     <ProjectReference Include="..\Norforge.Achievements\Norforge.Achievements.csproj" />
     <ProjectReference Include="..\Norforge.Api\Norforge.Api.csproj" />

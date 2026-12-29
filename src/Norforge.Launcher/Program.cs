@@ -37,6 +37,7 @@ internal static partial class Program
         PhotinoWindow window = new PhotinoWindow()
             .SetLogVerbosity(0)
             .SetTitle("Norforge")
+            .SetIconFile(Path.Combine(AppContext.BaseDirectory, "Icon.ico"))
             .SetUseOsDefaultSize(false)
             .SetSize(1180, 760)
             .SetMinSize(900, 620)
@@ -65,7 +66,7 @@ internal static partial class Program
         window.WaitForClose();
     }
 
-    private static string Page() => Text("index.html").Replace("/*app.css*/", Text("app.css")).Replace("/*app.js*/", Text("app.js"));
+    private static string Page() => Text("index.html").Replace("/*app.css*/", Text("app.css")).Replace("/*app.js*/", Text("app.js")).Replace("/*pad.js*/", Text("pad.js"));
 
     private static void WritePage(string file)
     {
