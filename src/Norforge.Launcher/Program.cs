@@ -7,22 +7,31 @@ using Photino.NET;
 
 namespace Norforge.Launcher;
 
-/// <summary>NorforgeLauncher [--data folder] [--game Norforge.exe] [--page file.html: the page as it would be, without a window] [--devport n] [--achievements-host http://127.0.0.1:port]</summary>
+/// <summary>NorforgeLauncher [--data folder] [--game Norforge.exe] [--page file.html: the page as it would be, without a window] [--devport n] [--achievements-host http://127.0.0.1:port] [--updates http://127.0.0.1:port/]; --version: says it and ends</summary>
 internal static partial class Program
 {
     [STAThread]
     private static int Main(string[] args)
     {
         string? Option(string name) => Array.IndexOf(args, name) is >= 0 and var i && i + 1 < args.Length ? args[i + 1] : null;
+        if (args is ["--version"])   // asked by a launcher that is about to put this one in its place
+        {
+            Console.WriteLine(Updates.Current);
+            return 0;
+        }
         try
         {
             Folders.Set(Option("--data"), Option("--game"));
+            Updates.Set(Option("--updates"));
             PlayerAccount.Host = Option("--achievements-host");
             ProfileStore.Load();
             if (Option("--page") is { } file)
                 WritePage(file);
             else
-                Show(Option("--devport"));
+            {
+                Updates.AfterStart(Option("--updated"));
+                Show(args, Option("--devport"), Option("--updated") != null);
+            }
             return 0;
         }
         catch (Exception e)
@@ -32,7 +41,7 @@ internal static partial class Program
         }
     }
 
-    private static void Show(string? devPort)
+    private static void Show(string[] args, string? devPort, bool updated)
     {
         PhotinoWindow window = new PhotinoWindow()
             .SetLogVerbosity(0)
@@ -54,7 +63,12 @@ internal static partial class Program
                 string? chosen = null;
                 window.Invoke(() => chosen = window.ShowOpenFile(title, null, false, [(kind, patterns)])?.FirstOrDefault());
                 return string.IsNullOrEmpty(chosen) ? null : chosen;
-            });
+            })
+        {
+            Arguments = updated ? args[..Array.IndexOf(args, "--updated")] : args,   // an update puts it last
+            Updated = updated,
+            Close = () => window.Invoke(window.Close),
+        };
         window.RegisterWebMessageReceivedHandler((_, message) => bridge.Receive(message));
         window.RegisterWindowCreatedHandler((_, _) =>
         {

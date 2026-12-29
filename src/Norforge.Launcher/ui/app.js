@@ -29,6 +29,7 @@ function receive(text) {
     draw();
     if (other && tab === 'achievements') showAchievements();
   }
+  if (message.progress != null) updating?.(message.progress);
   if (message.problem) showCrash(message.problem);
   const done = waiting.get(message.id);
   if (done) { waiting.delete(message.id); done(message); }
@@ -55,6 +56,7 @@ function draw() {
   document.body.className = tab === 'play' ? 'home' : '';
   $('tabs').replaceChildren(...Object.entries(tabs).map(([id, [name]]) =>
     el('button', { role: 'tab', 'aria-selected': String(id === tab), 'data-key': 'tab-' + id, onclick: () => go(id) }, name)));
+  $('newer').replaceChildren(...state.update?.newer ? [el('button.quiet', { 'data-key': 'newer', onclick: update }, `Update to ${state.update.newer}`)] : []);
   $('who').replaceChildren(el('small', {}, 'Profile'), el('button', { 'data-key': 'who', title: 'Choose another profile', onclick: () => go('profiles') }, chosen().name));
   $('page').replaceChildren(...tabs[tab][1]());
   $('page').scrollTop = scrolled;
@@ -341,10 +343,32 @@ async function bringBack(name) {
     act('bringBack', { name }, 'Restored.');
 }
 
+let updating = null;   // told how much of the new version is here, in %
+
+async function update() {
+  if (state.playing) return say('Close the game first.', true);
+  if (!await confirmed(`Update to Norforge ${state.update.newer}?`, 'It is downloaded and takes the place of this version, then the launcher starts again. Your profiles, saves, mods and the game\'s data stay as they are.', 'Update')) return;
+  const bar = el('progress', { max: 100, value: 0, 'aria-label': 'Downloaded' }), note = el('p', {}, 'Downloading'), cancel = el('button.quiet', { type: 'button', onclick: () => $('ask').close('') }, 'Cancel');
+  updating = part => { bar.value = part; note.textContent = part < 100 ? `Downloading, ${part} %` : 'Putting it in place'; cancel.disabled = part >= 100; };
+  dialog(el('h2', {}, `Norforge ${state.update.newer}`), note, bar, el('div.row', {}, cancel)).then(() => updating && ask('cancelUpdate'));   // Escape too
+  const answer = await ask('update');
+  updating = null;
+  $('ask').close('');
+  if (!answer.ok) say(answer.error, true);
+}
+
+function drawUpdate() {
+  const { newer, looked } = state.update;
+  return el('section', {}, el('h3', {}, 'Updates'),
+    el('p.lead', {}, newer ? `Norforge ${newer} is available.` : looked ? 'This is the newest version.' : looked === false ? 'Could not look for updates.' : 'Looking for updates.'),
+    el('div.row', {}, newer ? el('button.quiet', { 'data-key': 'update', onclick: update }, `Update to ${newer}`) : el('button.quiet', { 'data-key': 'update', onclick: () => act('lookForUpdate') }, 'Look for updates')));
+}
+
 function drawAbout() {
   return [
     el('h2', {}, 'Norforge ' + state.version),
     el('p.lead', {}, 'Super Metroid on the PC from your own ROM, in C#, open to mods. Fan-made, with no link to Nintendo.'),
+    ...(state.update ? [drawUpdate()] : []),
     el('section', {}, el('h3', {}, 'Files'), el('p.lead', {}, state.folder),
       el('div.row', {}, el('button.quiet', { onclick: () => act('open', { what: 'player' }) }, 'Open folder'), el('button.quiet', { onclick: () => act('open', { what: 'deleted' }) }, 'Open deleted things')))];
 }
@@ -423,5 +447,5 @@ if (window.shown) {   // a picture of the page, without the program
   cover(window.shown.picture);
 } else {
   window.external.receiveMessage(receive);
-  act('start').then(showPicture);
+  act('start').then(ok => { if (ok && state.updated) say(`Norforge ${state.version} is installed.`); showPicture(); });
 }

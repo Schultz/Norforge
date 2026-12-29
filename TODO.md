@@ -9,7 +9,8 @@ In the order they are planned. What is done is in the README's table.
 - [x] A mod's choices on its card (`Mod.Options`); others in `ModSettings/` by hand
 - [x] The controller moves in the launcher (`ui/pad.js`), with a keyboard on the screen for names. To try with a real one
 - [x] An icon, for the launcher and the game (`tools/Icon/icon.py`)
-- [ ] A package to download (.zip or setup), then updates offered by the launcher
+- [x] A package to download (`tools/package.ps1`, a .zip), and updates by the launcher (`Model/Updates.cs`)
+- [ ] Where the releases will be: then `UpdateAddress` in `Release.props`. Until then the launcher never looks for one
 - [ ] A catalogue of mods to browse, once there are mods to put in it
 
 ## 2. Achievements

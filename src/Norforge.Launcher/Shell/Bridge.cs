@@ -1,5 +1,4 @@
 using System.Diagnostics;
-using System.Reflection;
 using System.Text.Json;
 using Norforge.Achievements;
 using Norforge.Launcher.Model;
@@ -8,17 +7,26 @@ namespace Norforge.Launcher.Shell;
 
 /// <summary>
 /// Between the page and the program. The page asks { id, do, ... } and is answered { id, ok, error, state }; what changes
-/// by itself is sent as { state } or { problem }. Every answer has the whole state: the page only draws it.
+/// by itself is sent as { state }, { problem } or { progress }. Every answer has the whole state: the page only draws it.
 /// </summary>
 internal sealed class Bridge(Action<string> send, Func<string, string, string[], string?> openFile)
 {
     private static readonly JsonSerializerOptions s_json = new(JsonSerializerDefaults.Web);
     private readonly SemaphoreSlim _oneByOne = new(1);
-    private bool _busy;
+    private bool _busy, _over;
+
+    /// <summary>The launcher's own, for the one that an update starts.</summary>
+    public string[] Arguments { get; init; } = [];
+    /// <summary>An update has just started this launcher.</summary>
+    public bool Updated { get; init; }
+    /// <summary>Closes the window: another launcher has taken its place.</summary>
+    public Action Close { get; init; } = () => { };
 
     /// <summary>From the window's thread, which must not wait.</summary>
     public void Receive(string message) => Task.Run(async () =>
     {
+        if (message.Contains("\"do\":\"cancelUpdate\""))   // does not wait for the update to be over (in a text of the player's, the quotes have a \\)
+            Updates.Cancel();
         await _oneByOne.WaitAsync();
         try
         {
@@ -58,6 +66,8 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
         }
         _busy = false;
         send(JsonSerializer.Serialize(new { id, ok = error == null, error, picture, achievements, state = State() }, s_json));
+        if (_over)
+            Close();
     }
 
     private void Do(string? what, JsonElement asked)
@@ -69,6 +79,12 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             case "start":   // the page is there
                 if (!GameData.Ready)
                     GameData.MakeAgain();
+                if (Updates.Possible)
+                    Task.Run(() =>
+                    {
+                        Updates.LookQuietly();
+                        send(JsonSerializer.Serialize(new { state = State() }, s_json));
+                    });
                 ModShelf.Refresh();
                 break;
             case "play":
@@ -131,6 +147,19 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
 
             case "signIn": PlayerAccount.SignIn((Text("name") ?? "").Trim(), Text("password") ?? ""); break;
             case "signOut": PlayerAccount.SignOut(); break;
+
+            case "lookForUpdate": Updates.Look(); break;
+            case "update":
+                RunningGame.MustNotPlay();
+                int told = -1;
+                Updates.Install(part =>
+                {
+                    if ((int)(part * 100) is var now && now != told)
+                        send(JsonSerializer.Serialize(new { progress = told = now }, s_json));
+                }, Arguments);
+                _over = true;
+                break;
+            case "cancelUpdate": break;   // done as it came
 
             case "retroAchievements": Process.Start(new ProcessStartInfo("https://retroachievements.org") { UseShellExecute = true })?.Dispose(); break;
             case "open":
@@ -229,7 +258,9 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
         Settings settings = chosen.Settings;
         return new
         {
-            version = Assembly.GetExecutingAssembly().GetName().Version!.ToString(3),
+            version = Updates.Current.ToString(),
+            updated = Updated,
+            update = Updates.Possible ? new { newer = Updates.Newer?.ToString(), Updates.Looked } : null,
             busy = _busy,
             ready = GameData.Ready,
             playing = RunningGame.Profile?.Id,
