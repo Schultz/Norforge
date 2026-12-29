@@ -26,7 +26,10 @@ nav h1 { padding: 0 26px 26px; font-size: 30px; color: var(--magma); }
 #tabs button { display: block; width: 100%; padding: 11px 26px; text-align: left; font-size: 17px; color: var(--dim); border-left: 4px solid transparent; }
 #tabs button:hover { color: var(--text); background: #ffffff08; }
 #tabs button[aria-selected=true] { color: var(--text); background: linear-gradient(90deg, #ff743430, transparent); border-color: var(--magma); }
-#who { margin-top: auto; padding: 0 18px; }
+#newer { margin-top: auto; padding: 0 18px 14px; }
+#newer button { width: 100%; text-align: left; color: #240a02; background: var(--magma); }
+#newer button:hover { filter: brightness(1.12); }
+#who { padding: 0 18px; }
 #who small { display: block; padding: 0 8px 4px; color: var(--dim); }
 #who button { width: 100%; padding: 10px 12px; text-align: left; background: var(--rock2); clip-path: var(--cut); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 #who button:hover { background: var(--rock3); }
@@ -114,6 +117,7 @@ dialog::backdrop { background: #08050ac0; }
 dialog h2 { font-size: 22px; margin-bottom: 10px; }
 dialog p { color: var(--dim); margin-bottom: 18px; }
 dialog pre { max-height: 260px; overflow: auto; margin-bottom: 18px; padding: 12px; background: var(--rock); font: 12px/1.5 Consolas, monospace; white-space: pre-wrap; user-select: text; }
+dialog progress { width: 100%; }
 dialog .row { justify-content: flex-end; margin-top: 20px; }
 #hints { position: fixed; left: 276px; bottom: 8px; display: none; align-items: center; gap: 8px; padding: 3px 12px 3px 6px; color: var(--dim); background: #120c14e0; pointer-events: none; }
 #hints b { min-width: 24px; padding: 0 7px; text-align: center; color: var(--text); background: var(--rock3); border-radius: 12px; }
@@ -121,7 +125,7 @@ dialog .row { justify-content: flex-end; margin-top: 20px; }
 #hints b + b { margin-left: 0; }
 .pad #hints { display: flex; }
 .pad :focus { outline: 3px solid var(--visor); outline-offset: 2px; }
-.pad .quiet:focus, .pad .switch:focus, .pad #who button:focus { background: #4d7a2c; color: var(--text); }
+.pad .quiet:focus, .pad #newer button:focus, .pad .switch:focus, .pad #who button:focus { background: #4d7a2c; color: var(--text); }
 .pad .go:focus { filter: brightness(1.2); box-shadow: none; }
 #keys { width: min(660px, 94vw); }
 .typed { min-height: 44px; margin-bottom: 14px; padding: 8px 12px; font-size: 18px; background: var(--rock); border: 1px solid var(--line); overflow-wrap: anywhere; }

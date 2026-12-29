@@ -6,6 +6,9 @@ obj/
 saves/
 screenshots/
 
+# tools/package.ps1
+/package/
+
 # Super Metroid's ROM and anything made from it: never commit
 *.sfc
 *.smc

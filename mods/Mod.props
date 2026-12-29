@@ -5,7 +5,7 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
-    <OutputPath>$(MSBuildThisFileDirectory)..\src\Norforge\bin\$(Configuration)\net10.0\Mods\$(MSBuildProjectName)\</OutputPath>
+    <OutputPath Condition="'$(ArtifactsPath)' == ''">$(MSBuildThisFileDirectory)..\src\Norforge\bin\$(Configuration)\net10.0\Mods\$(MSBuildProjectName)\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <!-- Only the API: the game's own code under it changes from a version to the next -->

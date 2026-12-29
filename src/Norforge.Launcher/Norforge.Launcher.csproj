@@ -9,11 +9,12 @@
     <AssemblyName>NorforgeLauncher</AssemblyName>
     <RootNamespace>Norforge.Launcher</RootNamespace>
     <ApplicationIcon>..\Norforge\Icon.ico</ApplicationIcon>
-    <OutputPath>..\Norforge\bin\$(Configuration)\net10.0\Launcher\</OutputPath>
+    <OutputPath Condition="'$(ArtifactsPath)' == ''">..\Norforge\bin\$(Configuration)\net10.0\Launcher\</OutputPath>
     <AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
   </PropertyGroup>
   <ItemGroup>
     <InternalsVisibleTo Include="LauncherCheck" />
+    <AssemblyMetadata Include="UpdateAddress" Value="$(UpdateAddress)" />   <!-- Release.props; for Model/Updates.cs -->
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Photino.NET" Version="4.0.16" />

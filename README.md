@@ -66,6 +66,21 @@ rooms of one screen, the menus and the title. Enemies move and shots go on as fa
 saves, keeps that to the console's screen. With widescreen or HD on, sprites no longer blink when there are many. With both off (F4,
 F5) and `--no-mods`, the game and its picture are the console's.
 
+## A package for players
+
+    pwsh tools/package.ps1
+
+makes `package/Norforge-<version>-win-x64.zip` and its `SHA256SUMS.txt`: the game, the launcher, the mods and .NET itself, so that
+nothing has to be installed. It needs `native/out/rcheevos.dll` (above), and fails if anything made from the ROM, a player's file or a
+folder of this computer's user is in the .zip (`tools/package-check.ps1`). It sends nothing anywhere.
+
+`Release.props` has the version, for the game and the launcher, and `UpdateAddress`, where the launcher looks for a newer one: a folder on
+the web with these two files. It is empty for now, and then the launcher asks the network nothing. With an address, the launcher looks
+when it starts and says if there is a newer version; when the player chooses to, it downloads it, checks its SHA-256, starts it once to see that it
+runs, and changes the program's files one for the other. If any of it fails, the version before stays as it was. Only what `files.txt` names is replaced:
+profiles, saves, the game's data and added mods are not touched. A copy built from the source never looks.
+To try it: `NorforgeLauncher --updates http://127.0.0.1:<port>/`, from an unpacked package.
+
 ## How it works
 
     src/Norforge             the window: pace, buttons, sound
@@ -91,7 +106,7 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 
 ## Checks
 
-    LauncherCheck <Norforge.exe> <rom>      all that the launcher's page can ask, in a folder of its own, without a window
+    LauncherCheck <Norforge.exe> <rom>      all that the launcher's page can ask, and its updates from a server of its own, in a folder of its own, without a window
     AchievementsCheck                       Norforge's achievements, and RetroAchievements against a server of its own: they are asked nothing
     AchievementsCheck serve <port>          that server alone, for the game or the launcher with --achievements-host http://127.0.0.1:<port>
 

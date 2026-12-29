@@ -69,6 +69,12 @@ internal static class RunningGame
     public static void MustNotPlay(Profile profile)
     {
         if (Profile == profile)
+            MustNotPlay();
+    }
+
+    public static void MustNotPlay()
+    {
+        if (Profile != null)
             throw new Refusal("Close the game first.");
     }
 }

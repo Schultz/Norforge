@@ -1,6 +1,9 @@
 using System.Buffers.Binary;
 using System.Collections.Concurrent;
+using System.Diagnostics;
 using System.IO.Compression;
+using System.Security.Cryptography;
+using System.Text;
 using System.Text.Json;
 using System.Text.Json.Nodes;
 using Norforge.Launcher.Model;
@@ -9,6 +12,23 @@ using Norforge.Launcher.Shell;
 // Every request of the launcher's page, sent to its bridge as the page does, in a new folder; and what is on the disk after.
 //   LauncherCheck <Norforge.exe> <rom>
 // Exit code: 0 all right, 1 not.
+
+// Started as the launcher of a newer version: before it is put in place, then after; or as something that is open
+if (args is ["--version"])
+{
+    Console.WriteLine(File.ReadAllText(Path.Combine(AppContext.BaseDirectory, "version.txt")));
+    return 0;
+}
+if (args.Contains("--updated"))
+{
+    File.WriteAllText(Path.Combine(AppContext.BaseDirectory, "started.txt"), string.Join('\n', args));
+    return 0;
+}
+if (args is ["--wait"])
+{
+    Thread.Sleep(60000);
+    return 0;
+}
 
 // Started by the launcher in the game's place
 if (args.Contains("--profile"))
@@ -26,6 +46,7 @@ string game = Path.GetFullPath(args[0]), rom = args[1], folder = Path.Combine(Pa
 int wrong = 0, id = 0;
 var sent = new BlockingCollection<JsonNode>();
 string? chosenFile = null;
+bool closed = false;
 Directory.CreateDirectory(Path.Combine(folder, "saves"));
 try
 {
@@ -198,6 +219,8 @@ try
     Ask("play");
     Check("a crash is told", ((string?)Next()["problem"])?.Contains("of the check") == true);
 
+    CheckUpdates();
+
     ProfileStore.Load();
     Check("all of it is there at the next start", ProfileStore.All.Count == 2 && ProfileStore.Chosen.Id == first && ProfileStore.Chosen.LastPlayed != null);
 }
@@ -208,12 +231,155 @@ finally
 Console.WriteLine(wrong == 0 ? "OK" : $"{wrong} WRONG");
 return wrong == 0 ? 0 : 1;
 
+// Updates: from a server of the check's own, of a made-up program in the check's folder. Its launcher is this program
+void CheckUpdates()
+{
+    string program = Path.Combine(folder, "program"), current = Updates.Current.ToString(), next = $"{Updates.Current.Major}.{Updates.Current.Minor + 1}.0", zipName = $"Norforge-{next}-win-x64.zip";
+    void Put(string name, string text)
+    {
+        Directory.CreateDirectory(Path.GetDirectoryName(Path.Combine(program, name))!);
+        File.WriteAllText(Path.Combine(program, name), text);
+    }
+    string[] came = ["Norforge.exe", "gone.dll", "Launcher/NorforgeLauncher.exe", "Mods/Gone/Gone.dll", "Mods/Stays/Stays.dll", "files.txt"];
+    foreach (string name in came)
+        Put(name, name == "files.txt" ? string.Join('\n', came) : "old " + name);
+    Put("Mods/Mine/Mine.dll", "the player's");
+    Put("Mods/New/New.dll", "the player's, of the same name");
+    Put("notes.txt", "the player's");
+
+    (string, byte[])[] launcher = [.. Directory.GetFiles(AppContext.BaseDirectory).Where(f => Path.GetFileName(f) is not ("NorforgeLauncher.exe" or "version.txt"))
+        .Select(f => ($"Norforge/Launcher/{(Path.GetFileName(f) == "LauncherCheck.exe" ? "NorforgeLauncher.exe" : Path.GetFileName(f))}", File.ReadAllBytes(f)))];
+    byte[] Package(string says, params (string, byte[])[] more) => Convert.FromBase64String(Zip([("Norforge/Norforge.exe", "new"u8.ToArray()), ("Norforge/Mods/Stays/Stays.dll", "new"u8.ToArray()),
+        ("Norforge/Mods/New/New.dll", "new"u8.ToArray()), ("Norforge/files.txt", "Norforge.exe\nLauncher/NorforgeLauncher.exe\nMods/Stays/Stays.dll\nMods/New/New.dll\nfiles.txt\n"u8.ToArray()),
+        ("Norforge/Launcher/version.txt", Encoding.UTF8.GetBytes(says)), .. launcher, .. more]));
+    byte[] good = Package(next);
+
+    using var server = new UpdateServer(20000 + Environment.ProcessId % 2000);
+    void Offer(string version, byte[] file, byte[]? summed = null)
+    {
+        string name = $"Norforge-{version}-win-x64.zip";
+        server.Files[name] = file;
+        server.Files["SHA256SUMS.txt"] = Encoding.UTF8.GetBytes($"{new string('0', 64)}  other.zip\n{Convert.ToHexString(SHA256.HashData(summed ?? file)).ToLowerInvariant()}  {name}\n");
+    }
+    Dictionary<string, string> Look(string of) => Directory.GetFiles(of, "*", SearchOption.AllDirectories).Where(f => !f.EndsWith("launcher.log"))
+        .ToDictionary(f => Path.GetRelativePath(of, f).Replace('\\', '/'), f => Convert.ToHexString(SHA256.HashData(File.ReadAllBytes(f))));
+    static bool Same(Dictionary<string, string> a, Dictionary<string, string> b) => a.Count == b.Count && a.All(f => b.TryGetValue(f.Key, out string? sum) && sum == f.Value);
+    int AskedFor(string name)
+    {
+        lock (server.Asked)
+            return server.Asked.Count(a => a.Name == name);
+    }
+
+    Offer(next, good);
+    // The page's start, then what comes by itself
+    JsonNode? AtStart()
+    {
+        JsonNode state = Ask("start");
+        for (int i = 0; Updates.Possible && Updates.Looked == null && i < 300; i++)
+            Thread.Sleep(100);
+        return Updates.Possible ? Ask("choose", new { profile = (string)state["chosen"]! })["update"] : state["update"];
+    }
+    Folders.Set(folder, game);
+    Updates.Set(null, program);
+    if (!Updates.Possible)   // (the setting may have an address one day)
+        Check("with no address, nothing is said", AtStart() == null);
+    Updates.Set("", program);
+    Check("an empty address: nothing is said", AtStart() == null);
+    Refused("looking for updates with no address", "lookForUpdate");
+    Refused("an update with no address", "update");
+    Updates.Set(server.Address, folder);
+    Check("a build of the source does not look", AtStart() == null);
+    Check("nothing was asked of the network", server.Asked.Count == 0);
+
+    Updates.Set($"http://localhost:{new Uri(server.Address).Port}/", program);
+    Refused("an address that is not https", "lookForUpdate");
+    Check("it was not asked", server.Asked.Count == 0);
+
+    Updates.Set(server.Address, program);
+    Offer(current, good);
+    Check("the same version is not offered", AtStart() is { } same && same["newer"] == null && (bool)same["looked"]!);
+    Refused("an update to the same version", "update");
+    Offer("0.0.9", good);
+    Check("nor an older one", Ask("lookForUpdate")["update"]!["newer"] == null);
+    server.Files.Clear();
+    Updates.Set(server.Address, program);
+    Check("no answer when it starts: no error", AtStart() is { } none && none["newer"] == null && !(bool)none["looked"]!);
+    Refused("no answer when asked for", "lookForUpdate");
+    Offer(next, good);
+    Updates.Set(server.Address, program);
+    Check("a newer one is told when it starts", (string?)AtStart()?["newer"] == next);
+
+    // What goes wrong leaves all as it was
+    Dictionary<string, string> before = Look(program), players = Look(folder);
+    void Fails(string name)
+    {
+        Refused(name, "update");
+        Check("    all as before", Same(before, Look(program)) && Same(players, Look(folder)) && !Directory.Exists(Path.Combine(program, ".update")) && !closed);
+    }
+    Offer(next, good, [1]);
+    Fails("a wrong checksum");
+    Offer(next, good);
+    server.CutAt = good.Length / 2;
+    Fails("a download cut off");
+    server.Silent = () => new Bridge(_ => { }, (_, _, _) => null).Receive("""{"id":0,"do":"cancelUpdate"}""");
+    Fails("a download that is cancelled");
+    (server.CutAt, server.Silent) = (null, null);
+    server.Files.Remove(zipName);
+    Fails("a file that is not there");
+    Offer(next, good[..(good.Length / 2)]);
+    Fails("a .zip that is broken, though its checksum is right");
+    Offer(next, Package("0.0.1"));
+    Fails("a launcher of another version than told");
+    Offer(next, Convert.FromBase64String(Zip(("Norforge/files.txt", [1]), ("Norforge/Launcher/NorforgeLauncher.exe", [1, 2, 3]))));
+    Fails("a launcher that does not start");
+    Offer(next, Package(next, ("../../out.txt", [1])));
+    Fails("a .zip that leads out of its folder");
+    Offer(next, good);
+    using (File.Open(Path.Combine(program, "Mods/Stays/Stays.dll"), FileMode.Open, FileAccess.Read, FileShare.Read))
+        Fails("a file in use, after others were changed");
+    string open = Path.Combine(folder, "program", "Norforge.exe");
+    foreach (string file in Directory.GetFiles(AppContext.BaseDirectory))
+        File.Copy(file, Path.Combine(program, Path.GetFileName(file) == "LauncherCheck.exe" ? "Norforge.exe" : Path.GetFileName(file)), true);
+    before = Look(program);
+    players = Look(folder);
+    using (Process running = Process.Start(new ProcessStartInfo(open, ["--wait"]) { UseShellExecute = false, CreateNoWindow = true })!)
+    {
+        Fails("while the game is open");
+        running.Kill();
+        running.WaitForExit();
+    }
+
+    // And right
+    string mine = File.ReadAllText(Path.Combine(program, "Mods/New/New.dll"));
+    Ask("update");
+    for (int i = 0; !closed && i < 100; i++)
+        Thread.Sleep(20);
+    Check("the launcher closes", closed);
+    Check("the new files are there", new[] { "Norforge.exe", "Mods/Stays/Stays.dll", "Mods/New/New.dll" }.All(f => File.ReadAllText(Path.Combine(program, f)) == "new"));
+    Check("those that it has no more are gone", !File.Exists(Path.Combine(program, "gone.dll")) && !Directory.Exists(Path.Combine(program, "Mods/Gone")));
+    Check("the player's files beside them stay", File.ReadAllText(Path.Combine(program, "Mods/Mine/Mine.dll")) == "the player's" && File.ReadAllText(Path.Combine(program, "notes.txt")) == "the player's");
+    Check("one that had a new file's name is kept aside", Directory.GetFiles(Folders.Deleted, "New.dll", SearchOption.AllDirectories) is [var aside] && File.ReadAllText(aside) == mine);
+    Dictionary<string, string> after = Look(folder);
+    Check("profiles, saves, mods, the game's data: the same", players.Where(f => !f.Key.StartsWith("program/")).All(f => after.TryGetValue(f.Key, out string? sum) && sum == f.Value));
+    string startedFile = Path.Combine(program, "Launcher", "started.txt");
+    for (int i = 0; !File.Exists(startedFile) && i < 100; i++)
+        Thread.Sleep(100);
+    Thread.Sleep(300);
+    Check("the new launcher is started, with the same folders", File.Exists(startedFile) && File.ReadAllText(startedFile) == $"--data\n{folder}\n--updated\n{Environment.ProcessId}");
+    Updates.AfterStart(null);
+    for (int i = 0; Directory.Exists(Path.Combine(program, ".update")) && i < 100; i++)
+        Thread.Sleep(100);
+    Check("then nothing is left of the update", !Directory.Exists(Path.Combine(program, ".update")));
+    Check("asked with nothing about the player or the computer", server.Asked.All(a => a.Headers == $"Host: {new Uri(server.Address).Authority}, User-Agent: NorforgeLauncher") && AskedFor(zipName) > 0);
+    Updates.Set("", program);
+}
+
 JsonNode Send(string what, object? more)
 {
     JsonObject asked = more == null ? [] : JsonSerializer.SerializeToNode(more)!.AsObject();
     asked["id"] = ++id;
     asked["do"] = what;
-    new Bridge(text => sent.Add(JsonNode.Parse(text)!), (_, _, _) => chosenFile).Receive(asked.ToJsonString());
+    new Bridge(text => sent.Add(JsonNode.Parse(text)!), (_, _, _) => chosenFile) { Arguments = ["--data", folder], Close = () => closed = true }.Receive(asked.ToJsonString());
     JsonNode answer;
     do
         answer = Next();

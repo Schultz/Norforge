@@ -87,9 +87,19 @@ work Triforge is built on are in THIRD-PARTY-NOTICES.txt.
 Triforge holds nothing of The Legend of Zelda: A Link to the Past: no ROM, no data made from one. The game and its
 content belong to Nintendo; Triforge is not affiliated with Nintendo. This license covers Triforge's own code only.
 
-== MonoGame (https://github.com/MonoGame/MonoGame): the window, a NuGet package, under its own license (Ms-PL and MIT)
+== MonoGame (https://github.com/MonoGame/MonoGame): the window, a NuGet package, under its own license (Ms-PL and MIT), in MonoGame.txt
 
-== Photino (https://github.com/tryphotino/photino.NET): the launcher's window, a NuGet package, under its own license (Apache-2.0)
+The licenses named here by a file are in the Licenses folder of a package, and in docs/licenses/ of the source (those that
+tools/package.ps1 takes from the NuGet packages: only in a package).
+
+With MonoGame come, each a library of its own beside the game:
+   SDL 2 (https://github.com/libsdl-org/SDL): the window and the controllers, SDL2.dll, Zlib, in SDL.txt
+   OpenAL Soft (https://github.com/kcat/openal-soft): the sound, openal.dll, GNU LGPL 2 or later, in OpenAL-Soft.txt and
+   OpenAL-Soft-parts.txt. It is as MonoGame's package MonoGame.Library.OpenAL has it; another build of it may take its place
+   NVorbis (https://github.com/NVorbis/NVorbis): NVorbis.dll, MIT, in NVorbis.txt
+
+== Photino (https://github.com/tryphotino/photino.NET): the launcher's window, a NuGet package, under its own license (Apache-2.0), in Photino.txt;
+   with it WebView2Loader.dll, Copyright (C) Microsoft Corporation, in WebView2.txt
 
 == rcheevos (https://github.com/RetroAchievements/rcheevos): RetroAchievements' library, built as rcheevos.dll
 
@@ -118,6 +128,9 @@ SOFTWARE.
 == Inter (https://github.com/rsms/inter): the font of the notices, SIL Open Font License 1.1, in Fonts/Inter-OFL.txt
 
 == FontStashSharp (https://github.com/FontStashSharp/FontStashSharp): draws it, a NuGet package, under its own license (Zlib);
-   with it StbTrueTypeSharp and StbImageSharp (Unlicense or MIT) and Cyotek.Drawing.BitmapFont (MIT)
+   with it StbTrueTypeSharp and StbImageSharp (Unlicense or MIT) and Cyotek.Drawing.BitmapFont (MIT, in Cyotek.Drawing.BitmapFont.txt)
 
 == System.Security.Cryptography.ProtectedData (https://github.com/dotnet/runtime): keeps the account's token, a NuGet package (MIT)
+
+== .NET (https://github.com/dotnet/runtime): what the programs run on, in a package, with System.IO.Hashing; MIT, in NET.txt, and the
+   notices of its own parts in NET-third-party.txt
