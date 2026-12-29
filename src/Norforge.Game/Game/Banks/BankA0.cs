@@ -2512,7 +2512,7 @@ public static unsafe partial class GameCode
     {
         enemy_processing_stage = 5;
         ushort rx = (byte)(power_bomb_explosion_radius >> 8);
-        ushort ry = (ushort)(rx + (rx >> 1) >> 1);
+        ushort ry = (ushort)(rx + (rx >> 1) + (rx & 1) >> 1);   // LSR, then ADC: the bit shifted out too, that sm leaves out
         for (int i = 0x7c0; rx != 0 && i >= 0; i -= 0x40)
         {
             EnemyData* E = gEnemyData(i);

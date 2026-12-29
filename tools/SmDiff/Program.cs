@@ -465,7 +465,7 @@ int PlayGame(string file, int frames, ReferenceMode mode, bool idle, int seed, i
             return;
         }
         var some = new List<int>();
-        for (int i = 0; i < wide * high; i++)
+        for (int i = 0; i < Math.Min(wide * high, 0x3200); i++)   // no room is larger; a size not yet read could be
             if (Word(0x10002 + i * 2) >> 12 is not (0 or 1 or 8))   // level_data: neither air nor a slope nor solid
                 some.Add(i);
         if (some.Count == 0)

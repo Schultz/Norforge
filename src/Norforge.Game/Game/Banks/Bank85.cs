@@ -345,6 +345,8 @@ public static unsafe partial class GameCode
         WriteReg(CGDATA, (byte)(palette_buffer[25] >> 8));
         WriteReg(CGDATA, palette_buffer[26]);
         WriteReg(CGDATA, (byte)(palette_buffer[26] >> 8));
+        HdmaObjectHandler();   // sm leaves these two out
+        HandleSoundEffects();
     }
 
     public static byte OpenMessageBox_Async()  // 0x85844C

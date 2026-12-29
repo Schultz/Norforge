@@ -4948,1689 +4948,1683 @@ static uint64 F3757(uint64 *a) { Ridley_Func_101(); return 0; }
 static uint64 F3758(uint64 *a) { Ridley_Func_102(); return 0; }
 static uint64 F3759(uint64 *a) { return (uint32)Ridley_Func_103(a[0], a[1]); }
 static uint64 F3760(uint64 *a) { Ridley_Func_104_0(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F3761(uint64 *a) { Ridley_Func_104(a[0], a[1], a[2], a[3], a[4]); return 0; }
-static uint64 F3762(uint64 *a) { Ridley_Func_105(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F3763(uint64 *a) { Ridley_Func_106(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F3764(uint64 *a) { Ridley_Func_107(a[0], a[1], a[2]); return 0; }
-static uint64 F3765(uint64 *a) { Ridley_Func_111(a[0], a[1], a[2]); return 0; }
-static uint64 F3766(uint64 *a) { Ridley_Func_112(); return 0; }
-static uint64 F3767(uint64 *a) { Ridley_Func_113(a[0]); return 0; }
-static uint64 F3768(uint64 *a) { Ridley_Func_114(); return 0; }
-static uint64 F3769(uint64 *a) { Ridley_Func_115(); return 0; }
-static uint64 F3770(uint64 *a) { Ridley_Func_116(); return 0; }
-static uint64 F3771(uint64 *a) { Ridley_Func_117(); return 0; }
-static uint64 F3772(uint64 *a) { Ridley_Func_118(); return 0; }
-static uint64 F3773(uint64 *a) { Ridley_Func_119(a[0]); return 0; }
-static uint64 F3774(uint64 *a) { Ridley_Func_120(); return 0; }
-static uint64 F3775(uint64 *a) { sub_A6DB2A(); return 0; }
-static uint64 F3776(uint64 *a) { sub_A6DBC2(a[0], a[1], a[2]); return 0; }
+static uint64 F3761(uint64 *a) { Ridley_Func_111(a[0], a[1], a[2]); return 0; }
+static uint64 F3762(uint64 *a) { Ridley_Func_112(); return 0; }
+static uint64 F3763(uint64 *a) { Ridley_Func_113(a[0]); return 0; }
+static uint64 F3764(uint64 *a) { Ridley_Func_114(); return 0; }
+static uint64 F3765(uint64 *a) { Ridley_Func_115(); return 0; }
+static uint64 F3766(uint64 *a) { Ridley_Func_116(); return 0; }
+static uint64 F3767(uint64 *a) { Ridley_Func_117(); return 0; }
+static uint64 F3768(uint64 *a) { Ridley_Func_118(); return 0; }
+static uint64 F3769(uint64 *a) { Ridley_Func_119(a[0]); return 0; }
+static uint64 F3770(uint64 *a) { Ridley_Func_120(); return 0; }
+static uint64 F3771(uint64 *a) { sub_A6DB2A(); return 0; }
+static uint64 F3772(uint64 *a) { sub_A6DBC2(a[0], a[1], a[2]); return 0; }
 uint16 CallBabyMetroidInstr(uint32, uint16);
-static uint64 F3777(uint64 *a) { return (uint32)CallBabyMetroidInstr(a[0], a[1]); }
-static uint64 F3778(uint64 *a) { sub_A6DC13(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F3779(uint64 *a) { return (uint32)Ridley_Func_121(); }
-static uint64 F3780(uint64 *a) { sub_A6DF59(); return 0; }
-static uint64 F3781(uint64 *a) { Ridley_Shot(); return 0; }
-static uint64 F3782(uint64 *a) { Ridley_Powerbomb(); return 0; }
-static uint64 F3783(uint64 *a) { Ridley_Func_126(); return 0; }
-static uint64 F3784(uint64 *a) { Ridley_Func_127(); return 0; }
-static uint64 F3785(uint64 *a) { Ridley_Func_129(); return 0; }
-static uint64 F3786(uint64 *a) { return (uint64)Ridley_Instr_5(a[0], (void *)a[1]); }
-static uint64 F3787(uint64 *a) { return (uint64)Ridley_Instr_6(a[0], (void *)a[1]); }
-static uint64 F3788(uint64 *a) { return (uint64)Ridley_Instr_10(a[0], (void *)a[1]); }
-static uint64 F3789(uint64 *a) { return (uint64)Ridley_Instr_4(a[0], (void *)a[1]); }
-static uint64 F3790(uint64 *a) { return (uint64)Ridley_Instr_3(a[0], (void *)a[1]); }
-static uint64 F3791(uint64 *a) { return (uint64)Ridley_Instr_2(a[0], (void *)a[1]); }
-static uint64 F3792(uint64 *a) { return (uint64)Ridley_Instr_1(a[0], (void *)a[1]); }
-static uint64 F3793(uint64 *a) { return (uint64)Ridley_Instr_14(a[0], (void *)a[1]); }
-static uint64 F3794(uint64 *a) { return (uint64)Ridley_Instr_9(a[0], (void *)a[1]); }
-static uint64 F3795(uint64 *a) { return (uint64)Ridley_Instr_7(a[0], (void *)a[1]); }
-static uint64 F3796(uint64 *a) { return (uint64)Ridley_Instr_8(a[0], (void *)a[1]); }
-static uint64 F3797(uint64 *a) { return (uint64)Ridley_Instr_11(a[0], (void *)a[1]); }
-static uint64 F3798(uint64 *a) { return (uint64)Ridley_Instr_12(a[0], (void *)a[1]); }
-static uint64 F3799(uint64 *a) { return (uint64)Ridley_Instr_13(a[0], (void *)a[1]); }
-static uint64 F3800(uint64 *a) { return (uint64)Ridley_E90C(a[0], (void *)a[1], a[2]); }
-static uint64 F3801(uint64 *a) { return (uint64)Ridley_Instr_15(a[0], (void *)a[1]); }
-static uint64 F3802(uint64 *a) { return (uint64)Ridley_Instr_16(a[0], (void *)a[1]); }
-static uint64 F3803(uint64 *a) { CeresSteam_Init(); return 0; }
+static uint64 F3773(uint64 *a) { return (uint32)CallBabyMetroidInstr(a[0], a[1]); }
+static uint64 F3774(uint64 *a) { sub_A6DC13(a[0], a[1], a[2], a[3]); return 0; }
+static uint64 F3775(uint64 *a) { return (uint32)Ridley_Func_121(); }
+static uint64 F3776(uint64 *a) { sub_A6DF59(); return 0; }
+static uint64 F3777(uint64 *a) { Ridley_Shot(); return 0; }
+static uint64 F3778(uint64 *a) { Ridley_Powerbomb(); return 0; }
+static uint64 F3779(uint64 *a) { Ridley_Func_126(); return 0; }
+static uint64 F3780(uint64 *a) { Ridley_Func_127(); return 0; }
+static uint64 F3781(uint64 *a) { Ridley_Func_129(); return 0; }
+static uint64 F3782(uint64 *a) { return (uint64)Ridley_Instr_5(a[0], (void *)a[1]); }
+static uint64 F3783(uint64 *a) { return (uint64)Ridley_Instr_6(a[0], (void *)a[1]); }
+static uint64 F3784(uint64 *a) { return (uint64)Ridley_Instr_10(a[0], (void *)a[1]); }
+static uint64 F3785(uint64 *a) { return (uint64)Ridley_Instr_4(a[0], (void *)a[1]); }
+static uint64 F3786(uint64 *a) { return (uint64)Ridley_Instr_3(a[0], (void *)a[1]); }
+static uint64 F3787(uint64 *a) { return (uint64)Ridley_Instr_2(a[0], (void *)a[1]); }
+static uint64 F3788(uint64 *a) { return (uint64)Ridley_Instr_1(a[0], (void *)a[1]); }
+static uint64 F3789(uint64 *a) { return (uint64)Ridley_Instr_14(a[0], (void *)a[1]); }
+static uint64 F3790(uint64 *a) { return (uint64)Ridley_Instr_9(a[0], (void *)a[1]); }
+static uint64 F3791(uint64 *a) { return (uint64)Ridley_Instr_7(a[0], (void *)a[1]); }
+static uint64 F3792(uint64 *a) { return (uint64)Ridley_Instr_8(a[0], (void *)a[1]); }
+static uint64 F3793(uint64 *a) { return (uint64)Ridley_Instr_11(a[0], (void *)a[1]); }
+static uint64 F3794(uint64 *a) { return (uint64)Ridley_Instr_12(a[0], (void *)a[1]); }
+static uint64 F3795(uint64 *a) { return (uint64)Ridley_Instr_13(a[0], (void *)a[1]); }
+static uint64 F3796(uint64 *a) { return (uint64)Ridley_E90C(a[0], (void *)a[1], a[2]); }
+static uint64 F3797(uint64 *a) { return (uint64)Ridley_Instr_15(a[0], (void *)a[1]); }
+static uint64 F3798(uint64 *a) { return (uint64)Ridley_Instr_16(a[0], (void *)a[1]); }
+static uint64 F3799(uint64 *a) { CeresSteam_Init(); return 0; }
 void CallCeresSteamFunc(uint32, uint16);
-static uint64 F3804(uint64 *a) { CallCeresSteamFunc(a[0], a[1]); return 0; }
-static uint64 F3805(uint64 *a) { CeresSteam_Main(); return 0; }
-static uint64 F3806(uint64 *a) { CeresSteam_Func_1(a[0]); return 0; }
-static uint64 F3807(uint64 *a) { CeresSteam_Touch(); return 0; }
-static uint64 F3808(uint64 *a) { return (uint64)CeresSteam_Instr_1(a[0], (void *)a[1]); }
-static uint64 F3809(uint64 *a) { return (uint64)CeresSteam_Instr_2(a[0], (void *)a[1]); }
-static uint64 F3810(uint64 *a) { return (uint64)CeresSteam_Instr_3(a[0], (void *)a[1]); }
-static uint64 F3811(uint64 *a) { return (uint64)CeresDoor_Instr_6(a[0], (void *)a[1]); }
-static uint64 F3812(uint64 *a) { return (uint64)CeresDoor_Instr_4(a[0], (void *)a[1]); }
-static uint64 F3813(uint64 *a) { return (uint64)CeresDoor_Instr_8(a[0], (void *)a[1]); }
-static uint64 F3814(uint64 *a) { CeresDoor_Func_6b(); return 0; }
-static uint64 F3815(uint64 *a) { return (uint64)CeresSteam_Instr_4(a[0], (void *)a[1]); }
-static uint64 F3816(uint64 *a) { return (uint64)CeresDoor_Instr_1(a[0], (void *)a[1]); }
-static uint64 F3817(uint64 *a) { return (uint64)CeresDoor_Instr_3(a[0], (void *)a[1]); }
-static uint64 F3818(uint64 *a) { return (uint64)CeresSteam_Instr_5(a[0], (void *)a[1]); }
-static uint64 F3819(uint64 *a) { return (uint64)CeresDoor_Instr_5(a[0], (void *)a[1]); }
-static uint64 F3820(uint64 *a) { return (uint64)CeresDoor_Instr_2(a[0], (void *)a[1]); }
-static uint64 F3821(uint64 *a) { return (uint64)CeresDoor_Instr_7(a[0], (void *)a[1]); }
-static uint64 F3822(uint64 *a) { CeresDoor_Init(); return 0; }
-static uint64 F3823(uint64 *a) { CeresDoor_Func_1(a[0]); return 0; }
+static uint64 F3800(uint64 *a) { CallCeresSteamFunc(a[0], a[1]); return 0; }
+static uint64 F3801(uint64 *a) { CeresSteam_Main(); return 0; }
+static uint64 F3802(uint64 *a) { CeresSteam_Func_1(a[0]); return 0; }
+static uint64 F3803(uint64 *a) { CeresSteam_Touch(); return 0; }
+static uint64 F3804(uint64 *a) { return (uint64)CeresSteam_Instr_1(a[0], (void *)a[1]); }
+static uint64 F3805(uint64 *a) { return (uint64)CeresSteam_Instr_2(a[0], (void *)a[1]); }
+static uint64 F3806(uint64 *a) { return (uint64)CeresSteam_Instr_3(a[0], (void *)a[1]); }
+static uint64 F3807(uint64 *a) { return (uint64)CeresDoor_Instr_6(a[0], (void *)a[1]); }
+static uint64 F3808(uint64 *a) { return (uint64)CeresDoor_Instr_4(a[0], (void *)a[1]); }
+static uint64 F3809(uint64 *a) { return (uint64)CeresDoor_Instr_8(a[0], (void *)a[1]); }
+static uint64 F3810(uint64 *a) { CeresDoor_Func_6b(); return 0; }
+static uint64 F3811(uint64 *a) { return (uint64)CeresSteam_Instr_4(a[0], (void *)a[1]); }
+static uint64 F3812(uint64 *a) { return (uint64)CeresDoor_Instr_1(a[0], (void *)a[1]); }
+static uint64 F3813(uint64 *a) { return (uint64)CeresDoor_Instr_3(a[0], (void *)a[1]); }
+static uint64 F3814(uint64 *a) { return (uint64)CeresSteam_Instr_5(a[0], (void *)a[1]); }
+static uint64 F3815(uint64 *a) { return (uint64)CeresDoor_Instr_5(a[0], (void *)a[1]); }
+static uint64 F3816(uint64 *a) { return (uint64)CeresDoor_Instr_2(a[0], (void *)a[1]); }
+static uint64 F3817(uint64 *a) { return (uint64)CeresDoor_Instr_7(a[0], (void *)a[1]); }
+static uint64 F3818(uint64 *a) { CeresDoor_Init(); return 0; }
+static uint64 F3819(uint64 *a) { CeresDoor_Func_1(a[0]); return 0; }
 void CallCeresDoor(uint32);
-static uint64 F3824(uint64 *a) { CallCeresDoor(a[0]); return 0; }
-static uint64 F3825(uint64 *a) { CeresDoor_Main(); return 0; }
-static uint64 F3826(uint64 *a) { CeresDoor_Func_2(); return 0; }
-static uint64 F3827(uint64 *a) { CeresDoor_Func_3(); return 0; }
-static uint64 F3828(uint64 *a) { CeresDoor_F773(a[0]); return 0; }
-static uint64 F3829(uint64 *a) { CeresDoor_Func_4(); return 0; }
-static uint64 F3830(uint64 *a) { CeresDoor_Func_5(a[0]); return 0; }
-static uint64 F3831(uint64 *a) { CeresDoor_Func_6(a[0]); return 0; }
-static uint64 F3832(uint64 *a) { CeresDoor_Func_7(); return 0; }
-static uint64 F3833(uint64 *a) { CeresDoor_Func_8(); return 0; }
-static uint64 F3834(uint64 *a) { Zebetites_Init(); return 0; }
+static uint64 F3820(uint64 *a) { CallCeresDoor(a[0]); return 0; }
+static uint64 F3821(uint64 *a) { CeresDoor_Main(); return 0; }
+static uint64 F3822(uint64 *a) { CeresDoor_Func_2(); return 0; }
+static uint64 F3823(uint64 *a) { CeresDoor_Func_3(); return 0; }
+static uint64 F3824(uint64 *a) { CeresDoor_F773(a[0]); return 0; }
+static uint64 F3825(uint64 *a) { CeresDoor_Func_4(); return 0; }
+static uint64 F3826(uint64 *a) { CeresDoor_Func_5(a[0]); return 0; }
+static uint64 F3827(uint64 *a) { CeresDoor_Func_6(a[0]); return 0; }
+static uint64 F3828(uint64 *a) { CeresDoor_Func_7(); return 0; }
+static uint64 F3829(uint64 *a) { CeresDoor_Func_8(); return 0; }
+static uint64 F3830(uint64 *a) { Zebetites_Init(); return 0; }
 void CallZebetitesFunc(uint32, uint16);
-static uint64 F3835(uint64 *a) { CallZebetitesFunc(a[0], a[1]); return 0; }
-static uint64 F3836(uint64 *a) { Zebetites_Main(); return 0; }
-static uint64 F3837(uint64 *a) { Zebetites_Func_1(a[0]); return 0; }
-static uint64 F3838(uint64 *a) { Zebetites_Func_2(a[0]); return 0; }
-static uint64 F3839(uint64 *a) { Zebetites_Func_3(); return 0; }
-static uint64 F3840(uint64 *a) { Zebetites_Func_6(); return 0; }
-static uint64 F3841(uint64 *a) { Zebetites_Func_7(a[0], a[1]); return 0; }
-static uint64 F3842(uint64 *a) { Zebetites_Func_8(); return 0; }
-static uint64 F3843(uint64 *a) { return (uint32)Zebetites_Func_9(); }
-static uint64 F3844(uint64 *a) { Zebetites_Func_5(); return 0; }
-static uint64 F3845(uint64 *a) { Zebetites_Func_4(); return 0; }
-static uint64 F3846(uint64 *a) { Zebetites_Touch(); return 0; }
-static uint64 F3847(uint64 *a) { Zebetites_Shot(); return 0; }
+static uint64 F3831(uint64 *a) { CallZebetitesFunc(a[0], a[1]); return 0; }
+static uint64 F3832(uint64 *a) { Zebetites_Main(); return 0; }
+static uint64 F3833(uint64 *a) { Zebetites_Func_1(a[0]); return 0; }
+static uint64 F3834(uint64 *a) { Zebetites_Func_2(a[0]); return 0; }
+static uint64 F3835(uint64 *a) { Zebetites_Func_3(); return 0; }
+static uint64 F3836(uint64 *a) { Zebetites_Func_6(); return 0; }
+static uint64 F3837(uint64 *a) { Zebetites_Func_7(a[0], a[1]); return 0; }
+static uint64 F3838(uint64 *a) { Zebetites_Func_8(); return 0; }
+static uint64 F3839(uint64 *a) { return (uint32)Zebetites_Func_9(); }
+static uint64 F3840(uint64 *a) { Zebetites_Func_5(); return 0; }
+static uint64 F3841(uint64 *a) { Zebetites_Func_4(); return 0; }
+static uint64 F3842(uint64 *a) { Zebetites_Touch(); return 0; }
+static uint64 F3843(uint64 *a) { Zebetites_Shot(); return 0; }
 void CallEnemyInstrExtFunc(uint32, uint16);
-static uint64 F3848(uint64 *a) { CallEnemyInstrExtFunc(a[0], a[1]); return 0; }
-static uint64 F3849(uint64 *a) { return (uint64)EnemyInstr_Call_A7(a[0], (void *)a[1]); }
-static uint64 F3850(uint64 *a) { Enemy_GrappleReact_NoInteract_A7(); return 0; }
-static uint64 F3851(uint64 *a) { Enemy_GrappleReact_CancelBeam_A7(); return 0; }
-static uint64 F3852(uint64 *a) { Enemy_NormalShotAI_A7(); return 0; }
-static uint64 F3853(uint64 *a) { Enemy_NormalPowerBombAI_SkipDeathAnim_A7(); return 0; }
-static uint64 F3854(uint64 *a) { Enemy_NormalFrozenAI_A7(); return 0; }
-static uint64 F3855(uint64 *a) { return (uint64)Kraid_Instr_9(a[0], (void *)a[1]); }
-static uint64 F3856(uint64 *a) { Kraid_Touch_ArmFoot(); return 0; }
+static uint64 F3844(uint64 *a) { CallEnemyInstrExtFunc(a[0], a[1]); return 0; }
+static uint64 F3845(uint64 *a) { return (uint64)EnemyInstr_Call_A7(a[0], (void *)a[1]); }
+static uint64 F3846(uint64 *a) { Enemy_GrappleReact_NoInteract_A7(); return 0; }
+static uint64 F3847(uint64 *a) { Enemy_GrappleReact_CancelBeam_A7(); return 0; }
+static uint64 F3848(uint64 *a) { Enemy_NormalShotAI_A7(); return 0; }
+static uint64 F3849(uint64 *a) { Enemy_NormalPowerBombAI_SkipDeathAnim_A7(); return 0; }
+static uint64 F3850(uint64 *a) { Enemy_NormalFrozenAI_A7(); return 0; }
+static uint64 F3851(uint64 *a) { return (uint64)Kraid_Instr_9(a[0], (void *)a[1]); }
+static uint64 F3852(uint64 *a) { Kraid_Touch_ArmFoot(); return 0; }
 void Kraid_Func_1(void);
-static uint64 F3857(uint64 *a) { Kraid_Func_1(); return 0; }
-static uint64 F3858(uint64 *a) { Kraid_Touch(); return 0; }
-static uint64 F3859(uint64 *a) { KraidsArm_Touch(); return 0; }
-static uint64 F3860(uint64 *a) { Kraid_Arm_Shot(a[0]); return 0; }
-static uint64 F3861(uint64 *a) { return (uint32)Kraid_CheckIfDead(); }
+static uint64 F3853(uint64 *a) { Kraid_Func_1(); return 0; }
+static uint64 F3854(uint64 *a) { Kraid_Touch(); return 0; }
+static uint64 F3855(uint64 *a) { KraidsArm_Touch(); return 0; }
+static uint64 F3856(uint64 *a) { Kraid_Arm_Shot(a[0]); return 0; }
+static uint64 F3857(uint64 *a) { return (uint32)Kraid_CheckIfDead(); }
 void Kraid_SetEnemyPropsToDead(void);
-static uint64 F3862(uint64 *a) { Kraid_SetEnemyPropsToDead(); return 0; }
-static uint64 F3863(uint64 *a) { Kraid_Init(); return 0; }
+static uint64 F3858(uint64 *a) { Kraid_SetEnemyPropsToDead(); return 0; }
+static uint64 F3859(uint64 *a) { Kraid_Init(); return 0; }
 void Kraid_SetupGfxWithTilePrioClear(uint16);
-static uint64 F3864(uint64 *a) { Kraid_SetupGfxWithTilePrioClear(a[0]); return 0; }
-static uint64 F3865(uint64 *a) { KraidsArm_Init(); return 0; }
-static uint64 F3866(uint64 *a) { KraidsTopLint_Init(); return 0; }
-static uint64 F3867(uint64 *a) { KraidsMiddleLint_Init(); return 0; }
-static uint64 F3868(uint64 *a) { KraidsBottomLint_Init(); return 0; }
-static uint64 F3869(uint64 *a) { KraidsFoot_Init(); return 0; }
-static uint64 F3870(uint64 *a) { Kraid_Main(); return 0; }
+static uint64 F3860(uint64 *a) { Kraid_SetupGfxWithTilePrioClear(a[0]); return 0; }
+static uint64 F3861(uint64 *a) { KraidsArm_Init(); return 0; }
+static uint64 F3862(uint64 *a) { KraidsTopLint_Init(); return 0; }
+static uint64 F3863(uint64 *a) { KraidsMiddleLint_Init(); return 0; }
+static uint64 F3864(uint64 *a) { KraidsBottomLint_Init(); return 0; }
+static uint64 F3865(uint64 *a) { KraidsFoot_Init(); return 0; }
+static uint64 F3866(uint64 *a) { Kraid_Main(); return 0; }
 void Kraid_GetsBig_BreakCeilingPlatforms(void);
-static uint64 F3871(uint64 *a) { Kraid_GetsBig_BreakCeilingPlatforms(); return 0; }
+static uint64 F3867(uint64 *a) { Kraid_GetsBig_BreakCeilingPlatforms(); return 0; }
 void Kraid_GetsBig_SetBG2TilemapPrioBits(void);
-static uint64 F3872(uint64 *a) { Kraid_GetsBig_SetBG2TilemapPrioBits(); return 0; }
+static uint64 F3868(uint64 *a) { Kraid_GetsBig_SetBG2TilemapPrioBits(); return 0; }
 void Kraid_GetsBig_FinishUpdateBg2Tilemap(void);
-static uint64 F3873(uint64 *a) { Kraid_GetsBig_FinishUpdateBg2Tilemap(); return 0; }
+static uint64 F3869(uint64 *a) { Kraid_GetsBig_FinishUpdateBg2Tilemap(); return 0; }
 void Kraid_DrawRoomBg(void);
-static uint64 F3874(uint64 *a) { Kraid_DrawRoomBg(); return 0; }
+static uint64 F3870(uint64 *a) { Kraid_DrawRoomBg(); return 0; }
 void Kraid_GetsBig_DrawRoomBg(void);
-static uint64 F3875(uint64 *a) { Kraid_GetsBig_DrawRoomBg(); return 0; }
+static uint64 F3871(uint64 *a) { Kraid_GetsBig_DrawRoomBg(); return 0; }
 void Kraid_SetLintYAndRandomThinkTimer(void);
-static uint64 F3876(uint64 *a) { Kraid_SetLintYAndRandomThinkTimer(); return 0; }
+static uint64 F3872(uint64 *a) { Kraid_SetLintYAndRandomThinkTimer(); return 0; }
 void Kraid_GetsBig_Thinking_Setup(void);
-static uint64 F3877(uint64 *a) { Kraid_GetsBig_Thinking_Setup(); return 0; }
+static uint64 F3873(uint64 *a) { Kraid_GetsBig_Thinking_Setup(); return 0; }
 void Kraid_Mainloop_Thinking_Setup(void);
-static uint64 F3878(uint64 *a) { Kraid_Mainloop_Thinking_Setup(); return 0; }
+static uint64 F3874(uint64 *a) { Kraid_Mainloop_Thinking_Setup(); return 0; }
 void Kraid_Lints_Enable(uint16, uint16);
-static uint64 F3879(uint64 *a) { Kraid_Lints_Enable(a[0], a[1]); return 0; }
+static uint64 F3875(uint64 *a) { Kraid_Lints_Enable(a[0], a[1]); return 0; }
 void Kraid_GetsBig_FadeInRoomBg(void);
-static uint64 F3880(uint64 *a) { Kraid_GetsBig_FadeInRoomBg(); return 0; }
+static uint64 F3876(uint64 *a) { Kraid_GetsBig_FadeInRoomBg(); return 0; }
 void Kraid_Mainloop_Thinking(void);
-static uint64 F3881(uint64 *a) { Kraid_Mainloop_Thinking(); return 0; }
+static uint64 F3877(uint64 *a) { Kraid_Mainloop_Thinking(); return 0; }
 void Kraid_GetsBig_Thinking(void);
-static uint64 F3882(uint64 *a) { Kraid_GetsBig_Thinking(); return 0; }
+static uint64 F3878(uint64 *a) { Kraid_GetsBig_Thinking(); return 0; }
 void Kraid_Shot_MouthIsOpen(void);
-static uint64 F3883(uint64 *a) { Kraid_Shot_MouthIsOpen(); return 0; }
-static uint64 F3884(uint64 *a) { return (uint32)Kraid_ProcessKraidInstr(); }
+static uint64 F3879(uint64 *a) { Kraid_Shot_MouthIsOpen(); return 0; }
+static uint64 F3880(uint64 *a) { return (uint32)Kraid_ProcessKraidInstr(); }
 void KraidInstr_PlayRoarSfx(void);
-static uint64 F3885(uint64 *a) { KraidInstr_PlayRoarSfx(); return 0; }
+static uint64 F3881(uint64 *a) { KraidInstr_PlayRoarSfx(); return 0; }
 void KraidInstr_PlayDyingSfx(void);
-static uint64 F3886(uint64 *a) { KraidInstr_PlayDyingSfx(); return 0; }
+static uint64 F3882(uint64 *a) { KraidInstr_PlayDyingSfx(); return 0; }
 void CallKraidInstr(uint32);
-static uint64 F3887(uint64 *a) { CallKraidInstr(a[0]); return 0; }
-static uint64 F3888(uint64 *a) { return (uint32)Kraid_ExecuteInstr(); }
+static uint64 F3883(uint64 *a) { CallKraidInstr(a[0]); return 0; }
+static uint64 F3884(uint64 *a) { return (uint32)Kraid_ExecuteInstr(); }
 void Kraid_Shot_Mouth(void);
-static uint64 F3889(uint64 *a) { Kraid_Shot_Mouth(); return 0; }
+static uint64 F3885(uint64 *a) { Kraid_Shot_Mouth(); return 0; }
 void Kraid_SpawnExplosionEproj(uint16);
-static uint64 F3890(uint64 *a) { Kraid_SpawnExplosionEproj(a[0]); return 0; }
+static uint64 F3886(uint64 *a) { Kraid_SpawnExplosionEproj(a[0]); return 0; }
 void Kraid_Enemy_Touch(void);
-static uint64 F3891(uint64 *a) { Kraid_Enemy_Touch(); return 0; }
+static uint64 F3887(uint64 *a) { Kraid_Enemy_Touch(); return 0; }
 void Kraid_Shot_Body(void);
-static uint64 F3892(uint64 *a) { Kraid_Shot_Body(); return 0; }
+static uint64 F3888(uint64 *a) { Kraid_Shot_Body(); return 0; }
 void Kraid_Palette_Handling(void);
-static uint64 F3893(uint64 *a) { Kraid_Palette_Handling(); return 0; }
+static uint64 F3889(uint64 *a) { Kraid_Palette_Handling(); return 0; }
 void Kraid_HurtFlash_Handling(void);
-static uint64 F3894(uint64 *a) { Kraid_HurtFlash_Handling(); return 0; }
+static uint64 F3890(uint64 *a) { Kraid_HurtFlash_Handling(); return 0; }
 void Kraid_HealthBasedPaletteHandling(void);
-static uint64 F3895(uint64 *a) { Kraid_HealthBasedPaletteHandling(); return 0; }
-static uint64 F3896(uint64 *a) { return (uint64)Kraid_Instr_1(a[0], (void *)a[1]); }
-static uint64 F3897(uint64 *a) { return (uint64)Kraid_Instr_DecYpos(a[0], (void *)a[1]); }
-static uint64 F3898(uint64 *a) { return (uint64)Kraid_Instr_IncrYpos_Shake(a[0], (void *)a[1]); }
-static uint64 F3899(uint64 *a) { return (uint64)Kraid_Instr_PlaySound_0x76(a[0], (void *)a[1]); }
-static uint64 F3900(uint64 *a) { return (uint64)Kraid_Instr_XposMinus3(a[0], (void *)a[1]); }
-static uint64 F3901(uint64 *a) { return (uint64)Kraid_Instr_XposMinus3b(a[0], (void *)a[1]); }
-static uint64 F3902(uint64 *a) { return (uint64)Kraid_Instr_XposPlus3(a[0], (void *)a[1]); }
-static uint64 F3903(uint64 *a) { return (uint64)Kraid_Instr_MoveHimRight(a[0], (void *)a[1]); }
+static uint64 F3891(uint64 *a) { Kraid_HealthBasedPaletteHandling(); return 0; }
+static uint64 F3892(uint64 *a) { return (uint64)Kraid_Instr_1(a[0], (void *)a[1]); }
+static uint64 F3893(uint64 *a) { return (uint64)Kraid_Instr_DecYpos(a[0], (void *)a[1]); }
+static uint64 F3894(uint64 *a) { return (uint64)Kraid_Instr_IncrYpos_Shake(a[0], (void *)a[1]); }
+static uint64 F3895(uint64 *a) { return (uint64)Kraid_Instr_PlaySound_0x76(a[0], (void *)a[1]); }
+static uint64 F3896(uint64 *a) { return (uint64)Kraid_Instr_XposMinus3(a[0], (void *)a[1]); }
+static uint64 F3897(uint64 *a) { return (uint64)Kraid_Instr_XposMinus3b(a[0], (void *)a[1]); }
+static uint64 F3898(uint64 *a) { return (uint64)Kraid_Instr_XposPlus3(a[0], (void *)a[1]); }
+static uint64 F3899(uint64 *a) { return (uint64)Kraid_Instr_MoveHimRight(a[0], (void *)a[1]); }
 void Kraid_InitEyeGlowing(void);
-static uint64 F3904(uint64 *a) { Kraid_InitEyeGlowing(); return 0; }
+static uint64 F3900(uint64 *a) { Kraid_InitEyeGlowing(); return 0; }
 void Kraid_Shot_GlowHisEye(void);
-static uint64 F3905(uint64 *a) { Kraid_Shot_GlowHisEye(); return 0; }
+static uint64 F3901(uint64 *a) { Kraid_Shot_GlowHisEye(); return 0; }
 void Kraid_Shot_UnglowEye(void);
-static uint64 F3906(uint64 *a) { Kraid_Shot_UnglowEye(); return 0; }
-static uint64 F3907(uint64 *a) { KraidsArm_Main(); return 0; }
+static uint64 F3902(uint64 *a) { Kraid_Shot_UnglowEye(); return 0; }
+static uint64 F3903(uint64 *a) { KraidsArm_Main(); return 0; }
 void KraidLintCommon_Main(uint16);
-static uint64 F3908(uint64 *a) { KraidLintCommon_Main(a[0]); return 0; }
-static uint64 F3909(uint64 *a) { KraidsTopLint_Main(); return 0; }
-static uint64 F3910(uint64 *a) { KraidsMiddleLint_Main(); return 0; }
-static uint64 F3911(uint64 *a) { KraidsBottomLint_Main(); return 0; }
+static uint64 F3904(uint64 *a) { KraidLintCommon_Main(a[0]); return 0; }
+static uint64 F3905(uint64 *a) { KraidsTopLint_Main(); return 0; }
+static uint64 F3906(uint64 *a) { KraidsMiddleLint_Main(); return 0; }
+static uint64 F3907(uint64 *a) { KraidsBottomLint_Main(); return 0; }
 void KraidLint_ProduceLint(uint16);
-static uint64 F3912(uint64 *a) { KraidLint_ProduceLint(a[0]); return 0; }
+static uint64 F3908(uint64 *a) { KraidLint_ProduceLint(a[0]); return 0; }
 void KraidLint_ChargeLint(uint16);
-static uint64 F3913(uint64 *a) { KraidLint_ChargeLint(a[0]); return 0; }
+static uint64 F3909(uint64 *a) { KraidLint_ChargeLint(a[0]); return 0; }
 void KraidLint_FireLint(uint16);
-static uint64 F3914(uint64 *a) { KraidLint_FireLint(a[0]); return 0; }
+static uint64 F3910(uint64 *a) { KraidLint_FireLint(a[0]); return 0; }
 void KraidFingernail_WaitForLintXpos(uint16);
-static uint64 F3915(uint64 *a) { KraidFingernail_WaitForLintXpos(a[0]); return 0; }
+static uint64 F3911(uint64 *a) { KraidFingernail_WaitForLintXpos(a[0]); return 0; }
 void KraidEnemy_HandleFunctionTimer(uint16);
-static uint64 F3916(uint64 *a) { KraidEnemy_HandleFunctionTimer(a[0]); return 0; }
+static uint64 F3912(uint64 *a) { KraidEnemy_HandleFunctionTimer(a[0]); return 0; }
 void Kraid_AlignEnemyToKraid(uint16);
-static uint64 F3917(uint64 *a) { Kraid_AlignEnemyToKraid(a[0]); return 0; }
+static uint64 F3913(uint64 *a) { Kraid_AlignEnemyToKraid(a[0]); return 0; }
 void KraidEnemy_DecrementEnemyFunctionTimer(void);
-static uint64 F3918(uint64 *a) { KraidEnemy_DecrementEnemyFunctionTimer(); return 0; }
+static uint64 F3914(uint64 *a) { KraidEnemy_DecrementEnemyFunctionTimer(); return 0; }
 void KraidFoot_FirstPhase_Thinking(uint16);
-static uint64 F3919(uint64 *a) { KraidFoot_FirstPhase_Thinking(a[0]); return 0; }
+static uint64 F3915(uint64 *a) { KraidFoot_FirstPhase_Thinking(a[0]); return 0; }
 void KraidEnemy_ProcessInstrEnemyTimer(uint16);
-static uint64 F3920(uint64 *a) { KraidEnemy_ProcessInstrEnemyTimer(a[0]); return 0; }
+static uint64 F3916(uint64 *a) { KraidEnemy_ProcessInstrEnemyTimer(a[0]); return 0; }
 void Kraid_EnemyTouch_Lint(uint16);
-static uint64 F3921(uint64 *a) { Kraid_EnemyTouch_Lint(a[0]); return 0; }
-static uint64 F3922(uint64 *a) { KraidsFoot_Main(); return 0; }
+static uint64 F3917(uint64 *a) { Kraid_EnemyTouch_Lint(a[0]); return 0; }
+static uint64 F3918(uint64 *a) { KraidsFoot_Main(); return 0; }
 void Kraid_SetWalkingBackwards(uint16, uint16);
-static uint64 F3923(uint64 *a) { Kraid_SetWalkingBackwards(a[0], a[1]); return 0; }
+static uint64 F3919(uint64 *a) { Kraid_SetWalkingBackwards(a[0], a[1]); return 0; }
 void Kraid_SetWalkingForwards(uint16, uint16);
-static uint64 F3924(uint64 *a) { Kraid_SetWalkingForwards(a[0], a[1]); return 0; }
+static uint64 F3920(uint64 *a) { Kraid_SetWalkingForwards(a[0], a[1]); return 0; }
 void KraidsFoot_SecondPhase_Thinking(void);
-static uint64 F3925(uint64 *a) { KraidsFoot_SecondPhase_Thinking(); return 0; }
+static uint64 F3921(uint64 *a) { KraidsFoot_SecondPhase_Thinking(); return 0; }
 void KraidsFoot_SecondPhase_WalkingBackwards(void);
-static uint64 F3926(uint64 *a) { KraidsFoot_SecondPhase_WalkingBackwards(); return 0; }
+static uint64 F3922(uint64 *a) { KraidsFoot_SecondPhase_WalkingBackwards(); return 0; }
 void KraidsFoot_SecondPhaseSetup_WalkToStartPt(void);
-static uint64 F3927(uint64 *a) { KraidsFoot_SecondPhaseSetup_WalkToStartPt(); return 0; }
-static uint64 F3928(uint64 *a) { KraidsFoot_SecondPhase_Init(); return 0; }
+static uint64 F3923(uint64 *a) { KraidsFoot_SecondPhaseSetup_WalkToStartPt(); return 0; }
+static uint64 F3924(uint64 *a) { KraidsFoot_SecondPhase_Init(); return 0; }
 void KraidsFoot_SecondPhase_WalkForward(void);
-static uint64 F3929(uint64 *a) { KraidsFoot_SecondPhase_WalkForward(); return 0; }
+static uint64 F3925(uint64 *a) { KraidsFoot_SecondPhase_WalkForward(); return 0; }
 void Kraid_Main_AttackWithMouthOpen(void);
-static uint64 F3930(uint64 *a) { Kraid_Main_AttackWithMouthOpen(); return 0; }
-static uint64 F3931(uint64 *a) { KraidsGoodFingernail_Touch(); return 0; }
-static uint64 F3932(uint64 *a) { KraidsBadFingernail_Touch(); return 0; }
+static uint64 F3926(uint64 *a) { Kraid_Main_AttackWithMouthOpen(); return 0; }
+static uint64 F3927(uint64 *a) { KraidsGoodFingernail_Touch(); return 0; }
+static uint64 F3928(uint64 *a) { KraidsBadFingernail_Touch(); return 0; }
 void KraidFingernailInit(uint16);
-static uint64 F3933(uint64 *a) { KraidFingernailInit(a[0]); return 0; }
-static uint64 F3934(uint64 *a) { KraidsGoodFingernail_Init(); return 0; }
-static uint64 F3935(uint64 *a) { KraidsBadFingernail_Init(); return 0; }
-static uint64 F3936(uint64 *a) { KraidsGoodFingernail_Main(); return 0; }
-static uint64 F3937(uint64 *a) { KraidsBadFingernail_Main(); return 0; }
-static uint64 F3938(uint64 *a) { KraidsFingernail_Init(); return 0; }
+static uint64 F3929(uint64 *a) { KraidFingernailInit(a[0]); return 0; }
+static uint64 F3930(uint64 *a) { KraidsGoodFingernail_Init(); return 0; }
+static uint64 F3931(uint64 *a) { KraidsBadFingernail_Init(); return 0; }
+static uint64 F3932(uint64 *a) { KraidsGoodFingernail_Main(); return 0; }
+static uint64 F3933(uint64 *a) { KraidsBadFingernail_Main(); return 0; }
+static uint64 F3934(uint64 *a) { KraidsFingernail_Init(); return 0; }
 void KraidsFingernail_Fire(uint16);
-static uint64 F3939(uint64 *a) { KraidsFingernail_Fire(a[0]); return 0; }
+static uint64 F3935(uint64 *a) { KraidsFingernail_Fire(a[0]); return 0; }
 void KraidsFoot_PrepareToLungeForward(void);
-static uint64 F3940(uint64 *a) { KraidsFoot_PrepareToLungeForward(); return 0; }
+static uint64 F3936(uint64 *a) { KraidsFoot_PrepareToLungeForward(); return 0; }
 void KraidsFoot_FirstPhase_LungeForward(void);
-static uint64 F3941(uint64 *a) { KraidsFoot_FirstPhase_LungeForward(); return 0; }
+static uint64 F3937(uint64 *a) { KraidsFoot_FirstPhase_LungeForward(); return 0; }
 void KraidsFoot_FirstPhase_RetreatFromLunge(void);
-static uint64 F3942(uint64 *a) { KraidsFoot_FirstPhase_RetreatFromLunge(); return 0; }
+static uint64 F3938(uint64 *a) { KraidsFoot_FirstPhase_RetreatFromLunge(); return 0; }
 void Kraid_HandleFirstPhase(void);
-static uint64 F3943(uint64 *a) { Kraid_HandleFirstPhase(); return 0; }
+static uint64 F3939(uint64 *a) { Kraid_HandleFirstPhase(); return 0; }
 void Kraid_GetsBig_ReleaseCamera(void);
-static uint64 F3944(uint64 *a) { Kraid_GetsBig_ReleaseCamera(); return 0; }
+static uint64 F3940(uint64 *a) { Kraid_GetsBig_ReleaseCamera(); return 0; }
 void Kraid_SpawnPlmToClearCeiling(void);
-static uint64 F3945(uint64 *a) { Kraid_SpawnPlmToClearCeiling(); return 0; }
+static uint64 F3941(uint64 *a) { Kraid_SpawnPlmToClearCeiling(); return 0; }
 void Kraid_ClearSomeSpikes(void);
-static uint64 F3946(uint64 *a) { Kraid_ClearSomeSpikes(); return 0; }
-static uint64 F3947(uint64 *a) { return (uint32)UnpauseHook_Kraid_IsDead(); }
-static uint64 F3948(uint64 *a) { return (uint32)UnpauseHook_Kraid_IsAlive(); }
+static uint64 F3942(uint64 *a) { Kraid_ClearSomeSpikes(); return 0; }
+static uint64 F3943(uint64 *a) { return (uint32)UnpauseHook_Kraid_IsDead(); }
+static uint64 F3944(uint64 *a) { return (uint32)UnpauseHook_Kraid_IsAlive(); }
 void Kraid_TransferTopHalfToVram(void);
-static uint64 F3949(uint64 *a) { Kraid_TransferTopHalfToVram(); return 0; }
-static uint64 F3950(uint64 *a) { return (uint32)Kraid_UnpauseHook_IsSinking(); }
-static uint64 F3951(uint64 *a) { PauseHook_Kraid(); return 0; }
+static uint64 F3945(uint64 *a) { Kraid_TransferTopHalfToVram(); return 0; }
+static uint64 F3946(uint64 *a) { return (uint32)Kraid_UnpauseHook_IsSinking(); }
+static uint64 F3947(uint64 *a) { PauseHook_Kraid(); return 0; }
 void Kraid_Death_Init(void);
-static uint64 F3952(uint64 *a) { Kraid_Death_Init(); return 0; }
+static uint64 F3948(uint64 *a) { Kraid_Death_Init(); return 0; }
 void Kraid_Death_Fadeout(void);
-static uint64 F3953(uint64 *a) { Kraid_Death_Fadeout(); return 0; }
+static uint64 F3949(uint64 *a) { Kraid_Death_Fadeout(); return 0; }
 void Kraid_Death_UpdateBG2TilemapTopHalf(void);
-static uint64 F3954(uint64 *a) { Kraid_Death_UpdateBG2TilemapTopHalf(); return 0; }
+static uint64 F3950(uint64 *a) { Kraid_Death_UpdateBG2TilemapTopHalf(); return 0; }
 void Kraid_Death_UpdateBG2TilemapBottomHalf(void);
-static uint64 F3955(uint64 *a) { Kraid_Death_UpdateBG2TilemapBottomHalf(); return 0; }
+static uint64 F3951(uint64 *a) { Kraid_Death_UpdateBG2TilemapBottomHalf(); return 0; }
 void Kraid_PlaySoundEveryHalfSecond(void);
-static uint64 F3956(uint64 *a) { Kraid_PlaySoundEveryHalfSecond(); return 0; }
+static uint64 F3952(uint64 *a) { Kraid_PlaySoundEveryHalfSecond(); return 0; }
 void Kraid_HandleSinking(void);
-static uint64 F3957(uint64 *a) { Kraid_HandleSinking(); return 0; }
+static uint64 F3953(uint64 *a) { Kraid_HandleSinking(); return 0; }
 void Kraid_Death_SinkThroughFloor(void);
-static uint64 F3958(uint64 *a) { Kraid_Death_SinkThroughFloor(); return 0; }
+static uint64 F3954(uint64 *a) { Kraid_Death_SinkThroughFloor(); return 0; }
 void Kraid_CrumbleLeftPlatform_Left(void);
-static uint64 F3959(uint64 *a) { Kraid_CrumbleLeftPlatform_Left(); return 0; }
+static uint64 F3955(uint64 *a) { Kraid_CrumbleLeftPlatform_Left(); return 0; }
 void Kraid_CrumbleRightPlatform_Middle(void);
-static uint64 F3960(uint64 *a) { Kraid_CrumbleRightPlatform_Middle(); return 0; }
+static uint64 F3956(uint64 *a) { Kraid_CrumbleRightPlatform_Middle(); return 0; }
 void Kraid_CrumbleRightPlatform_Left(void);
-static uint64 F3961(uint64 *a) { Kraid_CrumbleRightPlatform_Left(); return 0; }
+static uint64 F3957(uint64 *a) { Kraid_CrumbleRightPlatform_Left(); return 0; }
 void Kraid_CrumbleLeftPlatform_Right(void);
-static uint64 F3962(uint64 *a) { Kraid_CrumbleLeftPlatform_Right(); return 0; }
+static uint64 F3958(uint64 *a) { Kraid_CrumbleLeftPlatform_Right(); return 0; }
 void Kraid_CrumbleLeftPlatform_Middle(void);
-static uint64 F3963(uint64 *a) { Kraid_CrumbleLeftPlatform_Middle(); return 0; }
+static uint64 F3959(uint64 *a) { Kraid_CrumbleLeftPlatform_Middle(); return 0; }
 void Kraid_CrumbleRightPlatform_Right(void);
-static uint64 F3964(uint64 *a) { Kraid_CrumbleRightPlatform_Right(); return 0; }
+static uint64 F3960(uint64 *a) { Kraid_CrumbleRightPlatform_Right(); return 0; }
 void CallKraidSinkTableFunc(uint32);
-static uint64 F3965(uint64 *a) { CallKraidSinkTableFunc(a[0]); return 0; }
+static uint64 F3961(uint64 *a) { CallKraidSinkTableFunc(a[0]); return 0; }
 void Kraid_FadeInBg_ClearBg2TilemapTopHalf(void);
-static uint64 F3966(uint64 *a) { Kraid_FadeInBg_ClearBg2TilemapTopHalf(); return 0; }
+static uint64 F3962(uint64 *a) { Kraid_FadeInBg_ClearBg2TilemapTopHalf(); return 0; }
 void Kraid_FadeInBg_ClearBg2TilemapBottomHalf(void);
-static uint64 F3967(uint64 *a) { Kraid_FadeInBg_ClearBg2TilemapBottomHalf(); return 0; }
+static uint64 F3963(uint64 *a) { Kraid_FadeInBg_ClearBg2TilemapBottomHalf(); return 0; }
 void Kraid_FadeInBg_LoadBg3Tiles1of4(void);
-static uint64 F3968(uint64 *a) { Kraid_FadeInBg_LoadBg3Tiles1of4(); return 0; }
+static uint64 F3964(uint64 *a) { Kraid_FadeInBg_LoadBg3Tiles1of4(); return 0; }
 void Kraid_FadeInBg_LoadBg3Tiles2of4(void);
-static uint64 F3969(uint64 *a) { Kraid_FadeInBg_LoadBg3Tiles2of4(); return 0; }
+static uint64 F3965(uint64 *a) { Kraid_FadeInBg_LoadBg3Tiles2of4(); return 0; }
 void Kraid_FadeInBg_LoadBg3Tiles3of4(void);
-static uint64 F3970(uint64 *a) { Kraid_FadeInBg_LoadBg3Tiles3of4(); return 0; }
+static uint64 F3966(uint64 *a) { Kraid_FadeInBg_LoadBg3Tiles3of4(); return 0; }
 void Kraid_FadeInBg_LoadBg3Tiles4of4(void);
-static uint64 F3971(uint64 *a) { Kraid_FadeInBg_LoadBg3Tiles4of4(); return 0; }
+static uint64 F3967(uint64 *a) { Kraid_FadeInBg_LoadBg3Tiles4of4(); return 0; }
 void Kraid_FadeInBg_FadeInBp6(void);
-static uint64 F3972(uint64 *a) { Kraid_FadeInBg_FadeInBp6(); return 0; }
+static uint64 F3968(uint64 *a) { Kraid_FadeInBg_FadeInBp6(); return 0; }
 void Kraid_FadeInBg_SetEnemyDead_KraidWasAlive(void);
-static uint64 F3973(uint64 *a) { Kraid_FadeInBg_SetEnemyDead_KraidWasAlive(); return 0; }
+static uint64 F3969(uint64 *a) { Kraid_FadeInBg_SetEnemyDead_KraidWasAlive(); return 0; }
 void Kraid_FadeInBg_SetEnemyDead_KraidWasDead(void);
-static uint64 F3974(uint64 *a) { Kraid_FadeInBg_SetEnemyDead_KraidWasDead(); return 0; }
+static uint64 F3970(uint64 *a) { Kraid_FadeInBg_SetEnemyDead_KraidWasDead(); return 0; }
 void Kraid_RestrictSamusXtoFirstScreen(uint16);
-static uint64 F3975(uint64 *a) { Kraid_RestrictSamusXtoFirstScreen(a[0]); return 0; }
+static uint64 F3971(uint64 *a) { Kraid_RestrictSamusXtoFirstScreen(a[0]); return 0; }
 void Kraid_UpdateBg2TilemapTopHalf(void);
-static uint64 F3976(uint64 *a) { Kraid_UpdateBg2TilemapTopHalf(); return 0; }
+static uint64 F3972(uint64 *a) { Kraid_UpdateBg2TilemapTopHalf(); return 0; }
 void Kraid_UpdateBG2TilemapBottomHalf(void);
-static uint64 F3977(uint64 *a) { Kraid_UpdateBG2TilemapBottomHalf(); return 0; }
+static uint64 F3973(uint64 *a) { Kraid_UpdateBG2TilemapBottomHalf(); return 0; }
 void Kraid_RaiseKraidThroughFloor(uint16);
-static uint64 F3978(uint64 *a) { Kraid_RaiseKraidThroughFloor(a[0]); return 0; }
+static uint64 F3974(uint64 *a) { Kraid_RaiseKraidThroughFloor(a[0]); return 0; }
 void Kraid_Raise_LoadTilemapBottomAndShake(void);
-static uint64 F3979(uint64 *a) { Kraid_Raise_LoadTilemapBottomAndShake(); return 0; }
+static uint64 F3975(uint64 *a) { Kraid_Raise_LoadTilemapBottomAndShake(); return 0; }
 void Kraid_Raise_SpawnRandomEarthquakeProjs16(void);
-static uint64 F3980(uint64 *a) { Kraid_Raise_SpawnRandomEarthquakeProjs16(); return 0; }
+static uint64 F3976(uint64 *a) { Kraid_Raise_SpawnRandomEarthquakeProjs16(); return 0; }
 void Kraid_Raise_SpawnRandomEarthquakeProjs8(void);
-static uint64 F3981(uint64 *a) { Kraid_Raise_SpawnRandomEarthquakeProjs8(); return 0; }
+static uint64 F3977(uint64 *a) { Kraid_Raise_SpawnRandomEarthquakeProjs8(); return 0; }
 void Kraid_Raise_Handler(void);
-static uint64 F3982(uint64 *a) { Kraid_Raise_Handler(); return 0; }
+static uint64 F3978(uint64 *a) { Kraid_Raise_Handler(); return 0; }
 void Kraid_SpawnRandomQuakeProjs(void);
-static uint64 F3983(uint64 *a) { Kraid_SpawnRandomQuakeProjs(); return 0; }
+static uint64 F3979(uint64 *a) { Kraid_SpawnRandomQuakeProjs(); return 0; }
 void Kraid_RestrictSamusXtoFirstScreen_2(void);
-static uint64 F3984(uint64 *a) { Kraid_RestrictSamusXtoFirstScreen_2(); return 0; }
+static uint64 F3980(uint64 *a) { Kraid_RestrictSamusXtoFirstScreen_2(); return 0; }
 void CallKraidFunc(uint32);
-static uint64 F3985(uint64 *a) { CallKraidFunc(a[0]); return 0; }
-static uint64 F3986(uint64 *a) { Phantoon_Init(); return 0; }
-static uint64 F3987(uint64 *a) { Phantoon2_Init(); return 0; }
-static uint64 F3988(uint64 *a) { Phantoon_Main(); return 0; }
-static uint64 F3989(uint64 *a) { Phantoon_Func_1(); return 0; }
-static uint64 F3990(uint64 *a) { Phantoon_Func_2(a[0]); return 0; }
-static uint64 F3991(uint64 *a) { return (uint32)Phantoon_Func_3(a[0]); }
-static uint64 F3992(uint64 *a) { Phantoon_Func_4(a[0]); return 0; }
-static uint64 F3993(uint64 *a) { Phantoon_Func_5(a[0]); return 0; }
-static uint64 F3994(uint64 *a) { Phantoon_Func_6(a[0], a[1]); return 0; }
-static uint64 F3995(uint64 *a) { Phantoon_Func_7(a[0]); return 0; }
-static uint64 F3996(uint64 *a) { Phantoon_StartTrackingSamusAndInitEyeTimer(); return 0; }
-static uint64 F3997(uint64 *a) { Phantoon_PickPatternForRound2(); return 0; }
-static uint64 F3998(uint64 *a) { Phantoon_AdjustSpeedAndMoveInFigure8(); return 0; }
-static uint64 F3999(uint64 *a) { Phantoon_AdjustSpeedLeftSideClockwise(); return 0; }
-static uint64 F4000(uint64 *a) { Phantoon_AdjustSpeedRightSideClockwise(); return 0; }
-static uint64 F4001(uint64 *a) { Phantoon_MoveInFigure8_LeftSideClockwise(a[0], a[1]); return 0; }
-static uint64 F4002(uint64 *a) { Phantoon_MoveInFigure8_RightSideClockwise(a[0], a[1]); return 0; }
-static uint64 F4003(uint64 *a) { Phantoon_MoveInSwoopingPattern(a[0]); return 0; }
-static uint64 F4004(uint64 *a) { Phantoon_BeginSwoopingPattern(a[0]); return 0; }
-static uint64 F4005(uint64 *a) { Phantoon_ChangeEyeSpriteBasedOnSamusDist(); return 0; }
-static uint64 F4006(uint64 *a) { Phantoon_StartDeathSequence(a[0]); return 0; }
-static uint64 F4007(uint64 *a) { Phantoon_FadeOut(a[0]); return 0; }
-static uint64 F4008(uint64 *a) { Phantoon_FadeIn(a[0]); return 0; }
-static uint64 F4009(uint64 *a) { Phantoon_Spawn8FireballsInCircleAtStart(a[0]); return 0; }
-static uint64 F4010(uint64 *a) { Phantoon_WaitBetweenSpawningAndSpinningFireballs(a[0]); return 0; }
-static uint64 F4011(uint64 *a) { Phantoon_SpawnFireballsBeforeFight(a[0]); return 0; }
-static uint64 F4012(uint64 *a) { Phantoon_WavyFadeIn(a[0]); return 0; }
-static uint64 F4013(uint64 *a) { Phantoon_PickPatternForRound1(a[0]); return 0; }
-static uint64 F4014(uint64 *a) { Phantoon_MovePhantoonInFigure8ThenOpenEye(a[0]); return 0; }
-static uint64 F4015(uint64 *a) { Phantoon_EyeFollowsSamusUntilTimerRunsOut(a[0]); return 0; }
-static uint64 F4016(uint64 *a) { Phantoon_BecomesSolidAndBodyVuln(a[0]); return 0; }
-static uint64 F4017(uint64 *a) { Phantoon_IsSwooping(a[0]); return 0; }
-static uint64 F4018(uint64 *a) { Phantoon_FadeoutWithSwoop(a[0]); return 0; }
-static uint64 F4019(uint64 *a) { Phantoon_WaitAfterFadeOut(a[0]); return 0; }
-static uint64 F4020(uint64 *a) { Phantoon_MoveLeftOrRightAndPickEyeOpenPatt(a[0]); return 0; }
-static uint64 F4021(uint64 *a) { Phantoon_FadeInBeforeFigure8(a[0]); return 0; }
-static uint64 F4022(uint64 *a) { Phantoon_BecomeSolidAfterRainingFireballs(a[0]); return 0; }
-static uint64 F4023(uint64 *a) { Phantoon_FadeInDuringFireballRain(a[0]); return 0; }
-static uint64 F4024(uint64 *a) { Phantoon_FollowSamusWithEyeDuringFireballRain(a[0]); return 0; }
-static uint64 F4025(uint64 *a) { Phantoon_FadeOutDuringFireballRain(a[0]); return 0; }
-static uint64 F4026(uint64 *a) { Phantoon_SpawnRainingFireballs(a[0]); return 0; }
-static uint64 F4027(uint64 *a) { Phantoon_FadeOutBeforeFirstFireballRain(a[0]); return 0; }
-static uint64 F4028(uint64 *a) { Phantoon_FadeOutBeforeEnrage(a[0]); return 0; }
-static uint64 F4029(uint64 *a) { Phantoon_MoveEnragedPhantoonToTopCenter(a[0]); return 0; }
-static uint64 F4030(uint64 *a) { Phantoon_FadeInEnragedPhantoon(a[0]); return 0; }
-static uint64 F4031(uint64 *a) { Phantoon_Enraged(a[0]); return 0; }
-static uint64 F4032(uint64 *a) { Phantoon_FadeoutAfterEnrage(a[0]); return 0; }
-static uint64 F4033(uint64 *a) { Phantoon_CompleteSwoopAfterFatalShot(a[0]); return 0; }
-static uint64 F4034(uint64 *a) { Phantoon_DyingPhantoonFadeInOut(a[0]); return 0; }
-static uint64 F4035(uint64 *a) { Phantoon_DyingPhantoonExplosions(a[0]); return 0; }
-static uint64 F4036(uint64 *a) { Phantoon_WavyDyingPhantoonAndCry(a[0]); return 0; }
-static uint64 F4037(uint64 *a) { Phantoon_DyingFadeOut(a[0]); return 0; }
-static uint64 F4038(uint64 *a) { Phantoon_AlmostDead(a[0]); return 0; }
-static uint64 F4039(uint64 *a) { Phantoon_Dead(a[0]); return 0; }
-static uint64 F4040(uint64 *a) { return (uint32)Phantoon_Func_8(); }
-static uint64 F4041(uint64 *a) { return (uint32)Phantoon_SetColorBasedOnHp(); }
-static uint64 F4042(uint64 *a) { PairU16 r = Phantoon_SetColorBasedOnHp_FindEntry(a[0]); return *(uint32 *)&r; }
-static uint64 F4043(uint64 *a) { return (uint32)Phantoon_Func_9(); }
-static uint64 F4044(uint64 *a) { return (uint32)Phantoon_Func_10_CalculateNthTransitionColorFromXtoY(a[0], a[1], a[2]); }
-static uint64 F4045(uint64 *a) { return (uint32)Phantoon_CalculateNthTransitionColorComponentFromXtoY(a[0], a[1], a[2]); }
-static uint64 F4046(uint64 *a) { Phantoon_Hurt(); return 0; }
-static uint64 F4047(uint64 *a) { Phantoon_Touch(); return 0; }
-static uint64 F4048(uint64 *a) { Phantoon_Shot(); return 0; }
-static uint64 F4049(uint64 *a) { Etecoon_Init(); return 0; }
-static uint64 F4050(uint64 *a) { Etecoon_Main(); return 0; }
-static uint64 F4051(uint64 *a) { Etecoon_Func_1(a[0]); return 0; }
-static uint64 F4052(uint64 *a) { return (uint32)Etecoon_Func_2(a[0]); }
-static uint64 F4053(uint64 *a) { return (uint32)Etecoon_Func_3(a[0]); }
-static uint64 F4054(uint64 *a) { Etecoon_Func_4(a[0]); return 0; }
-static uint64 F4055(uint64 *a) { Etecoon_Func_5(a[0]); return 0; }
-static uint64 F4056(uint64 *a) { Etecoon_Func_6(a[0]); return 0; }
-static uint64 F4057(uint64 *a) { Etecoon_Func_7(a[0]); return 0; }
-static uint64 F4058(uint64 *a) { Etecoon_Func_8(a[0]); return 0; }
-static uint64 F4059(uint64 *a) { Etecoon_Func_9(a[0]); return 0; }
-static uint64 F4060(uint64 *a) { Etecoon_Func_10(a[0]); return 0; }
-static uint64 F4061(uint64 *a) { Etecoon_Func_11(a[0]); return 0; }
-static uint64 F4062(uint64 *a) { Etecoon_Func_12(a[0]); return 0; }
-static uint64 F4063(uint64 *a) { Etecoon_Func_13(a[0]); return 0; }
-static uint64 F4064(uint64 *a) { Etecoon_Func_14(a[0]); return 0; }
-static uint64 F4065(uint64 *a) { Etecoon_Func_15(a[0]); return 0; }
-static uint64 F4066(uint64 *a) { Etecoon_Func_16(a[0]); return 0; }
-static uint64 F4067(uint64 *a) { Etecoon_Func_17(a[0]); return 0; }
-static uint64 F4068(uint64 *a) { Etecoon_Func_18(a[0]); return 0; }
-static uint64 F4069(uint64 *a) { Etecoon_Func_19(a[0]); return 0; }
-static uint64 F4070(uint64 *a) { Etecoon_Func_20(a[0]); return 0; }
-static uint64 F4071(uint64 *a) { Etecoon_Func_21(a[0]); return 0; }
-static uint64 F4072(uint64 *a) { Etecoon_Func_22(a[0]); return 0; }
-static uint64 F4073(uint64 *a) { Etecoon_Func_23(a[0]); return 0; }
-static uint64 F4074(uint64 *a) { Etecoon_Func_24(a[0]); return 0; }
-static uint64 F4075(uint64 *a) { Etecoon_Func_25(a[0]); return 0; }
-static uint64 F4076(uint64 *a) { Etecoon_Func_26(a[0]); return 0; }
-static uint64 F4077(uint64 *a) { Dachora_Init(); return 0; }
-static uint64 F4078(uint64 *a) { Dachora_Main(); return 0; }
-static uint64 F4079(uint64 *a) { Dachora_Func_1(a[0], a[1]); return 0; }
-static uint64 F4080(uint64 *a) { Dachora_Func_2(a[0]); return 0; }
-static uint64 F4081(uint64 *a) { Dachora_Func_3(a[0]); return 0; }
-static uint64 F4082(uint64 *a) { Dachora_Func_4(a[0]); return 0; }
-static uint64 F4083(uint64 *a) { Dachora_Func_5(a[0]); return 0; }
-static uint64 F4084(uint64 *a) { return (uint32)Dachora_Func_6(a[0]); }
-static uint64 F4085(uint64 *a) { Dachora_Func_7(a[0]); return 0; }
-static uint64 F4086(uint64 *a) { Dachora_Func_8(a[0]); return 0; }
-static uint64 F4087(uint64 *a) { Dachora_Func_9(a[0]); return 0; }
-static uint64 F4088(uint64 *a) { Dachora_Func_10(a[0]); return 0; }
-static uint64 F4089(uint64 *a) { Dachora_Func_11(a[0]); return 0; }
-static uint64 F4090(uint64 *a) { Dachora_Func_12(a[0]); return 0; }
-static uint64 F4091(uint64 *a) { Enemy_GrappleReact_NoInteract_A8(); return 0; }
-static uint64 F4092(uint64 *a) { Enemy_GrappleReact_KillEnemy_A8(); return 0; }
-static uint64 F4093(uint64 *a) { Enemy_GrappleReact_CancelBeam_A8(); return 0; }
-static uint64 F4094(uint64 *a) { Enemy_GrappleReact_SamusLatchesNoInvinc_A8(); return 0; }
-static uint64 F4095(uint64 *a) { Enemy_GrappleReact_HurtSamus_A8(); return 0; }
-static uint64 F4096(uint64 *a) { Enemy_NormalTouchAI_A8(); return 0; }
-static uint64 F4097(uint64 *a) { Enemy_NormalShotAI_A8(); return 0; }
-static uint64 F4098(uint64 *a) { Enemy_NormalPowerBombAI_A8(); return 0; }
-static uint64 F4099(uint64 *a) { Enemy_NormalFrozenAI_A8(); return 0; }
-static uint64 F4100(uint64 *a) { return (uint64)MiniDraygon_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4101(uint64 *a) { return (uint64)MiniDraygon_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4102(uint64 *a) { return (uint64)MiniDraygon_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4103(uint64 *a) { return (uint64)MiniDraygon_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4104(uint64 *a) { MiniDraygon_Init(); return 0; }
-static uint64 F4105(uint64 *a) { MiniDraygon_Func_1(); return 0; }
-static uint64 F4106(uint64 *a) { MiniDraygon_Func_2(); return 0; }
-static uint64 F4107(uint64 *a) { EvirProjectile_Init(); return 0; }
-static uint64 F4108(uint64 *a) { MiniDraygon_Func_3(); return 0; }
+static uint64 F3981(uint64 *a) { CallKraidFunc(a[0]); return 0; }
+static uint64 F3982(uint64 *a) { Phantoon_Init(); return 0; }
+static uint64 F3983(uint64 *a) { Phantoon2_Init(); return 0; }
+static uint64 F3984(uint64 *a) { Phantoon_Main(); return 0; }
+static uint64 F3985(uint64 *a) { Phantoon_Func_1(); return 0; }
+static uint64 F3986(uint64 *a) { Phantoon_Func_2(a[0]); return 0; }
+static uint64 F3987(uint64 *a) { return (uint32)Phantoon_Func_3(a[0]); }
+static uint64 F3988(uint64 *a) { Phantoon_Func_4(a[0]); return 0; }
+static uint64 F3989(uint64 *a) { Phantoon_Func_5(a[0]); return 0; }
+static uint64 F3990(uint64 *a) { Phantoon_Func_6(a[0], a[1]); return 0; }
+static uint64 F3991(uint64 *a) { Phantoon_Func_7(a[0]); return 0; }
+static uint64 F3992(uint64 *a) { Phantoon_StartTrackingSamusAndInitEyeTimer(); return 0; }
+static uint64 F3993(uint64 *a) { Phantoon_PickPatternForRound2(); return 0; }
+static uint64 F3994(uint64 *a) { Phantoon_AdjustSpeedAndMoveInFigure8(); return 0; }
+static uint64 F3995(uint64 *a) { Phantoon_AdjustSpeedLeftSideClockwise(); return 0; }
+static uint64 F3996(uint64 *a) { Phantoon_AdjustSpeedRightSideClockwise(); return 0; }
+static uint64 F3997(uint64 *a) { Phantoon_MoveInFigure8_LeftSideClockwise(a[0], a[1]); return 0; }
+static uint64 F3998(uint64 *a) { Phantoon_MoveInFigure8_RightSideClockwise(a[0], a[1]); return 0; }
+static uint64 F3999(uint64 *a) { Phantoon_MoveInSwoopingPattern(a[0]); return 0; }
+static uint64 F4000(uint64 *a) { Phantoon_BeginSwoopingPattern(a[0]); return 0; }
+static uint64 F4001(uint64 *a) { Phantoon_ChangeEyeSpriteBasedOnSamusDist(); return 0; }
+static uint64 F4002(uint64 *a) { Phantoon_StartDeathSequence(a[0]); return 0; }
+static uint64 F4003(uint64 *a) { Phantoon_FadeOut(a[0]); return 0; }
+static uint64 F4004(uint64 *a) { Phantoon_FadeIn(a[0]); return 0; }
+static uint64 F4005(uint64 *a) { Phantoon_Spawn8FireballsInCircleAtStart(a[0]); return 0; }
+static uint64 F4006(uint64 *a) { Phantoon_WaitBetweenSpawningAndSpinningFireballs(a[0]); return 0; }
+static uint64 F4007(uint64 *a) { Phantoon_SpawnFireballsBeforeFight(a[0]); return 0; }
+static uint64 F4008(uint64 *a) { Phantoon_WavyFadeIn(a[0]); return 0; }
+static uint64 F4009(uint64 *a) { Phantoon_PickPatternForRound1(a[0]); return 0; }
+static uint64 F4010(uint64 *a) { Phantoon_MovePhantoonInFigure8ThenOpenEye(a[0]); return 0; }
+static uint64 F4011(uint64 *a) { Phantoon_EyeFollowsSamusUntilTimerRunsOut(a[0]); return 0; }
+static uint64 F4012(uint64 *a) { Phantoon_BecomesSolidAndBodyVuln(a[0]); return 0; }
+static uint64 F4013(uint64 *a) { Phantoon_IsSwooping(a[0]); return 0; }
+static uint64 F4014(uint64 *a) { Phantoon_FadeoutWithSwoop(a[0]); return 0; }
+static uint64 F4015(uint64 *a) { Phantoon_WaitAfterFadeOut(a[0]); return 0; }
+static uint64 F4016(uint64 *a) { Phantoon_MoveLeftOrRightAndPickEyeOpenPatt(a[0]); return 0; }
+static uint64 F4017(uint64 *a) { Phantoon_FadeInBeforeFigure8(a[0]); return 0; }
+static uint64 F4018(uint64 *a) { Phantoon_BecomeSolidAfterRainingFireballs(a[0]); return 0; }
+static uint64 F4019(uint64 *a) { Phantoon_FadeInDuringFireballRain(a[0]); return 0; }
+static uint64 F4020(uint64 *a) { Phantoon_FollowSamusWithEyeDuringFireballRain(a[0]); return 0; }
+static uint64 F4021(uint64 *a) { Phantoon_FadeOutDuringFireballRain(a[0]); return 0; }
+static uint64 F4022(uint64 *a) { Phantoon_SpawnRainingFireballs(a[0]); return 0; }
+static uint64 F4023(uint64 *a) { Phantoon_FadeOutBeforeFirstFireballRain(a[0]); return 0; }
+static uint64 F4024(uint64 *a) { Phantoon_FadeOutBeforeEnrage(a[0]); return 0; }
+static uint64 F4025(uint64 *a) { Phantoon_MoveEnragedPhantoonToTopCenter(a[0]); return 0; }
+static uint64 F4026(uint64 *a) { Phantoon_FadeInEnragedPhantoon(a[0]); return 0; }
+static uint64 F4027(uint64 *a) { Phantoon_Enraged(a[0]); return 0; }
+static uint64 F4028(uint64 *a) { Phantoon_FadeoutAfterEnrage(a[0]); return 0; }
+static uint64 F4029(uint64 *a) { Phantoon_CompleteSwoopAfterFatalShot(a[0]); return 0; }
+static uint64 F4030(uint64 *a) { Phantoon_DyingPhantoonFadeInOut(a[0]); return 0; }
+static uint64 F4031(uint64 *a) { Phantoon_DyingPhantoonExplosions(a[0]); return 0; }
+static uint64 F4032(uint64 *a) { Phantoon_WavyDyingPhantoonAndCry(a[0]); return 0; }
+static uint64 F4033(uint64 *a) { Phantoon_DyingFadeOut(a[0]); return 0; }
+static uint64 F4034(uint64 *a) { Phantoon_AlmostDead(a[0]); return 0; }
+static uint64 F4035(uint64 *a) { Phantoon_Dead(a[0]); return 0; }
+static uint64 F4036(uint64 *a) { return (uint32)Phantoon_Func_8(); }
+static uint64 F4037(uint64 *a) { return (uint32)Phantoon_SetColorBasedOnHp(); }
+static uint64 F4038(uint64 *a) { PairU16 r = Phantoon_SetColorBasedOnHp_FindEntry(a[0]); return *(uint32 *)&r; }
+static uint64 F4039(uint64 *a) { return (uint32)Phantoon_Func_9(); }
+static uint64 F4040(uint64 *a) { return (uint32)Phantoon_Func_10_CalculateNthTransitionColorFromXtoY(a[0], a[1], a[2]); }
+static uint64 F4041(uint64 *a) { return (uint32)Phantoon_CalculateNthTransitionColorComponentFromXtoY(a[0], a[1], a[2]); }
+static uint64 F4042(uint64 *a) { Phantoon_Hurt(); return 0; }
+static uint64 F4043(uint64 *a) { Phantoon_Touch(); return 0; }
+static uint64 F4044(uint64 *a) { Phantoon_Shot(); return 0; }
+static uint64 F4045(uint64 *a) { Etecoon_Init(); return 0; }
+static uint64 F4046(uint64 *a) { Etecoon_Main(); return 0; }
+static uint64 F4047(uint64 *a) { Etecoon_Func_1(a[0]); return 0; }
+static uint64 F4048(uint64 *a) { return (uint32)Etecoon_Func_2(a[0]); }
+static uint64 F4049(uint64 *a) { return (uint32)Etecoon_Func_3(a[0]); }
+static uint64 F4050(uint64 *a) { Etecoon_Func_4(a[0]); return 0; }
+static uint64 F4051(uint64 *a) { Etecoon_Func_5(a[0]); return 0; }
+static uint64 F4052(uint64 *a) { Etecoon_Func_6(a[0]); return 0; }
+static uint64 F4053(uint64 *a) { Etecoon_Func_7(a[0]); return 0; }
+static uint64 F4054(uint64 *a) { Etecoon_Func_8(a[0]); return 0; }
+static uint64 F4055(uint64 *a) { Etecoon_Func_9(a[0]); return 0; }
+static uint64 F4056(uint64 *a) { Etecoon_Func_10(a[0]); return 0; }
+static uint64 F4057(uint64 *a) { Etecoon_Func_11(a[0]); return 0; }
+static uint64 F4058(uint64 *a) { Etecoon_Func_12(a[0]); return 0; }
+static uint64 F4059(uint64 *a) { Etecoon_Func_13(a[0]); return 0; }
+static uint64 F4060(uint64 *a) { Etecoon_Func_14(a[0]); return 0; }
+static uint64 F4061(uint64 *a) { Etecoon_Func_15(a[0]); return 0; }
+static uint64 F4062(uint64 *a) { Etecoon_Func_16(a[0]); return 0; }
+static uint64 F4063(uint64 *a) { Etecoon_Func_17(a[0]); return 0; }
+static uint64 F4064(uint64 *a) { Etecoon_Func_18(a[0]); return 0; }
+static uint64 F4065(uint64 *a) { Etecoon_Func_19(a[0]); return 0; }
+static uint64 F4066(uint64 *a) { Etecoon_Func_20(a[0]); return 0; }
+static uint64 F4067(uint64 *a) { Etecoon_Func_21(a[0]); return 0; }
+static uint64 F4068(uint64 *a) { Etecoon_Func_22(a[0]); return 0; }
+static uint64 F4069(uint64 *a) { Etecoon_Func_23(a[0]); return 0; }
+static uint64 F4070(uint64 *a) { Etecoon_Func_24(a[0]); return 0; }
+static uint64 F4071(uint64 *a) { Etecoon_Func_25(a[0]); return 0; }
+static uint64 F4072(uint64 *a) { Etecoon_Func_26(a[0]); return 0; }
+static uint64 F4073(uint64 *a) { Dachora_Init(); return 0; }
+static uint64 F4074(uint64 *a) { Dachora_Main(); return 0; }
+static uint64 F4075(uint64 *a) { Dachora_Func_1(a[0], a[1]); return 0; }
+static uint64 F4076(uint64 *a) { Dachora_Func_2(a[0]); return 0; }
+static uint64 F4077(uint64 *a) { Dachora_Func_3(a[0]); return 0; }
+static uint64 F4078(uint64 *a) { Dachora_Func_4(a[0]); return 0; }
+static uint64 F4079(uint64 *a) { Dachora_Func_5(a[0]); return 0; }
+static uint64 F4080(uint64 *a) { return (uint32)Dachora_Func_6(a[0]); }
+static uint64 F4081(uint64 *a) { Dachora_Func_7(a[0]); return 0; }
+static uint64 F4082(uint64 *a) { Dachora_Func_8(a[0]); return 0; }
+static uint64 F4083(uint64 *a) { Dachora_Func_9(a[0]); return 0; }
+static uint64 F4084(uint64 *a) { Dachora_Func_10(a[0]); return 0; }
+static uint64 F4085(uint64 *a) { Dachora_Func_11(a[0]); return 0; }
+static uint64 F4086(uint64 *a) { Dachora_Func_12(a[0]); return 0; }
+static uint64 F4087(uint64 *a) { Enemy_GrappleReact_NoInteract_A8(); return 0; }
+static uint64 F4088(uint64 *a) { Enemy_GrappleReact_KillEnemy_A8(); return 0; }
+static uint64 F4089(uint64 *a) { Enemy_GrappleReact_CancelBeam_A8(); return 0; }
+static uint64 F4090(uint64 *a) { Enemy_GrappleReact_SamusLatchesNoInvinc_A8(); return 0; }
+static uint64 F4091(uint64 *a) { Enemy_GrappleReact_HurtSamus_A8(); return 0; }
+static uint64 F4092(uint64 *a) { Enemy_NormalTouchAI_A8(); return 0; }
+static uint64 F4093(uint64 *a) { Enemy_NormalShotAI_A8(); return 0; }
+static uint64 F4094(uint64 *a) { Enemy_NormalPowerBombAI_A8(); return 0; }
+static uint64 F4095(uint64 *a) { Enemy_NormalFrozenAI_A8(); return 0; }
+static uint64 F4096(uint64 *a) { return (uint64)MiniDraygon_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4097(uint64 *a) { return (uint64)MiniDraygon_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4098(uint64 *a) { return (uint64)MiniDraygon_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4099(uint64 *a) { return (uint64)MiniDraygon_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4100(uint64 *a) { MiniDraygon_Init(); return 0; }
+static uint64 F4101(uint64 *a) { MiniDraygon_Func_1(); return 0; }
+static uint64 F4102(uint64 *a) { MiniDraygon_Func_2(); return 0; }
+static uint64 F4103(uint64 *a) { EvirProjectile_Init(); return 0; }
+static uint64 F4104(uint64 *a) { MiniDraygon_Func_3(); return 0; }
 void CallMiniDraygonFunc(uint32);
-static uint64 F4109(uint64 *a) { CallMiniDraygonFunc(a[0]); return 0; }
-static uint64 F4110(uint64 *a) { MiniDraygon_Main(); return 0; }
-static uint64 F4111(uint64 *a) { MiniDraygon_Func_4(); return 0; }
-static uint64 F4112(uint64 *a) { MiniDraygon_Func_5(); return 0; }
-static uint64 F4113(uint64 *a) { MiniDraygon_Func_6(); return 0; }
-static uint64 F4114(uint64 *a) { EvirProjectile_Main(); return 0; }
-static uint64 F4115(uint64 *a) { MiniDraygon_Func_7(); return 0; }
-static uint64 F4116(uint64 *a) { MiniDraygon_Func_8(); return 0; }
-static uint64 F4117(uint64 *a) { MiniDraygon_Func_9(); return 0; }
-static uint64 F4118(uint64 *a) { MiniDraygon_Func_10(); return 0; }
-static uint64 F4119(uint64 *a) { MiniDraygon_Func_11(); return 0; }
-static uint64 F4120(uint64 *a) { MiniDraygon_Func_12(); return 0; }
-static uint64 F4121(uint64 *a) { MiniDraygon_Touch(); return 0; }
-static uint64 F4122(uint64 *a) { MiniDraygon_Powerbomb(); return 0; }
-static uint64 F4123(uint64 *a) { MiniDraygon_Shot(); return 0; }
-static uint64 F4124(uint64 *a) { MiniDraygon_Func_13(); return 0; }
-static uint64 F4125(uint64 *a) { MorphBallEye_Init(); return 0; }
-static uint64 F4126(uint64 *a) { MorphBallEye_Main(); return 0; }
-static uint64 F4127(uint64 *a) { MorphBallEye_Func_1(a[0]); return 0; }
-static uint64 F4128(uint64 *a) { MorphBallEye_Func_2(a[0]); return 0; }
-static uint64 F4129(uint64 *a) { MorphBallEye_Func_3(a[0]); return 0; }
-static uint64 F4130(uint64 *a) { MorphBallEye_Func_4(a[0]); return 0; }
-static uint64 F4131(uint64 *a) { return (uint64)Fune_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4132(uint64 *a) { return (uint64)Fune_Instr_6(a[0], (void *)a[1]); }
-static uint64 F4133(uint64 *a) { return (uint64)Fune_Instr_7(a[0], (void *)a[1]); }
-static uint64 F4134(uint64 *a) { return (uint64)Fune_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4135(uint64 *a) { return (uint64)Fune_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4136(uint64 *a) { return (uint64)Fune_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4137(uint64 *a) { return (uint64)Fune_Instr_5(a[0], (void *)a[1]); }
-static uint64 F4138(uint64 *a) { Fune_Init(); return 0; }
+static uint64 F4105(uint64 *a) { CallMiniDraygonFunc(a[0]); return 0; }
+static uint64 F4106(uint64 *a) { MiniDraygon_Main(); return 0; }
+static uint64 F4107(uint64 *a) { MiniDraygon_Func_4(); return 0; }
+static uint64 F4108(uint64 *a) { MiniDraygon_Func_5(); return 0; }
+static uint64 F4109(uint64 *a) { MiniDraygon_Func_6(); return 0; }
+static uint64 F4110(uint64 *a) { EvirProjectile_Main(); return 0; }
+static uint64 F4111(uint64 *a) { MiniDraygon_Func_7(); return 0; }
+static uint64 F4112(uint64 *a) { MiniDraygon_Func_8(); return 0; }
+static uint64 F4113(uint64 *a) { MiniDraygon_Func_9(); return 0; }
+static uint64 F4114(uint64 *a) { MiniDraygon_Func_10(); return 0; }
+static uint64 F4115(uint64 *a) { MiniDraygon_Func_11(); return 0; }
+static uint64 F4116(uint64 *a) { MiniDraygon_Func_12(); return 0; }
+static uint64 F4117(uint64 *a) { MiniDraygon_Touch(); return 0; }
+static uint64 F4118(uint64 *a) { MiniDraygon_Powerbomb(); return 0; }
+static uint64 F4119(uint64 *a) { MiniDraygon_Shot(); return 0; }
+static uint64 F4120(uint64 *a) { MiniDraygon_Func_13(); return 0; }
+static uint64 F4121(uint64 *a) { MorphBallEye_Init(); return 0; }
+static uint64 F4122(uint64 *a) { MorphBallEye_Main(); return 0; }
+static uint64 F4123(uint64 *a) { MorphBallEye_Func_1(a[0]); return 0; }
+static uint64 F4124(uint64 *a) { MorphBallEye_Func_2(a[0]); return 0; }
+static uint64 F4125(uint64 *a) { MorphBallEye_Func_3(a[0]); return 0; }
+static uint64 F4126(uint64 *a) { MorphBallEye_Func_4(a[0]); return 0; }
+static uint64 F4127(uint64 *a) { return (uint64)Fune_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4128(uint64 *a) { return (uint64)Fune_Instr_6(a[0], (void *)a[1]); }
+static uint64 F4129(uint64 *a) { return (uint64)Fune_Instr_7(a[0], (void *)a[1]); }
+static uint64 F4130(uint64 *a) { return (uint64)Fune_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4131(uint64 *a) { return (uint64)Fune_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4132(uint64 *a) { return (uint64)Fune_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4133(uint64 *a) { return (uint64)Fune_Instr_5(a[0], (void *)a[1]); }
+static uint64 F4134(uint64 *a) { Fune_Init(); return 0; }
 void CallFuneFunc(uint32);
-static uint64 F4139(uint64 *a) { CallFuneFunc(a[0]); return 0; }
-static uint64 F4140(uint64 *a) { Fune_Main(); return 0; }
-static uint64 F4141(uint64 *a) { Fune_Func_1(); return 0; }
-static uint64 F4142(uint64 *a) { Fune_Func_2(); return 0; }
-static uint64 F4143(uint64 *a) { return (uint32)Fune_Func_3(); }
-static uint64 F4144(uint64 *a) { Fune_Func_4(); return 0; }
-static uint64 F4145(uint64 *a) { WreckedShipGhost_Init(); return 0; }
+static uint64 F4135(uint64 *a) { CallFuneFunc(a[0]); return 0; }
+static uint64 F4136(uint64 *a) { Fune_Main(); return 0; }
+static uint64 F4137(uint64 *a) { Fune_Func_1(); return 0; }
+static uint64 F4138(uint64 *a) { Fune_Func_2(); return 0; }
+static uint64 F4139(uint64 *a) { return (uint32)Fune_Func_3(); }
+static uint64 F4140(uint64 *a) { Fune_Func_4(); return 0; }
+static uint64 F4141(uint64 *a) { WreckedShipGhost_Init(); return 0; }
 void CallWreckedShipGhost(uint32, uint16);
-static uint64 F4146(uint64 *a) { CallWreckedShipGhost(a[0], a[1]); return 0; }
-static uint64 F4147(uint64 *a) { WreckedShipGhost_Main(); return 0; }
-static uint64 F4148(uint64 *a) { WreckedShipGhost_Func_1(a[0]); return 0; }
-static uint64 F4149(uint64 *a) { WreckedShipGhost_Func_2(a[0]); return 0; }
-static uint64 F4150(uint64 *a) { WreckedShipGhost_Func_3(a[0]); return 0; }
-static uint64 F4151(uint64 *a) { WreckedShipGhost_Func_4(a[0]); return 0; }
-static uint64 F4152(uint64 *a) { WreckedShipGhost_Func_5(a[0]); return 0; }
-static uint64 F4153(uint64 *a) { WreckedShipGhost_Func_6(a[0]); return 0; }
-static uint64 F4154(uint64 *a) { WreckedShipGhost_Func_7(a[0]); return 0; }
-static uint64 F4155(uint64 *a) { return (uint32)WreckedShipGhost_Func_8(); }
-static uint64 F4156(uint64 *a) { return (uint64)YappingMaw_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4157(uint64 *a) { return (uint64)YappingMaw_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4158(uint64 *a) { return (uint64)YappingMaw_Instr_5(a[0], (void *)a[1]); }
-static uint64 F4159(uint64 *a) { return (uint64)YappingMaw_Instr_7(a[0], (void *)a[1]); }
-static uint64 F4160(uint64 *a) { return (uint64)YappingMaw_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4161(uint64 *a) { return (uint64)YappingMaw_Instr_6(a[0], (void *)a[1]); }
-static uint64 F4162(uint64 *a) { return (uint64)YappingMaw_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4163(uint64 *a) { YappingMaw_Init(); return 0; }
+static uint64 F4142(uint64 *a) { CallWreckedShipGhost(a[0], a[1]); return 0; }
+static uint64 F4143(uint64 *a) { WreckedShipGhost_Main(); return 0; }
+static uint64 F4144(uint64 *a) { WreckedShipGhost_Func_1(a[0]); return 0; }
+static uint64 F4145(uint64 *a) { WreckedShipGhost_Func_2(a[0]); return 0; }
+static uint64 F4146(uint64 *a) { WreckedShipGhost_Func_3(a[0]); return 0; }
+static uint64 F4147(uint64 *a) { WreckedShipGhost_Func_4(a[0]); return 0; }
+static uint64 F4148(uint64 *a) { WreckedShipGhost_Func_5(a[0]); return 0; }
+static uint64 F4149(uint64 *a) { WreckedShipGhost_Func_6(a[0]); return 0; }
+static uint64 F4150(uint64 *a) { WreckedShipGhost_Func_7(a[0]); return 0; }
+static uint64 F4151(uint64 *a) { return (uint32)WreckedShipGhost_Func_8(); }
+static uint64 F4152(uint64 *a) { return (uint64)YappingMaw_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4153(uint64 *a) { return (uint64)YappingMaw_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4154(uint64 *a) { return (uint64)YappingMaw_Instr_5(a[0], (void *)a[1]); }
+static uint64 F4155(uint64 *a) { return (uint64)YappingMaw_Instr_7(a[0], (void *)a[1]); }
+static uint64 F4156(uint64 *a) { return (uint64)YappingMaw_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4157(uint64 *a) { return (uint64)YappingMaw_Instr_6(a[0], (void *)a[1]); }
+static uint64 F4158(uint64 *a) { return (uint64)YappingMaw_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4159(uint64 *a) { YappingMaw_Init(); return 0; }
 void CallYappingMawFunc(uint32);
-static uint64 F4164(uint64 *a) { CallYappingMawFunc(a[0]); return 0; }
-static uint64 F4165(uint64 *a) { YappingMaw_Main(); return 0; }
-static uint64 F4166(uint64 *a) { YappingMaw_Func_1(); return 0; }
-static uint64 F4167(uint64 *a) { YappingMaw_Func_2(); return 0; }
-static uint64 F4168(uint64 *a) { YappingMaw_Func_3(); return 0; }
-static uint64 F4169(uint64 *a) { YappingMaw_Func_4(); return 0; }
-static uint64 F4170(uint64 *a) { YappingMaw_Func_5(); return 0; }
-static uint64 F4171(uint64 *a) { YappingMaw_Func_6(); return 0; }
-static uint64 F4172(uint64 *a) { YappingMaw_Func_7(); return 0; }
-static uint64 F4173(uint64 *a) { YappingMaw_Func_8(); return 0; }
-static uint64 F4174(uint64 *a) { YappingMaw_Func_9(a[0]); return 0; }
-static uint64 F4175(uint64 *a) { YappingMaw_Func_10(); return 0; }
-static uint64 F4176(uint64 *a) { YappingMaw_Func_11(); return 0; }
-static uint64 F4177(uint64 *a) { YappingMaw_Func_12(); return 0; }
-static uint64 F4178(uint64 *a) { YappingMaw_Func_13(); return 0; }
-static uint64 F4179(uint64 *a) { YappingMaw_Func_14(); return 0; }
-static uint64 F4180(uint64 *a) { YappingMaw_Func_15(); return 0; }
-static uint64 F4181(uint64 *a) { return (uint32)YappingMaw_Func_16(a[0], a[1]); }
-static uint64 F4182(uint64 *a) { return (uint32)YappingMaw_Func_17(a[0], a[1]); }
-static uint64 F4183(uint64 *a) { YappingMaw_Touch(); return 0; }
-static uint64 F4184(uint64 *a) { YappingMaw_Shot(); return 0; }
-static uint64 F4185(uint64 *a) { YappingMaw_Frozen(); return 0; }
-static uint64 F4186(uint64 *a) { YappingMaw_Func_18(a[0]); return 0; }
-static uint64 F4187(uint64 *a) { YappingMaw_Func_19(); return 0; }
-static uint64 F4188(uint64 *a) { Kago_Init(); return 0; }
+static uint64 F4160(uint64 *a) { CallYappingMawFunc(a[0]); return 0; }
+static uint64 F4161(uint64 *a) { YappingMaw_Main(); return 0; }
+static uint64 F4162(uint64 *a) { YappingMaw_Func_1(); return 0; }
+static uint64 F4163(uint64 *a) { YappingMaw_Func_2(); return 0; }
+static uint64 F4164(uint64 *a) { YappingMaw_Func_3(); return 0; }
+static uint64 F4165(uint64 *a) { YappingMaw_Func_4(); return 0; }
+static uint64 F4166(uint64 *a) { YappingMaw_Func_5(); return 0; }
+static uint64 F4167(uint64 *a) { YappingMaw_Func_6(); return 0; }
+static uint64 F4168(uint64 *a) { YappingMaw_Func_7(); return 0; }
+static uint64 F4169(uint64 *a) { YappingMaw_Func_8(); return 0; }
+static uint64 F4170(uint64 *a) { YappingMaw_Func_9(a[0]); return 0; }
+static uint64 F4171(uint64 *a) { YappingMaw_Func_10(); return 0; }
+static uint64 F4172(uint64 *a) { YappingMaw_Func_11(); return 0; }
+static uint64 F4173(uint64 *a) { YappingMaw_Func_12(); return 0; }
+static uint64 F4174(uint64 *a) { YappingMaw_Func_13(); return 0; }
+static uint64 F4175(uint64 *a) { YappingMaw_Func_14(); return 0; }
+static uint64 F4176(uint64 *a) { YappingMaw_Func_15(); return 0; }
+static uint64 F4177(uint64 *a) { return (uint32)YappingMaw_Func_16(a[0], a[1]); }
+static uint64 F4178(uint64 *a) { return (uint32)YappingMaw_Func_17(a[0], a[1]); }
+static uint64 F4179(uint64 *a) { YappingMaw_Touch(); return 0; }
+static uint64 F4180(uint64 *a) { YappingMaw_Shot(); return 0; }
+static uint64 F4181(uint64 *a) { YappingMaw_Frozen(); return 0; }
+static uint64 F4182(uint64 *a) { YappingMaw_Func_18(a[0]); return 0; }
+static uint64 F4183(uint64 *a) { YappingMaw_Func_19(); return 0; }
+static uint64 F4184(uint64 *a) { Kago_Init(); return 0; }
 void CallKagoFunc(uint32, uint16);
-static uint64 F4189(uint64 *a) { CallKagoFunc(a[0], a[1]); return 0; }
-static uint64 F4190(uint64 *a) { Kago_Main(); return 0; }
-static uint64 F4191(uint64 *a) { Kago_Func_1(a[0]); return 0; }
-static uint64 F4192(uint64 *a) { Kago_Shot(); return 0; }
-static uint64 F4193(uint64 *a) { return (uint64)NorfairLavaMan_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4194(uint64 *a) { return (uint64)NorfairLavaMan_Instr_8(a[0], (void *)a[1]); }
-static uint64 F4195(uint64 *a) { return (uint64)NorfairLavaMan_Instr_14(a[0], (void *)a[1]); }
-static uint64 F4196(uint64 *a) { return (uint64)NorfairLavaMan_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4197(uint64 *a) { return (uint64)NorfairLavaMan_Instr_7(a[0], (void *)a[1]); }
-static uint64 F4198(uint64 *a) { return (uint64)NorfairLavaMan_Instr_10(a[0], (void *)a[1]); }
-static uint64 F4199(uint64 *a) { return (uint64)NorfairLavaMan_Instr_12(a[0], (void *)a[1]); }
-static uint64 F4200(uint64 *a) { return (uint64)NorfairLavaMan_Instr_9(a[0], (void *)a[1]); }
-static uint64 F4201(uint64 *a) { return (uint64)NorfairLavaMan_Instr_11(a[0], (void *)a[1]); }
-static uint64 F4202(uint64 *a) { return (uint64)NorfairLavaMan_Instr_13(a[0], (void *)a[1]); }
-static uint64 F4203(uint64 *a) { return (uint64)NorfairLavaMan_Instr_5(a[0], (void *)a[1]); }
-static uint64 F4204(uint64 *a) { return (uint64)NorfairLavaMan_Instr_15(a[0], (void *)a[1]); }
-static uint64 F4205(uint64 *a) { return (uint64)NorfairLavaMan_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4206(uint64 *a) { return (uint64)NorfairLavaMan_Instr_16(a[0], (void *)a[1]); }
-static uint64 F4207(uint64 *a) { return (uint64)NorfairLavaMan_Instr_6(a[0], (void *)a[1]); }
-static uint64 F4208(uint64 *a) { return (uint64)NorfairLavaMan_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4209(uint64 *a) { NorfairLavaMan_Init(); return 0; }
-static uint64 F4210(uint64 *a) { NorfairLavaMan_Func_1(); return 0; }
-static uint64 F4211(uint64 *a) { NorfairLavaMan_Func_2(); return 0; }
-static uint64 F4212(uint64 *a) { NorfairLavaMan_Func_3(); return 0; }
-static uint64 F4213(uint64 *a) { NorfairLavaMan_Func_4(); return 0; }
-static uint64 F4214(uint64 *a) { NorfairLavaMan_Func_5(a[0]); return 0; }
-static uint64 F4215(uint64 *a) { NorfairLavaMan_Func_6(); return 0; }
-static uint64 F4216(uint64 *a) { NorfairLavaMan_Main(); return 0; }
-static uint64 F4217(uint64 *a) { NorfairLavaMan_Func_7(a[0]); return 0; }
-static uint64 F4218(uint64 *a) { NorfairLavaMan_Func_8(a[0]); return 0; }
-static uint64 F4219(uint64 *a) { sub_A8B193(a[0]); return 0; }
-static uint64 F4220(uint64 *a) { NorfairLavaMan_Func_9(a[0]); return 0; }
-static uint64 F4221(uint64 *a) { NorfairLavaMan_Func_10(a[0]); return 0; }
-static uint64 F4222(uint64 *a) { NorfairLavaMan_Func_11(a[0]); return 0; }
-static uint64 F4223(uint64 *a) { NorfairLavaMan_Func_12(a[0]); return 0; }
-static uint64 F4224(uint64 *a) { sub_A8B291(a[0]); return 0; }
-static uint64 F4225(uint64 *a) { NorfairLavaMan_Func_13(); return 0; }
-static uint64 F4226(uint64 *a) { NorfairLavaMan_Func_14(a[0]); return 0; }
-static uint64 F4227(uint64 *a) { NorfairLavaMan_Func_15(a[0]); return 0; }
-static uint64 F4228(uint64 *a) { NorfairLavaMan_Func_16(a[0]); return 0; }
-static uint64 F4229(uint64 *a) { NorfairLavaMan_Func_17(a[0]); return 0; }
-static uint64 F4230(uint64 *a) { NorfairLavaMan_Func_18(a[0]); return 0; }
-static uint64 F4231(uint64 *a) { NorfairLavaMan_Func_19(a[0]); return 0; }
-static uint64 F4232(uint64 *a) { NorfairLavaMan_Func_20(); return 0; }
-static uint64 F4233(uint64 *a) { NorfairLavaMan_Powerbomb(); return 0; }
-static uint64 F4234(uint64 *a) { NorfairLavaMan_Touch(); return 0; }
-static uint64 F4235(uint64 *a) { NorfairLavaMan_Shot(); return 0; }
-static uint64 F4236(uint64 *a) { NorfairLavaMan_Common(); return 0; }
-static uint64 F4237(uint64 *a) { return (uint64)Beetom_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4185(uint64 *a) { CallKagoFunc(a[0], a[1]); return 0; }
+static uint64 F4186(uint64 *a) { Kago_Main(); return 0; }
+static uint64 F4187(uint64 *a) { Kago_Func_1(a[0]); return 0; }
+static uint64 F4188(uint64 *a) { Kago_Shot(); return 0; }
+static uint64 F4189(uint64 *a) { return (uint64)NorfairLavaMan_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4190(uint64 *a) { return (uint64)NorfairLavaMan_Instr_8(a[0], (void *)a[1]); }
+static uint64 F4191(uint64 *a) { return (uint64)NorfairLavaMan_Instr_14(a[0], (void *)a[1]); }
+static uint64 F4192(uint64 *a) { return (uint64)NorfairLavaMan_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4193(uint64 *a) { return (uint64)NorfairLavaMan_Instr_7(a[0], (void *)a[1]); }
+static uint64 F4194(uint64 *a) { return (uint64)NorfairLavaMan_Instr_10(a[0], (void *)a[1]); }
+static uint64 F4195(uint64 *a) { return (uint64)NorfairLavaMan_Instr_12(a[0], (void *)a[1]); }
+static uint64 F4196(uint64 *a) { return (uint64)NorfairLavaMan_Instr_9(a[0], (void *)a[1]); }
+static uint64 F4197(uint64 *a) { return (uint64)NorfairLavaMan_Instr_11(a[0], (void *)a[1]); }
+static uint64 F4198(uint64 *a) { return (uint64)NorfairLavaMan_Instr_13(a[0], (void *)a[1]); }
+static uint64 F4199(uint64 *a) { return (uint64)NorfairLavaMan_Instr_5(a[0], (void *)a[1]); }
+static uint64 F4200(uint64 *a) { return (uint64)NorfairLavaMan_Instr_15(a[0], (void *)a[1]); }
+static uint64 F4201(uint64 *a) { return (uint64)NorfairLavaMan_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4202(uint64 *a) { return (uint64)NorfairLavaMan_Instr_16(a[0], (void *)a[1]); }
+static uint64 F4203(uint64 *a) { return (uint64)NorfairLavaMan_Instr_6(a[0], (void *)a[1]); }
+static uint64 F4204(uint64 *a) { return (uint64)NorfairLavaMan_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4205(uint64 *a) { NorfairLavaMan_Init(); return 0; }
+static uint64 F4206(uint64 *a) { NorfairLavaMan_Func_1(); return 0; }
+static uint64 F4207(uint64 *a) { NorfairLavaMan_Func_2(); return 0; }
+static uint64 F4208(uint64 *a) { NorfairLavaMan_Func_3(); return 0; }
+static uint64 F4209(uint64 *a) { NorfairLavaMan_Func_4(); return 0; }
+static uint64 F4210(uint64 *a) { NorfairLavaMan_Func_5(a[0]); return 0; }
+static uint64 F4211(uint64 *a) { NorfairLavaMan_Func_6(); return 0; }
+static uint64 F4212(uint64 *a) { NorfairLavaMan_Main(); return 0; }
+static uint64 F4213(uint64 *a) { NorfairLavaMan_Func_7(a[0]); return 0; }
+static uint64 F4214(uint64 *a) { NorfairLavaMan_Func_8(a[0]); return 0; }
+static uint64 F4215(uint64 *a) { sub_A8B193(a[0]); return 0; }
+static uint64 F4216(uint64 *a) { NorfairLavaMan_Func_9(a[0]); return 0; }
+static uint64 F4217(uint64 *a) { NorfairLavaMan_Func_10(a[0]); return 0; }
+static uint64 F4218(uint64 *a) { NorfairLavaMan_Func_11(a[0]); return 0; }
+static uint64 F4219(uint64 *a) { NorfairLavaMan_Func_12(a[0]); return 0; }
+static uint64 F4220(uint64 *a) { sub_A8B291(a[0]); return 0; }
+static uint64 F4221(uint64 *a) { NorfairLavaMan_Func_13(); return 0; }
+static uint64 F4222(uint64 *a) { NorfairLavaMan_Func_14(a[0]); return 0; }
+static uint64 F4223(uint64 *a) { NorfairLavaMan_Func_15(a[0]); return 0; }
+static uint64 F4224(uint64 *a) { NorfairLavaMan_Func_16(a[0]); return 0; }
+static uint64 F4225(uint64 *a) { NorfairLavaMan_Func_17(a[0]); return 0; }
+static uint64 F4226(uint64 *a) { NorfairLavaMan_Func_18(a[0]); return 0; }
+static uint64 F4227(uint64 *a) { NorfairLavaMan_Func_19(a[0]); return 0; }
+static uint64 F4228(uint64 *a) { NorfairLavaMan_Func_20(); return 0; }
+static uint64 F4229(uint64 *a) { NorfairLavaMan_Powerbomb(); return 0; }
+static uint64 F4230(uint64 *a) { NorfairLavaMan_Touch(); return 0; }
+static uint64 F4231(uint64 *a) { NorfairLavaMan_Shot(); return 0; }
+static uint64 F4232(uint64 *a) { NorfairLavaMan_Common(); return 0; }
+static uint64 F4233(uint64 *a) { return (uint64)Beetom_Instr_1(a[0], (void *)a[1]); }
 void Beetom_Func_1(void);
-static uint64 F4238(uint64 *a) { Beetom_Func_1(); return 0; }
-static uint64 F4239(uint64 *a) { Beetom_Init(); return 0; }
-static uint64 F4240(uint64 *a) { return (uint32)Beetom_Func_2(a[0], a[1]); }
+static uint64 F4234(uint64 *a) { Beetom_Func_1(); return 0; }
+static uint64 F4235(uint64 *a) { Beetom_Init(); return 0; }
+static uint64 F4236(uint64 *a) { return (uint32)Beetom_Func_2(a[0], a[1]); }
 void Beetom_Func_3(void);
-static uint64 F4241(uint64 *a) { Beetom_Func_3(); return 0; }
+static uint64 F4237(uint64 *a) { Beetom_Func_3(); return 0; }
 void Beetom_Func_4(void);
-static uint64 F4242(uint64 *a) { Beetom_Func_4(); return 0; }
+static uint64 F4238(uint64 *a) { Beetom_Func_4(); return 0; }
 void Beetom_Func_5(void);
-static uint64 F4243(uint64 *a) { Beetom_Func_5(); return 0; }
+static uint64 F4239(uint64 *a) { Beetom_Func_5(); return 0; }
 void Beetom_Func_6(void);
-static uint64 F4244(uint64 *a) { Beetom_Func_6(); return 0; }
+static uint64 F4240(uint64 *a) { Beetom_Func_6(); return 0; }
 void Beetom_Func_7(void);
-static uint64 F4245(uint64 *a) { Beetom_Func_7(); return 0; }
+static uint64 F4241(uint64 *a) { Beetom_Func_7(); return 0; }
 void Beetom_Func_8(void);
-static uint64 F4246(uint64 *a) { Beetom_Func_8(); return 0; }
+static uint64 F4242(uint64 *a) { Beetom_Func_8(); return 0; }
 void Beetom_Func_9(void);
-static uint64 F4247(uint64 *a) { Beetom_Func_9(); return 0; }
+static uint64 F4243(uint64 *a) { Beetom_Func_9(); return 0; }
 void Beetom_Func_10(void);
-static uint64 F4248(uint64 *a) { Beetom_Func_10(); return 0; }
+static uint64 F4244(uint64 *a) { Beetom_Func_10(); return 0; }
 void Beetom_Func_11(void);
-static uint64 F4249(uint64 *a) { Beetom_Func_11(); return 0; }
+static uint64 F4245(uint64 *a) { Beetom_Func_11(); return 0; }
 void Beetom_Func_12(void);
-static uint64 F4250(uint64 *a) { Beetom_Func_12(); return 0; }
+static uint64 F4246(uint64 *a) { Beetom_Func_12(); return 0; }
 void Beetom_Func_13(void);
-static uint64 F4251(uint64 *a) { Beetom_Func_13(); return 0; }
+static uint64 F4247(uint64 *a) { Beetom_Func_13(); return 0; }
 void Beetom_Func_14(void);
-static uint64 F4252(uint64 *a) { Beetom_Func_14(); return 0; }
+static uint64 F4248(uint64 *a) { Beetom_Func_14(); return 0; }
 void Beetom_Func_15(void);
-static uint64 F4253(uint64 *a) { Beetom_Func_15(); return 0; }
+static uint64 F4249(uint64 *a) { Beetom_Func_15(); return 0; }
 void Beetom_Func_16(void);
-static uint64 F4254(uint64 *a) { Beetom_Func_16(); return 0; }
+static uint64 F4250(uint64 *a) { Beetom_Func_16(); return 0; }
 void Beetom_Func_17(void);
-static uint64 F4255(uint64 *a) { Beetom_Func_17(); return 0; }
+static uint64 F4251(uint64 *a) { Beetom_Func_17(); return 0; }
 void Beetom_Func_18(void);
-static uint64 F4256(uint64 *a) { Beetom_Func_18(); return 0; }
+static uint64 F4252(uint64 *a) { Beetom_Func_18(); return 0; }
 void Beetom_Func_19(void);
-static uint64 F4257(uint64 *a) { Beetom_Func_19(); return 0; }
+static uint64 F4253(uint64 *a) { Beetom_Func_19(); return 0; }
 void Beetom_Func_22(uint16);
-static uint64 F4258(uint64 *a) { Beetom_Func_22(a[0]); return 0; }
+static uint64 F4254(uint64 *a) { Beetom_Func_22(a[0]); return 0; }
 void Beetom_Func_23(uint16);
-static uint64 F4259(uint64 *a) { Beetom_Func_23(a[0]); return 0; }
+static uint64 F4255(uint64 *a) { Beetom_Func_23(a[0]); return 0; }
 void Beetom_Func_20(void);
-static uint64 F4260(uint64 *a) { Beetom_Func_20(); return 0; }
+static uint64 F4256(uint64 *a) { Beetom_Func_20(); return 0; }
 void Beetom_Func_21(void);
-static uint64 F4261(uint64 *a) { Beetom_Func_21(); return 0; }
+static uint64 F4257(uint64 *a) { Beetom_Func_21(); return 0; }
 void Beetom_Func_26(uint16);
-static uint64 F4262(uint64 *a) { Beetom_Func_26(a[0]); return 0; }
+static uint64 F4258(uint64 *a) { Beetom_Func_26(a[0]); return 0; }
 void Beetom_Func_27(uint16);
-static uint64 F4263(uint64 *a) { Beetom_Func_27(a[0]); return 0; }
+static uint64 F4259(uint64 *a) { Beetom_Func_27(a[0]); return 0; }
 void Beetom_Func_24(void);
-static uint64 F4264(uint64 *a) { Beetom_Func_24(); return 0; }
+static uint64 F4260(uint64 *a) { Beetom_Func_24(); return 0; }
 void Beetom_Func_25(void);
-static uint64 F4265(uint64 *a) { Beetom_Func_25(); return 0; }
+static uint64 F4261(uint64 *a) { Beetom_Func_25(); return 0; }
 void Beetom_Func_30(uint16);
-static uint64 F4266(uint64 *a) { Beetom_Func_30(a[0]); return 0; }
+static uint64 F4262(uint64 *a) { Beetom_Func_30(a[0]); return 0; }
 void Beetom_Func_31(uint16);
-static uint64 F4267(uint64 *a) { Beetom_Func_31(a[0]); return 0; }
+static uint64 F4263(uint64 *a) { Beetom_Func_31(a[0]); return 0; }
 void Beetom_Func_28(void);
-static uint64 F4268(uint64 *a) { Beetom_Func_28(); return 0; }
+static uint64 F4264(uint64 *a) { Beetom_Func_28(); return 0; }
 void Beetom_Func_29(void);
-static uint64 F4269(uint64 *a) { Beetom_Func_29(); return 0; }
+static uint64 F4265(uint64 *a) { Beetom_Func_29(); return 0; }
 void Beetom_Func_34(void);
-static uint64 F4270(uint64 *a) { Beetom_Func_34(); return 0; }
+static uint64 F4266(uint64 *a) { Beetom_Func_34(); return 0; }
 void Beetom_Func_32(void);
-static uint64 F4271(uint64 *a) { Beetom_Func_32(); return 0; }
+static uint64 F4267(uint64 *a) { Beetom_Func_32(); return 0; }
 void Beetom_Func_33(void);
-static uint64 F4272(uint64 *a) { Beetom_Func_33(); return 0; }
+static uint64 F4268(uint64 *a) { Beetom_Func_33(); return 0; }
 void Beetom_Func_35(void);
-static uint64 F4273(uint64 *a) { Beetom_Func_35(); return 0; }
+static uint64 F4269(uint64 *a) { Beetom_Func_35(); return 0; }
 void Beetom_Func_37(uint16);
-static uint64 F4274(uint64 *a) { Beetom_Func_37(a[0]); return 0; }
+static uint64 F4270(uint64 *a) { Beetom_Func_37(a[0]); return 0; }
 void Beetom_Func_36(void);
-static uint64 F4275(uint64 *a) { Beetom_Func_36(); return 0; }
+static uint64 F4271(uint64 *a) { Beetom_Func_36(); return 0; }
 void CallBeetomFunc(uint32);
-static uint64 F4276(uint64 *a) { CallBeetomFunc(a[0]); return 0; }
-static uint64 F4277(uint64 *a) { Beetom_Main(); return 0; }
-static uint64 F4278(uint64 *a) { Beetom_Touch(); return 0; }
-static uint64 F4279(uint64 *a) { Beetom_Shot(); return 0; }
-static uint64 F4280(uint64 *a) { MaridiaFloater_Init(); return 0; }
-static uint64 F4281(uint64 *a) { MaridiaFloater_Main(); return 0; }
-static uint64 F4282(uint64 *a) { MaridiaFloater_Func_1(a[0]); return 0; }
-static uint64 F4283(uint64 *a) { MaridiaFloater_Func_2(a[0]); return 0; }
-static uint64 F4284(uint64 *a) { MaridiaFloater_Func_3(a[0]); return 0; }
-static uint64 F4285(uint64 *a) { MaridiaFloater_Func_4(a[0]); return 0; }
-static uint64 F4286(uint64 *a) { MaridiaFloater_Func_5(a[0]); return 0; }
-static uint64 F4287(uint64 *a) { MaridiaFloater_Func_6(a[0]); return 0; }
-static uint64 F4288(uint64 *a) { MaridiaFloater_Func_7(a[0]); return 0; }
-static uint64 F4289(uint64 *a) { MaridiaFloater_Func_8(a[0]); return 0; }
-static uint64 F4290(uint64 *a) { MaridiaFloater_Func_9(a[0]); return 0; }
-static uint64 F4291(uint64 *a) { MaridiaFloater_Func_10(a[0]); return 0; }
-static uint64 F4292(uint64 *a) { MaridiaFloater_Func_11(a[0]); return 0; }
-static uint64 F4293(uint64 *a) { MaridiaFloater_Func_12(a[0]); return 0; }
-static uint64 F4294(uint64 *a) { MaridiaFloater_Func_13(a[0]); return 0; }
-static uint64 F4295(uint64 *a) { MaridiaFloater_Touch(); return 0; }
-static uint64 F4296(uint64 *a) { MaridiaFloater_Shot(); return 0; }
-static uint64 F4297(uint64 *a) { MaridiaFloater_Powerbomb(); return 0; }
-static uint64 F4298(uint64 *a) { WreckedShipRobot_Init(); return 0; }
-static uint64 F4299(uint64 *a) { WreckedShipRobotDeactivated_Init(); return 0; }
-static uint64 F4300(uint64 *a) { WreckedShipRobot_Main(); return 0; }
-static uint64 F4301(uint64 *a) { WreckedShipRobot_Func_1(); return 0; }
-static uint64 F4302(uint64 *a) { WreckedShipRobot_Func_2(a[0]); return 0; }
-static uint64 F4303(uint64 *a) { return (uint64)WreckedShipRobot_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4304(uint64 *a) { return (uint64)WreckedShipRobot_Instr_9(a[0], (void *)a[1]); }
-static uint64 F4305(uint64 *a) { return (uint64)WreckedShipRobot_Instr_6(a[0], (void *)a[1]); }
-static uint64 F4306(uint64 *a) { return (uint64)WreckedShipRobot_Instr_8(a[0], (void *)a[1]); }
-static uint64 F4307(uint64 *a) { return (uint64)WreckedShipRobot_Instr_7(a[0], (void *)a[1]); }
-static uint64 F4308(uint64 *a) { return (uint64)WreckedShipRobot_Instr_15(a[0], (void *)a[1]); }
-static uint64 F4309(uint64 *a) { return (uint64)WreckedShipRobot_Instr_18(a[0], (void *)a[1]); }
-static uint64 F4310(uint64 *a) { return (uint64)WreckedShipRobot_Instr_16(a[0], (void *)a[1]); }
-static uint64 F4311(uint64 *a) { return (uint64)WreckedShipRobot_Instr_17(a[0], (void *)a[1]); }
-static uint64 F4312(uint64 *a) { return (uint64)WreckedShipRobot_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4313(uint64 *a) { return (uint64)WreckedShipRobot_Instr_10(a[0], (void *)a[1]); }
-static uint64 F4314(uint64 *a) { return (uint64)WreckedShipRobot_Instr_14(a[0], (void *)a[1]); }
-static uint64 F4315(uint64 *a) { return (uint64)WreckedShipRobot_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4316(uint64 *a) { return (uint64)WreckedShipRobot_CommonInstr(a[0], (void *)a[1], a[2], a[3]); }
-static uint64 F4317(uint64 *a) { return (uint64)WreckedShipRobot_Instr_13(a[0], (void *)a[1]); }
-static uint64 F4318(uint64 *a) { return (uint64)WreckedShipRobot_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4319(uint64 *a) { return (uint64)WreckedShipRobot_D10C(a[0], (void *)a[1], a[2]); }
-static uint64 F4320(uint64 *a) { return (uint64)WreckedShipRobot_Instr_12(a[0], (void *)a[1]); }
-static uint64 F4321(uint64 *a) { return (uint64)WreckedShipRobot_Instr_5(a[0], (void *)a[1]); }
-static uint64 F4322(uint64 *a) { return (uint64)WreckedShipRobot_D147(a[0], (void *)a[1], a[2], a[3]); }
-static uint64 F4323(uint64 *a) { return (uint64)WreckedShipRobot_Instr_11(a[0], (void *)a[1]); }
-static uint64 F4324(uint64 *a) { WreckedShipRobotDeactivated_Touch(); return 0; }
-static uint64 F4325(uint64 *a) { WreckedShipRobotDeactivated_Shot(); return 0; }
-static uint64 F4326(uint64 *a) { WreckedShipRobot_Shot(); return 0; }
-static uint64 F4327(uint64 *a) { MaridiaPuffer_Init(); return 0; }
+static uint64 F4272(uint64 *a) { CallBeetomFunc(a[0]); return 0; }
+static uint64 F4273(uint64 *a) { Beetom_Main(); return 0; }
+static uint64 F4274(uint64 *a) { Beetom_Touch(); return 0; }
+static uint64 F4275(uint64 *a) { Beetom_Shot(); return 0; }
+static uint64 F4276(uint64 *a) { MaridiaFloater_Init(); return 0; }
+static uint64 F4277(uint64 *a) { MaridiaFloater_Main(); return 0; }
+static uint64 F4278(uint64 *a) { MaridiaFloater_Func_1(a[0]); return 0; }
+static uint64 F4279(uint64 *a) { MaridiaFloater_Func_2(a[0]); return 0; }
+static uint64 F4280(uint64 *a) { MaridiaFloater_Func_3(a[0]); return 0; }
+static uint64 F4281(uint64 *a) { MaridiaFloater_Func_4(a[0]); return 0; }
+static uint64 F4282(uint64 *a) { MaridiaFloater_Func_5(a[0]); return 0; }
+static uint64 F4283(uint64 *a) { MaridiaFloater_Func_6(a[0]); return 0; }
+static uint64 F4284(uint64 *a) { MaridiaFloater_Func_7(a[0]); return 0; }
+static uint64 F4285(uint64 *a) { MaridiaFloater_Func_8(a[0]); return 0; }
+static uint64 F4286(uint64 *a) { MaridiaFloater_Func_9(a[0]); return 0; }
+static uint64 F4287(uint64 *a) { MaridiaFloater_Func_10(a[0]); return 0; }
+static uint64 F4288(uint64 *a) { MaridiaFloater_Func_11(a[0]); return 0; }
+static uint64 F4289(uint64 *a) { MaridiaFloater_Func_12(a[0]); return 0; }
+static uint64 F4290(uint64 *a) { MaridiaFloater_Func_13(a[0]); return 0; }
+static uint64 F4291(uint64 *a) { MaridiaFloater_Touch(); return 0; }
+static uint64 F4292(uint64 *a) { MaridiaFloater_Shot(); return 0; }
+static uint64 F4293(uint64 *a) { MaridiaFloater_Powerbomb(); return 0; }
+static uint64 F4294(uint64 *a) { WreckedShipRobot_Init(); return 0; }
+static uint64 F4295(uint64 *a) { WreckedShipRobotDeactivated_Init(); return 0; }
+static uint64 F4296(uint64 *a) { WreckedShipRobot_Main(); return 0; }
+static uint64 F4297(uint64 *a) { WreckedShipRobot_Func_1(); return 0; }
+static uint64 F4298(uint64 *a) { WreckedShipRobot_Func_2(a[0]); return 0; }
+static uint64 F4299(uint64 *a) { return (uint64)WreckedShipRobot_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4300(uint64 *a) { return (uint64)WreckedShipRobot_Instr_9(a[0], (void *)a[1]); }
+static uint64 F4301(uint64 *a) { return (uint64)WreckedShipRobot_Instr_6(a[0], (void *)a[1]); }
+static uint64 F4302(uint64 *a) { return (uint64)WreckedShipRobot_Instr_8(a[0], (void *)a[1]); }
+static uint64 F4303(uint64 *a) { return (uint64)WreckedShipRobot_Instr_7(a[0], (void *)a[1]); }
+static uint64 F4304(uint64 *a) { return (uint64)WreckedShipRobot_Instr_15(a[0], (void *)a[1]); }
+static uint64 F4305(uint64 *a) { return (uint64)WreckedShipRobot_Instr_18(a[0], (void *)a[1]); }
+static uint64 F4306(uint64 *a) { return (uint64)WreckedShipRobot_Instr_16(a[0], (void *)a[1]); }
+static uint64 F4307(uint64 *a) { return (uint64)WreckedShipRobot_Instr_17(a[0], (void *)a[1]); }
+static uint64 F4308(uint64 *a) { return (uint64)WreckedShipRobot_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4309(uint64 *a) { return (uint64)WreckedShipRobot_Instr_10(a[0], (void *)a[1]); }
+static uint64 F4310(uint64 *a) { return (uint64)WreckedShipRobot_Instr_14(a[0], (void *)a[1]); }
+static uint64 F4311(uint64 *a) { return (uint64)WreckedShipRobot_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4312(uint64 *a) { return (uint64)WreckedShipRobot_CommonInstr(a[0], (void *)a[1], a[2], a[3]); }
+static uint64 F4313(uint64 *a) { return (uint64)WreckedShipRobot_Instr_13(a[0], (void *)a[1]); }
+static uint64 F4314(uint64 *a) { return (uint64)WreckedShipRobot_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4315(uint64 *a) { return (uint64)WreckedShipRobot_D10C(a[0], (void *)a[1], a[2]); }
+static uint64 F4316(uint64 *a) { return (uint64)WreckedShipRobot_Instr_12(a[0], (void *)a[1]); }
+static uint64 F4317(uint64 *a) { return (uint64)WreckedShipRobot_Instr_5(a[0], (void *)a[1]); }
+static uint64 F4318(uint64 *a) { return (uint64)WreckedShipRobot_D147(a[0], (void *)a[1], a[2], a[3]); }
+static uint64 F4319(uint64 *a) { return (uint64)WreckedShipRobot_Instr_11(a[0], (void *)a[1]); }
+static uint64 F4320(uint64 *a) { WreckedShipRobotDeactivated_Touch(); return 0; }
+static uint64 F4321(uint64 *a) { WreckedShipRobotDeactivated_Shot(); return 0; }
+static uint64 F4322(uint64 *a) { WreckedShipRobot_Shot(); return 0; }
+static uint64 F4323(uint64 *a) { MaridiaPuffer_Init(); return 0; }
 void CallMaridiaPuffer(uint32);
-static uint64 F4328(uint64 *a) { CallMaridiaPuffer(a[0]); return 0; }
-static uint64 F4329(uint64 *a) { MaridiaPuffer_Main(); return 0; }
-static uint64 F4330(uint64 *a) { MaridiaPuffer_Func_1(); return 0; }
-static uint64 F4331(uint64 *a) { MaridiaPuffer_Func_2(); return 0; }
-static uint64 F4332(uint64 *a) { MaridiaPuffer_Func_3(); return 0; }
-static uint64 F4333(uint64 *a) { MaridiaPuffer_Func_4(); return 0; }
-static uint64 F4334(uint64 *a) { MaridiaPuffer_Func_5(); return 0; }
-static uint64 F4335(uint64 *a) { MaridiaPuffer_Func_6(); return 0; }
-static uint64 F4336(uint64 *a) { MaridiaPuffer_Func_7(); return 0; }
-static uint64 F4337(uint64 *a) { MaridiaPuffer_Func_8(a[0]); return 0; }
-static uint64 F4338(uint64 *a) { MaridiaPuffer_Func_9(a[0]); return 0; }
-static uint64 F4339(uint64 *a) { MaridiaPuffer_Shot(); return 0; }
-static uint64 F4340(uint64 *a) { WalkingLavaSeahorse_Init(); return 0; }
-static uint64 F4341(uint64 *a) { WalkingLavaSeahorse_Func_1(a[0]); return 0; }
-static uint64 F4342(uint64 *a) { return (uint32)WalkingLavaSeahorse_Func_2(a[0]); }
+static uint64 F4324(uint64 *a) { CallMaridiaPuffer(a[0]); return 0; }
+static uint64 F4325(uint64 *a) { MaridiaPuffer_Main(); return 0; }
+static uint64 F4326(uint64 *a) { MaridiaPuffer_Func_1(); return 0; }
+static uint64 F4327(uint64 *a) { MaridiaPuffer_Func_2(); return 0; }
+static uint64 F4328(uint64 *a) { MaridiaPuffer_Func_3(); return 0; }
+static uint64 F4329(uint64 *a) { MaridiaPuffer_Func_4(); return 0; }
+static uint64 F4330(uint64 *a) { MaridiaPuffer_Func_5(); return 0; }
+static uint64 F4331(uint64 *a) { MaridiaPuffer_Func_6(); return 0; }
+static uint64 F4332(uint64 *a) { MaridiaPuffer_Func_7(); return 0; }
+static uint64 F4333(uint64 *a) { MaridiaPuffer_Func_8(a[0]); return 0; }
+static uint64 F4334(uint64 *a) { MaridiaPuffer_Func_9(a[0]); return 0; }
+static uint64 F4335(uint64 *a) { MaridiaPuffer_Shot(); return 0; }
+static uint64 F4336(uint64 *a) { WalkingLavaSeahorse_Init(); return 0; }
+static uint64 F4337(uint64 *a) { WalkingLavaSeahorse_Func_1(a[0]); return 0; }
+static uint64 F4338(uint64 *a) { return (uint32)WalkingLavaSeahorse_Func_2(a[0]); }
 void CallWalkingLavaSeahorseFunc(uint32, uint16);
-static uint64 F4343(uint64 *a) { CallWalkingLavaSeahorseFunc(a[0], a[1]); return 0; }
-static uint64 F4344(uint64 *a) { WalkingLavaSeahorse_Main(); return 0; }
-static uint64 F4345(uint64 *a) { WalkingLavaSeahorse_Func_3(a[0]); return 0; }
-static uint64 F4346(uint64 *a) { WalkingLavaSeahorse_Func_4(a[0]); return 0; }
-static uint64 F4347(uint64 *a) { sub_A8DDDE(a[0]); return 0; }
-static uint64 F4348(uint64 *a) { WalkingLavaSeahorse_Func_6(a[0]); return 0; }
-static uint64 F4349(uint64 *a) { WalkingLavaSeahorse_Func_7(a[0]); return 0; }
-static uint64 F4350(uint64 *a) { WalkingLavaSeahorse_Func_8(a[0]); return 0; }
-static uint64 F4351(uint64 *a) { WalkingLavaSeahorse_Func_9(a[0]); return 0; }
-static uint64 F4352(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4353(uint64 *a) { WalkingLavaSeahorse_DF20(a[0]); return 0; }
-static uint64 F4354(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4355(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_5(a[0], (void *)a[1]); }
-static uint64 F4356(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_6(a[0], (void *)a[1]); }
-static uint64 F4357(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4358(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4359(uint64 *a) { WreckedShipOrbs_Init(); return 0; }
+static uint64 F4339(uint64 *a) { CallWalkingLavaSeahorseFunc(a[0], a[1]); return 0; }
+static uint64 F4340(uint64 *a) { WalkingLavaSeahorse_Main(); return 0; }
+static uint64 F4341(uint64 *a) { WalkingLavaSeahorse_Func_3(a[0]); return 0; }
+static uint64 F4342(uint64 *a) { WalkingLavaSeahorse_Func_4(a[0]); return 0; }
+static uint64 F4343(uint64 *a) { sub_A8DDDE(a[0]); return 0; }
+static uint64 F4344(uint64 *a) { WalkingLavaSeahorse_Func_6(a[0]); return 0; }
+static uint64 F4345(uint64 *a) { WalkingLavaSeahorse_Func_7(a[0]); return 0; }
+static uint64 F4346(uint64 *a) { WalkingLavaSeahorse_Func_8(a[0]); return 0; }
+static uint64 F4347(uint64 *a) { WalkingLavaSeahorse_Func_9(a[0]); return 0; }
+static uint64 F4348(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4349(uint64 *a) { WalkingLavaSeahorse_DF20(a[0]); return 0; }
+static uint64 F4350(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4351(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_5(a[0], (void *)a[1]); }
+static uint64 F4352(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_6(a[0], (void *)a[1]); }
+static uint64 F4353(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4354(uint64 *a) { return (uint64)WalkingLavaSeahorse_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4355(uint64 *a) { WreckedShipOrbs_Init(); return 0; }
 void CallWreckedShipOrbsA(uint32);
-static uint64 F4360(uint64 *a) { CallWreckedShipOrbsA(a[0]); return 0; }
+static uint64 F4356(uint64 *a) { CallWreckedShipOrbsA(a[0]); return 0; }
 void CallWreckedShipOrbsB(uint32);
-static uint64 F4361(uint64 *a) { CallWreckedShipOrbsB(a[0]); return 0; }
-static uint64 F4362(uint64 *a) { WreckedShipOrbs_Main(); return 0; }
-static uint64 F4363(uint64 *a) { WreckedShipOrbs_Func_1(); return 0; }
-static uint64 F4364(uint64 *a) { WreckedShipOrbs_Func_2(); return 0; }
-static uint64 F4365(uint64 *a) { WreckedShipOrbs_Func_3(); return 0; }
-static uint64 F4366(uint64 *a) { WreckedShipOrbs_Func_4(); return 0; }
-static uint64 F4367(uint64 *a) { WreckedShipOrbs_Func_5(); return 0; }
-static uint64 F4368(uint64 *a) { WreckedShipOrbs_Func_6(); return 0; }
-static uint64 F4369(uint64 *a) { return (uint64)WreckedShipSpark_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4370(uint64 *a) { return (uint64)WreckedShipSpark_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4371(uint64 *a) { WreckedShipSpark_Init(); return 0; }
+static uint64 F4357(uint64 *a) { CallWreckedShipOrbsB(a[0]); return 0; }
+static uint64 F4358(uint64 *a) { WreckedShipOrbs_Main(); return 0; }
+static uint64 F4359(uint64 *a) { WreckedShipOrbs_Func_1(); return 0; }
+static uint64 F4360(uint64 *a) { WreckedShipOrbs_Func_2(); return 0; }
+static uint64 F4361(uint64 *a) { WreckedShipOrbs_Func_3(); return 0; }
+static uint64 F4362(uint64 *a) { WreckedShipOrbs_Func_4(); return 0; }
+static uint64 F4363(uint64 *a) { WreckedShipOrbs_Func_5(); return 0; }
+static uint64 F4364(uint64 *a) { WreckedShipOrbs_Func_6(); return 0; }
+static uint64 F4365(uint64 *a) { return (uint64)WreckedShipSpark_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4366(uint64 *a) { return (uint64)WreckedShipSpark_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4367(uint64 *a) { WreckedShipSpark_Init(); return 0; }
 void CallWreckedShipSpark(uint32, uint16);
-static uint64 F4372(uint64 *a) { CallWreckedShipSpark(a[0], a[1]); return 0; }
-static uint64 F4373(uint64 *a) { WreckedShipSpark_Main(); return 0; }
-static uint64 F4374(uint64 *a) { WreckedShipSpark_Func_1(a[0]); return 0; }
-static uint64 F4375(uint64 *a) { WreckedShipSpark_Func_2(a[0]); return 0; }
-static uint64 F4376(uint64 *a) { WreckedShipSpark_Func_3(a[0]); return 0; }
-static uint64 F4377(uint64 *a) { WreckedShipSpark_Shot(); return 0; }
-static uint64 F4378(uint64 *a) { BlueBrinstarFaceBlock_Init(); return 0; }
-static uint64 F4379(uint64 *a) { BlueBrinstarFaceBlock_Func_1(); return 0; }
-static uint64 F4380(uint64 *a) { BlueBrinstarFaceBlock_Main(); return 0; }
-static uint64 F4381(uint64 *a) { BlueBrinstarFaceBlock_Shot(); return 0; }
-static uint64 F4382(uint64 *a) { KiHunter_Init(); return 0; }
-static uint64 F4383(uint64 *a) { KiHunterWings_Init(); return 0; }
+static uint64 F4368(uint64 *a) { CallWreckedShipSpark(a[0], a[1]); return 0; }
+static uint64 F4369(uint64 *a) { WreckedShipSpark_Main(); return 0; }
+static uint64 F4370(uint64 *a) { WreckedShipSpark_Func_1(a[0]); return 0; }
+static uint64 F4371(uint64 *a) { WreckedShipSpark_Func_2(a[0]); return 0; }
+static uint64 F4372(uint64 *a) { WreckedShipSpark_Func_3(a[0]); return 0; }
+static uint64 F4373(uint64 *a) { WreckedShipSpark_Shot(); return 0; }
+static uint64 F4374(uint64 *a) { BlueBrinstarFaceBlock_Init(); return 0; }
+static uint64 F4375(uint64 *a) { BlueBrinstarFaceBlock_Func_1(); return 0; }
+static uint64 F4376(uint64 *a) { BlueBrinstarFaceBlock_Main(); return 0; }
+static uint64 F4377(uint64 *a) { BlueBrinstarFaceBlock_Shot(); return 0; }
+static uint64 F4378(uint64 *a) { KiHunter_Init(); return 0; }
+static uint64 F4379(uint64 *a) { KiHunterWings_Init(); return 0; }
 void CallKiHunterFunc(uint32, uint16);
-static uint64 F4384(uint64 *a) { CallKiHunterFunc(a[0], a[1]); return 0; }
-static uint64 F4385(uint64 *a) { KiHunter_Main(); return 0; }
-static uint64 F4386(uint64 *a) { KiHunterWings_Main(); return 0; }
-static uint64 F4387(uint64 *a) { KiHunter_Func_1(a[0]); return 0; }
-static uint64 F4388(uint64 *a) { KiHunter_Func_2(a[0]); return 0; }
-static uint64 F4389(uint64 *a) { KiHunter_Func_3(a[0]); return 0; }
-static uint64 F4390(uint64 *a) { return (uint64)KiHunter_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4391(uint64 *a) { KiHunter_Func_4(a[0]); return 0; }
-static uint64 F4392(uint64 *a) { KiHunter_Func_5(a[0]); return 0; }
-static uint64 F4393(uint64 *a) { return (uint64)KiHunter_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4394(uint64 *a) { KiHunter_Func_6(a[0]); return 0; }
-static uint64 F4395(uint64 *a) { return (uint64)KiHunter_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4396(uint64 *a) { KiHunter_Func_7(a[0]); return 0; }
-static uint64 F4397(uint64 *a) { KiHunter_Func_8(a[0]); return 0; }
-static uint64 F4398(uint64 *a) { return (uint64)KiHunter_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4399(uint64 *a) { return (uint64)KiHunter_Instr_5(a[0], (void *)a[1]); }
-static uint64 F4400(uint64 *a) { sub_A8F6DC(a[0], a[1]); return 0; }
-static uint64 F4401(uint64 *a) { KiHunter_Func_9(a[0]); return 0; }
-static uint64 F4402(uint64 *a) { KiHunter_Shot(); return 0; }
+static uint64 F4380(uint64 *a) { CallKiHunterFunc(a[0], a[1]); return 0; }
+static uint64 F4381(uint64 *a) { KiHunter_Main(); return 0; }
+static uint64 F4382(uint64 *a) { KiHunterWings_Main(); return 0; }
+static uint64 F4383(uint64 *a) { KiHunter_Func_1(a[0]); return 0; }
+static uint64 F4384(uint64 *a) { KiHunter_Func_2(a[0]); return 0; }
+static uint64 F4385(uint64 *a) { KiHunter_Func_3(a[0]); return 0; }
+static uint64 F4386(uint64 *a) { return (uint64)KiHunter_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4387(uint64 *a) { KiHunter_Func_4(a[0]); return 0; }
+static uint64 F4388(uint64 *a) { KiHunter_Func_5(a[0]); return 0; }
+static uint64 F4389(uint64 *a) { return (uint64)KiHunter_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4390(uint64 *a) { KiHunter_Func_6(a[0]); return 0; }
+static uint64 F4391(uint64 *a) { return (uint64)KiHunter_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4392(uint64 *a) { KiHunter_Func_7(a[0]); return 0; }
+static uint64 F4393(uint64 *a) { KiHunter_Func_8(a[0]); return 0; }
+static uint64 F4394(uint64 *a) { return (uint64)KiHunter_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4395(uint64 *a) { return (uint64)KiHunter_Instr_5(a[0], (void *)a[1]); }
+static uint64 F4396(uint64 *a) { sub_A8F6DC(a[0], a[1]); return 0; }
+static uint64 F4397(uint64 *a) { KiHunter_Func_9(a[0]); return 0; }
+static uint64 F4398(uint64 *a) { KiHunter_Shot(); return 0; }
 void CallKiHunterBFunc(uint32);
-static uint64 F4403(uint64 *a) { CallKiHunterBFunc(a[0]); return 0; }
-static uint64 F4404(uint64 *a) { KiHunter_Func_10(a[0]); return 0; }
-static uint64 F4405(uint64 *a) { KiHunter_Func_11(); return 0; }
-static uint64 F4406(uint64 *a) { KiHunter_Func_12(); return 0; }
-static uint64 F4407(uint64 *a) { KiHunter_Func_13(); return 0; }
-static uint64 F4408(uint64 *a) { KiHunter_Func_14(); return 0; }
-static uint64 F4409(uint64 *a) { KiHunter_Func_15(a[0]); return 0; }
-static uint64 F4410(uint64 *a) { KiHunter_Func_16(a[0]); return 0; }
-static uint64 F4411(uint64 *a) { KiHunter_Func_17(); return 0; }
+static uint64 F4399(uint64 *a) { CallKiHunterBFunc(a[0]); return 0; }
+static uint64 F4400(uint64 *a) { KiHunter_Func_10(a[0]); return 0; }
+static uint64 F4401(uint64 *a) { KiHunter_Func_11(); return 0; }
+static uint64 F4402(uint64 *a) { KiHunter_Func_12(); return 0; }
+static uint64 F4403(uint64 *a) { KiHunter_Func_13(); return 0; }
+static uint64 F4404(uint64 *a) { KiHunter_Func_14(); return 0; }
+static uint64 F4405(uint64 *a) { KiHunter_Func_15(a[0]); return 0; }
+static uint64 F4406(uint64 *a) { KiHunter_Func_16(a[0]); return 0; }
+static uint64 F4407(uint64 *a) { KiHunter_Func_17(); return 0; }
 void CallCorpseRottingMove(uint32, uint16, uint16);
-static uint64 F4412(uint64 *a) { CallCorpseRottingMove(a[0], a[1], a[2]); return 0; }
+static uint64 F4408(uint64 *a) { CallCorpseRottingMove(a[0], a[1], a[2]); return 0; }
 void CallCorpseRottingInit(uint32);
-static uint64 F4413(uint64 *a) { CallCorpseRottingInit(a[0]); return 0; }
+static uint64 F4409(uint64 *a) { CallCorpseRottingInit(a[0]); return 0; }
 void CallCorpseRottingFinish(uint32);
-static uint64 F4414(uint64 *a) { CallCorpseRottingFinish(a[0]); return 0; }
+static uint64 F4410(uint64 *a) { CallCorpseRottingFinish(a[0]); return 0; }
 void CallMotherBrainFunc(uint32);
-static uint64 F4415(uint64 *a) { CallMotherBrainFunc(a[0]); return 0; }
-static uint64 F4416(uint64 *a) { Enemy_GrappleReact_CancelBeam_A9(); return 0; }
-static uint64 F4417(uint64 *a) { Enemy_NormalFrozenAI_A9(); return 0; }
-static uint64 F4418(uint64 *a) { MotherBrainsBody_Init(); return 0; }
-static uint64 F4419(uint64 *a) { MotherBrainsBrain_Init(); return 0; }
-static uint64 F4420(uint64 *a) { MotherBrainsBody_Hurt(); return 0; }
-static uint64 F4421(uint64 *a) { return (uint32)MotherBrainsBody_UnpauseHook(); }
-static uint64 F4422(uint64 *a) { MotherBrainsBody_Powerbomb(); return 0; }
-static uint64 F4423(uint64 *a) { MotherBrainsBrain_Hurt(); return 0; }
-static uint64 F4424(uint64 *a) { MotherBrainsBrain_SetupBrainAndNeckToDraw(); return 0; }
-static uint64 F4425(uint64 *a) { MotherBrain_DrawBrainNeck_EnemyGfxDrawHook(); return 0; }
-static uint64 F4426(uint64 *a) { MotherBrainsBrain_SetupBrainToDraw(); return 0; }
-static uint64 F4427(uint64 *a) { MotherBrainsBrain_GfxDrawHook(); return 0; }
-static uint64 F4428(uint64 *a) { MotherBrainsBody_FirstPhase_DoubleRet(); return 0; }
-static uint64 F4429(uint64 *a) { MotherBrainBody_FakeDeath_Descent_0_Pause(); return 0; }
-static uint64 F4430(uint64 *a) { MotherBrainBody_FakeDeath_Descent_1(); return 0; }
-static uint64 F4431(uint64 *a) { MotherBrainBody_FakeDeath_Descent_2(); return 0; }
-static uint64 F4432(uint64 *a) { MotherBrainBody_FakeDeath_Descent_3(); return 0; }
-static uint64 F4433(uint64 *a) { MotherBrainBody_FakeDeath_Descent_4(); return 0; }
-static uint64 F4434(uint64 *a) { MotherBrainBody_FakeDeath_Descent_5(); return 0; }
-static uint64 F4435(uint64 *a) { MotherBrainBody_FakeDeath_Descent_6(); return 0; }
-static uint64 F4436(uint64 *a) { MotherBrain_HandleFakeDeathExplosions(); return 0; }
-static uint64 F4437(uint64 *a) { MotherBrainBody_0_Wait(); return 0; }
-static uint64 F4438(uint64 *a) { MotherBrainBody_1_ClearBottomLeftTube(); return 0; }
-static uint64 F4439(uint64 *a) { MotherBrainBody_2_SpawnTopRightTubeFalling(); return 0; }
-static uint64 F4440(uint64 *a) { MotherBrainBody_3_ClearCeilingBlock9(); return 0; }
-static uint64 F4441(uint64 *a) { MotherBrainBody_4_SpawnTopLeftTubeFalling(); return 0; }
-static uint64 F4442(uint64 *a) { MotherBrainBody_4_ClearCeilingBlock6(); return 0; }
-static uint64 F4443(uint64 *a) { MotherBrainBody_5_SpawnTubeFallingEnemy1(); return 0; }
-static uint64 F4444(uint64 *a) { MotherBrainBody_6_ClearBottomRightTube(); return 0; }
-static uint64 F4445(uint64 *a) { MotherBrainBody_7_SpawnTubeFallingEnemy2(); return 0; }
-static uint64 F4446(uint64 *a) { MotherBrainBody_8_ClearBottomMiddleLeftTube(); return 0; }
-static uint64 F4447(uint64 *a) { MotherBrainBody_9_SpawnTopMiddleLeftFalling(); return 0; }
-static uint64 F4448(uint64 *a) { MotherBrainBody_10_ClearCeilingTubeColumn7(); return 0; }
-static uint64 F4449(uint64 *a) { MotherBrainBody_11_SpawnTopMiddleRightFalling(); return 0; }
-static uint64 F4450(uint64 *a) { MotherBrainBody_12_ClearCeilingTubeColumn8(); return 0; }
-static uint64 F4451(uint64 *a) { MotherBrainBody_13_SpawnTubeFallingEnemy3(); return 0; }
-static uint64 F4452(uint64 *a) { MotherBrainBody_14_ClearBottomMiddleRightTube(); return 0; }
-static uint64 F4453(uint64 *a) { MotherBrainBody_15_SpawnTubeFallingEnemy4(); return 0; }
-static uint64 F4454(uint64 *a) { MotherBrainBody_16_ClearBottomMiddleTubes(); return 0; }
-static uint64 F4455(uint64 *a) { MotherBrainsTubesFalling_Init(); return 0; }
+static uint64 F4411(uint64 *a) { CallMotherBrainFunc(a[0]); return 0; }
+static uint64 F4412(uint64 *a) { Enemy_GrappleReact_CancelBeam_A9(); return 0; }
+static uint64 F4413(uint64 *a) { Enemy_NormalFrozenAI_A9(); return 0; }
+static uint64 F4414(uint64 *a) { MotherBrainsBody_Init(); return 0; }
+static uint64 F4415(uint64 *a) { MotherBrainsBrain_Init(); return 0; }
+static uint64 F4416(uint64 *a) { MotherBrainsBody_Hurt(); return 0; }
+static uint64 F4417(uint64 *a) { return (uint32)MotherBrainsBody_UnpauseHook(); }
+static uint64 F4418(uint64 *a) { MotherBrainsBody_Powerbomb(); return 0; }
+static uint64 F4419(uint64 *a) { MotherBrainsBrain_Hurt(); return 0; }
+static uint64 F4420(uint64 *a) { MotherBrainsBrain_SetupBrainAndNeckToDraw(); return 0; }
+static uint64 F4421(uint64 *a) { MotherBrain_DrawBrainNeck_EnemyGfxDrawHook(); return 0; }
+static uint64 F4422(uint64 *a) { MotherBrainsBrain_SetupBrainToDraw(); return 0; }
+static uint64 F4423(uint64 *a) { MotherBrainsBrain_GfxDrawHook(); return 0; }
+static uint64 F4424(uint64 *a) { MotherBrainsBody_FirstPhase_DoubleRet(); return 0; }
+static uint64 F4425(uint64 *a) { MotherBrainBody_FakeDeath_Descent_0_Pause(); return 0; }
+static uint64 F4426(uint64 *a) { MotherBrainBody_FakeDeath_Descent_1(); return 0; }
+static uint64 F4427(uint64 *a) { MotherBrainBody_FakeDeath_Descent_2(); return 0; }
+static uint64 F4428(uint64 *a) { MotherBrainBody_FakeDeath_Descent_3(); return 0; }
+static uint64 F4429(uint64 *a) { MotherBrainBody_FakeDeath_Descent_4(); return 0; }
+static uint64 F4430(uint64 *a) { MotherBrainBody_FakeDeath_Descent_5(); return 0; }
+static uint64 F4431(uint64 *a) { MotherBrainBody_FakeDeath_Descent_6(); return 0; }
+static uint64 F4432(uint64 *a) { MotherBrain_HandleFakeDeathExplosions(); return 0; }
+static uint64 F4433(uint64 *a) { MotherBrainBody_0_Wait(); return 0; }
+static uint64 F4434(uint64 *a) { MotherBrainBody_1_ClearBottomLeftTube(); return 0; }
+static uint64 F4435(uint64 *a) { MotherBrainBody_2_SpawnTopRightTubeFalling(); return 0; }
+static uint64 F4436(uint64 *a) { MotherBrainBody_3_ClearCeilingBlock9(); return 0; }
+static uint64 F4437(uint64 *a) { MotherBrainBody_4_SpawnTopLeftTubeFalling(); return 0; }
+static uint64 F4438(uint64 *a) { MotherBrainBody_4_ClearCeilingBlock6(); return 0; }
+static uint64 F4439(uint64 *a) { MotherBrainBody_5_SpawnTubeFallingEnemy1(); return 0; }
+static uint64 F4440(uint64 *a) { MotherBrainBody_6_ClearBottomRightTube(); return 0; }
+static uint64 F4441(uint64 *a) { MotherBrainBody_7_SpawnTubeFallingEnemy2(); return 0; }
+static uint64 F4442(uint64 *a) { MotherBrainBody_8_ClearBottomMiddleLeftTube(); return 0; }
+static uint64 F4443(uint64 *a) { MotherBrainBody_9_SpawnTopMiddleLeftFalling(); return 0; }
+static uint64 F4444(uint64 *a) { MotherBrainBody_10_ClearCeilingTubeColumn7(); return 0; }
+static uint64 F4445(uint64 *a) { MotherBrainBody_11_SpawnTopMiddleRightFalling(); return 0; }
+static uint64 F4446(uint64 *a) { MotherBrainBody_12_ClearCeilingTubeColumn8(); return 0; }
+static uint64 F4447(uint64 *a) { MotherBrainBody_13_SpawnTubeFallingEnemy3(); return 0; }
+static uint64 F4448(uint64 *a) { MotherBrainBody_14_ClearBottomMiddleRightTube(); return 0; }
+static uint64 F4449(uint64 *a) { MotherBrainBody_15_SpawnTubeFallingEnemy4(); return 0; }
+static uint64 F4450(uint64 *a) { MotherBrainBody_16_ClearBottomMiddleTubes(); return 0; }
+static uint64 F4451(uint64 *a) { MotherBrainsTubesFalling_Init(); return 0; }
 void CallMotherBrainsTubesFalling(uint32, uint16);
-static uint64 F4456(uint64 *a) { CallMotherBrainsTubesFalling(a[0], a[1]); return 0; }
-static uint64 F4457(uint64 *a) { MotherBrainsTubesFalling_Main(a[0]); return 0; }
-static uint64 F4458(uint64 *a) { MotherBrainsTubesFalling_Main_NonMain(a[0]); return 0; }
-static uint64 F4459(uint64 *a) { MotherBrainsTubesFalling_HandleSmoke(a[0]); return 0; }
-static uint64 F4460(uint64 *a) { MotherBrainsTubesFalling_Explode(a[0]); return 0; }
-static uint64 F4461(uint64 *a) { MotherBrainsTubesFalling_WaitToFall(a[0]); return 0; }
-static uint64 F4462(uint64 *a) { MotherBrainsTubesFalling_Falling(a[0]); return 0; }
-static uint64 F4463(uint64 *a) { MotherBrainsTubesFalling_SpawnSmoke(a[0]); return 0; }
-static uint64 F4464(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_0_DrawBG1Row23(); return 0; }
-static uint64 F4465(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_1_DrawBG1Row45(); return 0; }
-static uint64 F4466(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_2_DrawBG1Row67(); return 0; }
-static uint64 F4467(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_3_DrawBG1Row89(); return 0; }
-static uint64 F4468(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_4_DrawBG1RowAB(); return 0; }
-static uint64 F4469(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_5_DrawBG1RowCD(); return 0; }
-static uint64 F4470(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_6_SetupPhase2Gfx(); return 0; }
-static uint64 F4471(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_7_SetupPhase2Brain(); return 0; }
-static uint64 F4472(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_8_Pause(); return 0; }
-static uint64 F4473(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_9_PrepareRise(); return 0; }
-static uint64 F4474(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_10_LoadLegTiles(); return 0; }
-static uint64 F4475(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_11_ContinuePause(); return 0; }
-static uint64 F4476(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_12_StartMusic(); return 0; }
-static uint64 F4477(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_13_Raise(); return 0; }
-static uint64 F4478(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_14_WaitForUncouching(); return 0; }
-static uint64 F4479(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_15_TransitionFromGrey(); return 0; }
-static uint64 F4480(uint64 *a) { MotherBrainBody_2ndphase_16_ShakeHeadMenacingly(); return 0; }
-static uint64 F4481(uint64 *a) { MotherBrainBody_2ndphase_17_BringHeadBackUp(); return 0; }
-static uint64 F4482(uint64 *a) { MotherBrainBody_2ndphase_18_FinishStretching(); return 0; }
-static uint64 F4483(uint64 *a) { MotherBrain_SpawnDustCloudsForAscent(); return 0; }
-static uint64 F4484(uint64 *a) { MotherBrain_SetupNeckForFakeAscent(); return 0; }
-static uint64 F4485(uint64 *a) { MotherBrain_HandleNeckLower(); return 0; }
-static uint64 F4486(uint64 *a) { MotherBrain_HandleNeckLower_0(); return 0; }
-static uint64 F4487(uint64 *a) { MotherBrain_HandleNeckLower_2_BobDown(); return 0; }
-static uint64 F4488(uint64 *a) { MotherBrain_HandleNeckLower_4_BobUp(); return 0; }
-static uint64 F4489(uint64 *a) { MotherBrain_HandleNeckLower_6_Lower(); return 0; }
-static uint64 F4490(uint64 *a) { MotherBrain_HandleNeckLower_8_Raise(); return 0; }
-static uint64 F4491(uint64 *a) { MotherBrain_HandleNeckUpper(); return 0; }
-static uint64 F4492(uint64 *a) { MotherBrain_HandleNeck(); return 0; }
+static uint64 F4452(uint64 *a) { CallMotherBrainsTubesFalling(a[0], a[1]); return 0; }
+static uint64 F4453(uint64 *a) { MotherBrainsTubesFalling_Main(a[0]); return 0; }
+static uint64 F4454(uint64 *a) { MotherBrainsTubesFalling_Main_NonMain(a[0]); return 0; }
+static uint64 F4455(uint64 *a) { MotherBrainsTubesFalling_HandleSmoke(a[0]); return 0; }
+static uint64 F4456(uint64 *a) { MotherBrainsTubesFalling_Explode(a[0]); return 0; }
+static uint64 F4457(uint64 *a) { MotherBrainsTubesFalling_WaitToFall(a[0]); return 0; }
+static uint64 F4458(uint64 *a) { MotherBrainsTubesFalling_Falling(a[0]); return 0; }
+static uint64 F4459(uint64 *a) { MotherBrainsTubesFalling_SpawnSmoke(a[0]); return 0; }
+static uint64 F4460(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_0_DrawBG1Row23(); return 0; }
+static uint64 F4461(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_1_DrawBG1Row45(); return 0; }
+static uint64 F4462(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_2_DrawBG1Row67(); return 0; }
+static uint64 F4463(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_3_DrawBG1Row89(); return 0; }
+static uint64 F4464(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_4_DrawBG1RowAB(); return 0; }
+static uint64 F4465(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_5_DrawBG1RowCD(); return 0; }
+static uint64 F4466(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_6_SetupPhase2Gfx(); return 0; }
+static uint64 F4467(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_7_SetupPhase2Brain(); return 0; }
+static uint64 F4468(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_8_Pause(); return 0; }
+static uint64 F4469(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_9_PrepareRise(); return 0; }
+static uint64 F4470(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_10_LoadLegTiles(); return 0; }
+static uint64 F4471(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_11_ContinuePause(); return 0; }
+static uint64 F4472(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_12_StartMusic(); return 0; }
+static uint64 F4473(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_13_Raise(); return 0; }
+static uint64 F4474(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_14_WaitForUncouching(); return 0; }
+static uint64 F4475(uint64 *a) { MotherBrainBody_FakeDeath_Ascent_15_TransitionFromGrey(); return 0; }
+static uint64 F4476(uint64 *a) { MotherBrainBody_2ndphase_16_ShakeHeadMenacingly(); return 0; }
+static uint64 F4477(uint64 *a) { MotherBrainBody_2ndphase_17_BringHeadBackUp(); return 0; }
+static uint64 F4478(uint64 *a) { MotherBrainBody_2ndphase_18_FinishStretching(); return 0; }
+static uint64 F4479(uint64 *a) { MotherBrain_SpawnDustCloudsForAscent(); return 0; }
+static uint64 F4480(uint64 *a) { MotherBrain_SetupNeckForFakeAscent(); return 0; }
+static uint64 F4481(uint64 *a) { MotherBrain_HandleNeckLower(); return 0; }
+static uint64 F4482(uint64 *a) { MotherBrain_HandleNeckLower_0(); return 0; }
+static uint64 F4483(uint64 *a) { MotherBrain_HandleNeckLower_2_BobDown(); return 0; }
+static uint64 F4484(uint64 *a) { MotherBrain_HandleNeckLower_4_BobUp(); return 0; }
+static uint64 F4485(uint64 *a) { MotherBrain_HandleNeckLower_6_Lower(); return 0; }
+static uint64 F4486(uint64 *a) { MotherBrain_HandleNeckLower_8_Raise(); return 0; }
+static uint64 F4487(uint64 *a) { MotherBrain_HandleNeckUpper(); return 0; }
+static uint64 F4488(uint64 *a) { MotherBrain_HandleNeck(); return 0; }
 uint16 CallMotherBrainInstr(uint32, uint16);
-static uint64 F4493(uint64 *a) { return (uint32)CallMotherBrainInstr(a[0], a[1]); }
+static uint64 F4489(uint64 *a) { return (uint32)CallMotherBrainInstr(a[0], a[1]); }
 int32 MotherBrain_Func_1_DoubleRet(void);
-static uint64 F4494(uint64 *a) { return (uint32)MotherBrain_Func_1_DoubleRet(); }
-static uint64 F4495(uint64 *a) { MotherBrain_DrawNeck(); return 0; }
-static uint64 F4496(uint64 *a) { MotherBrain_DrawBrain(); return 0; }
-static uint64 F4497(uint64 *a) { MotherBrain_DrawNeckSegment(a[0], a[1]); return 0; }
-static uint64 F4498(uint64 *a) { MotherBrain_AddSpritemapToOam(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F4499(uint64 *a) { MotherBrain_CalculateRainbowBeamHdma(); return 0; }
-static uint64 F4500(uint64 *a) { MotherBrain_MoveBodyDownScrollLeft(a[0], a[1]); return 0; }
-static uint64 F4501(uint64 *a) { MotherBrain_MoveBodyDown(a[0]); return 0; }
-static uint64 F4502(uint64 *a) { MotherBrain_FootstepEffect(); return 0; }
-static uint64 F4503(uint64 *a) { return (uint64)MotherBrain_Instr_MoveBodyUp10Left4(a[0], (void *)a[1]); }
-static uint64 F4504(uint64 *a) { return (uint64)MotherBrain_Instr_MoveBodyUp16Left4(a[0], (void *)a[1]); }
-static uint64 F4505(uint64 *a) { return (uint64)MotherBrain_Instr_MoveBodyUp12Right2(a[0], (void *)a[1]); }
-static uint64 F4506(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown12Left4(a[0], (void *)a[1]); }
-static uint64 F4507(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown16Right2(a[0], (void *)a[1]); }
-static uint64 F4508(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown10Right2(a[0], (void *)a[1]); }
-static uint64 F4509(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp2Right1(a[0], (void *)a[1]); }
-static uint64 F4510(uint64 *a) { return (uint64)MotherBrain_Instr_MoveRight2(a[0], (void *)a[1]); }
-static uint64 F4511(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp1(a[0], (void *)a[1]); }
-static uint64 F4512(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp1Right3_Sfx(a[0], (void *)a[1]); }
-static uint64 F4513(uint64 *a) { return (uint64)MotherBrain_Instr_Down2Right15(a[0], (void *)a[1]); }
-static uint64 F4514(uint64 *a) { return (uint64)MotherBrain_Instr_Down4Right6(a[0], (void *)a[1]); }
-static uint64 F4515(uint64 *a) { return (uint64)MotherBrain_Instr_Up4Left2(a[0], (void *)a[1]); }
-static uint64 F4516(uint64 *a) { return (uint64)MotherBrain_Instr_Up2Left1_Sfx(a[0], (void *)a[1]); }
-static uint64 F4517(uint64 *a) { return (uint64)MotherBrain_Instr_Up2Left1_Sfx2(a[0], (void *)a[1]); }
-static uint64 F4518(uint64 *a) { return (uint64)MotherBrain_Instr_MoveLeft2(a[0], (void *)a[1]); }
-static uint64 F4519(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown1(a[0], (void *)a[1]); }
-static uint64 F4520(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown1Left3(a[0], (void *)a[1]); }
-static uint64 F4521(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp2Left15_Sfx(a[0], (void *)a[1]); }
-static uint64 F4522(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp4Left6(a[0], (void *)a[1]); }
-static uint64 F4523(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown4Right2(a[0], (void *)a[1]); }
-static uint64 F4524(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown2Right1(a[0], (void *)a[1]); }
-static uint64 F4525(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_Standing(a[0], (void *)a[1]); }
-static uint64 F4526(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_Walking(a[0], (void *)a[1]); }
-static uint64 F4527(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_Crouched(a[0], (void *)a[1]); }
-static uint64 F4528(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_CrouchedTrans(a[0], (void *)a[1]); }
-static uint64 F4529(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_DeathBeamMode(a[0], (void *)a[1]); }
-static uint64 F4530(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_LeaningDown(a[0], (void *)a[1]); }
-static uint64 F4531(uint64 *a) { return (uint64)MotherBrain_Instr_SpawnEprojToOffset(a[0], (void *)a[1]); }
-static uint64 F4532(uint64 *a) { return (uint64)MotherBrain_Instr_SpawnDeathBeamEproj(a[0], (void *)a[1]); }
-static uint64 F4533(uint64 *a) { return (uint64)MotherBrain_Instr_IncrBeamAttackPhase(a[0], (void *)a[1]); }
-static uint64 F4534(uint64 *a) { return (uint32)MotherBrain_Instr_Goto(a[0]); }
-static uint64 F4535(uint64 *a) { return (uint32)MotherBrain_Instr_EnableNeckMovementGoto(a[0]); }
-static uint64 F4536(uint64 *a) { return (uint32)MotherBrain_Instr_DisableNeckMovement(a[0]); }
-static uint64 F4537(uint64 *a) { return (uint32)MotherBrain_Instr_QueueSfx2(a[0]); }
-static uint64 F4538(uint64 *a) { return (uint32)MotherBrain_Instr_QueueSfx3(a[0]); }
-static uint64 F4539(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnDroolEproj(a[0]); }
-static uint64 F4540(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnPurpleBreath(a[0]); }
-static uint64 F4541(uint64 *a) { return (uint32)MotherBrain_Instr_SetMainShakeTimer50(a[0]); }
-static uint64 F4542(uint64 *a) { return (uint32)MotherBrain_Instr_GotoEitherOr(a[0]); }
-static uint64 F4543(uint64 *a) { return (uint32)MotherBrain_Instr_MaybeGoto(a[0]); }
-static uint64 F4544(uint64 *a) { return (uint32)MotherBrain_Instr_MaybeGoto2(a[0]); }
-static uint64 F4545(uint64 *a) { return (uint32)MotherBrain_Instr_QueueShitroidAttackSfx(a[0]); }
-static uint64 F4546(uint64 *a) { return (uint32)MotherBrain_Instr_Goto2(a[0]); }
-static uint64 F4547(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnBlueRingEproj(a[0]); }
-static uint64 F4548(uint64 *a) { return (uint32)MotherBrain_Instr_AimRingsAtShitroid(a[0]); }
-static uint64 F4549(uint64 *a) { return (uint32)MotherBrain_Instr_AimRingsAtSamus(a[0]); }
-static uint64 F4550(uint64 *a) { MotherBrain_Instr_AimRings(a[0], a[1]); return 0; }
-static uint64 F4551(uint64 *a) { return (uint32)MotherBrain_Instr_IncrShitroidAttackCtr(a[0]); }
-static uint64 F4552(uint64 *a) { return (uint32)MotherBrain_Instr_SetShitroidAttackCtr0(a[0]); }
-static uint64 F4553(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnBombEproj(a[0]); }
-static uint64 F4554(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnLaserEproj(a[0]); }
-static uint64 F4555(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnRainbowEproj(a[0]); }
-static uint64 F4556(uint64 *a) { return (uint32)MotherBrain_Instr_SetupFxForRainbowBeam(a[0]); }
-static uint64 F4557(uint64 *a) { MotherBrain_Phase3_Death_0(); return 0; }
-static uint64 F4558(uint64 *a) { MotherBrain_Phase3_Death_1(); return 0; }
-static uint64 F4559(uint64 *a) { MotherBrain_Phase3_Death_2(); return 0; }
-static uint64 F4560(uint64 *a) { MotherBrain_Phase3_Death_3(); return 0; }
-static uint64 F4561(uint64 *a) { MotherBrain_Phase3_Death_4(); return 0; }
-static uint64 F4562(uint64 *a) { MotherBrain_Phase3_Death_5(); return 0; }
-static uint64 F4563(uint64 *a) { MotherBrain_Phase3_Death_6(); return 0; }
-static uint64 F4564(uint64 *a) { MotherBrain_GenerateSmokyExplosions(); return 0; }
-static uint64 F4565(uint64 *a) { MotherBrain_GenerateMixedExplosions(); return 0; }
-static uint64 F4566(uint64 *a) { MotherBrain_GenerateExplosions(a[0], a[1], a[2]); return 0; }
-static uint64 F4567(uint64 *a) { MotherBrain_Phase3_Death_7(); return 0; }
-static uint64 F4568(uint64 *a) { MotherBrain_Phase3_Death_8(); return 0; }
-static uint64 F4569(uint64 *a) { MotherBrain_Phase3_Death_9(); return 0; }
-static uint64 F4570(uint64 *a) { MotherBrain_Phase3_Death_10(); return 0; }
-static uint64 F4571(uint64 *a) { MotherBrain_Phase3_Death_11(); return 0; }
-static uint64 F4572(uint64 *a) { MotherBrain_Phase3_Death_12(); return 0; }
-static uint64 F4573(uint64 *a) { MotherBrain_Phase3_Death_13(); return 0; }
-static uint64 F4574(uint64 *a) { MotherBrain_Phase3_Death_14_20framedelay(); return 0; }
-static uint64 F4575(uint64 *a) { MotherBrain_CorpseRottingFinished(); return 0; }
-static uint64 F4576(uint64 *a) { MotherBrain_Phase3_Death_15_LoadEscapeTimerTiles(); return 0; }
-static uint64 F4577(uint64 *a) { MotherBrain_Phase3_Death_16_StartEscape(); return 0; }
-static uint64 F4578(uint64 *a) { MotherBrain_Phase3_Death_17_SpawnTimeBomb(); return 0; }
-static uint64 F4579(uint64 *a) { MotherBrain_Phase3_Death_18_TypesZebesText(); return 0; }
-static uint64 F4580(uint64 *a) { MotherBrain_Phase3_Death_19_EscapeDoorExploding(); return 0; }
-static uint64 F4581(uint64 *a) { MotherBrain_Phase3_Death_20_BlowUpEscapeDoor(); return 0; }
-static uint64 F4582(uint64 *a) { MotherBrain_Phase3_Death_21_KeepEarthquakeGoing(); return 0; }
-static uint64 F4583(uint64 *a) { MotherBrain_GenerateEscapeDoorExploding(); return 0; }
-static uint64 F4584(uint64 *a) { MotherBrain_ExplodeEscapeDoor(); return 0; }
-static uint64 F4585(uint64 *a) { MotherBrain_SamusCollDetect(); return 0; }
-static uint64 F4586(uint64 *a) { return (uint32)MotherBrain_SamusCollDetectPart(a[0], a[1], a[2]); }
-static uint64 F4587(uint64 *a) { MotherBrainsBody_Shot(); return 0; }
-static uint64 F4588(uint64 *a) { MotherBrainsBrain_Shot(); return 0; }
-static uint64 F4589(uint64 *a) { MotherBrain_Phase23_ShotReaction(); return 0; }
-static uint64 F4590(uint64 *a) { return (uint32)MotherBrain_DetermineShotReactionType(); }
-static uint64 F4591(uint64 *a) { MotherBrain_Phase3_BeamShotReaction(); return 0; }
-static uint64 F4592(uint64 *a) { MotherBrainsBrain_Touch(); return 0; }
-static uint64 F4593(uint64 *a) { MotherBrain_HurtSamus(); return 0; }
-static uint64 F4594(uint64 *a) { MotherBrain_Body_Phase2_Thinking(); return 0; }
-static uint64 F4595(uint64 *a) { MotherBrain_Body_Phase2_TryAttack(); return 0; }
-static uint64 F4596(uint64 *a) { return (uint32)MotherBrain_Phase2_DecideAttackStrategy_DoubleRet(); }
-static uint64 F4597(uint64 *a) { MotherBrain_Phase2_Attack_Cooldown(); return 0; }
-static uint64 F4598(uint64 *a) { MotherBrain_Phase2_Attack_End(); return 0; }
-static uint64 F4599(uint64 *a) { MotherBrain_FiringBomb_DecideOnWalking(); return 0; }
-static uint64 F4600(uint64 *a) { MotherBrain_FiringBomb_WalkingBackwards(); return 0; }
-static uint64 F4601(uint64 *a) { MotherBrain_FiringBomb_DecideOnCrouching(); return 0; }
-static uint64 F4602(uint64 *a) { MotherBrain_FiringBomb_Crouch(); return 0; }
-static uint64 F4603(uint64 *a) { MotherBrain_B7CB(); return 0; }
-static uint64 F4604(uint64 *a) { MotherBrain_FiringBomb_Fired(); return 0; }
-static uint64 F4605(uint64 *a) { MotherBrain_FiringBomb_Standup(); return 0; }
-static uint64 F4606(uint64 *a) { MotherBrain_FiringBomb_Finish(); return 0; }
-static uint64 F4607(uint64 *a) { MotherBomb_FiringLaser_PositionHead(); return 0; }
-static uint64 F4608(uint64 *a) { MotherBomb_FiringLaser_PositionHeadSlowlyFire(); return 0; }
-static uint64 F4609(uint64 *a) { MotherBomb_FiringLaser_FinishAttack(); return 0; }
-static uint64 F4610(uint64 *a) { MotherBomb_FiringDeathBeam(); return 0; }
-static uint64 F4611(uint64 *a) { MotherBomb_FiringDeathBeam_0(); return 0; }
-static uint64 F4612(uint64 *a) { MotherBomb_FiringDeathBeam_1(); return 0; }
-static uint64 F4613(uint64 *a) { MotherBomb_FiringDeathBeam_2(); return 0; }
-static uint64 F4614(uint64 *a) { MotherBomb_FiringDeathBeam_3(); return 0; }
-static uint64 F4615(uint64 *a) { MotherBomb_FiringRainbowBeam_0(); return 0; }
-static uint64 F4616(uint64 *a) { MotherBomb_FiringRainbowBeam_1_StartCharge(); return 0; }
-static uint64 F4617(uint64 *a) { MotherBomb_FiringRainbowBeam_2_RetractNeck(); return 0; }
-static uint64 F4618(uint64 *a) { MotherBomb_FiringRainbowBeam_3_Wait(); return 0; }
-static uint64 F4619(uint64 *a) { MotherBomb_FiringRainbowBeam_4_ExtendNeckDown(); return 0; }
-static uint64 F4620(uint64 *a) { MotherBomb_FiringRainbowBeam_5_StartFiring(); return 0; }
-static uint64 F4621(uint64 *a) { MotherBomb_FiringRainbowBeam_6_MoveSamusToWall(); return 0; }
-static uint64 F4622(uint64 *a) { MotherBomb_FiringRainbowBeam_7_DelayFrame(); return 0; }
-static uint64 F4623(uint64 *a) { MotherBomb_FiringRainbowBeam_8_StartDrainSamus(); return 0; }
-static uint64 F4624(uint64 *a) { MotherBomb_FiringRainbowBeam_9_DrainingSamus(); return 0; }
-static uint64 F4625(uint64 *a) { MotherBomb_FiringRainbowBeam_10_FinishFiringRainbow(); return 0; }
-static uint64 F4626(uint64 *a) { MotherBomb_FiringRainbowBeam_11_LetSamusFall(); return 0; }
-static uint64 F4627(uint64 *a) { MotherBomb_FiringRainbowBeam_12_WaitForSamusHitGround(); return 0; }
-static uint64 F4628(uint64 *a) { MotherBomb_FiringRainbowBeam_13_LowerHead(); return 0; }
-static uint64 F4629(uint64 *a) { MotherBomb_FiringRainbowBeam_14_DecideNextAction(); return 0; }
-static uint64 F4630(uint64 *a) { MotherBrain_PlayRainbowBeamSfx(); return 0; }
-static uint64 F4631(uint64 *a) { return (uint32)MotherBrain_WalkBackwardsSlowlyAndRetractHead(a[0]); }
-static uint64 F4632(uint64 *a) { MotherBrain_RetractHead(); return 0; }
-static uint64 F4633(uint64 *a) { MotherBrain_AimBeamAndIncrWidth(); return 0; }
-static uint64 F4634(uint64 *a) { MotherBrain_AimBeam(); return 0; }
-static uint64 F4635(uint64 *a) { return (uint32)MotherBrain_MoveSamusTowardsWallDueToBeam(); }
-static uint64 F4636(uint64 *a) { MotherBrain_MoveSamusTowardsMiddleOfWall(); return 0; }
-static uint64 F4637(uint64 *a) { return (uint32)MotherBrain_MoveSamusForFallingAfterBeam(); }
-static uint64 F4638(uint64 *a) { return (uint32)MotherBrain_MoveSamusVerticallyTowardsCeilingFloor(a[0]); }
-static uint64 F4639(uint64 *a) { return (uint32)MotherBrain_MoveSamusHorizTowardsWall(a[0]); }
-static uint64 F4640(uint64 *a) { MotherBrain_HandleRainbowBeamExplosions(); return 0; }
-static uint64 F4641(uint64 *a) { MotherBrain_BodyRainbowBeamPalAnimIndex0(); return 0; }
-static uint64 F4642(uint64 *a) { MotherBrain_WriteDefaultPalette(); return 0; }
-static uint64 F4643(uint64 *a) { MotherBrain_WritePhase2DeathPalette(); return 0; }
-static uint64 F4644(uint64 *a) { MotherBrain_HandleRainbowBeamPalette(); return 0; }
-static uint64 F4645(uint64 *a) { MotherBrain_WritePalette(a[0]); return 0; }
-static uint64 F4646(uint64 *a) { MotherBrain_Phase2Cut_0(); return 0; }
-static uint64 F4647(uint64 *a) { MotherBrain_Phase2Cut_1(); return 0; }
-static uint64 F4648(uint64 *a) { MotherBrain_Phase2Cut_2(); return 0; }
-static uint64 F4649(uint64 *a) { MotherBrain_Phase2Cut_3(); return 0; }
-static uint64 F4650(uint64 *a) { MotherBrain_Phase2Cut_4(); return 0; }
-static uint64 F4651(uint64 *a) { MotherBrain_Phase2Cut_5(); return 0; }
-static uint64 F4652(uint64 *a) { MotherBrain_SpawnShitroidInCutscene(); return 0; }
-static uint64 F4653(uint64 *a) { MotherBrain_DrainedByShitroid_0(); return 0; }
-static uint64 F4654(uint64 *a) { MotherBrain_DrainedByShitroid_1(); return 0; }
+static uint64 F4490(uint64 *a) { return (uint32)MotherBrain_Func_1_DoubleRet(); }
+static uint64 F4491(uint64 *a) { MotherBrain_DrawNeck(); return 0; }
+static uint64 F4492(uint64 *a) { MotherBrain_DrawBrain(); return 0; }
+static uint64 F4493(uint64 *a) { MotherBrain_DrawNeckSegment(a[0], a[1]); return 0; }
+static uint64 F4494(uint64 *a) { MotherBrain_AddSpritemapToOam(a[0], a[1], a[2], a[3]); return 0; }
+static uint64 F4495(uint64 *a) { MotherBrain_CalculateRainbowBeamHdma(); return 0; }
+static uint64 F4496(uint64 *a) { MotherBrain_MoveBodyDownScrollLeft(a[0], a[1]); return 0; }
+static uint64 F4497(uint64 *a) { MotherBrain_MoveBodyDown(a[0]); return 0; }
+static uint64 F4498(uint64 *a) { MotherBrain_FootstepEffect(); return 0; }
+static uint64 F4499(uint64 *a) { return (uint64)MotherBrain_Instr_MoveBodyUp10Left4(a[0], (void *)a[1]); }
+static uint64 F4500(uint64 *a) { return (uint64)MotherBrain_Instr_MoveBodyUp16Left4(a[0], (void *)a[1]); }
+static uint64 F4501(uint64 *a) { return (uint64)MotherBrain_Instr_MoveBodyUp12Right2(a[0], (void *)a[1]); }
+static uint64 F4502(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown12Left4(a[0], (void *)a[1]); }
+static uint64 F4503(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown16Right2(a[0], (void *)a[1]); }
+static uint64 F4504(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown10Right2(a[0], (void *)a[1]); }
+static uint64 F4505(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp2Right1(a[0], (void *)a[1]); }
+static uint64 F4506(uint64 *a) { return (uint64)MotherBrain_Instr_MoveRight2(a[0], (void *)a[1]); }
+static uint64 F4507(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp1(a[0], (void *)a[1]); }
+static uint64 F4508(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp1Right3_Sfx(a[0], (void *)a[1]); }
+static uint64 F4509(uint64 *a) { return (uint64)MotherBrain_Instr_Down2Right15(a[0], (void *)a[1]); }
+static uint64 F4510(uint64 *a) { return (uint64)MotherBrain_Instr_Down4Right6(a[0], (void *)a[1]); }
+static uint64 F4511(uint64 *a) { return (uint64)MotherBrain_Instr_Up4Left2(a[0], (void *)a[1]); }
+static uint64 F4512(uint64 *a) { return (uint64)MotherBrain_Instr_Up2Left1_Sfx(a[0], (void *)a[1]); }
+static uint64 F4513(uint64 *a) { return (uint64)MotherBrain_Instr_Up2Left1_Sfx2(a[0], (void *)a[1]); }
+static uint64 F4514(uint64 *a) { return (uint64)MotherBrain_Instr_MoveLeft2(a[0], (void *)a[1]); }
+static uint64 F4515(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown1(a[0], (void *)a[1]); }
+static uint64 F4516(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown1Left3(a[0], (void *)a[1]); }
+static uint64 F4517(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp2Left15_Sfx(a[0], (void *)a[1]); }
+static uint64 F4518(uint64 *a) { return (uint64)MotherBrain_Instr_MoveUp4Left6(a[0], (void *)a[1]); }
+static uint64 F4519(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown4Right2(a[0], (void *)a[1]); }
+static uint64 F4520(uint64 *a) { return (uint64)MotherBrain_Instr_MoveDown2Right1(a[0], (void *)a[1]); }
+static uint64 F4521(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_Standing(a[0], (void *)a[1]); }
+static uint64 F4522(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_Walking(a[0], (void *)a[1]); }
+static uint64 F4523(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_Crouched(a[0], (void *)a[1]); }
+static uint64 F4524(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_CrouchedTrans(a[0], (void *)a[1]); }
+static uint64 F4525(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_DeathBeamMode(a[0], (void *)a[1]); }
+static uint64 F4526(uint64 *a) { return (uint64)MotherBrain_Instr_SetPose_LeaningDown(a[0], (void *)a[1]); }
+static uint64 F4527(uint64 *a) { return (uint64)MotherBrain_Instr_SpawnEprojToOffset(a[0], (void *)a[1]); }
+static uint64 F4528(uint64 *a) { return (uint64)MotherBrain_Instr_SpawnDeathBeamEproj(a[0], (void *)a[1]); }
+static uint64 F4529(uint64 *a) { return (uint64)MotherBrain_Instr_IncrBeamAttackPhase(a[0], (void *)a[1]); }
+static uint64 F4530(uint64 *a) { return (uint32)MotherBrain_Instr_Goto(a[0]); }
+static uint64 F4531(uint64 *a) { return (uint32)MotherBrain_Instr_EnableNeckMovementGoto(a[0]); }
+static uint64 F4532(uint64 *a) { return (uint32)MotherBrain_Instr_DisableNeckMovement(a[0]); }
+static uint64 F4533(uint64 *a) { return (uint32)MotherBrain_Instr_QueueSfx2(a[0]); }
+static uint64 F4534(uint64 *a) { return (uint32)MotherBrain_Instr_QueueSfx3(a[0]); }
+static uint64 F4535(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnDroolEproj(a[0]); }
+static uint64 F4536(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnPurpleBreath(a[0]); }
+static uint64 F4537(uint64 *a) { return (uint32)MotherBrain_Instr_SetMainShakeTimer50(a[0]); }
+static uint64 F4538(uint64 *a) { return (uint32)MotherBrain_Instr_GotoEitherOr(a[0]); }
+static uint64 F4539(uint64 *a) { return (uint32)MotherBrain_Instr_MaybeGoto(a[0]); }
+static uint64 F4540(uint64 *a) { return (uint32)MotherBrain_Instr_MaybeGoto2(a[0]); }
+static uint64 F4541(uint64 *a) { return (uint32)MotherBrain_Instr_QueueShitroidAttackSfx(a[0]); }
+static uint64 F4542(uint64 *a) { return (uint32)MotherBrain_Instr_Goto2(a[0]); }
+static uint64 F4543(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnBlueRingEproj(a[0]); }
+static uint64 F4544(uint64 *a) { return (uint32)MotherBrain_Instr_AimRingsAtShitroid(a[0]); }
+static uint64 F4545(uint64 *a) { return (uint32)MotherBrain_Instr_AimRingsAtSamus(a[0]); }
+static uint64 F4546(uint64 *a) { MotherBrain_Instr_AimRings(a[0], a[1]); return 0; }
+static uint64 F4547(uint64 *a) { return (uint32)MotherBrain_Instr_IncrShitroidAttackCtr(a[0]); }
+static uint64 F4548(uint64 *a) { return (uint32)MotherBrain_Instr_SetShitroidAttackCtr0(a[0]); }
+static uint64 F4549(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnBombEproj(a[0]); }
+static uint64 F4550(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnLaserEproj(a[0]); }
+static uint64 F4551(uint64 *a) { return (uint32)MotherBrain_Instr_SpawnRainbowEproj(a[0]); }
+static uint64 F4552(uint64 *a) { return (uint32)MotherBrain_Instr_SetupFxForRainbowBeam(a[0]); }
+static uint64 F4553(uint64 *a) { MotherBrain_Phase3_Death_0(); return 0; }
+static uint64 F4554(uint64 *a) { MotherBrain_Phase3_Death_1(); return 0; }
+static uint64 F4555(uint64 *a) { MotherBrain_Phase3_Death_2(); return 0; }
+static uint64 F4556(uint64 *a) { MotherBrain_Phase3_Death_3(); return 0; }
+static uint64 F4557(uint64 *a) { MotherBrain_Phase3_Death_4(); return 0; }
+static uint64 F4558(uint64 *a) { MotherBrain_Phase3_Death_5(); return 0; }
+static uint64 F4559(uint64 *a) { MotherBrain_Phase3_Death_6(); return 0; }
+static uint64 F4560(uint64 *a) { MotherBrain_GenerateSmokyExplosions(); return 0; }
+static uint64 F4561(uint64 *a) { MotherBrain_GenerateMixedExplosions(); return 0; }
+static uint64 F4562(uint64 *a) { MotherBrain_GenerateExplosions(a[0], a[1], a[2]); return 0; }
+static uint64 F4563(uint64 *a) { MotherBrain_Phase3_Death_7(); return 0; }
+static uint64 F4564(uint64 *a) { MotherBrain_Phase3_Death_8(); return 0; }
+static uint64 F4565(uint64 *a) { MotherBrain_Phase3_Death_9(); return 0; }
+static uint64 F4566(uint64 *a) { MotherBrain_Phase3_Death_10(); return 0; }
+static uint64 F4567(uint64 *a) { MotherBrain_Phase3_Death_11(); return 0; }
+static uint64 F4568(uint64 *a) { MotherBrain_Phase3_Death_12(); return 0; }
+static uint64 F4569(uint64 *a) { MotherBrain_Phase3_Death_13(); return 0; }
+static uint64 F4570(uint64 *a) { MotherBrain_Phase3_Death_14_20framedelay(); return 0; }
+static uint64 F4571(uint64 *a) { MotherBrain_CorpseRottingFinished(); return 0; }
+static uint64 F4572(uint64 *a) { MotherBrain_Phase3_Death_15_LoadEscapeTimerTiles(); return 0; }
+static uint64 F4573(uint64 *a) { MotherBrain_Phase3_Death_16_StartEscape(); return 0; }
+static uint64 F4574(uint64 *a) { MotherBrain_Phase3_Death_17_SpawnTimeBomb(); return 0; }
+static uint64 F4575(uint64 *a) { MotherBrain_Phase3_Death_18_TypesZebesText(); return 0; }
+static uint64 F4576(uint64 *a) { MotherBrain_Phase3_Death_19_EscapeDoorExploding(); return 0; }
+static uint64 F4577(uint64 *a) { MotherBrain_Phase3_Death_20_BlowUpEscapeDoor(); return 0; }
+static uint64 F4578(uint64 *a) { MotherBrain_Phase3_Death_21_KeepEarthquakeGoing(); return 0; }
+static uint64 F4579(uint64 *a) { MotherBrain_GenerateEscapeDoorExploding(); return 0; }
+static uint64 F4580(uint64 *a) { MotherBrain_ExplodeEscapeDoor(); return 0; }
+static uint64 F4581(uint64 *a) { MotherBrain_SamusCollDetect(); return 0; }
+static uint64 F4582(uint64 *a) { return (uint32)MotherBrain_SamusCollDetectPart(a[0], a[1], a[2]); }
+static uint64 F4583(uint64 *a) { MotherBrainsBody_Shot(); return 0; }
+static uint64 F4584(uint64 *a) { MotherBrainsBrain_Shot(); return 0; }
+static uint64 F4585(uint64 *a) { MotherBrain_Phase23_ShotReaction(); return 0; }
+static uint64 F4586(uint64 *a) { return (uint32)MotherBrain_DetermineShotReactionType(); }
+static uint64 F4587(uint64 *a) { MotherBrain_Phase3_BeamShotReaction(); return 0; }
+static uint64 F4588(uint64 *a) { MotherBrainsBrain_Touch(); return 0; }
+static uint64 F4589(uint64 *a) { MotherBrain_HurtSamus(); return 0; }
+static uint64 F4590(uint64 *a) { MotherBrain_Body_Phase2_Thinking(); return 0; }
+static uint64 F4591(uint64 *a) { MotherBrain_Body_Phase2_TryAttack(); return 0; }
+static uint64 F4592(uint64 *a) { return (uint32)MotherBrain_Phase2_DecideAttackStrategy_DoubleRet(); }
+static uint64 F4593(uint64 *a) { MotherBrain_Phase2_Attack_Cooldown(); return 0; }
+static uint64 F4594(uint64 *a) { MotherBrain_Phase2_Attack_End(); return 0; }
+static uint64 F4595(uint64 *a) { MotherBrain_FiringBomb_DecideOnWalking(); return 0; }
+static uint64 F4596(uint64 *a) { MotherBrain_FiringBomb_WalkingBackwards(); return 0; }
+static uint64 F4597(uint64 *a) { MotherBrain_FiringBomb_DecideOnCrouching(); return 0; }
+static uint64 F4598(uint64 *a) { MotherBrain_FiringBomb_Crouch(); return 0; }
+static uint64 F4599(uint64 *a) { MotherBrain_B7CB(); return 0; }
+static uint64 F4600(uint64 *a) { MotherBrain_FiringBomb_Fired(); return 0; }
+static uint64 F4601(uint64 *a) { MotherBrain_FiringBomb_Standup(); return 0; }
+static uint64 F4602(uint64 *a) { MotherBrain_FiringBomb_Finish(); return 0; }
+static uint64 F4603(uint64 *a) { MotherBomb_FiringLaser_PositionHead(); return 0; }
+static uint64 F4604(uint64 *a) { MotherBomb_FiringLaser_PositionHeadSlowlyFire(); return 0; }
+static uint64 F4605(uint64 *a) { MotherBomb_FiringLaser_FinishAttack(); return 0; }
+static uint64 F4606(uint64 *a) { MotherBomb_FiringDeathBeam(); return 0; }
+static uint64 F4607(uint64 *a) { MotherBomb_FiringDeathBeam_0(); return 0; }
+static uint64 F4608(uint64 *a) { MotherBomb_FiringDeathBeam_1(); return 0; }
+static uint64 F4609(uint64 *a) { MotherBomb_FiringDeathBeam_2(); return 0; }
+static uint64 F4610(uint64 *a) { MotherBomb_FiringDeathBeam_3(); return 0; }
+static uint64 F4611(uint64 *a) { MotherBomb_FiringRainbowBeam_0(); return 0; }
+static uint64 F4612(uint64 *a) { MotherBomb_FiringRainbowBeam_1_StartCharge(); return 0; }
+static uint64 F4613(uint64 *a) { MotherBomb_FiringRainbowBeam_2_RetractNeck(); return 0; }
+static uint64 F4614(uint64 *a) { MotherBomb_FiringRainbowBeam_3_Wait(); return 0; }
+static uint64 F4615(uint64 *a) { MotherBomb_FiringRainbowBeam_4_ExtendNeckDown(); return 0; }
+static uint64 F4616(uint64 *a) { MotherBomb_FiringRainbowBeam_5_StartFiring(); return 0; }
+static uint64 F4617(uint64 *a) { MotherBomb_FiringRainbowBeam_6_MoveSamusToWall(); return 0; }
+static uint64 F4618(uint64 *a) { MotherBomb_FiringRainbowBeam_7_DelayFrame(); return 0; }
+static uint64 F4619(uint64 *a) { MotherBomb_FiringRainbowBeam_8_StartDrainSamus(); return 0; }
+static uint64 F4620(uint64 *a) { MotherBomb_FiringRainbowBeam_9_DrainingSamus(); return 0; }
+static uint64 F4621(uint64 *a) { MotherBomb_FiringRainbowBeam_10_FinishFiringRainbow(); return 0; }
+static uint64 F4622(uint64 *a) { MotherBomb_FiringRainbowBeam_11_LetSamusFall(); return 0; }
+static uint64 F4623(uint64 *a) { MotherBomb_FiringRainbowBeam_12_WaitForSamusHitGround(); return 0; }
+static uint64 F4624(uint64 *a) { MotherBomb_FiringRainbowBeam_13_LowerHead(); return 0; }
+static uint64 F4625(uint64 *a) { MotherBomb_FiringRainbowBeam_14_DecideNextAction(); return 0; }
+static uint64 F4626(uint64 *a) { MotherBrain_PlayRainbowBeamSfx(); return 0; }
+static uint64 F4627(uint64 *a) { return (uint32)MotherBrain_WalkBackwardsSlowlyAndRetractHead(a[0]); }
+static uint64 F4628(uint64 *a) { MotherBrain_RetractHead(); return 0; }
+static uint64 F4629(uint64 *a) { MotherBrain_AimBeamAndIncrWidth(); return 0; }
+static uint64 F4630(uint64 *a) { MotherBrain_AimBeam(); return 0; }
+static uint64 F4631(uint64 *a) { return (uint32)MotherBrain_MoveSamusTowardsWallDueToBeam(); }
+static uint64 F4632(uint64 *a) { MotherBrain_MoveSamusTowardsMiddleOfWall(); return 0; }
+static uint64 F4633(uint64 *a) { return (uint32)MotherBrain_MoveSamusForFallingAfterBeam(); }
+static uint64 F4634(uint64 *a) { return (uint32)MotherBrain_MoveSamusVerticallyTowardsCeilingFloor(a[0]); }
+static uint64 F4635(uint64 *a) { return (uint32)MotherBrain_MoveSamusHorizTowardsWall(a[0]); }
+static uint64 F4636(uint64 *a) { MotherBrain_HandleRainbowBeamExplosions(); return 0; }
+static uint64 F4637(uint64 *a) { MotherBrain_BodyRainbowBeamPalAnimIndex0(); return 0; }
+static uint64 F4638(uint64 *a) { MotherBrain_WriteDefaultPalette(); return 0; }
+static uint64 F4639(uint64 *a) { MotherBrain_WritePhase2DeathPalette(); return 0; }
+static uint64 F4640(uint64 *a) { MotherBrain_HandleRainbowBeamPalette(); return 0; }
+static uint64 F4641(uint64 *a) { MotherBrain_WritePalette(a[0]); return 0; }
+static uint64 F4642(uint64 *a) { MotherBrain_Phase2Cut_0(); return 0; }
+static uint64 F4643(uint64 *a) { MotherBrain_Phase2Cut_1(); return 0; }
+static uint64 F4644(uint64 *a) { MotherBrain_Phase2Cut_2(); return 0; }
+static uint64 F4645(uint64 *a) { MotherBrain_Phase2Cut_3(); return 0; }
+static uint64 F4646(uint64 *a) { MotherBrain_Phase2Cut_4(); return 0; }
+static uint64 F4647(uint64 *a) { MotherBrain_Phase2Cut_5(); return 0; }
+static uint64 F4648(uint64 *a) { MotherBrain_SpawnShitroidInCutscene(); return 0; }
+static uint64 F4649(uint64 *a) { MotherBrain_DrainedByShitroid_0(); return 0; }
+static uint64 F4650(uint64 *a) { MotherBrain_DrainedByShitroid_1(); return 0; }
 void CallMotherBrainPainfulWalk(uint32);
-static uint64 F4655(uint64 *a) { CallMotherBrainPainfulWalk(a[0]); return 0; }
-static uint64 F4656(uint64 *a) { MotherBrain_DrainedByShitroid_2(); return 0; }
-static uint64 F4657(uint64 *a) { MotherBrain_DrainedByShitroid_3(); return 0; }
-static uint64 F4658(uint64 *a) { MotherBrain_DrainedByShitroid_4(); return 0; }
-static uint64 F4659(uint64 *a) { MotherBrain_DrainedByShitroid_5(); return 0; }
-static uint64 F4660(uint64 *a) { MotherBrain_DrainedByShitroid_6(); return 0; }
-static uint64 F4661(uint64 *a) { MotherBrain_DrainedByShitroid_7(); return 0; }
-static uint64 F4662(uint64 *a) { MotherBrain_PainfulWalkForwards(); return 0; }
-static uint64 F4663(uint64 *a) { MotherBrain_PainfulWalkingForwards(); return 0; }
-static uint64 F4664(uint64 *a) { MotherBrain_PainfulWalkBackwards(); return 0; }
-static uint64 F4665(uint64 *a) { MotherBrain_PainfulWalkingBackwards(); return 0; }
-static uint64 F4666(uint64 *a) { MotherBrain_SetPainfulWalkingTimer(); return 0; }
-static uint64 F4667(uint64 *a) { MotherBrain_Phase2_Revive_0(); return 0; }
-static uint64 F4668(uint64 *a) { MotherBrain_Phase2_Revive_1(); return 0; }
-static uint64 F4669(uint64 *a) { MotherBrain_Phase2_Revive_2(); return 0; }
-static uint64 F4670(uint64 *a) { MotherBrain_Phase2_Revive_3(); return 0; }
-static uint64 F4671(uint64 *a) { MotherBrain_Phase2_Revive_4(); return 0; }
-static uint64 F4672(uint64 *a) { MotherBrain_Phase2_Revive_5(); return 0; }
-static uint64 F4673(uint64 *a) { MotherBrain_Phase2_Revive_6(); return 0; }
-static uint64 F4674(uint64 *a) { MotherBrain_Phase2_Revive_7(); return 0; }
-static uint64 F4675(uint64 *a) { MotherBrain_Phase2_Revive_8(); return 0; }
-static uint64 F4676(uint64 *a) { MotherBrain_Phase2_MurderShitroid_1(); return 0; }
-static uint64 F4677(uint64 *a) { MotherBrain_Phase2_MurderShitroid_2(); return 0; }
-static uint64 F4678(uint64 *a) { MotherBrain_Phase2_PrepareForFinalShitroid(); return 0; }
-static uint64 F4679(uint64 *a) { MotherBrain_Phase2_ExecuteFinalkShitroid(); return 0; }
-static uint64 F4680(uint64 *a) { MotherBrain_MaybeStandupOrLeanDown(); return 0; }
-static uint64 F4681(uint64 *a) { MotherBrain_Phase3_Recover_MakeDistance(); return 0; }
-static uint64 F4682(uint64 *a) { MotherBrain_Phase3_Recover_SetupForFight(); return 0; }
-static uint64 F4683(uint64 *a) { MotherBrain_Phase3_Fighting_Main(); return 0; }
-static uint64 F4684(uint64 *a) { MotherBrain_Phase3_Fighting_Cooldown(); return 0; }
+static uint64 F4651(uint64 *a) { CallMotherBrainPainfulWalk(a[0]); return 0; }
+static uint64 F4652(uint64 *a) { MotherBrain_DrainedByShitroid_2(); return 0; }
+static uint64 F4653(uint64 *a) { MotherBrain_DrainedByShitroid_3(); return 0; }
+static uint64 F4654(uint64 *a) { MotherBrain_DrainedByShitroid_4(); return 0; }
+static uint64 F4655(uint64 *a) { MotherBrain_DrainedByShitroid_5(); return 0; }
+static uint64 F4656(uint64 *a) { MotherBrain_DrainedByShitroid_6(); return 0; }
+static uint64 F4657(uint64 *a) { MotherBrain_DrainedByShitroid_7(); return 0; }
+static uint64 F4658(uint64 *a) { MotherBrain_PainfulWalkForwards(); return 0; }
+static uint64 F4659(uint64 *a) { MotherBrain_PainfulWalkingForwards(); return 0; }
+static uint64 F4660(uint64 *a) { MotherBrain_PainfulWalkBackwards(); return 0; }
+static uint64 F4661(uint64 *a) { MotherBrain_PainfulWalkingBackwards(); return 0; }
+static uint64 F4662(uint64 *a) { MotherBrain_SetPainfulWalkingTimer(); return 0; }
+static uint64 F4663(uint64 *a) { MotherBrain_Phase2_Revive_0(); return 0; }
+static uint64 F4664(uint64 *a) { MotherBrain_Phase2_Revive_1(); return 0; }
+static uint64 F4665(uint64 *a) { MotherBrain_Phase2_Revive_2(); return 0; }
+static uint64 F4666(uint64 *a) { MotherBrain_Phase2_Revive_3(); return 0; }
+static uint64 F4667(uint64 *a) { MotherBrain_Phase2_Revive_4(); return 0; }
+static uint64 F4668(uint64 *a) { MotherBrain_Phase2_Revive_5(); return 0; }
+static uint64 F4669(uint64 *a) { MotherBrain_Phase2_Revive_6(); return 0; }
+static uint64 F4670(uint64 *a) { MotherBrain_Phase2_Revive_7(); return 0; }
+static uint64 F4671(uint64 *a) { MotherBrain_Phase2_Revive_8(); return 0; }
+static uint64 F4672(uint64 *a) { MotherBrain_Phase2_MurderShitroid_1(); return 0; }
+static uint64 F4673(uint64 *a) { MotherBrain_Phase2_MurderShitroid_2(); return 0; }
+static uint64 F4674(uint64 *a) { MotherBrain_Phase2_PrepareForFinalShitroid(); return 0; }
+static uint64 F4675(uint64 *a) { MotherBrain_Phase2_ExecuteFinalkShitroid(); return 0; }
+static uint64 F4676(uint64 *a) { MotherBrain_MaybeStandupOrLeanDown(); return 0; }
+static uint64 F4677(uint64 *a) { MotherBrain_Phase3_Recover_MakeDistance(); return 0; }
+static uint64 F4678(uint64 *a) { MotherBrain_Phase3_Recover_SetupForFight(); return 0; }
+static uint64 F4679(uint64 *a) { MotherBrain_Phase3_Fighting_Main(); return 0; }
+static uint64 F4680(uint64 *a) { MotherBrain_Phase3_Fighting_Cooldown(); return 0; }
 void CallMotherBrainWallkFunc1A(uint32);
-static uint64 F4685(uint64 *a) { CallMotherBrainWallkFunc1A(a[0]); return 0; }
-static uint64 F4686(uint64 *a) { MotherBrain_Phase3_WalkHandler(); return 0; }
-static uint64 F4687(uint64 *a) { MotherBrain_Phase3_Walk_TryToInchForward(); return 0; }
-static uint64 F4688(uint64 *a) { MotherBrain_Phase3_Walk_RetreatQuickly(); return 0; }
-static uint64 F4689(uint64 *a) { MotherBrain_Phase3_Walk_RetreatSlowly(); return 0; }
-static uint64 F4690(uint64 *a) { MotherBrain_SetToTryToInchForward(a[0]); return 0; }
+static uint64 F4681(uint64 *a) { CallMotherBrainWallkFunc1A(a[0]); return 0; }
+static uint64 F4682(uint64 *a) { MotherBrain_Phase3_WalkHandler(); return 0; }
+static uint64 F4683(uint64 *a) { MotherBrain_Phase3_Walk_TryToInchForward(); return 0; }
+static uint64 F4684(uint64 *a) { MotherBrain_Phase3_Walk_RetreatQuickly(); return 0; }
+static uint64 F4685(uint64 *a) { MotherBrain_Phase3_Walk_RetreatSlowly(); return 0; }
+static uint64 F4686(uint64 *a) { MotherBrain_SetToTryToInchForward(a[0]); return 0; }
 void CallMotherBrainNeckFunc(uint32);
-static uint64 F4691(uint64 *a) { CallMotherBrainNeckFunc(a[0]); return 0; }
-static uint64 F4692(uint64 *a) { MotherBrain_Phase3_NeckHandler(); return 0; }
-static uint64 F4693(uint64 *a) { MotherBrain_Phase3_Neck_Normal(); return 0; }
-static uint64 F4694(uint64 *a) { MotherBrain_Phase3_Neck_SetupRecoilRecovery(); return 0; }
-static uint64 F4695(uint64 *a) { MotherBrain_Phase3_Neck_RecoilRecovery(); return 0; }
-static uint64 F4696(uint64 *a) { MotherBrain_Phase3_Neck_SetupHyperBeamRecoil(); return 0; }
-static uint64 F4697(uint64 *a) { MotherBrain_Phase3_Neck_HyperBeamRecoil(); return 0; }
-static uint64 F4698(uint64 *a) { MoveEnemyWithVelocity(); return 0; }
-static uint64 F4699(uint64 *a) { MotherBrain_SetBodyInstrs(a[0]); return 0; }
-static uint64 F4700(uint64 *a) { MotherBrain_SetBrainUnusedInstrs(a[0]); return 0; }
-static uint64 F4701(uint64 *a) { MotherBrain_SetBrainInstrs(a[0]); return 0; }
-static uint64 F4702(uint64 *a) { Enemy_SetInstrList(a[0], a[1]); return 0; }
-static uint64 F4703(uint64 *a) { return (uint32)ComputeSinMult(a[0], a[1]); }
-static uint64 F4704(uint64 *a) { return (uint32)ComputeCosMult(a[0], a[1]); }
-static uint64 F4705(uint64 *a) { return (uint32)sub_A9C46C(a[0], a[1]); }
-static uint64 F4706(uint64 *a) { Enemy_IncreaseYpos(a[0], a[1]); return 0; }
-static uint64 F4707(uint64 *a) { Samus_DecrementAmmoDueToRainbowBeam(); return 0; }
-static uint64 F4708(uint64 *a) { Samus_PlayGainingLosingHealthSfx(); return 0; }
-static uint64 F4709(uint64 *a) { Samus_DamageDueToShitroid(); return 0; }
-static uint64 F4710(uint64 *a) { Samus_DamageDueToRainbowBeam(); return 0; }
-static uint64 F4711(uint64 *a) { return (uint32)Samus_HealDueToShitroid(); }
-static uint64 F4712(uint64 *a) { return (uint32)ProcessSpriteTilesTransfers(a[0], a[1]); }
-static uint64 F4713(uint64 *a) { return (uint32)MotherBrain_MakeWalkForwards(a[0], a[1]); }
-static uint64 F4714(uint64 *a) { return (uint32)MotherBrain_MakeWalkBackwards(a[0], a[1]); }
-static uint64 F4715(uint64 *a) { return (uint32)MotherBrain_MakeHerStandUp(); }
-static uint64 F4716(uint64 *a) { return (uint32)MotherBrain_MakeHerCrouch(); }
-static uint64 F4717(uint64 *a) { return (uint32)MotherBrain_MakeHerLeanDown(); }
-static uint64 F4718(uint64 *a) { MotherBrain_HandleWalking(); return 0; }
-static uint64 F4719(uint64 *a) { ShitroidInCutscene_Init(); return 0; }
+static uint64 F4687(uint64 *a) { CallMotherBrainNeckFunc(a[0]); return 0; }
+static uint64 F4688(uint64 *a) { MotherBrain_Phase3_NeckHandler(); return 0; }
+static uint64 F4689(uint64 *a) { MotherBrain_Phase3_Neck_Normal(); return 0; }
+static uint64 F4690(uint64 *a) { MotherBrain_Phase3_Neck_SetupRecoilRecovery(); return 0; }
+static uint64 F4691(uint64 *a) { MotherBrain_Phase3_Neck_RecoilRecovery(); return 0; }
+static uint64 F4692(uint64 *a) { MotherBrain_Phase3_Neck_SetupHyperBeamRecoil(); return 0; }
+static uint64 F4693(uint64 *a) { MotherBrain_Phase3_Neck_HyperBeamRecoil(); return 0; }
+static uint64 F4694(uint64 *a) { MoveEnemyWithVelocity(); return 0; }
+static uint64 F4695(uint64 *a) { MotherBrain_SetBodyInstrs(a[0]); return 0; }
+static uint64 F4696(uint64 *a) { MotherBrain_SetBrainUnusedInstrs(a[0]); return 0; }
+static uint64 F4697(uint64 *a) { MotherBrain_SetBrainInstrs(a[0]); return 0; }
+static uint64 F4698(uint64 *a) { Enemy_SetInstrList(a[0], a[1]); return 0; }
+static uint64 F4699(uint64 *a) { return (uint32)ComputeSinMult(a[0], a[1]); }
+static uint64 F4700(uint64 *a) { return (uint32)ComputeCosMult(a[0], a[1]); }
+static uint64 F4701(uint64 *a) { return (uint32)sub_A9C46C(a[0], a[1]); }
+static uint64 F4702(uint64 *a) { Enemy_IncreaseYpos(a[0], a[1]); return 0; }
+static uint64 F4703(uint64 *a) { Samus_DecrementAmmoDueToRainbowBeam(); return 0; }
+static uint64 F4704(uint64 *a) { Samus_PlayGainingLosingHealthSfx(); return 0; }
+static uint64 F4705(uint64 *a) { Samus_DamageDueToShitroid(); return 0; }
+static uint64 F4706(uint64 *a) { Samus_DamageDueToRainbowBeam(); return 0; }
+static uint64 F4707(uint64 *a) { return (uint32)Samus_HealDueToShitroid(); }
+static uint64 F4708(uint64 *a) { return (uint32)ProcessSpriteTilesTransfers(a[0], a[1]); }
+static uint64 F4709(uint64 *a) { return (uint32)MotherBrain_MakeWalkForwards(a[0], a[1]); }
+static uint64 F4710(uint64 *a) { return (uint32)MotherBrain_MakeWalkBackwards(a[0], a[1]); }
+static uint64 F4711(uint64 *a) { return (uint32)MotherBrain_MakeHerStandUp(); }
+static uint64 F4712(uint64 *a) { return (uint32)MotherBrain_MakeHerCrouch(); }
+static uint64 F4713(uint64 *a) { return (uint32)MotherBrain_MakeHerLeanDown(); }
+static uint64 F4714(uint64 *a) { MotherBrain_HandleWalking(); return 0; }
+static uint64 F4715(uint64 *a) { ShitroidInCutscene_Init(); return 0; }
 void CallShitroidCutsceneFuncA(uint32, uint16);
-static uint64 F4720(uint64 *a) { CallShitroidCutsceneFuncA(a[0], a[1]); return 0; }
+static uint64 F4716(uint64 *a) { CallShitroidCutsceneFuncA(a[0], a[1]); return 0; }
 void CallShitroidCutsceneFunc0F(uint32);
-static uint64 F4721(uint64 *a) { CallShitroidCutsceneFunc0F(a[0]); return 0; }
-static uint64 F4722(uint64 *a) { ShitroidInCutscene_Main(); return 0; }
-static uint64 F4723(uint64 *a) { ShitroidInCutscene_Flashing(a[0]); return 0; }
-static uint64 F4724(uint64 *a) { ShitroidInCutscene_HandleCry(); return 0; }
-static uint64 F4725(uint64 *a) { ShitroidInCutscene_DashOntoScreen(a[0]); return 0; }
-static uint64 F4726(uint64 *a) { ShitroidInCutscene_CurveTowardsBrain(a[0]); return 0; }
-static uint64 F4727(uint64 *a) { ShitroidInCutscene_GetIntoFace(a[0]); return 0; }
-static uint64 F4728(uint64 *a) { ShitroidInCutscene_LatchOntoBrain(a[0]); return 0; }
-static uint64 F4729(uint64 *a) { ShitroidInCutscene_SetMotherBrainToStumbleBack(a[0]); return 0; }
-static uint64 F4730(uint64 *a) { ShitroidInCutscene_ActivateRainbowBeam(a[0]); return 0; }
-static uint64 F4731(uint64 *a) { ShitroidInCutscene_BrainTurnsToCorpse(a[0]); return 0; }
-static uint64 F4732(uint64 *a) { ShitroidInCutscene_StopDraining(a[0]); return 0; }
-static uint64 F4733(uint64 *a) { ShitroidInCutscene_LetGoAndSpawnDust(a[0]); return 0; }
-static uint64 F4734(uint64 *a) { ShitroidInCutscene_MoveUpToCeiling(a[0]); return 0; }
+static uint64 F4717(uint64 *a) { CallShitroidCutsceneFunc0F(a[0]); return 0; }
+static uint64 F4718(uint64 *a) { ShitroidInCutscene_Main(); return 0; }
+static uint64 F4719(uint64 *a) { ShitroidInCutscene_Flashing(a[0]); return 0; }
+static uint64 F4720(uint64 *a) { ShitroidInCutscene_HandleCry(); return 0; }
+static uint64 F4721(uint64 *a) { ShitroidInCutscene_DashOntoScreen(a[0]); return 0; }
+static uint64 F4722(uint64 *a) { ShitroidInCutscene_CurveTowardsBrain(a[0]); return 0; }
+static uint64 F4723(uint64 *a) { ShitroidInCutscene_GetIntoFace(a[0]); return 0; }
+static uint64 F4724(uint64 *a) { ShitroidInCutscene_LatchOntoBrain(a[0]); return 0; }
+static uint64 F4725(uint64 *a) { ShitroidInCutscene_SetMotherBrainToStumbleBack(a[0]); return 0; }
+static uint64 F4726(uint64 *a) { ShitroidInCutscene_ActivateRainbowBeam(a[0]); return 0; }
+static uint64 F4727(uint64 *a) { ShitroidInCutscene_BrainTurnsToCorpse(a[0]); return 0; }
+static uint64 F4728(uint64 *a) { ShitroidInCutscene_StopDraining(a[0]); return 0; }
+static uint64 F4729(uint64 *a) { ShitroidInCutscene_LetGoAndSpawnDust(a[0]); return 0; }
+static uint64 F4730(uint64 *a) { ShitroidInCutscene_MoveUpToCeiling(a[0]); return 0; }
 void ShitroidInCutscene_SpawnOneDustCloudAt(uint16, uint16);
-static uint64 F4735(uint64 *a) { ShitroidInCutscene_SpawnOneDustCloudAt(a[0], a[1]); return 0; }
-static uint64 F4736(uint64 *a) { ShitroidInCutscene_SpawnThreeDustClouds(); return 0; }
+static uint64 F4731(uint64 *a) { ShitroidInCutscene_SpawnOneDustCloudAt(a[0], a[1]); return 0; }
+static uint64 F4732(uint64 *a) { ShitroidInCutscene_SpawnThreeDustClouds(); return 0; }
 void CallShitroidMoveFunc(uint32, uint16, uint16, uint16, uint16);
-static uint64 F4737(uint64 *a) { CallShitroidMoveFunc(a[0], a[1], a[2], a[3], a[4]); return 0; }
-static uint64 F4738(uint64 *a) { ShitroidInCutscene_MoveToSamus(a[0]); return 0; }
-static uint64 F4739(uint64 *a) { ShitroidInCutscene_LatchOntoSamus(a[0]); return 0; }
-static uint64 F4740(uint64 *a) { ShitroidInCutscene_HealSamusToFullHealth(a[0]); return 0; }
-static uint64 F4741(uint64 *a) { ShitroidInCutscene_IdleUntilToNoHealth(a[0]); return 0; }
-static uint64 F4742(uint64 *a) { ShitroidInCutscene_ReleaseSamus(a[0]); return 0; }
-static uint64 F4743(uint64 *a) { ShitroidInCutscene_StareDownMotherBrain(a[0]); return 0; }
-static uint64 F4744(uint64 *a) { ShitroidInCutscene_FlyOffScreen(a[0]); return 0; }
-static uint64 F4745(uint64 *a) { ShitroidInCutscene_MoveToFinalChargeStart(a[0]); return 0; }
-static uint64 F4746(uint64 *a) { ShitroidInCutscene_InitiateFinalCharge(a[0]); return 0; }
-static uint64 F4747(uint64 *a) { ShitroidInCutscene_FinalCharge(a[0]); return 0; }
-static uint64 F4748(uint64 *a) { ShitroidInCutscene_ShitroidFinalBelow(a[0]); return 0; }
-static uint64 F4749(uint64 *a) { ShitroidInCutscene_PlaySamusTheme(a[0]); return 0; }
-static uint64 F4750(uint64 *a) { ShitroidInCutscene_PrepareSamusHyperbeam(a[0]); return 0; }
-static uint64 F4751(uint64 *a) { ShitroidInCutscene_DeathSequence(a[0]); return 0; }
-static uint64 F4752(uint64 *a) { ShitroidInCutscene_UnloadShitroid(a[0]); return 0; }
-static uint64 F4753(uint64 *a) { ShitroidInCutscene_LetSamusRainbowMore(a[0]); return 0; }
-static uint64 F4754(uint64 *a) { ShitroidInCutscene_FinishCutscene(a[0]); return 0; }
+static uint64 F4733(uint64 *a) { CallShitroidMoveFunc(a[0], a[1], a[2], a[3], a[4]); return 0; }
+static uint64 F4734(uint64 *a) { ShitroidInCutscene_MoveToSamus(a[0]); return 0; }
+static uint64 F4735(uint64 *a) { ShitroidInCutscene_LatchOntoSamus(a[0]); return 0; }
+static uint64 F4736(uint64 *a) { ShitroidInCutscene_HealSamusToFullHealth(a[0]); return 0; }
+static uint64 F4737(uint64 *a) { ShitroidInCutscene_IdleUntilToNoHealth(a[0]); return 0; }
+static uint64 F4738(uint64 *a) { ShitroidInCutscene_ReleaseSamus(a[0]); return 0; }
+static uint64 F4739(uint64 *a) { ShitroidInCutscene_StareDownMotherBrain(a[0]); return 0; }
+static uint64 F4740(uint64 *a) { ShitroidInCutscene_FlyOffScreen(a[0]); return 0; }
+static uint64 F4741(uint64 *a) { ShitroidInCutscene_MoveToFinalChargeStart(a[0]); return 0; }
+static uint64 F4742(uint64 *a) { ShitroidInCutscene_InitiateFinalCharge(a[0]); return 0; }
+static uint64 F4743(uint64 *a) { ShitroidInCutscene_FinalCharge(a[0]); return 0; }
+static uint64 F4744(uint64 *a) { ShitroidInCutscene_ShitroidFinalBelow(a[0]); return 0; }
+static uint64 F4745(uint64 *a) { ShitroidInCutscene_PlaySamusTheme(a[0]); return 0; }
+static uint64 F4746(uint64 *a) { ShitroidInCutscene_PrepareSamusHyperbeam(a[0]); return 0; }
+static uint64 F4747(uint64 *a) { ShitroidInCutscene_DeathSequence(a[0]); return 0; }
+static uint64 F4748(uint64 *a) { ShitroidInCutscene_UnloadShitroid(a[0]); return 0; }
+static uint64 F4749(uint64 *a) { ShitroidInCutscene_LetSamusRainbowMore(a[0]); return 0; }
+static uint64 F4750(uint64 *a) { ShitroidInCutscene_FinishCutscene(a[0]); return 0; }
 void CallSamusRainbowPaletteFunc(uint32, uint16);
-static uint64 F4755(uint64 *a) { CallSamusRainbowPaletteFunc(a[0], a[1]); return 0; }
-static uint64 F4756(uint64 *a) { HandleSamusRainbowPaletteAnimation(a[0]); return 0; }
-static uint64 F4757(uint64 *a) { SamusRainbowPaletteFunc_ActivateWhenEnemyLow(a[0]); return 0; }
-static uint64 F4758(uint64 *a) { SamusRainbowPaletteFunc_GraduallySlowDown(); return 0; }
-static uint64 F4759(uint64 *a) { return (uint32)ShitroidInCutscene_FadeShitroidToBlack(a[0]); }
-static uint64 F4760(uint64 *a) { ShitroidInCutscene_HandleShitroidDeathExplosions(a[0]); return 0; }
-static uint64 F4761(uint64 *a) { ShitroidInCutscene_HandleEnemyBlinking(a[0]); return 0; }
-static uint64 F4762(uint64 *a) { ShitroidInCutscene_AccelerateDownwards(a[0]); return 0; }
-static uint64 F4763(uint64 *a) { ShitroidInCutscene_HandleHealthBasedPalette(a[0]); return 0; }
-static uint64 F4764(uint64 *a) { ShitroidInCutscene_Shake(a[0]); return 0; }
-static uint64 F4765(uint64 *a) { ShitroidInCutscene_Touch(); return 0; }
-static uint64 F4766(uint64 *a) { ShitroidInCutscene_UpdateSpeedAndAngle(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F4767(uint64 *a) { return (uint64)Shitroid_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4768(uint64 *a) { return (uint64)Shitroid_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4769(uint64 *a) { MotherBrain_Pal_ProcessInvincibility(); return 0; }
-static uint64 F4770(uint64 *a) { MotherBrain_Pal_BeginScreenFlash(); return 0; }
-static uint64 F4771(uint64 *a) { MotherBrain_Pal_EndScreenFlash(); return 0; }
-static uint64 F4772(uint64 *a) { MotherBrain_Pal_HandleRoomPal(); return 0; }
-static uint64 F4773(uint64 *a) { MotherBrain_Pal_WriteRoomPal(a[0]); return 0; }
-static uint64 F4774(uint64 *a) { return (uint32)HandleMotherBrainInstructionList(a[0]); }
-static uint64 F4775(uint64 *a) { MotherBrain_HandlePalette(); return 0; }
-static uint64 F4776(uint64 *a) { MotherBrain_SetupBrainNormalPal(); return 0; }
-static uint64 F4777(uint64 *a) { MotherBrain_SetupBrainPalForLaser(); return 0; }
-static uint64 F4778(uint64 *a) { MotherBrain_HandleBrainPal(); return 0; }
-static uint64 F4779(uint64 *a) { WriteColorsToPalette(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F4780(uint64 *a) { WriteColorsToTargetPalette(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F4781(uint64 *a) { DeadTorizo_Init(); return 0; }
+static uint64 F4751(uint64 *a) { CallSamusRainbowPaletteFunc(a[0], a[1]); return 0; }
+static uint64 F4752(uint64 *a) { HandleSamusRainbowPaletteAnimation(a[0]); return 0; }
+static uint64 F4753(uint64 *a) { SamusRainbowPaletteFunc_ActivateWhenEnemyLow(a[0]); return 0; }
+static uint64 F4754(uint64 *a) { SamusRainbowPaletteFunc_GraduallySlowDown(); return 0; }
+static uint64 F4755(uint64 *a) { return (uint32)ShitroidInCutscene_FadeShitroidToBlack(a[0]); }
+static uint64 F4756(uint64 *a) { ShitroidInCutscene_HandleShitroidDeathExplosions(a[0]); return 0; }
+static uint64 F4757(uint64 *a) { ShitroidInCutscene_HandleEnemyBlinking(a[0]); return 0; }
+static uint64 F4758(uint64 *a) { ShitroidInCutscene_AccelerateDownwards(a[0]); return 0; }
+static uint64 F4759(uint64 *a) { ShitroidInCutscene_HandleHealthBasedPalette(a[0]); return 0; }
+static uint64 F4760(uint64 *a) { ShitroidInCutscene_Shake(a[0]); return 0; }
+static uint64 F4761(uint64 *a) { ShitroidInCutscene_Touch(); return 0; }
+static uint64 F4762(uint64 *a) { ShitroidInCutscene_UpdateSpeedAndAngle(a[0], a[1], a[2], a[3]); return 0; }
+static uint64 F4763(uint64 *a) { return (uint64)Shitroid_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4764(uint64 *a) { return (uint64)Shitroid_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4765(uint64 *a) { MotherBrain_Pal_ProcessInvincibility(); return 0; }
+static uint64 F4766(uint64 *a) { MotherBrain_Pal_BeginScreenFlash(); return 0; }
+static uint64 F4767(uint64 *a) { MotherBrain_Pal_EndScreenFlash(); return 0; }
+static uint64 F4768(uint64 *a) { MotherBrain_Pal_HandleRoomPal(); return 0; }
+static uint64 F4769(uint64 *a) { MotherBrain_Pal_WriteRoomPal(a[0]); return 0; }
+static uint64 F4770(uint64 *a) { return (uint32)HandleMotherBrainInstructionList(a[0]); }
+static uint64 F4771(uint64 *a) { MotherBrain_HandlePalette(); return 0; }
+static uint64 F4772(uint64 *a) { MotherBrain_SetupBrainNormalPal(); return 0; }
+static uint64 F4773(uint64 *a) { MotherBrain_SetupBrainPalForLaser(); return 0; }
+static uint64 F4774(uint64 *a) { MotherBrain_HandleBrainPal(); return 0; }
+static uint64 F4775(uint64 *a) { WriteColorsToPalette(a[0], a[1], a[2], a[3]); return 0; }
+static uint64 F4776(uint64 *a) { WriteColorsToTargetPalette(a[0], a[1], a[2], a[3]); return 0; }
+static uint64 F4777(uint64 *a) { DeadTorizo_Init(); return 0; }
 void CallDeadTorizoFuncA(uint32);
-static uint64 F4782(uint64 *a) { CallDeadTorizoFuncA(a[0]); return 0; }
-static uint64 F4783(uint64 *a) { DeadTorizo_Main(); return 0; }
-static uint64 F4784(uint64 *a) { DeadTorizo_MainGfxHook(); return 0; }
-static uint64 F4785(uint64 *a) { DeadTorizo_WaitForSamusColl(a[0]); return 0; }
-static uint64 F4786(uint64 *a) { DeadTorizo_PreRotDelay(); return 0; }
-static uint64 F4787(uint64 *a) { DeadTorizo_Rotting(); return 0; }
-static uint64 F4788(uint64 *a) { DeadTorizo_Powerbomb(); return 0; }
-static uint64 F4789(uint64 *a) { DeadTorizo_Shot(); return 0; }
-static uint64 F4790(uint64 *a) { return (uint32)DeadTorizo_Func_0(); }
-static uint64 F4791(uint64 *a) { DeadTorizo_Func_1(); return 0; }
-static uint64 F4792(uint64 *a) { DeadTorizo_CorpseRottingFinished(); return 0; }
-static uint64 F4793(uint64 *a) { DeadTorizo_CopyLineOfSandHeapTileData(a[0]); return 0; }
-static uint64 F4794(uint64 *a) { DeadSidehopper_Init(); return 0; }
-static uint64 F4795(uint64 *a) { DeadSidehopper_Init_0(); return 0; }
-static uint64 F4796(uint64 *a) { DeadSidehopper_Init_1(); return 0; }
-static uint64 F4797(uint64 *a) { DeadZoomer_Init(); return 0; }
-static uint64 F4798(uint64 *a) { DeadRipper_Init(); return 0; }
-static uint64 F4799(uint64 *a) { DeadSkree_Init(); return 0; }
-static uint64 F4800(uint64 *a) { DeadSidehopper_Powerbomb(); return 0; }
+static uint64 F4778(uint64 *a) { CallDeadTorizoFuncA(a[0]); return 0; }
+static uint64 F4779(uint64 *a) { DeadTorizo_Main(); return 0; }
+static uint64 F4780(uint64 *a) { DeadTorizo_MainGfxHook(); return 0; }
+static uint64 F4781(uint64 *a) { DeadTorizo_WaitForSamusColl(a[0]); return 0; }
+static uint64 F4782(uint64 *a) { DeadTorizo_PreRotDelay(); return 0; }
+static uint64 F4783(uint64 *a) { DeadTorizo_Rotting(); return 0; }
+static uint64 F4784(uint64 *a) { DeadTorizo_Powerbomb(); return 0; }
+static uint64 F4785(uint64 *a) { DeadTorizo_Shot(); return 0; }
+static uint64 F4786(uint64 *a) { return (uint32)DeadTorizo_Func_0(); }
+static uint64 F4787(uint64 *a) { DeadTorizo_Func_1(); return 0; }
+static uint64 F4788(uint64 *a) { DeadTorizo_CorpseRottingFinished(); return 0; }
+static uint64 F4789(uint64 *a) { DeadTorizo_CopyLineOfSandHeapTileData(a[0]); return 0; }
+static uint64 F4790(uint64 *a) { DeadSidehopper_Init(); return 0; }
+static uint64 F4791(uint64 *a) { DeadSidehopper_Init_0(); return 0; }
+static uint64 F4792(uint64 *a) { DeadSidehopper_Init_1(); return 0; }
+static uint64 F4793(uint64 *a) { DeadZoomer_Init(); return 0; }
+static uint64 F4794(uint64 *a) { DeadRipper_Init(); return 0; }
+static uint64 F4795(uint64 *a) { DeadSkree_Init(); return 0; }
+static uint64 F4796(uint64 *a) { DeadSidehopper_Powerbomb(); return 0; }
 void CallDeadSidehopperFunc(uint32, uint16);
-static uint64 F4801(uint64 *a) { CallDeadSidehopperFunc(a[0], a[1]); return 0; }
-static uint64 F4802(uint64 *a) { DeadSidehopper_Main(); return 0; }
-static uint64 F4803(uint64 *a) { DeadSidehopper_Alive_WaitForActivate(a[0]); return 0; }
-static uint64 F4804(uint64 *a) { DeadSidehopper_Activated(a[0]); return 0; }
-static uint64 F4805(uint64 *a) { DeadMonsters_Func_1(a[0]); return 0; }
-static uint64 F4806(uint64 *a) { DeadMonsters_Func_2(a[0]); return 0; }
-static uint64 F4807(uint64 *a) { return (uint32)DeadMonsters_Func_3(a[0]); }
-static uint64 F4808(uint64 *a) { DeadMonsters_Func_4(a[0], a[1]); return 0; }
-static uint64 F4809(uint64 *a) { DeadMonsters_Func_5(a[0]); return 0; }
-static uint64 F4810(uint64 *a) { DeadSidehopper_WaitForSamusColl(a[0]); return 0; }
-static uint64 F4811(uint64 *a) { DeadZoomer_WaitForSamusColl(a[0]); return 0; }
-static uint64 F4812(uint64 *a) { DeadSkree_WaitForSamusColl(a[0]); return 0; }
-static uint64 F4813(uint64 *a) { DeadRipper_WaitForSamusColl(a[0]); return 0; }
-static uint64 F4814(uint64 *a) { DeadMonsters_WaitForSamusColl(a[0], a[1]); return 0; }
-static uint64 F4815(uint64 *a) { DeadSidehopper_PreRotDelay(a[0]); return 0; }
-static uint64 F4816(uint64 *a) { DeadZoomer_PreRotDelay(a[0]); return 0; }
-static uint64 F4817(uint64 *a) { DeadRipper_PreRotDelay(a[0]); return 0; }
-static uint64 F4818(uint64 *a) { DeadSkree_PreRotDelay(a[0]); return 0; }
-static uint64 F4819(uint64 *a) { DeadMonsters_PreRotDelay_Common(a[0], a[1]); return 0; }
-static uint64 F4820(uint64 *a) { DeadSidehopper_Rotting(a[0]); return 0; }
-static uint64 F4821(uint64 *a) { DeadZoomer_Rotting(a[0]); return 0; }
-static uint64 F4822(uint64 *a) { DeadRipper_Rotting(a[0]); return 0; }
-static uint64 F4823(uint64 *a) { DeadSkree_Rotting(a[0]); return 0; }
-static uint64 F4824(uint64 *a) { return (uint32)ProcessCorpseRotting(a[0]); }
-static uint64 F4825(uint64 *a) { CopyMoveCorpseRottingRotEntry((void *)a[0], a[1], a[2]); return 0; }
-static uint64 F4826(uint64 *a) { CorpseRottingRotEntryFinishedHook(); return 0; }
-static uint64 F4827(uint64 *a) { InitializeCorpseRottingDataTable((void *)a[0], a[1]); return 0; }
-static uint64 F4828(uint64 *a) { InitializeEnemyCorpseRotting(a[0], a[1]); return 0; }
-static uint64 F4829(uint64 *a) { ProcessCorpseRottingVramTransfers(a[0]); return 0; }
-static uint64 F4830(uint64 *a) { DeadZoomer_Powerbomb(); return 0; }
-static uint64 F4831(uint64 *a) { DeadZoomer_Shot(); return 0; }
-static uint64 F4832(uint64 *a) { DeadRipper_Powerbomb(); return 0; }
-static uint64 F4833(uint64 *a) { DeadRipper_Shot(); return 0; }
-static uint64 F4834(uint64 *a) { DeadSkree_Powerbomb(); return 0; }
-static uint64 F4835(uint64 *a) { DeadSkree_Shot(); return 0; }
-static uint64 F4836(uint64 *a) { DeadSidehopper_Shot(); return 0; }
-static uint64 F4837(uint64 *a) { DeadSidehopper_DD31(); return 0; }
-static uint64 F4838(uint64 *a) { DeadSidehopper_DD34(a[0]); return 0; }
-static uint64 F4839(uint64 *a) { DeadSidehopper_Touch(); return 0; }
-static uint64 F4840(uint64 *a) { Torizo_CorpseRottingInitFunc(); return 0; }
-static uint64 F4841(uint64 *a) { Sidehopper_CorpseRottingInitFunc_0(); return 0; }
-static uint64 F4842(uint64 *a) { Sidehopper_CorpseRottingInitFunc_2(); return 0; }
-static uint64 F4843(uint64 *a) { Zoomer_CorpseRottingInitFunc_0(); return 0; }
-static uint64 F4844(uint64 *a) { Zoomer_CorpseRottingInitFunc_2(); return 0; }
-static uint64 F4845(uint64 *a) { Zoomer_CorpseRottingInitFunc_4(); return 0; }
-static uint64 F4846(uint64 *a) { Ripper_CorpseRottingInitFunc_0(); return 0; }
-static uint64 F4847(uint64 *a) { Ripper_CorpseRottingInitFunc_2(); return 0; }
-static uint64 F4848(uint64 *a) { Skree_CorpseRottingInitFunc_0(); return 0; }
-static uint64 F4849(uint64 *a) { Skree_CorpseRottingInitFunc_2(); return 0; }
-static uint64 F4850(uint64 *a) { Skree_CorpseRottingInitFunc_4(); return 0; }
-static uint64 F4851(uint64 *a) { MotherBrain_CorpseRottingInitFunc(); return 0; }
-static uint64 F4852(uint64 *a) { Torizo_CorpseRottingMoveFunc(a[0], a[1]); return 0; }
-static uint64 F4853(uint64 *a) { Torizo_CorpseRottingCopyFunc(a[0], a[1]); return 0; }
-static uint64 F4854(uint64 *a) { Sidehopper_CorpseRottingMoveFunc_0(a[0], a[1]); return 0; }
-static uint64 F4855(uint64 *a) { Sidehopper_CorpseRottingCopyFunc_0(a[0], a[1]); return 0; }
-static uint64 F4856(uint64 *a) { Sidehopper_CorpseRottingMoveFunc_2(a[0], a[1]); return 0; }
-static uint64 F4857(uint64 *a) { Sidehopper_CorpseRottingCopyFunc_2(a[0], a[1]); return 0; }
-static uint64 F4858(uint64 *a) { Zoomer_CorpseRottingMoveFunc_0(a[0], a[1]); return 0; }
-static uint64 F4859(uint64 *a) { Zoomer_CorpseRottingCopyFunc_0(a[0], a[1]); return 0; }
-static uint64 F4860(uint64 *a) { Zoomer_CorpseRottingMoveFunc_2(a[0], a[1]); return 0; }
-static uint64 F4861(uint64 *a) { Zoomer_CorpseRottingCopyFunc_2(a[0], a[1]); return 0; }
-static uint64 F4862(uint64 *a) { Zoomer_CorpseRottingMoveFunc_4(a[0], a[1]); return 0; }
-static uint64 F4863(uint64 *a) { Zoomer_CorpseRottingCopyFunc_4(a[0], a[1]); return 0; }
-static uint64 F4864(uint64 *a) { Ripper_CorpseRottingMoveFunc_0(a[0], a[1]); return 0; }
-static uint64 F4865(uint64 *a) { Ripper_CorpseRottingCopyFunc_0(a[0], a[1]); return 0; }
-static uint64 F4866(uint64 *a) { Ripper_CorpseRottingMoveFunc_2(a[0], a[1]); return 0; }
-static uint64 F4867(uint64 *a) { Ripper_CorpseRottingCopyFunc_2(a[0], a[1]); return 0; }
-static uint64 F4868(uint64 *a) { Skree_CorpseRottingMoveFunc_0(a[0], a[1]); return 0; }
-static uint64 F4869(uint64 *a) { Skree_CorpseRottingCopyFunc_0(a[0], a[1]); return 0; }
-static uint64 F4870(uint64 *a) { Skree_CorpseRottingMoveFunc_2(a[0], a[1]); return 0; }
-static uint64 F4871(uint64 *a) { Skree_CorpseRottingCopyFunc_2(a[0], a[1]); return 0; }
-static uint64 F4872(uint64 *a) { Skree_CorpseRottingMoveFunc_4(a[0], a[1]); return 0; }
-static uint64 F4873(uint64 *a) { Skree_CorpseRottingCopyFunc_4(a[0], a[1]); return 0; }
-static uint64 F4874(uint64 *a) { MotherBrain_CorpseRottingMoveFunc(a[0], a[1]); return 0; }
-static uint64 F4875(uint64 *a) { MotherBrain_CorpseRottingCopyFunc(a[0], a[1]); return 0; }
-static uint64 F4876(uint64 *a) { return (uint64)sub_A9ECD0(a[0], (void *)a[1]); }
-static uint64 F4877(uint64 *a) { return (uint32)Shitroid_Func_1(a[0], a[1]); }
-static uint64 F4878(uint64 *a) { Shitroid_Init(); return 0; }
-static uint64 F4879(uint64 *a) { Shitroid_Powerbomb(); return 0; }
+static uint64 F4797(uint64 *a) { CallDeadSidehopperFunc(a[0], a[1]); return 0; }
+static uint64 F4798(uint64 *a) { DeadSidehopper_Main(); return 0; }
+static uint64 F4799(uint64 *a) { DeadSidehopper_Alive_WaitForActivate(a[0]); return 0; }
+static uint64 F4800(uint64 *a) { DeadSidehopper_Activated(a[0]); return 0; }
+static uint64 F4801(uint64 *a) { DeadMonsters_Func_1(a[0]); return 0; }
+static uint64 F4802(uint64 *a) { DeadMonsters_Func_2(a[0]); return 0; }
+static uint64 F4803(uint64 *a) { return (uint32)DeadMonsters_Func_3(a[0]); }
+static uint64 F4804(uint64 *a) { DeadMonsters_Func_4(a[0], a[1]); return 0; }
+static uint64 F4805(uint64 *a) { DeadMonsters_Func_5(a[0]); return 0; }
+static uint64 F4806(uint64 *a) { DeadSidehopper_WaitForSamusColl(a[0]); return 0; }
+static uint64 F4807(uint64 *a) { DeadZoomer_WaitForSamusColl(a[0]); return 0; }
+static uint64 F4808(uint64 *a) { DeadSkree_WaitForSamusColl(a[0]); return 0; }
+static uint64 F4809(uint64 *a) { DeadRipper_WaitForSamusColl(a[0]); return 0; }
+static uint64 F4810(uint64 *a) { DeadMonsters_WaitForSamusColl(a[0], a[1]); return 0; }
+static uint64 F4811(uint64 *a) { DeadSidehopper_PreRotDelay(a[0]); return 0; }
+static uint64 F4812(uint64 *a) { DeadZoomer_PreRotDelay(a[0]); return 0; }
+static uint64 F4813(uint64 *a) { DeadRipper_PreRotDelay(a[0]); return 0; }
+static uint64 F4814(uint64 *a) { DeadSkree_PreRotDelay(a[0]); return 0; }
+static uint64 F4815(uint64 *a) { DeadMonsters_PreRotDelay_Common(a[0], a[1]); return 0; }
+static uint64 F4816(uint64 *a) { DeadSidehopper_Rotting(a[0]); return 0; }
+static uint64 F4817(uint64 *a) { DeadZoomer_Rotting(a[0]); return 0; }
+static uint64 F4818(uint64 *a) { DeadRipper_Rotting(a[0]); return 0; }
+static uint64 F4819(uint64 *a) { DeadSkree_Rotting(a[0]); return 0; }
+static uint64 F4820(uint64 *a) { return (uint32)ProcessCorpseRotting(a[0]); }
+static uint64 F4821(uint64 *a) { CopyMoveCorpseRottingRotEntry((void *)a[0], a[1], a[2]); return 0; }
+static uint64 F4822(uint64 *a) { CorpseRottingRotEntryFinishedHook(); return 0; }
+static uint64 F4823(uint64 *a) { InitializeCorpseRottingDataTable((void *)a[0], a[1]); return 0; }
+static uint64 F4824(uint64 *a) { InitializeEnemyCorpseRotting(a[0], a[1]); return 0; }
+static uint64 F4825(uint64 *a) { ProcessCorpseRottingVramTransfers(a[0]); return 0; }
+static uint64 F4826(uint64 *a) { DeadZoomer_Powerbomb(); return 0; }
+static uint64 F4827(uint64 *a) { DeadZoomer_Shot(); return 0; }
+static uint64 F4828(uint64 *a) { DeadRipper_Powerbomb(); return 0; }
+static uint64 F4829(uint64 *a) { DeadRipper_Shot(); return 0; }
+static uint64 F4830(uint64 *a) { DeadSkree_Powerbomb(); return 0; }
+static uint64 F4831(uint64 *a) { DeadSkree_Shot(); return 0; }
+static uint64 F4832(uint64 *a) { DeadSidehopper_Shot(); return 0; }
+static uint64 F4833(uint64 *a) { DeadSidehopper_DD31(); return 0; }
+static uint64 F4834(uint64 *a) { DeadSidehopper_DD34(a[0]); return 0; }
+static uint64 F4835(uint64 *a) { DeadSidehopper_Touch(); return 0; }
+static uint64 F4836(uint64 *a) { Torizo_CorpseRottingInitFunc(); return 0; }
+static uint64 F4837(uint64 *a) { Sidehopper_CorpseRottingInitFunc_0(); return 0; }
+static uint64 F4838(uint64 *a) { Sidehopper_CorpseRottingInitFunc_2(); return 0; }
+static uint64 F4839(uint64 *a) { Zoomer_CorpseRottingInitFunc_0(); return 0; }
+static uint64 F4840(uint64 *a) { Zoomer_CorpseRottingInitFunc_2(); return 0; }
+static uint64 F4841(uint64 *a) { Zoomer_CorpseRottingInitFunc_4(); return 0; }
+static uint64 F4842(uint64 *a) { Ripper_CorpseRottingInitFunc_0(); return 0; }
+static uint64 F4843(uint64 *a) { Ripper_CorpseRottingInitFunc_2(); return 0; }
+static uint64 F4844(uint64 *a) { Skree_CorpseRottingInitFunc_0(); return 0; }
+static uint64 F4845(uint64 *a) { Skree_CorpseRottingInitFunc_2(); return 0; }
+static uint64 F4846(uint64 *a) { Skree_CorpseRottingInitFunc_4(); return 0; }
+static uint64 F4847(uint64 *a) { MotherBrain_CorpseRottingInitFunc(); return 0; }
+static uint64 F4848(uint64 *a) { Torizo_CorpseRottingMoveFunc(a[0], a[1]); return 0; }
+static uint64 F4849(uint64 *a) { Torizo_CorpseRottingCopyFunc(a[0], a[1]); return 0; }
+static uint64 F4850(uint64 *a) { Sidehopper_CorpseRottingMoveFunc_0(a[0], a[1]); return 0; }
+static uint64 F4851(uint64 *a) { Sidehopper_CorpseRottingCopyFunc_0(a[0], a[1]); return 0; }
+static uint64 F4852(uint64 *a) { Sidehopper_CorpseRottingMoveFunc_2(a[0], a[1]); return 0; }
+static uint64 F4853(uint64 *a) { Sidehopper_CorpseRottingCopyFunc_2(a[0], a[1]); return 0; }
+static uint64 F4854(uint64 *a) { Zoomer_CorpseRottingMoveFunc_0(a[0], a[1]); return 0; }
+static uint64 F4855(uint64 *a) { Zoomer_CorpseRottingCopyFunc_0(a[0], a[1]); return 0; }
+static uint64 F4856(uint64 *a) { Zoomer_CorpseRottingMoveFunc_2(a[0], a[1]); return 0; }
+static uint64 F4857(uint64 *a) { Zoomer_CorpseRottingCopyFunc_2(a[0], a[1]); return 0; }
+static uint64 F4858(uint64 *a) { Zoomer_CorpseRottingMoveFunc_4(a[0], a[1]); return 0; }
+static uint64 F4859(uint64 *a) { Zoomer_CorpseRottingCopyFunc_4(a[0], a[1]); return 0; }
+static uint64 F4860(uint64 *a) { Ripper_CorpseRottingMoveFunc_0(a[0], a[1]); return 0; }
+static uint64 F4861(uint64 *a) { Ripper_CorpseRottingCopyFunc_0(a[0], a[1]); return 0; }
+static uint64 F4862(uint64 *a) { Ripper_CorpseRottingMoveFunc_2(a[0], a[1]); return 0; }
+static uint64 F4863(uint64 *a) { Ripper_CorpseRottingCopyFunc_2(a[0], a[1]); return 0; }
+static uint64 F4864(uint64 *a) { Skree_CorpseRottingMoveFunc_0(a[0], a[1]); return 0; }
+static uint64 F4865(uint64 *a) { Skree_CorpseRottingCopyFunc_0(a[0], a[1]); return 0; }
+static uint64 F4866(uint64 *a) { Skree_CorpseRottingMoveFunc_2(a[0], a[1]); return 0; }
+static uint64 F4867(uint64 *a) { Skree_CorpseRottingCopyFunc_2(a[0], a[1]); return 0; }
+static uint64 F4868(uint64 *a) { Skree_CorpseRottingMoveFunc_4(a[0], a[1]); return 0; }
+static uint64 F4869(uint64 *a) { Skree_CorpseRottingCopyFunc_4(a[0], a[1]); return 0; }
+static uint64 F4870(uint64 *a) { MotherBrain_CorpseRottingMoveFunc(a[0], a[1]); return 0; }
+static uint64 F4871(uint64 *a) { MotherBrain_CorpseRottingCopyFunc(a[0], a[1]); return 0; }
+static uint64 F4872(uint64 *a) { return (uint64)sub_A9ECD0(a[0], (void *)a[1]); }
+static uint64 F4873(uint64 *a) { return (uint32)Shitroid_Func_1(a[0], a[1]); }
+static uint64 F4874(uint64 *a) { Shitroid_Init(); return 0; }
+static uint64 F4875(uint64 *a) { Shitroid_Powerbomb(); return 0; }
 void CallShitroidFunc(uint32, uint16);
-static uint64 F4880(uint64 *a) { CallShitroidFunc(a[0], a[1]); return 0; }
-static uint64 F4881(uint64 *a) { Shitroid_Main(); return 0; }
-static uint64 F4882(uint64 *a) { Shitroid_Func_3(a[0]); return 0; }
-static uint64 F4883(uint64 *a) { Shitroid_Func_4(); return 0; }
-static uint64 F4884(uint64 *a) { Shitroid_Func_5(a[0]); return 0; }
-static uint64 F4885(uint64 *a) { Shitroid_Func_6(a[0]); return 0; }
-static uint64 F4886(uint64 *a) { Shitroid_Func_7(a[0]); return 0; }
-static uint64 F4887(uint64 *a) { Shitroid_Func_8(a[0]); return 0; }
-static uint64 F4888(uint64 *a) { Shitroid_Func_9(a[0]); return 0; }
-static uint64 F4889(uint64 *a) { Shitroid_Func_10(a[0]); return 0; }
-static uint64 F4890(uint64 *a) { Shitroid_Func_11(a[0]); return 0; }
-static uint64 F4891(uint64 *a) { Shitroid_Func_12(a[0]); return 0; }
-static uint64 F4892(uint64 *a) { Shitroid_Func_13(a[0]); return 0; }
-static uint64 F4893(uint64 *a) { Shitroid_Func_14(a[0]); return 0; }
-static uint64 F4894(uint64 *a) { Shitroid_Func_15(a[0]); return 0; }
-static uint64 F4895(uint64 *a) { Shitroid_Func_16(a[0]); return 0; }
-static uint64 F4896(uint64 *a) { Shitroid_Func_17(a[0]); return 0; }
-static uint64 F4897(uint64 *a) { Shitroid_Func_18(a[0]); return 0; }
-static uint64 F4898(uint64 *a) { Shitroid_Func_19(a[0]); return 0; }
-static uint64 F4899(uint64 *a) { Shitroid_Func_20(); return 0; }
-static uint64 F4900(uint64 *a) { Shitroid_Func_21(); return 0; }
-static uint64 F4901(uint64 *a) { Shitroid_Func_22(a[0]); return 0; }
-static uint64 F4902(uint64 *a) { Shitroid_Func_23(); return 0; }
-static uint64 F4903(uint64 *a) { Shitroid_Func_24(a[0]); return 0; }
-static uint64 F4904(uint64 *a) { Shitroid_Func_25(a[0]); return 0; }
-static uint64 F4905(uint64 *a) { Shitroid_F3C4(a[0]); return 0; }
-static uint64 F4906(uint64 *a) { Shitroid_Func_26(a[0]); return 0; }
-static uint64 F4907(uint64 *a) { return (uint32)Shitroid_Func_27(a[0]); }
-static uint64 F4908(uint64 *a) { Shitroid_GraduallyAccelerateTowardsPt(a[0], a[1], a[2], a[3], a[4]); return 0; }
-static uint64 F4909(uint64 *a) { Shitroid_Func_GraduallyAccelerateTowards0x400(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F4910(uint64 *a) { Shitroid_GraduallyAccelerateTowards0x8(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F4911(uint64 *a) { Shitroid_GraduallyAccelerateTowards0x10(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F4912(uint64 *a) { Shitroid_GraduallyAccelerateHoriz(a[0], a[1], a[2], a[3]); return 0; }
-static uint64 F4913(uint64 *a) { return (uint32)Shitroid_CheckIfOnScreen(a[0]); }
-static uint64 F4914(uint64 *a) { return (uint32)Shitroid_AccelerateTowardsPoint(a[0], a[1], a[2], a[3]); }
-static uint64 F4915(uint64 *a) { return (uint32)Shitroid_AccelerateTowardsY(a[0], a[1], a[2]); }
-static uint64 F4916(uint64 *a) { return (uint32)Shitroid_AccelerateTowardsX(a[0], a[1], a[2]); }
-static uint64 F4917(uint64 *a) { Shitroid_HandleNormalPalette(); return 0; }
-static uint64 F4918(uint64 *a) { Shitroid_HandleCutscenePalette(); return 0; }
-static uint64 F4919(uint64 *a) { Shitroid_HandleCutscenePalette_LowHealth(); return 0; }
-static uint64 F4920(uint64 *a) { Shitroid_HandleCutscenePalette_Common(a[0], a[1]); return 0; }
-static uint64 F4921(uint64 *a) { return (uint32)Shitroid_HandleCrySoundEffect(a[0], a[1]); }
-static uint64 F4922(uint64 *a) { Shitroid_Touch(); return 0; }
-static uint64 F4923(uint64 *a) { Shitroid_Shot(); return 0; }
-static uint64 F4924(uint64 *a) { return (uint64)Shitroid_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4925(uint64 *a) { return (uint64)Shitroid_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4926(uint64 *a) { return (uint64)Shitroid_Instr_6(a[0], (void *)a[1]); }
-static uint64 F4927(uint64 *a) { return (uint64)Shitroid_Instr_5(a[0], (void *)a[1]); }
-static uint64 F4928(uint64 *a) { Enemy_GrappleReact_CancelBeam_AA(); return 0; }
-static uint64 F4929(uint64 *a) { Enemy_NormalFrozenAI_AA(); return 0; }
-static uint64 F4930(uint64 *a) { return (uint64)Enemy_ClearAiPreInstr_AA(a[0], (void *)a[1]); }
-static uint64 F4931(uint64 *a) { return (uint64)Enemy_SetAiPreInstr_AA(a[0], (void *)a[1]); }
-static uint64 F4932(uint64 *a) { return (uint64)Torizo_Instr_3(a[0], (void *)a[1]); }
-static uint64 F4933(uint64 *a) { return (uint64)Torizo_Instr_31(a[0], (void *)a[1]); }
-static uint64 F4934(uint64 *a) { return (uint64)Torizo_Instr_33(a[0], (void *)a[1]); }
-static uint64 F4935(uint64 *a) { return (uint64)Torizo_Instr_36(a[0], (void *)a[1]); }
-static uint64 F4936(uint64 *a) { return (uint64)Torizo_Instr_37(a[0], (void *)a[1]); }
-static uint64 F4937(uint64 *a) { return (uint64)Torizo_Instr_35(a[0], (void *)a[1]); }
-static uint64 F4938(uint64 *a) { return (uint64)Torizo_Instr_38(a[0], (void *)a[1]); }
-static uint64 F4939(uint64 *a) { return (uint64)Torizo_Instr_6(a[0], (void *)a[1]); }
-static uint64 F4940(uint64 *a) { return (uint64)Torizo_Instr_5(a[0], (void *)a[1]); }
-static uint64 F4941(uint64 *a) { return (uint64)Torizo_Instr_9(a[0], (void *)a[1]); }
-static uint64 F4942(uint64 *a) { Torizo_C20A(a[0]); return 0; }
-static uint64 F4943(uint64 *a) { Torizo_C22D(a[0]); return 0; }
-static uint64 F4944(uint64 *a) { Torizo_C250(); return 0; }
-static uint64 F4945(uint64 *a) { Torizo_C268(); return 0; }
-static uint64 F4946(uint64 *a) { Torizo_C280(); return 0; }
-static uint64 F4947(uint64 *a) { Torizo_C298(); return 0; }
-static uint64 F4948(uint64 *a) { Torizo_C2B0(); return 0; }
-static uint64 F4949(uint64 *a) { return (uint64)Torizo_Instr_7(a[0], (void *)a[1]); }
-static uint64 F4950(uint64 *a) { return (uint64)Torizo_Instr_2(a[0], (void *)a[1]); }
-static uint64 F4951(uint64 *a) { return (uint64)Torizo_Instr_8(a[0], (void *)a[1]); }
-static uint64 F4952(uint64 *a) { return (uint64)Torizo_Instr_25(a[0], (void *)a[1]); }
-static uint64 F4953(uint64 *a) { return (uint64)Torizo_Instr_22(a[0], (void *)a[1]); }
-static uint64 F4954(uint64 *a) { return (uint64)Torizo_Instr_19(a[0], (void *)a[1]); }
-static uint64 F4955(uint64 *a) { return (uint64)Torizo_Instr_32(a[0], (void *)a[1]); }
-static uint64 F4956(uint64 *a) { return (uint64)Torizo_Instr_30(a[0], (void *)a[1]); }
-static uint64 F4957(uint64 *a) { return (uint64)Torizo_Instr_34(a[0], (void *)a[1]); }
-static uint64 F4958(uint64 *a) { return (uint64)Torizo_Instr_24(a[0], (void *)a[1]); }
-static uint64 F4959(uint64 *a) { return (uint64)Torizo_Instr_12(a[0], (void *)a[1]); }
-static uint64 F4960(uint64 *a) { return (uint64)Torizo_Instr_10(a[0], (void *)a[1]); }
-static uint64 F4961(uint64 *a) { return (uint64)Torizo_Instr_11(a[0], (void *)a[1]); }
-static uint64 F4962(uint64 *a) { return (uint64)Torizo_Instr_29(a[0], (void *)a[1]); }
-static uint64 F4963(uint64 *a) { return (uint64)Torizo_Instr_1(a[0], (void *)a[1]); }
-static uint64 F4964(uint64 *a) { return (uint64)Torizo_Instr_28(a[0], (void *)a[1]); }
-static uint64 F4965(uint64 *a) { return (uint64)Torizo_Instr_4(a[0], (void *)a[1]); }
-static uint64 F4966(uint64 *a) { return (uint64)Torizo_Instr_40(a[0], (void *)a[1]); }
-static uint64 F4967(uint64 *a) { return (uint64)Torizo_Instr_16(a[0], (void *)a[1]); }
-static uint64 F4968(uint64 *a) { return (uint64)Torizo_Instr_27(a[0], (void *)a[1]); }
-static uint64 F4969(uint64 *a) { return (uint64)Torizo_Instr_23(a[0], (void *)a[1]); }
-static uint64 F4970(uint64 *a) { return (uint64)Torizo_Instr_14(a[0], (void *)a[1]); }
-static uint64 F4971(uint64 *a) { return (uint64)Torizo_Instr_15(a[0], (void *)a[1]); }
-static uint64 F4972(uint64 *a) { return (uint64)Torizo_Instr_26(a[0], (void *)a[1]); }
-static uint64 F4973(uint64 *a) { return (uint64)Torizo_Instr_18(a[0], (void *)a[1]); }
-static uint64 F4974(uint64 *a) { return (uint64)Torizo_Instr_20(a[0], (void *)a[1]); }
-static uint64 F4975(uint64 *a) { return (uint64)Torizo_Instr_44(a[0], (void *)a[1]); }
-static uint64 F4976(uint64 *a) { return (uint64)Torizo_Instr_21(a[0], (void *)a[1]); }
-static uint64 F4977(uint64 *a) { return (uint64)Torizo_Instr_17(a[0], (void *)a[1]); }
-static uint64 F4978(uint64 *a) { return (uint64)Torizo_Instr_13(a[0], (void *)a[1]); }
-static uint64 F4979(uint64 *a) { Torizo_C620(a[0]); return 0; }
-static uint64 F4980(uint64 *a) { Torizo_C643(a[0]); return 0; }
-static uint64 F4981(uint64 *a) { Torizo_Hurt(); return 0; }
+static uint64 F4876(uint64 *a) { CallShitroidFunc(a[0], a[1]); return 0; }
+static uint64 F4877(uint64 *a) { Shitroid_Main(); return 0; }
+static uint64 F4878(uint64 *a) { Shitroid_Func_3(a[0]); return 0; }
+static uint64 F4879(uint64 *a) { Shitroid_Func_4(); return 0; }
+static uint64 F4880(uint64 *a) { Shitroid_Func_5(a[0]); return 0; }
+static uint64 F4881(uint64 *a) { Shitroid_Func_6(a[0]); return 0; }
+static uint64 F4882(uint64 *a) { Shitroid_Func_7(a[0]); return 0; }
+static uint64 F4883(uint64 *a) { Shitroid_Func_8(a[0]); return 0; }
+static uint64 F4884(uint64 *a) { Shitroid_Func_9(a[0]); return 0; }
+static uint64 F4885(uint64 *a) { Shitroid_Func_10(a[0]); return 0; }
+static uint64 F4886(uint64 *a) { Shitroid_Func_11(a[0]); return 0; }
+static uint64 F4887(uint64 *a) { Shitroid_Func_12(a[0]); return 0; }
+static uint64 F4888(uint64 *a) { Shitroid_Func_13(a[0]); return 0; }
+static uint64 F4889(uint64 *a) { Shitroid_Func_14(a[0]); return 0; }
+static uint64 F4890(uint64 *a) { Shitroid_Func_15(a[0]); return 0; }
+static uint64 F4891(uint64 *a) { Shitroid_Func_16(a[0]); return 0; }
+static uint64 F4892(uint64 *a) { Shitroid_Func_17(a[0]); return 0; }
+static uint64 F4893(uint64 *a) { Shitroid_Func_18(a[0]); return 0; }
+static uint64 F4894(uint64 *a) { Shitroid_Func_19(a[0]); return 0; }
+static uint64 F4895(uint64 *a) { Shitroid_Func_20(); return 0; }
+static uint64 F4896(uint64 *a) { Shitroid_Func_21(); return 0; }
+static uint64 F4897(uint64 *a) { Shitroid_Func_22(a[0]); return 0; }
+static uint64 F4898(uint64 *a) { Shitroid_Func_23(); return 0; }
+static uint64 F4899(uint64 *a) { Shitroid_Func_24(a[0]); return 0; }
+static uint64 F4900(uint64 *a) { Shitroid_Func_25(a[0]); return 0; }
+static uint64 F4901(uint64 *a) { Shitroid_F3C4(a[0]); return 0; }
+static uint64 F4902(uint64 *a) { Shitroid_Func_26(a[0]); return 0; }
+static uint64 F4903(uint64 *a) { return (uint32)Shitroid_Func_27(a[0]); }
+static uint64 F4904(uint64 *a) { Shitroid_Func_GraduallyAccelerateTowards0x400(a[0], a[1], a[2], a[3]); return 0; }
+static uint64 F4905(uint64 *a) { Shitroid_GraduallyAccelerateTowards0x8(a[0], a[1], a[2], a[3]); return 0; }
+static uint64 F4906(uint64 *a) { Shitroid_GraduallyAccelerateTowards0x10(a[0], a[1], a[2], a[3]); return 0; }
+static uint64 F4907(uint64 *a) { return (uint32)Shitroid_CheckIfOnScreen(a[0]); }
+static uint64 F4908(uint64 *a) { return (uint32)Shitroid_AccelerateTowardsPoint(a[0], a[1], a[2], a[3]); }
+static uint64 F4909(uint64 *a) { return (uint32)Shitroid_AccelerateTowardsY(a[0], a[1], a[2]); }
+static uint64 F4910(uint64 *a) { return (uint32)Shitroid_AccelerateTowardsX(a[0], a[1], a[2]); }
+static uint64 F4911(uint64 *a) { Shitroid_HandleNormalPalette(); return 0; }
+static uint64 F4912(uint64 *a) { Shitroid_HandleCutscenePalette(); return 0; }
+static uint64 F4913(uint64 *a) { Shitroid_HandleCutscenePalette_LowHealth(); return 0; }
+static uint64 F4914(uint64 *a) { Shitroid_HandleCutscenePalette_Common(a[0], a[1]); return 0; }
+static uint64 F4915(uint64 *a) { return (uint32)Shitroid_HandleCrySoundEffect(a[0], a[1]); }
+static uint64 F4916(uint64 *a) { Shitroid_Touch(); return 0; }
+static uint64 F4917(uint64 *a) { Shitroid_Shot(); return 0; }
+static uint64 F4918(uint64 *a) { return (uint64)Shitroid_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4919(uint64 *a) { return (uint64)Shitroid_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4920(uint64 *a) { return (uint64)Shitroid_Instr_6(a[0], (void *)a[1]); }
+static uint64 F4921(uint64 *a) { return (uint64)Shitroid_Instr_5(a[0], (void *)a[1]); }
+static uint64 F4922(uint64 *a) { Enemy_GrappleReact_CancelBeam_AA(); return 0; }
+static uint64 F4923(uint64 *a) { Enemy_NormalFrozenAI_AA(); return 0; }
+static uint64 F4924(uint64 *a) { return (uint64)Enemy_ClearAiPreInstr_AA(a[0], (void *)a[1]); }
+static uint64 F4925(uint64 *a) { return (uint64)Enemy_SetAiPreInstr_AA(a[0], (void *)a[1]); }
+static uint64 F4926(uint64 *a) { return (uint64)Torizo_Instr_3(a[0], (void *)a[1]); }
+static uint64 F4927(uint64 *a) { return (uint64)Torizo_Instr_31(a[0], (void *)a[1]); }
+static uint64 F4928(uint64 *a) { return (uint64)Torizo_Instr_33(a[0], (void *)a[1]); }
+static uint64 F4929(uint64 *a) { return (uint64)Torizo_Instr_36(a[0], (void *)a[1]); }
+static uint64 F4930(uint64 *a) { return (uint64)Torizo_Instr_37(a[0], (void *)a[1]); }
+static uint64 F4931(uint64 *a) { return (uint64)Torizo_Instr_35(a[0], (void *)a[1]); }
+static uint64 F4932(uint64 *a) { return (uint64)Torizo_Instr_38(a[0], (void *)a[1]); }
+static uint64 F4933(uint64 *a) { return (uint64)Torizo_Instr_6(a[0], (void *)a[1]); }
+static uint64 F4934(uint64 *a) { return (uint64)Torizo_Instr_5(a[0], (void *)a[1]); }
+static uint64 F4935(uint64 *a) { return (uint64)Torizo_Instr_9(a[0], (void *)a[1]); }
+static uint64 F4936(uint64 *a) { Torizo_C20A(a[0]); return 0; }
+static uint64 F4937(uint64 *a) { Torizo_C22D(a[0]); return 0; }
+static uint64 F4938(uint64 *a) { Torizo_C250(); return 0; }
+static uint64 F4939(uint64 *a) { Torizo_C268(); return 0; }
+static uint64 F4940(uint64 *a) { Torizo_C280(); return 0; }
+static uint64 F4941(uint64 *a) { Torizo_C298(); return 0; }
+static uint64 F4942(uint64 *a) { Torizo_C2B0(); return 0; }
+static uint64 F4943(uint64 *a) { return (uint64)Torizo_Instr_7(a[0], (void *)a[1]); }
+static uint64 F4944(uint64 *a) { return (uint64)Torizo_Instr_2(a[0], (void *)a[1]); }
+static uint64 F4945(uint64 *a) { return (uint64)Torizo_Instr_8(a[0], (void *)a[1]); }
+static uint64 F4946(uint64 *a) { return (uint64)Torizo_Instr_25(a[0], (void *)a[1]); }
+static uint64 F4947(uint64 *a) { return (uint64)Torizo_Instr_22(a[0], (void *)a[1]); }
+static uint64 F4948(uint64 *a) { return (uint64)Torizo_Instr_19(a[0], (void *)a[1]); }
+static uint64 F4949(uint64 *a) { return (uint64)Torizo_Instr_32(a[0], (void *)a[1]); }
+static uint64 F4950(uint64 *a) { return (uint64)Torizo_Instr_30(a[0], (void *)a[1]); }
+static uint64 F4951(uint64 *a) { return (uint64)Torizo_Instr_34(a[0], (void *)a[1]); }
+static uint64 F4952(uint64 *a) { return (uint64)Torizo_Instr_24(a[0], (void *)a[1]); }
+static uint64 F4953(uint64 *a) { return (uint64)Torizo_Instr_12(a[0], (void *)a[1]); }
+static uint64 F4954(uint64 *a) { return (uint64)Torizo_Instr_10(a[0], (void *)a[1]); }
+static uint64 F4955(uint64 *a) { return (uint64)Torizo_Instr_11(a[0], (void *)a[1]); }
+static uint64 F4956(uint64 *a) { return (uint64)Torizo_Instr_29(a[0], (void *)a[1]); }
+static uint64 F4957(uint64 *a) { return (uint64)Torizo_Instr_1(a[0], (void *)a[1]); }
+static uint64 F4958(uint64 *a) { return (uint64)Torizo_Instr_28(a[0], (void *)a[1]); }
+static uint64 F4959(uint64 *a) { return (uint64)Torizo_Instr_4(a[0], (void *)a[1]); }
+static uint64 F4960(uint64 *a) { return (uint64)Torizo_Instr_40(a[0], (void *)a[1]); }
+static uint64 F4961(uint64 *a) { return (uint64)Torizo_Instr_16(a[0], (void *)a[1]); }
+static uint64 F4962(uint64 *a) { return (uint64)Torizo_Instr_27(a[0], (void *)a[1]); }
+static uint64 F4963(uint64 *a) { return (uint64)Torizo_Instr_23(a[0], (void *)a[1]); }
+static uint64 F4964(uint64 *a) { return (uint64)Torizo_Instr_14(a[0], (void *)a[1]); }
+static uint64 F4965(uint64 *a) { return (uint64)Torizo_Instr_15(a[0], (void *)a[1]); }
+static uint64 F4966(uint64 *a) { return (uint64)Torizo_Instr_26(a[0], (void *)a[1]); }
+static uint64 F4967(uint64 *a) { return (uint64)Torizo_Instr_18(a[0], (void *)a[1]); }
+static uint64 F4968(uint64 *a) { return (uint64)Torizo_Instr_20(a[0], (void *)a[1]); }
+static uint64 F4969(uint64 *a) { return (uint64)Torizo_Instr_44(a[0], (void *)a[1]); }
+static uint64 F4970(uint64 *a) { return (uint64)Torizo_Instr_21(a[0], (void *)a[1]); }
+static uint64 F4971(uint64 *a) { return (uint64)Torizo_Instr_17(a[0], (void *)a[1]); }
+static uint64 F4972(uint64 *a) { return (uint64)Torizo_Instr_13(a[0], (void *)a[1]); }
+static uint64 F4973(uint64 *a) { Torizo_C620(a[0]); return 0; }
+static uint64 F4974(uint64 *a) { Torizo_C643(a[0]); return 0; }
+static uint64 F4975(uint64 *a) { Torizo_Hurt(); return 0; }
 void CallTorizoFunc(uint32, uint16);
-static uint64 F4982(uint64 *a) { CallTorizoFunc(a[0], a[1]); return 0; }
-static uint64 F4983(uint64 *a) { Torizo_Main(); return 0; }
-static uint64 F4984(uint64 *a) { Torizo_Func_3(a[0]); return 0; }
-static uint64 F4985(uint64 *a) { Torizo_Func_4(a[0]); return 0; }
-static uint64 F4986(uint64 *a) { Torizo_Func_1(a[0]); return 0; }
-static uint64 F4987(uint64 *a) { Torizo_Func_5(a[0]); return 0; }
-static uint64 F4988(uint64 *a) { Torizo_Func_6(a[0]); return 0; }
-static uint64 F4989(uint64 *a) { Torizo_Func_7(a[0]); return 0; }
-static uint64 F4990(uint64 *a) { Torizo_Init(); return 0; }
-static uint64 F4991(uint64 *a) { GoldTorizo_Touch(); return 0; }
-static uint64 F4992(uint64 *a) { Torizo_Shot(); return 0; }
-static uint64 F4993(uint64 *a) { Torizo_Func_8(); return 0; }
-static uint64 F4994(uint64 *a) { return (uint64)Torizo_Instr_39(a[0], (void *)a[1]); }
-static uint64 F4995(uint64 *a) { return (uint64)Torizo_Instr_41(a[0], (void *)a[1]); }
-static uint64 F4996(uint64 *a) { return (uint64)Torizo_Instr_42(a[0], (void *)a[1]); }
-static uint64 F4997(uint64 *a) { return (uint64)Torizo_Instr_48(a[0], (void *)a[1]); }
-static uint64 F4998(uint64 *a) { return (uint64)Torizo_Instr_57(a[0], (void *)a[1]); }
-static uint64 F4999(uint64 *a) { return (uint64)Torizo_Instr_58(a[0], (void *)a[1]); }
-static uint64 F5000(uint64 *a) { return (uint64)Torizo_Instr_59(a[0], (void *)a[1]); }
-static uint64 F5001(uint64 *a) { return (uint64)Torizo_Instr_62(a[0], (void *)a[1]); }
-static uint64 F5002(uint64 *a) { return (uint64)Torizo_Instr_63(a[0], (void *)a[1]); }
-static uint64 F5003(uint64 *a) { GoldTorizo_Main(); return 0; }
-static uint64 F5004(uint64 *a) { return (uint64)Torizo_Instr_56(a[0], (void *)a[1]); }
-static uint64 F5005(uint64 *a) { return (uint64)Torizo_Instr_60(a[0], (void *)a[1]); }
-static uint64 F5006(uint64 *a) { return (uint64)Torizo_Instr_46(a[0], (void *)a[1]); }
-static uint64 F5007(uint64 *a) { return (uint32)Torizo_Func_12(a[0]); }
-static uint64 F5008(uint64 *a) { Torizo_Func_11(a[0]); return 0; }
-static uint64 F5009(uint64 *a) { GoldTorizo_Hurt(); return 0; }
-static uint64 F5010(uint64 *a) { return (uint64)Torizo_Instr_47(a[0], (void *)a[1]); }
-static uint64 F5011(uint64 *a) { return (uint64)Torizo_Instr_49(a[0], (void *)a[1]); }
-static uint64 F5012(uint64 *a) { return (uint64)Torizo_Instr_61(a[0], (void *)a[1]); }
-static uint64 F5013(uint64 *a) { return (uint64)Torizo_Instr_53(a[0], (void *)a[1]); }
-static uint64 F5014(uint64 *a) { return (uint64)Torizo_Instr_55(a[0], (void *)a[1]); }
-static uint64 F5015(uint64 *a) { return (uint64)Torizo_Instr_52(a[0], (void *)a[1]); }
-static uint64 F5016(uint64 *a) { return (uint64)Torizo_Instr_50(a[0], (void *)a[1]); }
-static uint64 F5017(uint64 *a) { return (uint64)Torizo_Instr_43(a[0], (void *)a[1]); }
-static uint64 F5018(uint64 *a) { return (uint64)Torizo_Instr_51(a[0], (void *)a[1]); }
-static uint64 F5019(uint64 *a) { return (uint64)Torizo_Instr_45(a[0], (void *)a[1]); }
-static uint64 F5020(uint64 *a) { return (uint64)Torizo_Instr_54(a[0], (void *)a[1]); }
-static uint64 F5021(uint64 *a) { Torizo_Func_9(a[0]); return 0; }
-static uint64 F5022(uint64 *a) { Torizo_Func_10(a[0]); return 0; }
-static uint64 F5023(uint64 *a) { Torizo_D5E6(a[0]); return 0; }
-static uint64 F5024(uint64 *a) { Torizo_D5ED(a[0]); return 0; }
-static uint64 F5025(uint64 *a) { Torizo_D5F1(a[0]); return 0; }
-static uint64 F5026(uint64 *a) { Torizo_D658(); return 0; }
-static uint64 F5027(uint64 *a) { GoldTorizo_Shot(); return 0; }
-static uint64 F5028(uint64 *a) { Torizo_D6A6(); return 0; }
-static uint64 F5029(uint64 *a) { Torizo_D6D1(a[0], a[1]); return 0; }
-static uint64 F5030(uint64 *a) { Torizo_D6F7(a[0], a[1]); return 0; }
-static uint64 F5031(uint64 *a) { TourianEntranceStatue_Init(); return 0; }
-static uint64 F5032(uint64 *a) { return (uint64)Shaktool_Instr_2(a[0], (void *)a[1]); }
-static uint64 F5033(uint64 *a) { return (uint64)Shaktool_Instr_3(a[0], (void *)a[1]); }
-static uint64 F5034(uint64 *a) { return (uint64)Shaktool_Instr_4(a[0], (void *)a[1]); }
-static uint64 F5035(uint64 *a) { return (uint64)Shaktool_Instr_5(a[0], (void *)a[1]); }
-static uint64 F5036(uint64 *a) { return (uint64)Shaktool_D956(a[0], (void *)a[1], a[2]); }
-static uint64 F5037(uint64 *a) { return (uint64)Shaktool_Instr_6(a[0], (void *)a[1]); }
-static uint64 F5038(uint64 *a) { return (uint64)Shaktool_Instr_1(a[0], (void *)a[1]); }
-static uint64 F5039(uint64 *a) { Shaktool_DB0E(a[0], a[1]); return 0; }
-static uint64 F5040(uint64 *a) { Shaktool_DB27(a[0], a[1]); return 0; }
-static uint64 F5041(uint64 *a) { Shaktool_DB40(a[0], a[1]); return 0; }
-static uint64 F5042(uint64 *a) { Shaktool_DB59(a[0]); return 0; }
-static uint64 F5043(uint64 *a) { Shaktool_DC07(a[0]); return 0; }
-static uint64 F5044(uint64 *a) { Shaktool_DC2A(a[0]); return 0; }
-static uint64 F5045(uint64 *a) { Shaktool_DC6F(a[0]); return 0; }
-static uint64 F5046(uint64 *a) { Shaktool_Hurt(); return 0; }
-static uint64 F5047(uint64 *a) { Shaktool_DCAC(a[0]); return 0; }
-static uint64 F5048(uint64 *a) { Shaktool_DCD7(a[0]); return 0; }
-static uint64 F5049(uint64 *a) { Shaktool_DD25(a[0]); return 0; }
-static uint64 F5050(uint64 *a) { Shaktool_Init(); return 0; }
-static uint64 F5051(uint64 *a) { Shaktool_Touch(); return 0; }
-static uint64 F5052(uint64 *a) { Shaktool_Shot(); return 0; }
-static uint64 F5053(uint64 *a) { return (uint64)Shaktool_Instr_9(a[0], (void *)a[1]); }
-static uint64 F5054(uint64 *a) { return (uint64)Shaktool_Instr_11(a[0], (void *)a[1]); }
-static uint64 F5055(uint64 *a) { return (uint64)Shaktool_Instr_10(a[0], (void *)a[1]); }
-static uint64 F5056(uint64 *a) { sub_AAE445(a[0]); return 0; }
-static uint64 F5057(uint64 *a) { return (uint64)Shaktool_Instr_8(a[0], (void *)a[1]); }
-static uint64 F5058(uint64 *a) { return (uint64)Shaktool_Instr_13(a[0], (void *)a[1]); }
-static uint64 F5059(uint64 *a) { return (uint64)Shaktool_Instr_12(a[0], (void *)a[1]); }
-static uint64 F5060(uint64 *a) { return (uint64)Shaktool_Instr_7(a[0], (void *)a[1]); }
-static uint64 F5061(uint64 *a) { return (uint64)Shaktool_Instr_14(a[0], (void *)a[1]); }
-static uint64 F5062(uint64 *a) { N00bTubeCracks_Init(); return 0; }
-static uint64 F5063(uint64 *a) { ChozoStatue_Init(); return 0; }
-static uint64 F5064(uint64 *a) { sub_AAE784(); return 0; }
-static uint64 F5065(uint64 *a) { ChozoStatue_Main(); return 0; }
-static uint64 F5066(uint64 *a) { Shaktool_PreInstr_0(a[0]); return 0; }
+static uint64 F4976(uint64 *a) { CallTorizoFunc(a[0], a[1]); return 0; }
+static uint64 F4977(uint64 *a) { Torizo_Main(); return 0; }
+static uint64 F4978(uint64 *a) { Torizo_Func_3(a[0]); return 0; }
+static uint64 F4979(uint64 *a) { Torizo_Func_4(a[0]); return 0; }
+static uint64 F4980(uint64 *a) { Torizo_Func_1(a[0]); return 0; }
+static uint64 F4981(uint64 *a) { Torizo_Func_5(a[0]); return 0; }
+static uint64 F4982(uint64 *a) { Torizo_Func_6(a[0]); return 0; }
+static uint64 F4983(uint64 *a) { Torizo_Func_7(a[0]); return 0; }
+static uint64 F4984(uint64 *a) { Torizo_Init(); return 0; }
+static uint64 F4985(uint64 *a) { GoldTorizo_Touch(); return 0; }
+static uint64 F4986(uint64 *a) { Torizo_Shot(); return 0; }
+static uint64 F4987(uint64 *a) { Torizo_Func_8(); return 0; }
+static uint64 F4988(uint64 *a) { return (uint64)Torizo_Instr_39(a[0], (void *)a[1]); }
+static uint64 F4989(uint64 *a) { return (uint64)Torizo_Instr_41(a[0], (void *)a[1]); }
+static uint64 F4990(uint64 *a) { return (uint64)Torizo_Instr_42(a[0], (void *)a[1]); }
+static uint64 F4991(uint64 *a) { return (uint64)Torizo_Instr_48(a[0], (void *)a[1]); }
+static uint64 F4992(uint64 *a) { return (uint64)Torizo_Instr_57(a[0], (void *)a[1]); }
+static uint64 F4993(uint64 *a) { return (uint64)Torizo_Instr_58(a[0], (void *)a[1]); }
+static uint64 F4994(uint64 *a) { return (uint64)Torizo_Instr_59(a[0], (void *)a[1]); }
+static uint64 F4995(uint64 *a) { return (uint64)Torizo_Instr_62(a[0], (void *)a[1]); }
+static uint64 F4996(uint64 *a) { return (uint64)Torizo_Instr_63(a[0], (void *)a[1]); }
+static uint64 F4997(uint64 *a) { GoldTorizo_Main(); return 0; }
+static uint64 F4998(uint64 *a) { return (uint64)Torizo_Instr_56(a[0], (void *)a[1]); }
+static uint64 F4999(uint64 *a) { return (uint64)Torizo_Instr_60(a[0], (void *)a[1]); }
+static uint64 F5000(uint64 *a) { return (uint64)Torizo_Instr_46(a[0], (void *)a[1]); }
+static uint64 F5001(uint64 *a) { return (uint32)Torizo_Func_12(a[0]); }
+static uint64 F5002(uint64 *a) { Torizo_Func_11(a[0]); return 0; }
+static uint64 F5003(uint64 *a) { GoldTorizo_Hurt(); return 0; }
+static uint64 F5004(uint64 *a) { return (uint64)Torizo_Instr_47(a[0], (void *)a[1]); }
+static uint64 F5005(uint64 *a) { return (uint64)Torizo_Instr_49(a[0], (void *)a[1]); }
+static uint64 F5006(uint64 *a) { return (uint64)Torizo_Instr_61(a[0], (void *)a[1]); }
+static uint64 F5007(uint64 *a) { return (uint64)Torizo_Instr_53(a[0], (void *)a[1]); }
+static uint64 F5008(uint64 *a) { return (uint64)Torizo_Instr_55(a[0], (void *)a[1]); }
+static uint64 F5009(uint64 *a) { return (uint64)Torizo_Instr_52(a[0], (void *)a[1]); }
+static uint64 F5010(uint64 *a) { return (uint64)Torizo_Instr_50(a[0], (void *)a[1]); }
+static uint64 F5011(uint64 *a) { return (uint64)Torizo_Instr_43(a[0], (void *)a[1]); }
+static uint64 F5012(uint64 *a) { return (uint64)Torizo_Instr_51(a[0], (void *)a[1]); }
+static uint64 F5013(uint64 *a) { return (uint64)Torizo_Instr_45(a[0], (void *)a[1]); }
+static uint64 F5014(uint64 *a) { return (uint64)Torizo_Instr_54(a[0], (void *)a[1]); }
+static uint64 F5015(uint64 *a) { Torizo_Func_9(a[0]); return 0; }
+static uint64 F5016(uint64 *a) { Torizo_Func_10(a[0]); return 0; }
+static uint64 F5017(uint64 *a) { Torizo_D5E6(a[0]); return 0; }
+static uint64 F5018(uint64 *a) { Torizo_D5ED(a[0]); return 0; }
+static uint64 F5019(uint64 *a) { Torizo_D5F1(a[0]); return 0; }
+static uint64 F5020(uint64 *a) { Torizo_D658(); return 0; }
+static uint64 F5021(uint64 *a) { GoldTorizo_Shot(); return 0; }
+static uint64 F5022(uint64 *a) { Torizo_D6A6(); return 0; }
+static uint64 F5023(uint64 *a) { Torizo_D6D1(a[0], a[1]); return 0; }
+static uint64 F5024(uint64 *a) { Torizo_D6F7(a[0], a[1]); return 0; }
+static uint64 F5025(uint64 *a) { TourianEntranceStatue_Init(); return 0; }
+static uint64 F5026(uint64 *a) { return (uint64)Shaktool_Instr_2(a[0], (void *)a[1]); }
+static uint64 F5027(uint64 *a) { return (uint64)Shaktool_Instr_3(a[0], (void *)a[1]); }
+static uint64 F5028(uint64 *a) { return (uint64)Shaktool_Instr_4(a[0], (void *)a[1]); }
+static uint64 F5029(uint64 *a) { return (uint64)Shaktool_Instr_5(a[0], (void *)a[1]); }
+static uint64 F5030(uint64 *a) { return (uint64)Shaktool_D956(a[0], (void *)a[1], a[2]); }
+static uint64 F5031(uint64 *a) { return (uint64)Shaktool_Instr_6(a[0], (void *)a[1]); }
+static uint64 F5032(uint64 *a) { return (uint64)Shaktool_Instr_1(a[0], (void *)a[1]); }
+static uint64 F5033(uint64 *a) { Shaktool_DB0E(a[0], a[1]); return 0; }
+static uint64 F5034(uint64 *a) { Shaktool_DB27(a[0], a[1]); return 0; }
+static uint64 F5035(uint64 *a) { Shaktool_DB40(a[0], a[1]); return 0; }
+static uint64 F5036(uint64 *a) { Shaktool_DB59(a[0]); return 0; }
+static uint64 F5037(uint64 *a) { Shaktool_DC07(a[0]); return 0; }
+static uint64 F5038(uint64 *a) { Shaktool_DC2A(a[0]); return 0; }
+static uint64 F5039(uint64 *a) { Shaktool_DC6F(a[0]); return 0; }
+static uint64 F5040(uint64 *a) { Shaktool_Hurt(); return 0; }
+static uint64 F5041(uint64 *a) { Shaktool_DCAC(a[0]); return 0; }
+static uint64 F5042(uint64 *a) { Shaktool_DCD7(a[0]); return 0; }
+static uint64 F5043(uint64 *a) { Shaktool_DD25(a[0]); return 0; }
+static uint64 F5044(uint64 *a) { Shaktool_Init(); return 0; }
+static uint64 F5045(uint64 *a) { Shaktool_Touch(); return 0; }
+static uint64 F5046(uint64 *a) { Shaktool_Shot(); return 0; }
+static uint64 F5047(uint64 *a) { return (uint64)Shaktool_Instr_9(a[0], (void *)a[1]); }
+static uint64 F5048(uint64 *a) { return (uint64)Shaktool_Instr_11(a[0], (void *)a[1]); }
+static uint64 F5049(uint64 *a) { return (uint64)Shaktool_Instr_10(a[0], (void *)a[1]); }
+static uint64 F5050(uint64 *a) { sub_AAE445(a[0]); return 0; }
+static uint64 F5051(uint64 *a) { return (uint64)Shaktool_Instr_8(a[0], (void *)a[1]); }
+static uint64 F5052(uint64 *a) { return (uint64)Shaktool_Instr_13(a[0], (void *)a[1]); }
+static uint64 F5053(uint64 *a) { return (uint64)Shaktool_Instr_12(a[0], (void *)a[1]); }
+static uint64 F5054(uint64 *a) { return (uint64)Shaktool_Instr_7(a[0], (void *)a[1]); }
+static uint64 F5055(uint64 *a) { return (uint64)Shaktool_Instr_14(a[0], (void *)a[1]); }
+static uint64 F5056(uint64 *a) { N00bTubeCracks_Init(); return 0; }
+static uint64 F5057(uint64 *a) { ChozoStatue_Init(); return 0; }
+static uint64 F5058(uint64 *a) { sub_AAE784(); return 0; }
+static uint64 F5059(uint64 *a) { ChozoStatue_Main(); return 0; }
+static uint64 F5060(uint64 *a) { Shaktool_PreInstr_0(a[0]); return 0; }
 void nullsub_341(void);
-static uint64 F5067(uint64 *a) { nullsub_341(); return 0; }
-static uint64 F5068(uint64 *a) { MotherBrain_CalcHdma(); return 0; }
-static uint64 F5069(uint64 *a) { MotherBrain_CalcHdma_BeamAimedRight2(); return 0; }
-static uint64 F5070(uint64 *a) { MotherBrain_CalcHdma_BeamAimedRight(a[0], a[1]); return 0; }
-static uint64 F5071(uint64 *a) { MotherBrain_CalcHdma_BeamAimedUp(); return 0; }
-static uint64 F5072(uint64 *a) { MotherBrain_CalcHdma_Up_UpRight(a[0], a[1]); return 0; }
-static uint64 F5073(uint64 *a) { MotherBrain_CalcHdma_Up_Up(a[0], a[1]); return 0; }
-static uint64 F5074(uint64 *a) { MotherBrain_CalcHdma_Up_UpLeft(a[0], a[1]); return 0; }
-static uint64 F5075(uint64 *a) { MotherBrain_CalcHdma_Down(); return 0; }
-static uint64 F5076(uint64 *a) { MotherBrain_CalcHdma_Down_DownRight(a[0], a[1]); return 0; }
-static uint64 F5077(uint64 *a) { MotherBrain_CalcHdma_Down_Down(a[0], a[1]); return 0; }
-static uint64 F5078(uint64 *a) { MotherBrain_CalcHdma_Down_DownLeft(a[0], a[1]); return 0; }
-static uint64 F5079(uint64 *a) { MotherBrain_SealWall(); return 0; }
-static uint64 F5080(uint64 *a) { MotherBrain_HealthBasedPaletteHandling(); return 0; }
-static uint64 F5081(uint64 *a) { return (uint32)MotherBrain_FadePalToBlack(a[0]); }
-static uint64 F5082(uint64 *a) { return (uint32)MotherBrain_FadeToGray_FakeDeath(a[0]); }
-static uint64 F5083(uint64 *a) { return (uint32)MotherBrain_FadeFromGray_FakeDeath(a[0]); }
-static uint64 F5084(uint64 *a) { return (uint32)MotherBrain_EEF6(a[0]); }
-static uint64 F5085(uint64 *a) { return (uint32)MotherBrain_FadeFromGray_Drained(a[0]); }
-static uint64 F5086(uint64 *a) { return (uint32)MotherBrain_FadeToGray_Drained(a[0]); }
-static uint64 F5087(uint64 *a) { return (uint32)MotherBrain_FadeToGray_RealDeath(a[0]); }
-static uint64 F5088(uint64 *a) { TurnOffLightsForShitroidDeath(); return 0; }
-static uint64 F5089(uint64 *a) { return (uint32)MotherBrain_Phase3_TurnLightsBackOn(a[0]); }
-static uint64 F5090(uint64 *a) { EnableEarthquakeAframes(a[0]); return 0; }
-static uint64 F5091(uint64 *a) { HandleMotherBrainBodyFlickering(); return 0; }
-static uint64 F5092(uint64 *a) { Enemy_GrappleReact_CancelBeam_B2(); return 0; }
-static uint64 F5093(uint64 *a) { Enemy_NormalFrozenAI_B2(); return 0; }
-static uint64 F5094(uint64 *a) { WalkingSpacePirates_Powerbomb(); return 0; }
-static uint64 F5095(uint64 *a) { WalkingSpacePirates_Touch(); return 0; }
-static uint64 F5096(uint64 *a) { WalkingSpacePirates_Shot(); return 0; }
-static uint64 F5097(uint64 *a) { WalkingSpacePirates_8789(); return 0; }
-static uint64 F5098(uint64 *a) { WalkingSpacePirates_87C8(); return 0; }
-static uint64 F5099(uint64 *a) { WalkingSpacePirates_883E(); return 0; }
-static uint64 F5100(uint64 *a) { return (uint64)SpacePirates_Instr_MovePixelsDownAndChangeDirFaceRight(a[0], (void *)a[1]); }
-static uint64 F5101(uint64 *a) { return (uint64)SpacePirates_Instr_MovePixelsDownAndChangeDirFaceLeft(a[0], (void *)a[1]); }
-static uint64 F5102(uint64 *a) { return (uint64)SpacePirates_Instr_RandomNewDirFaceR(a[0], (void *)a[1]); }
-static uint64 F5103(uint64 *a) { return (uint64)SpacePirates_Instr_RandomNewDirFaceL(a[0], (void *)a[1]); }
-static uint64 F5104(uint64 *a) { return (uint64)SpacePirates_Instr_PrepareWallJumpR(a[0], (void *)a[1]); }
-static uint64 F5105(uint64 *a) { return (uint64)SpacePirates_Instr_PrepareWallJumpL(a[0], (void *)a[1]); }
-static uint64 F5106(uint64 *a) { return (uint64)SpacePirates_Instr_FireLaserL(a[0], (void *)a[1]); }
-static uint64 F5107(uint64 *a) { return (uint64)SpacePirates_Instr_FireLaserR(a[0], (void *)a[1]); }
-static uint64 F5108(uint64 *a) { return (uint64)SpacePirates_Instr_SetEnemyFunc(a[0], (void *)a[1]); }
-static uint64 F5109(uint64 *a) { return (uint64)SpacePirates_Instr_PlaySfx(a[0], (void *)a[1]); }
-static uint64 F5110(uint64 *a) { WallSpacePirates_Init(); return 0; }
+static uint64 F5061(uint64 *a) { nullsub_341(); return 0; }
+static uint64 F5062(uint64 *a) { MotherBrain_CalcHdma(); return 0; }
+static uint64 F5063(uint64 *a) { MotherBrain_CalcHdma_BeamAimedRight2(); return 0; }
+static uint64 F5064(uint64 *a) { MotherBrain_CalcHdma_BeamAimedRight(a[0], a[1]); return 0; }
+static uint64 F5065(uint64 *a) { MotherBrain_CalcHdma_BeamAimedUp(); return 0; }
+static uint64 F5066(uint64 *a) { MotherBrain_CalcHdma_Up_UpRight(a[0], a[1]); return 0; }
+static uint64 F5067(uint64 *a) { MotherBrain_CalcHdma_Up_Up(a[0], a[1]); return 0; }
+static uint64 F5068(uint64 *a) { MotherBrain_CalcHdma_Up_UpLeft(a[0], a[1]); return 0; }
+static uint64 F5069(uint64 *a) { MotherBrain_CalcHdma_Down(); return 0; }
+static uint64 F5070(uint64 *a) { MotherBrain_CalcHdma_Down_DownRight(a[0], a[1]); return 0; }
+static uint64 F5071(uint64 *a) { MotherBrain_CalcHdma_Down_Down(a[0], a[1]); return 0; }
+static uint64 F5072(uint64 *a) { MotherBrain_CalcHdma_Down_DownLeft(a[0], a[1]); return 0; }
+static uint64 F5073(uint64 *a) { MotherBrain_SealWall(); return 0; }
+static uint64 F5074(uint64 *a) { MotherBrain_HealthBasedPaletteHandling(); return 0; }
+static uint64 F5075(uint64 *a) { return (uint32)MotherBrain_FadePalToBlack(a[0]); }
+static uint64 F5076(uint64 *a) { return (uint32)MotherBrain_FadeToGray_FakeDeath(a[0]); }
+static uint64 F5077(uint64 *a) { return (uint32)MotherBrain_FadeFromGray_FakeDeath(a[0]); }
+static uint64 F5078(uint64 *a) { return (uint32)MotherBrain_EEF6(a[0]); }
+static uint64 F5079(uint64 *a) { return (uint32)MotherBrain_FadeFromGray_Drained(a[0]); }
+static uint64 F5080(uint64 *a) { return (uint32)MotherBrain_FadeToGray_Drained(a[0]); }
+static uint64 F5081(uint64 *a) { return (uint32)MotherBrain_FadeToGray_RealDeath(a[0]); }
+static uint64 F5082(uint64 *a) { TurnOffLightsForShitroidDeath(); return 0; }
+static uint64 F5083(uint64 *a) { return (uint32)MotherBrain_Phase3_TurnLightsBackOn(a[0]); }
+static uint64 F5084(uint64 *a) { EnableEarthquakeAframes(a[0]); return 0; }
+static uint64 F5085(uint64 *a) { HandleMotherBrainBodyFlickering(); return 0; }
+static uint64 F5086(uint64 *a) { Enemy_GrappleReact_CancelBeam_B2(); return 0; }
+static uint64 F5087(uint64 *a) { Enemy_NormalFrozenAI_B2(); return 0; }
+static uint64 F5088(uint64 *a) { WalkingSpacePirates_Powerbomb(); return 0; }
+static uint64 F5089(uint64 *a) { WalkingSpacePirates_Touch(); return 0; }
+static uint64 F5090(uint64 *a) { WalkingSpacePirates_Shot(); return 0; }
+static uint64 F5091(uint64 *a) { WalkingSpacePirates_8789(); return 0; }
+static uint64 F5092(uint64 *a) { WalkingSpacePirates_87C8(); return 0; }
+static uint64 F5093(uint64 *a) { WalkingSpacePirates_883E(); return 0; }
+static uint64 F5094(uint64 *a) { return (uint64)SpacePirates_Instr_MovePixelsDownAndChangeDirFaceRight(a[0], (void *)a[1]); }
+static uint64 F5095(uint64 *a) { return (uint64)SpacePirates_Instr_MovePixelsDownAndChangeDirFaceLeft(a[0], (void *)a[1]); }
+static uint64 F5096(uint64 *a) { return (uint64)SpacePirates_Instr_RandomNewDirFaceR(a[0], (void *)a[1]); }
+static uint64 F5097(uint64 *a) { return (uint64)SpacePirates_Instr_RandomNewDirFaceL(a[0], (void *)a[1]); }
+static uint64 F5098(uint64 *a) { return (uint64)SpacePirates_Instr_PrepareWallJumpR(a[0], (void *)a[1]); }
+static uint64 F5099(uint64 *a) { return (uint64)SpacePirates_Instr_PrepareWallJumpL(a[0], (void *)a[1]); }
+static uint64 F5100(uint64 *a) { return (uint64)SpacePirates_Instr_FireLaserL(a[0], (void *)a[1]); }
+static uint64 F5101(uint64 *a) { return (uint64)SpacePirates_Instr_FireLaserR(a[0], (void *)a[1]); }
+static uint64 F5102(uint64 *a) { return (uint64)SpacePirates_Instr_SetEnemyFunc(a[0], (void *)a[1]); }
+static uint64 F5103(uint64 *a) { return (uint64)SpacePirates_Instr_PlaySfx(a[0], (void *)a[1]); }
+static uint64 F5104(uint64 *a) { WallSpacePirates_Init(); return 0; }
 void CallSpacePiratesEnemyFunc(uint32, uint16);
-static uint64 F5111(uint64 *a) { CallSpacePiratesEnemyFunc(a[0], a[1]); return 0; }
-static uint64 F5112(uint64 *a) { WallSpacePirates_Main(); return 0; }
-static uint64 F5113(uint64 *a) { SpacePirates_Func_1(a[0]); return 0; }
-static uint64 F5114(uint64 *a) { SpacePirates_Func_2(a[0]); return 0; }
-static uint64 F5115(uint64 *a) { SpacePirates_Func_3(a[0]); return 0; }
-static uint64 F5116(uint64 *a) { SpacePirates_Func_4(a[0]); return 0; }
-static uint64 F5117(uint64 *a) { return (uint64)SpacePirates_Instr_20(a[0], (void *)a[1]); }
-static uint64 F5118(uint64 *a) { return (uint64)SpacePirates_Instr_16(a[0], (void *)a[1]); }
-static uint64 F5119(uint64 *a) { return (uint64)SpacePirates_Instr_15(a[0], (void *)a[1]); }
-static uint64 F5120(uint64 *a) { return (uint64)SpacePirates_Instr_18(a[0], (void *)a[1]); }
-static uint64 F5121(uint64 *a) { return (uint64)SpacePirates_Instr_17(a[0], (void *)a[1]); }
-static uint64 F5122(uint64 *a) { NinjaSpacePirates_Init(); return 0; }
-static uint64 F5123(uint64 *a) { NinjaSpacePirates_Main(); return 0; }
-static uint64 F5124(uint64 *a) { SpacePirates_Func_5(a[0]); return 0; }
-static uint64 F5125(uint64 *a) { SpacePirates_Func_6(a[0]); return 0; }
-static uint64 F5126(uint64 *a) { SpacePirates_Func_7(a[0]); return 0; }
-static uint64 F5127(uint64 *a) { return (uint32)SpacePirates_Func_8(); }
-static uint64 F5128(uint64 *a) { return (uint32)SpacePirates_Func_9(); }
-static uint64 F5129(uint64 *a) { return (uint32)SpacePirates_Func_10(); }
-static uint64 F5130(uint64 *a) { SpacePirates_Func_11(a[0]); return 0; }
-static uint64 F5131(uint64 *a) { SpacePirates_Func_12(a[0]); return 0; }
-static uint64 F5132(uint64 *a) { SpacePirates_Func_13(a[0]); return 0; }
-static uint64 F5133(uint64 *a) { SpacePirates_Func_14(a[0]); return 0; }
-static uint64 F5134(uint64 *a) { SpacePirates_Func_15(a[0]); return 0; }
-static uint64 F5135(uint64 *a) { SpacePirates_Func_16(); return 0; }
-static uint64 F5136(uint64 *a) { return (uint64)SpacePirates_Instr_19(a[0], (void *)a[1]); }
-static uint64 F5137(uint64 *a) { SpacePirates_F985(a[0]); return 0; }
-static uint64 F5138(uint64 *a) { SpacePirates_F9C1(a[0]); return 0; }
-static uint64 F5139(uint64 *a) { SpacePirates_FA15(a[0]); return 0; }
-static uint64 F5140(uint64 *a) { return (uint64)SpacePirates_Instr_21(a[0], (void *)a[1]); }
-static uint64 F5141(uint64 *a) { SpacePirates_FA59(a[0]); return 0; }
-static uint64 F5142(uint64 *a) { SpacePirates_FA95(a[0]); return 0; }
-static uint64 F5143(uint64 *a) { SpacePirates_FAE9(a[0]); return 0; }
-static uint64 F5144(uint64 *a) { SpacePirates_FB11(a[0]); return 0; }
-static uint64 F5145(uint64 *a) { return (uint64)SpacePirates_Instr_12(a[0], (void *)a[1]); }
-static uint64 F5146(uint64 *a) { return (uint64)SpacePirates_Instr_14(a[0], (void *)a[1]); }
-static uint64 F5147(uint64 *a) { return (uint64)SpacePirates_Instr_11(a[0], (void *)a[1]); }
-static uint64 F5148(uint64 *a) { return (uint64)SpacePirates_Instr_13(a[0], (void *)a[1]); }
-static uint64 F5149(uint64 *a) { WalkingSpacePirates_Init(); return 0; }
-static uint64 F5150(uint64 *a) { WalkingSpacePirates_Main(); return 0; }
-static uint64 F5151(uint64 *a) { WalkingSpacePirates_FD44(); return 0; }
-static uint64 F5152(uint64 *a) { WalkingSpacePirates_FDCE(); return 0; }
-static uint64 F5153(uint64 *a) { WalkingSpacePirates_FE4B(); return 0; }
-static uint64 F5154(uint64 *a) { Enemy_GrappleReact_NoInteract_B3(); return 0; }
-static uint64 F5155(uint64 *a) { Enemy_GrappleReact_KillEnemy_B3(); return 0; }
-static uint64 F5156(uint64 *a) { Enemy_GrappleReact_CancelBeam_B3(); return 0; }
-static uint64 F5157(uint64 *a) { Enemy_NormalTouchAI_B3(); return 0; }
-static uint64 F5158(uint64 *a) { Enemy_NormalTouchAI_SkipDeathAnim_B3(); return 0; }
-static uint64 F5159(uint64 *a) { Enemy_NormalShotAI_B3(); return 0; }
-static uint64 F5160(uint64 *a) { Enemy_NormalShotAI_SkipSomeParts_B3(); return 0; }
-static uint64 F5161(uint64 *a) { Enemy_NormalPowerBombAI_SkipDeathAnim_B3(); return 0; }
-static uint64 F5162(uint64 *a) { Enemy_NormalFrozenAI_B3(); return 0; }
-static uint64 F5163(uint64 *a) { return (uint64)Enemy_SetAiPreInstr_B3(a[0], (void *)a[1]); }
-static uint64 F5164(uint64 *a) { return (uint64)Enemy_ClearAiPreInstr_B3(a[0], (void *)a[1]); }
-static uint64 F5165(uint64 *a) { UnusedSpinningTurtleEye_Init(); return 0; }
-static uint64 F5166(uint64 *a) { UnusedSpinningTurtleEye_Main(); return 0; }
-static uint64 F5167(uint64 *a) { BrinstarPipeBug_Init(); return 0; }
-static uint64 F5168(uint64 *a) { BrinstarPipeBug_Main(); return 0; }
-static uint64 F5169(uint64 *a) { BrinstarPipeBug_PreInstr_1(a[0]); return 0; }
-static uint64 F5170(uint64 *a) { BrinstarPipeBug_PreInstr_2(a[0]); return 0; }
-static uint64 F5171(uint64 *a) { BrinstarPipeBug_PreInstr_3(a[0]); return 0; }
-static uint64 F5172(uint64 *a) { BrinstarPipeBug_PreInstr_4(a[0]); return 0; }
-static uint64 F5173(uint64 *a) { BrinstarPipeBug_PreInstr_5(a[0]); return 0; }
-static uint64 F5174(uint64 *a) { BrinstarPipeBug_Func_1(); return 0; }
-static uint64 F5175(uint64 *a) { NorfairPipeBug_Init(); return 0; }
+static uint64 F5105(uint64 *a) { CallSpacePiratesEnemyFunc(a[0], a[1]); return 0; }
+static uint64 F5106(uint64 *a) { WallSpacePirates_Main(); return 0; }
+static uint64 F5107(uint64 *a) { SpacePirates_Func_1(a[0]); return 0; }
+static uint64 F5108(uint64 *a) { SpacePirates_Func_2(a[0]); return 0; }
+static uint64 F5109(uint64 *a) { SpacePirates_Func_3(a[0]); return 0; }
+static uint64 F5110(uint64 *a) { SpacePirates_Func_4(a[0]); return 0; }
+static uint64 F5111(uint64 *a) { return (uint64)SpacePirates_Instr_20(a[0], (void *)a[1]); }
+static uint64 F5112(uint64 *a) { return (uint64)SpacePirates_Instr_16(a[0], (void *)a[1]); }
+static uint64 F5113(uint64 *a) { return (uint64)SpacePirates_Instr_15(a[0], (void *)a[1]); }
+static uint64 F5114(uint64 *a) { return (uint64)SpacePirates_Instr_18(a[0], (void *)a[1]); }
+static uint64 F5115(uint64 *a) { return (uint64)SpacePirates_Instr_17(a[0], (void *)a[1]); }
+static uint64 F5116(uint64 *a) { NinjaSpacePirates_Init(); return 0; }
+static uint64 F5117(uint64 *a) { NinjaSpacePirates_Main(); return 0; }
+static uint64 F5118(uint64 *a) { SpacePirates_Func_5(a[0]); return 0; }
+static uint64 F5119(uint64 *a) { SpacePirates_Func_6(a[0]); return 0; }
+static uint64 F5120(uint64 *a) { SpacePirates_Func_7(a[0]); return 0; }
+static uint64 F5121(uint64 *a) { return (uint32)SpacePirates_Func_8(); }
+static uint64 F5122(uint64 *a) { return (uint32)SpacePirates_Func_9(); }
+static uint64 F5123(uint64 *a) { return (uint32)SpacePirates_Func_10(); }
+static uint64 F5124(uint64 *a) { SpacePirates_Func_11(a[0]); return 0; }
+static uint64 F5125(uint64 *a) { SpacePirates_Func_12(a[0]); return 0; }
+static uint64 F5126(uint64 *a) { SpacePirates_Func_13(a[0]); return 0; }
+static uint64 F5127(uint64 *a) { SpacePirates_Func_14(a[0]); return 0; }
+static uint64 F5128(uint64 *a) { SpacePirates_Func_15(a[0]); return 0; }
+static uint64 F5129(uint64 *a) { SpacePirates_Func_16(); return 0; }
+static uint64 F5130(uint64 *a) { return (uint64)SpacePirates_Instr_19(a[0], (void *)a[1]); }
+static uint64 F5131(uint64 *a) { SpacePirates_F985(a[0]); return 0; }
+static uint64 F5132(uint64 *a) { SpacePirates_F9C1(a[0]); return 0; }
+static uint64 F5133(uint64 *a) { SpacePirates_FA15(a[0]); return 0; }
+static uint64 F5134(uint64 *a) { return (uint64)SpacePirates_Instr_21(a[0], (void *)a[1]); }
+static uint64 F5135(uint64 *a) { SpacePirates_FA59(a[0]); return 0; }
+static uint64 F5136(uint64 *a) { SpacePirates_FA95(a[0]); return 0; }
+static uint64 F5137(uint64 *a) { SpacePirates_FAE9(a[0]); return 0; }
+static uint64 F5138(uint64 *a) { SpacePirates_FB11(a[0]); return 0; }
+static uint64 F5139(uint64 *a) { return (uint64)SpacePirates_Instr_12(a[0], (void *)a[1]); }
+static uint64 F5140(uint64 *a) { return (uint64)SpacePirates_Instr_14(a[0], (void *)a[1]); }
+static uint64 F5141(uint64 *a) { return (uint64)SpacePirates_Instr_11(a[0], (void *)a[1]); }
+static uint64 F5142(uint64 *a) { return (uint64)SpacePirates_Instr_13(a[0], (void *)a[1]); }
+static uint64 F5143(uint64 *a) { WalkingSpacePirates_Init(); return 0; }
+static uint64 F5144(uint64 *a) { WalkingSpacePirates_Main(); return 0; }
+static uint64 F5145(uint64 *a) { WalkingSpacePirates_FD44(); return 0; }
+static uint64 F5146(uint64 *a) { WalkingSpacePirates_FDCE(); return 0; }
+static uint64 F5147(uint64 *a) { WalkingSpacePirates_FE4B(); return 0; }
+static uint64 F5148(uint64 *a) { Enemy_GrappleReact_NoInteract_B3(); return 0; }
+static uint64 F5149(uint64 *a) { Enemy_GrappleReact_KillEnemy_B3(); return 0; }
+static uint64 F5150(uint64 *a) { Enemy_GrappleReact_CancelBeam_B3(); return 0; }
+static uint64 F5151(uint64 *a) { Enemy_NormalTouchAI_B3(); return 0; }
+static uint64 F5152(uint64 *a) { Enemy_NormalTouchAI_SkipDeathAnim_B3(); return 0; }
+static uint64 F5153(uint64 *a) { Enemy_NormalShotAI_B3(); return 0; }
+static uint64 F5154(uint64 *a) { Enemy_NormalShotAI_SkipSomeParts_B3(); return 0; }
+static uint64 F5155(uint64 *a) { Enemy_NormalPowerBombAI_SkipDeathAnim_B3(); return 0; }
+static uint64 F5156(uint64 *a) { Enemy_NormalFrozenAI_B3(); return 0; }
+static uint64 F5157(uint64 *a) { return (uint64)Enemy_SetAiPreInstr_B3(a[0], (void *)a[1]); }
+static uint64 F5158(uint64 *a) { return (uint64)Enemy_ClearAiPreInstr_B3(a[0], (void *)a[1]); }
+static uint64 F5159(uint64 *a) { UnusedSpinningTurtleEye_Init(); return 0; }
+static uint64 F5160(uint64 *a) { UnusedSpinningTurtleEye_Main(); return 0; }
+static uint64 F5161(uint64 *a) { BrinstarPipeBug_Init(); return 0; }
+static uint64 F5162(uint64 *a) { BrinstarPipeBug_Main(); return 0; }
+static uint64 F5163(uint64 *a) { BrinstarPipeBug_PreInstr_1(a[0]); return 0; }
+static uint64 F5164(uint64 *a) { BrinstarPipeBug_PreInstr_2(a[0]); return 0; }
+static uint64 F5165(uint64 *a) { BrinstarPipeBug_PreInstr_3(a[0]); return 0; }
+static uint64 F5166(uint64 *a) { BrinstarPipeBug_PreInstr_4(a[0]); return 0; }
+static uint64 F5167(uint64 *a) { BrinstarPipeBug_PreInstr_5(a[0]); return 0; }
+static uint64 F5168(uint64 *a) { BrinstarPipeBug_Func_1(); return 0; }
+static uint64 F5169(uint64 *a) { NorfairPipeBug_Init(); return 0; }
 void CallBugInstr(uint32, uint16);
-static uint64 F5176(uint64 *a) { CallBugInstr(a[0], a[1]); return 0; }
-static uint64 F5177(uint64 *a) { NorfairPipeBug_Main(); return 0; }
-static uint64 F5178(uint64 *a) { NorfairPipeBug_8BA8(); return 0; }
-static uint64 F5179(uint64 *a) { NorfairPipeBug_Func_1(); return 0; }
-static uint64 F5180(uint64 *a) { NorfairPipeBug_Func_2(); return 0; }
-static uint64 F5181(uint64 *a) { NorfairPipeBug_Func_3(a[0]); return 0; }
-static uint64 F5182(uint64 *a) { NorfairPipeBug_Func_4(); return 0; }
-static uint64 F5183(uint64 *a) { NorfairPipeBug_Func_5(a[0]); return 0; }
-static uint64 F5184(uint64 *a) { NorfairPipeBug_Func_6(); return 0; }
-static uint64 F5185(uint64 *a) { NorfairPipeBug_Func_7(); return 0; }
-static uint64 F5186(uint64 *a) { NorfairPipeBug_Func_8(); return 0; }
-static uint64 F5187(uint64 *a) { NorfairPipeBug_Func_9(); return 0; }
-static uint64 F5188(uint64 *a) { NorfairPipeBug_Func_10(); return 0; }
-static uint64 F5189(uint64 *a) { NorfairPipeBug_Func_11(); return 0; }
-static uint64 F5190(uint64 *a) { NorfairPipeBug_Func_12(); return 0; }
-static uint64 F5191(uint64 *a) { BrinstarYellowPipeBug_Init(); return 0; }
-static uint64 F5192(uint64 *a) { BrinstarYellowPipeBug_Main(); return 0; }
-static uint64 F5193(uint64 *a) { BrinstarYellowPipeBug_Func_1(); return 0; }
-static uint64 F5194(uint64 *a) { BrinstarYellowPipeBug_Func_2(a[0]); return 0; }
-static uint64 F5195(uint64 *a) { BrinstarYellowPipeBug_Func_3(); return 0; }
-static uint64 F5196(uint64 *a) { BrinstarYellowPipeBug_Func_4(a[0]); return 0; }
-static uint64 F5197(uint64 *a) { BrinstarYellowPipeBug_Func_5(); return 0; }
-static uint64 F5198(uint64 *a) { BrinstarYellowPipeBug_Func_6(a[0]); return 0; }
-static uint64 F5199(uint64 *a) { BrinstarYellowPipeBug_Func_7(); return 0; }
-static uint64 F5200(uint64 *a) { BrinstarYellowPipeBug_Func_8(); return 0; }
-static uint64 F5201(uint64 *a) { BrinstarYellowPipeBug_Func_9(a[0]); return 0; }
-static uint64 F5202(uint64 *a) { BrinstarYellowPipeBug_Func_10(a[0]); return 0; }
-static uint64 F5203(uint64 *a) { return (uint64)Botwoon_Instr_1(a[0], (void *)a[1]); }
-static uint64 F5204(uint64 *a) { return (uint64)Botwoon_Instr_2(a[0], (void *)a[1]); }
-static uint64 F5205(uint64 *a) { return (uint64)Botwoon_Instr_3(a[0], (void *)a[1]); }
-static uint64 F5206(uint64 *a) { return (uint64)Botwoon_Instr_4(a[0], (void *)a[1]); }
-static uint64 F5207(uint64 *a) { return (uint64)Botwoon_Instr_5(a[0], (void *)a[1]); }
-static uint64 F5208(uint64 *a) { return (uint64)Botwoon_Instr_6(a[0], (void *)a[1]); }
-static uint64 F5209(uint64 *a) { return (uint64)Botwoon_Instr_7(a[0], (void *)a[1]); }
-static uint64 F5210(uint64 *a) { return (uint64)Botwoon_Instr_8(a[0], (void *)a[1]); }
-static uint64 F5211(uint64 *a) { return (uint64)Botwoon_Instr_9(a[0], (void *)a[1]); }
-static uint64 F5212(uint64 *a) { return (uint64)Botwoon_Instr_10(a[0], (void *)a[1]); }
-static uint64 F5213(uint64 *a) { return (uint64)Botwoon_Instr_SetSpitting(a[0], (void *)a[1]); }
-static uint64 F5214(uint64 *a) { return (uint64)Botwoon_Instr_QueueSpitSfx(a[0], (void *)a[1]); }
-static uint64 F5215(uint64 *a) { Botwoon_QueueExplosionSfx(); return 0; }
-static uint64 F5216(uint64 *a) { Botwoon_Init(); return 0; }
+static uint64 F5170(uint64 *a) { CallBugInstr(a[0], a[1]); return 0; }
+static uint64 F5171(uint64 *a) { NorfairPipeBug_Main(); return 0; }
+static uint64 F5172(uint64 *a) { NorfairPipeBug_8BA8(); return 0; }
+static uint64 F5173(uint64 *a) { NorfairPipeBug_Func_1(); return 0; }
+static uint64 F5174(uint64 *a) { NorfairPipeBug_Func_2(); return 0; }
+static uint64 F5175(uint64 *a) { NorfairPipeBug_Func_3(a[0]); return 0; }
+static uint64 F5176(uint64 *a) { NorfairPipeBug_Func_4(); return 0; }
+static uint64 F5177(uint64 *a) { NorfairPipeBug_Func_5(a[0]); return 0; }
+static uint64 F5178(uint64 *a) { NorfairPipeBug_Func_6(); return 0; }
+static uint64 F5179(uint64 *a) { NorfairPipeBug_Func_7(); return 0; }
+static uint64 F5180(uint64 *a) { NorfairPipeBug_Func_8(); return 0; }
+static uint64 F5181(uint64 *a) { NorfairPipeBug_Func_9(); return 0; }
+static uint64 F5182(uint64 *a) { NorfairPipeBug_Func_10(); return 0; }
+static uint64 F5183(uint64 *a) { NorfairPipeBug_Func_11(); return 0; }
+static uint64 F5184(uint64 *a) { NorfairPipeBug_Func_12(); return 0; }
+static uint64 F5185(uint64 *a) { BrinstarYellowPipeBug_Init(); return 0; }
+static uint64 F5186(uint64 *a) { BrinstarYellowPipeBug_Main(); return 0; }
+static uint64 F5187(uint64 *a) { BrinstarYellowPipeBug_Func_1(); return 0; }
+static uint64 F5188(uint64 *a) { BrinstarYellowPipeBug_Func_2(a[0]); return 0; }
+static uint64 F5189(uint64 *a) { BrinstarYellowPipeBug_Func_3(); return 0; }
+static uint64 F5190(uint64 *a) { BrinstarYellowPipeBug_Func_4(a[0]); return 0; }
+static uint64 F5191(uint64 *a) { BrinstarYellowPipeBug_Func_5(); return 0; }
+static uint64 F5192(uint64 *a) { BrinstarYellowPipeBug_Func_6(a[0]); return 0; }
+static uint64 F5193(uint64 *a) { BrinstarYellowPipeBug_Func_7(); return 0; }
+static uint64 F5194(uint64 *a) { BrinstarYellowPipeBug_Func_8(); return 0; }
+static uint64 F5195(uint64 *a) { BrinstarYellowPipeBug_Func_9(a[0]); return 0; }
+static uint64 F5196(uint64 *a) { BrinstarYellowPipeBug_Func_10(a[0]); return 0; }
+static uint64 F5197(uint64 *a) { return (uint64)Botwoon_Instr_1(a[0], (void *)a[1]); }
+static uint64 F5198(uint64 *a) { return (uint64)Botwoon_Instr_2(a[0], (void *)a[1]); }
+static uint64 F5199(uint64 *a) { return (uint64)Botwoon_Instr_3(a[0], (void *)a[1]); }
+static uint64 F5200(uint64 *a) { return (uint64)Botwoon_Instr_4(a[0], (void *)a[1]); }
+static uint64 F5201(uint64 *a) { return (uint64)Botwoon_Instr_5(a[0], (void *)a[1]); }
+static uint64 F5202(uint64 *a) { return (uint64)Botwoon_Instr_6(a[0], (void *)a[1]); }
+static uint64 F5203(uint64 *a) { return (uint64)Botwoon_Instr_7(a[0], (void *)a[1]); }
+static uint64 F5204(uint64 *a) { return (uint64)Botwoon_Instr_8(a[0], (void *)a[1]); }
+static uint64 F5205(uint64 *a) { return (uint64)Botwoon_Instr_9(a[0], (void *)a[1]); }
+static uint64 F5206(uint64 *a) { return (uint64)Botwoon_Instr_10(a[0], (void *)a[1]); }
+static uint64 F5207(uint64 *a) { return (uint64)Botwoon_Instr_SetSpitting(a[0], (void *)a[1]); }
+static uint64 F5208(uint64 *a) { return (uint64)Botwoon_Instr_QueueSpitSfx(a[0], (void *)a[1]); }
+static uint64 F5209(uint64 *a) { Botwoon_QueueExplosionSfx(); return 0; }
+static uint64 F5210(uint64 *a) { Botwoon_Init(); return 0; }
 void CallBotwoonFuncVarD(uint32, uint16);
-static uint64 F5217(uint64 *a) { CallBotwoonFuncVarD(a[0], a[1]); return 0; }
+static uint64 F5211(uint64 *a) { CallBotwoonFuncVarD(a[0], a[1]); return 0; }
 void CallBotwoonFuncVarE(uint32);
-static uint64 F5218(uint64 *a) { CallBotwoonFuncVarE(a[0]); return 0; }
-static uint64 F5219(uint64 *a) { Botwoon_Main(); return 0; }
-static uint64 F5220(uint64 *a) { Botwoon_Func_3(); return 0; }
-static uint64 F5221(uint64 *a) { Botwoon_Func_4(); return 0; }
-static uint64 F5222(uint64 *a) { Botwoon_HealthBasedPalHandling(); return 0; }
-static uint64 F5223(uint64 *a) { Botwoon_Func_6(); return 0; }
-static uint64 F5224(uint64 *a) { Botwoon_Func_7(); return 0; }
-static uint64 F5225(uint64 *a) { Botwoon_Func_8(); return 0; }
-static uint64 F5226(uint64 *a) { Botwoon_Func_9(); return 0; }
-static uint64 F5227(uint64 *a) { Botwoon_Func_10(a[0]); return 0; }
-static uint64 F5228(uint64 *a) { Botwoon_Func_11(a[0]); return 0; }
-static uint64 F5229(uint64 *a) { Botwoon_Func_12(); return 0; }
-static uint64 F5230(uint64 *a) { Botwoon_Func_13(); return 0; }
-static uint64 F5231(uint64 *a) { Botwoon_Func_14(); return 0; }
-static uint64 F5232(uint64 *a) { Botwoon_Func_15(); return 0; }
-static uint64 F5233(uint64 *a) { Botwoon_Func_16(); return 0; }
-static uint64 F5234(uint64 *a) { Botwoon_Func_17(a[0]); return 0; }
-static uint64 F5235(uint64 *a) { Botwoon_Func_18(a[0]); return 0; }
-static uint64 F5236(uint64 *a) { Botwoon_Func_19(); return 0; }
-static uint64 F5237(uint64 *a) { Point16U r = Botwoon_Func_20(a[0]); return *(uint32 *)&r; }
-static uint64 F5238(uint64 *a) { Botwoon_Func_21(); return 0; }
-static uint64 F5239(uint64 *a) { Botwoon_Func_22(); return 0; }
-static uint64 F5240(uint64 *a) { Botwoon_Func_23(); return 0; }
-static uint64 F5241(uint64 *a) { Botwoon_Func_24(); return 0; }
-static uint64 F5242(uint64 *a) { Botwoon_Func_25(); return 0; }
-static uint64 F5243(uint64 *a) { Botwoon_Func_26(a[0]); return 0; }
-static uint64 F5244(uint64 *a) { Botwoon_Func_27(a[0]); return 0; }
-static uint64 F5245(uint64 *a) { Botwoon_Func_28(a[0]); return 0; }
-static uint64 F5246(uint64 *a) { Botwoon_Func_29(a[0]); return 0; }
-static uint64 F5247(uint64 *a) { Botwoon_Func_30(a[0]); return 0; }
-static uint64 F5248(uint64 *a) { Botwoon_Func_31(a[0]); return 0; }
-static uint64 F5249(uint64 *a) { Botwoon_Touch(); return 0; }
-static uint64 F5250(uint64 *a) { Botwoon_Shot(); return 0; }
-static uint64 F5251(uint64 *a) { Botwoon_Powerbomb(); return 0; }
-static uint64 F5252(uint64 *a) { Botwoon_Func_32(); return 0; }
-static uint64 F5253(uint64 *a) { Botwoon_Func_33(); return 0; }
-static uint64 F5254(uint64 *a) { return (uint64)EscapeEtecoon_Instr_1(a[0], (void *)a[1]); }
-static uint64 F5255(uint64 *a) { return (uint64)EscapeEtecoon_Instr_2(a[0], (void *)a[1]); }
-static uint64 F5256(uint64 *a) { EscapeEtecoon_Main(); return 0; }
-static uint64 F5257(uint64 *a) { EscapeEtecoon_E65C(a[0]); return 0; }
-static uint64 F5258(uint64 *a) { EscapeEtecoon_E670(a[0]); return 0; }
-static uint64 F5259(uint64 *a) { EscapeEtecoon_E680(a[0]); return 0; }
-static uint64 F5260(uint64 *a) { EscapeEtecoon_Init(); return 0; }
-static uint64 F5261(uint64 *a) { return (uint64)EscapeDachora_Instr_2(a[0], (void *)a[1]); }
-static uint64 F5262(uint64 *a) { return (uint64)EscapeDachora_Instr_3(a[0], (void *)a[1]); }
-static uint64 F5263(uint64 *a) { return (uint64)EscapeDachora_Instr_1(a[0], (void *)a[1]); }
-static uint64 F5264(uint64 *a) { return (uint64)EscapeDachora_Instr_4(a[0], (void *)a[1]); }
-static uint64 F5265(uint64 *a) { EscapeDachora_Init(); return 0; }
-static uint64 F5266(uint64 *a) { return (uint32)CreateSpriteAtPos(a[0], a[1], a[2], a[3]); }
+static uint64 F5212(uint64 *a) { CallBotwoonFuncVarE(a[0]); return 0; }
+static uint64 F5213(uint64 *a) { Botwoon_Main(); return 0; }
+static uint64 F5214(uint64 *a) { Botwoon_Func_3(); return 0; }
+static uint64 F5215(uint64 *a) { Botwoon_Func_4(); return 0; }
+static uint64 F5216(uint64 *a) { Botwoon_HealthBasedPalHandling(); return 0; }
+static uint64 F5217(uint64 *a) { Botwoon_Func_6(); return 0; }
+static uint64 F5218(uint64 *a) { Botwoon_Func_7(); return 0; }
+static uint64 F5219(uint64 *a) { Botwoon_Func_8(); return 0; }
+static uint64 F5220(uint64 *a) { Botwoon_Func_9(); return 0; }
+static uint64 F5221(uint64 *a) { Botwoon_Func_10(a[0]); return 0; }
+static uint64 F5222(uint64 *a) { Botwoon_Func_11(a[0]); return 0; }
+static uint64 F5223(uint64 *a) { Botwoon_Func_12(); return 0; }
+static uint64 F5224(uint64 *a) { Botwoon_Func_13(); return 0; }
+static uint64 F5225(uint64 *a) { Botwoon_Func_14(); return 0; }
+static uint64 F5226(uint64 *a) { Botwoon_Func_15(); return 0; }
+static uint64 F5227(uint64 *a) { Botwoon_Func_16(); return 0; }
+static uint64 F5228(uint64 *a) { Botwoon_Func_17(a[0]); return 0; }
+static uint64 F5229(uint64 *a) { Botwoon_Func_18(a[0]); return 0; }
+static uint64 F5230(uint64 *a) { Botwoon_Func_19(); return 0; }
+static uint64 F5231(uint64 *a) { Point16U r = Botwoon_Func_20(a[0]); return *(uint32 *)&r; }
+static uint64 F5232(uint64 *a) { Botwoon_Func_21(); return 0; }
+static uint64 F5233(uint64 *a) { Botwoon_Func_22(); return 0; }
+static uint64 F5234(uint64 *a) { Botwoon_Func_23(); return 0; }
+static uint64 F5235(uint64 *a) { Botwoon_Func_24(); return 0; }
+static uint64 F5236(uint64 *a) { Botwoon_Func_25(); return 0; }
+static uint64 F5237(uint64 *a) { Botwoon_Func_26(a[0]); return 0; }
+static uint64 F5238(uint64 *a) { Botwoon_Func_27(a[0]); return 0; }
+static uint64 F5239(uint64 *a) { Botwoon_Func_28(a[0]); return 0; }
+static uint64 F5240(uint64 *a) { Botwoon_Func_29(a[0]); return 0; }
+static uint64 F5241(uint64 *a) { Botwoon_Func_30(a[0]); return 0; }
+static uint64 F5242(uint64 *a) { Botwoon_Func_31(a[0]); return 0; }
+static uint64 F5243(uint64 *a) { Botwoon_Touch(); return 0; }
+static uint64 F5244(uint64 *a) { Botwoon_Shot(); return 0; }
+static uint64 F5245(uint64 *a) { Botwoon_Powerbomb(); return 0; }
+static uint64 F5246(uint64 *a) { Botwoon_Func_32(); return 0; }
+static uint64 F5247(uint64 *a) { Botwoon_Func_33(); return 0; }
+static uint64 F5248(uint64 *a) { return (uint64)EscapeEtecoon_Instr_1(a[0], (void *)a[1]); }
+static uint64 F5249(uint64 *a) { return (uint64)EscapeEtecoon_Instr_2(a[0], (void *)a[1]); }
+static uint64 F5250(uint64 *a) { EscapeEtecoon_Main(); return 0; }
+static uint64 F5251(uint64 *a) { EscapeEtecoon_E65C(a[0]); return 0; }
+static uint64 F5252(uint64 *a) { EscapeEtecoon_E670(a[0]); return 0; }
+static uint64 F5253(uint64 *a) { EscapeEtecoon_E680(a[0]); return 0; }
+static uint64 F5254(uint64 *a) { EscapeEtecoon_Init(); return 0; }
+static uint64 F5255(uint64 *a) { return (uint64)EscapeDachora_Instr_2(a[0], (void *)a[1]); }
+static uint64 F5256(uint64 *a) { return (uint64)EscapeDachora_Instr_3(a[0], (void *)a[1]); }
+static uint64 F5257(uint64 *a) { return (uint64)EscapeDachora_Instr_1(a[0], (void *)a[1]); }
+static uint64 F5258(uint64 *a) { return (uint64)EscapeDachora_Instr_4(a[0], (void *)a[1]); }
+static uint64 F5259(uint64 *a) { EscapeDachora_Init(); return 0; }
+static uint64 F5260(uint64 *a) { return (uint32)CreateSpriteAtPos(a[0], a[1], a[2], a[3]); }
 void CallSpriteObjectInstr(uint32);
-static uint64 F5267(uint64 *a) { CallSpriteObjectInstr(a[0]); return 0; }
-static uint64 F5268(uint64 *a) { HandleSpriteObjects(); return 0; }
-static uint64 F5269(uint64 *a) { SpriteObject_Instr_RepeatLast(); return 0; }
-static uint64 F5270(uint64 *a) { SpriteObject_Instr_Terminate(); return 0; }
-static uint64 F5271(uint64 *a) { SpriteObject_Instr_Goto(); return 0; }
-static uint64 F5272(uint64 *a) { DrawSpriteObjects(); return 0; }
-static uint64 F5273(uint64 *a) { ClearSpriteObjects(); return 0; }
-uint64 (*const kFunctions[5274])(uint64 *) = {
-F0, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F118, F119, F120, F121, F122, F123, F124, F125, F126, F127, F128, F129, F130, F131, F132, F133, F134, F135, F136, F137, F138, F139, F140, F141, F142, F143, F144, F145, F146, F147, F148, F149, F150, F151, F152, F153, F154, F155, F156, F157, F158, F159, F160, F161, F162, F163, F164, F165, F166, F167, F168, F169, F170, F171, F172, F173, F174, F175, F176, F177, F178, F179, F180, F181, F182, F183, F184, F185, F186, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F202, F203, F204, F205, F206, F207, F208, F209, F210, F211, F212, F213, F214, F215, F216, F217, F218, F219, F220, F221, F222, F223, F224, F225, F226, F227, F228, F229, F230, F231, F232, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242, F243, F244, F245, F246, F247, F248, F249, F250, F251, F252, F253, F254, F255, F256, F257, F258, F259, F260, F261, F262, F263, F264, F265, F266, F267, F268, F269, F270, F271, F272, F273, F274, F275, F276, F277, F278, F279, F280, F281, F282, F283, F284, F285, F286, F287, F288, F289, F290, F291, F292, F293, F294, F295, F296, F297, F298, F299, F300, F301, F302, F303, F304, F305, F306, F307, F308, F309, F310, F311, F312, F313, F314, F315, F316, F317, F318, F319, F320, F321, F322, F323, F324, F325, F326, F327, F328, F329, F330, F331, F332, F333, F334, F335, F336, F337, F338, F339, F340, F341, F342, F343, F344, F345, F346, F347, F348, F349, F350, F351, F352, F353, F354, F355, F356, F357, F358, F359, F360, F361, F362, F363, F364, F365, F366, F367, F368, F369, F370, F371, F372, F373, F374, F375, F376, F377, F378, F379, F380, F381, F382, F383, F384, F385, F386, F387, F388, F389, F390, F391, F392, F393, F394, F395, F396, F397, F398, F399, F400, F401, F402, F403, F404, F405, F406, F407, F408, F409, F410, F411, F412, F413, F414, F415, F416, F417, F418, F419, F420, F421, F422, F423, F424, F425, F426, F427, F428, F429, F430, F431, F432, F433, F434, F435, F436, F437, F438, F439, F440, F441, F442, F443, F444, F445, F446, F447, F448, F449, F450, F451, F452, F453, F454, F455, F456, F457, F458, F459, F460, F461, F462, F463, F464, F465, F466, F467, F468, F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F480, F481, F482, F483, F484, F485, F486, F487, F488, F489, F490, F491, F492, F493, F494, F495, F496, F497, F498, F499, F500, F501, F502, F503, F504, F505, F506, F507, F508, F509, F510, F511, F512, F513, F514, F515, F516, F517, F518, F519, F520, F521, F522, F523, F524, F525, F526, F527, F528, F529, F530, F531, F532, F533, F534, F535, F536, F537, F538, F539, F540, F541, F542, F543, F544, F545, F546, F547, F548, F549, F550, F551, F552, F553, F554, F555, F556, F557, F558, F559, F560, F561, F562, F563, F564, F565, F566, F567, F568, F569, F570, F571, F572, F573, F574, F575, F576, F577, F578, F579, F580, F581, F582, F583, F584, F585, F586, F587, F588, F589, F590, F591, F592, F593, F594, F595, F596, F597, F598, F599, F600, F601, F602, F603, F604, F605, F606, F607, F608, F609, F610, F611, F612, F613, F614, F615, F616, F617, F618, F619, F620, F621, F622, F623, F624, F625, F626, F627, F628, F629, F630, F631, F632, F633, F634, F635, F636, F637, F638, F639, F640, F641, F642, F643, F644, F645, F646, F647, F648, F649, F650, F651, F652, F653, F654, F655, F656, F657, F658, F659, F660, F661, F662, F663, F664, F665, F666, F667, F668, F669, F670, F671, F672, F673, F674, F675, F676, F677, F678, F679, F680, F681, F682, F683, F684, F685, F686, F687, F688, F689, F690, F691, F692, F693, F694, F695, F696, F697, F698, F699, F700, F701, F702, F703, F704, F705, F706, F707, F708, F709, F710, F711, F712, F713, F714, F715, F716, F717, F718, F719, F720, F721, F722, F723, F724, F725, F726, F727, F728, F729, F730, F731, F732, F733, F734, F735, F736, F737, F738, F739, F740, F741, F742, F743, F744, F745, F746, F747, F748, F749, F750, F751, F752, F753, F754, F755, F756, F757, F758, F759, F760, F761, F762, F763, F764, F765, F766, F767, F768, F769, F770, F771, F772, F773, F774, F775, F776, F777, F778, F779, F780, F781, F782, F783, F784, F785, F786, F787, F788, F789, F790, F791, F792, F793, F794, F795, F796, F797, F798, F799, F800, F801, F802, F803, F804, F805, F806, F807, F808, F809, F810, F811, F812, F813, F814, F815, F816, F817, F818, F819, F820, F821, F822, F823, F824, F825, F826, F827, F828, F829, F830, F831, F832, F833, F834, F835, F836, F837, F838, F839, F840, F841, F842, F843, F844, F845, F846, F847, F848, F849, F850, F851, F852, F853, F854, F855, F856, F857, F858, F859, F860, F861, F862, F863, F864, F865, F866, F867, F868, F869, F870, F871, F872, F873, F874, F875, F876, F877, F878, F879, F880, F881, F882, F883, F884, F885, F886, F887, F888, F889, F890, F891, F892, F893, F894, F895, F896, F897, F898, F899, F900, F901, F902, F903, F904, F905, F906, F907, F908, F909, F910, F911, F912, F913, F914, F915, F916, F917, F918, F919, F920, F921, F922, F923, F924, F925, F926, F927, F928, F929, F930, F931, F932, F933, F934, F935, F936, F937, F938, F939, F940, F941, F942, F943, F944, F945, F946, F947, F948, F949, F950, F951, F952, F953, F954, F955, F956, F957, F958, F959, F960, F961, F962, F963, F964, F965, F966, F967, F968, F969, F970, F971, F972, F973, F974, F975, F976, F977, F978, F979, F980, F981, F982, F983, F984, F985, F986, F987, F988, F989, F990, F991, F992, F993, F994, F995, F996, F997, F998, F999, F1000, F1001, F1002, F1003, F1004, F1005, F1006, F1007, F1008, F1009, F1010, F1011, F1012, F1013, F1014, F1015, F1016, F1017, F1018, F1019, F1020, F1021, F1022, F1023, F1024, F1025, F1026, F1027, F1028, F1029, F1030, F1031, F1032, F1033, F1034, F1035, F1036, F1037, F1038, F1039, F1040, F1041, F1042, F1043, F1044, F1045, F1046, F1047, F1048, F1049, F1050, F1051, F1052, F1053, F1054, F1055, F1056, F1057, F1058, F1059, F1060, F1061, F1062, F1063, F1064, F1065, F1066, F1067, F1068, F1069, F1070, F1071, F1072, F1073, F1074, F1075, F1076, F1077, F1078, F1079, F1080, F1081, F1082, F1083, F1084, F1085, F1086, F1087, F1088, F1089, F1090, F1091, F1092, F1093, F1094, F1095, F1096, F1097, F1098, F1099, F1100, F1101, F1102, F1103, F1104, F1105, F1106, F1107, F1108, F1109, F1110, F1111, F1112, F1113, F1114, F1115, F1116, F1117, F1118, F1119, F1120, F1121, F1122, F1123, F1124, F1125, F1126, F1127, F1128, F1129, F1130, F1131, F1132, F1133, F1134, F1135, F1136, F1137, F1138, F1139, F1140, F1141, F1142, F1143, F1144, F1145, F1146, F1147, F1148, F1149, F1150, F1151, F1152, F1153, F1154, F1155, F1156, F1157, F1158, F1159, F1160, F1161, F1162, F1163, F1164, F1165, F1166, F1167, F1168, F1169, F1170, F1171, F1172, F1173, F1174, F1175, F1176, F1177, F1178, F1179, F1180, F1181, F1182, F1183, F1184, F1185, F1186, F1187, F1188, F1189, F1190, F1191, F1192, F1193, F1194, F1195, F1196, F1197, F1198, F1199, F1200, F1201, F1202, F1203, F1204, F1205, F1206, F1207, F1208, F1209, F1210, F1211, F1212, F1213, F1214, F1215, F1216, F1217, F1218, F1219, F1220, F1221, F1222, F1223, F1224, F1225, F1226, F1227, F1228, F1229, F1230, F1231, F1232, F1233, F1234, F1235, F1236, F1237, F1238, F1239, F1240, F1241, F1242, F1243, F1244, F1245, F1246, F1247, F1248, F1249, F1250, F1251, F1252, F1253, F1254, F1255, F1256, F1257, F1258, F1259, F1260, F1261, F1262, F1263, F1264, F1265, F1266, F1267, F1268, F1269, F1270, F1271, F1272, F1273, F1274, F1275, F1276, F1277, F1278, F1279, F1280, F1281, F1282, F1283, F1284, F1285, F1286, F1287, F1288, F1289, F1290, F1291, F1292, F1293, F1294, F1295, F1296, F1297, F1298, F1299, F1300, F1301, F1302, F1303, F1304, F1305, F1306, F1307, F1308, F1309, F1310, F1311, F1312, F1313, F1314, F1315, F1316, F1317, F1318, F1319, F1320, F1321, F1322, F1323, F1324, F1325, F1326, F1327, F1328, F1329, F1330, F1331, F1332, F1333, F1334, F1335, F1336, F1337, F1338, F1339, F1340, F1341, F1342, F1343, F1344, F1345, F1346, F1347, F1348, F1349, F1350, F1351, F1352, F1353, F1354, F1355, F1356, F1357, F1358, F1359, F1360, F1361, F1362, F1363, F1364, F1365, F1366, F1367, F1368, F1369, F1370, F1371, F1372, F1373, F1374, F1375, F1376, F1377, F1378, F1379, F1380, F1381, F1382, F1383, F1384, F1385, F1386, F1387, F1388, F1389, F1390, F1391, F1392, F1393, F1394, F1395, F1396, F1397, F1398, F1399, F1400, F1401, F1402, F1403, F1404, F1405, F1406, F1407, F1408, F1409, F1410, F1411, F1412, F1413, F1414, F1415, F1416, F1417, F1418, F1419, F1420, F1421, F1422, F1423, F1424, F1425, F1426, F1427, F1428, F1429, F1430, F1431, F1432, F1433, F1434, F1435, F1436, F1437, F1438, F1439, F1440, F1441, F1442, F1443, F1444, F1445, F1446, F1447, F1448, F1449, F1450, F1451, F1452, F1453, F1454, F1455, F1456, F1457, F1458, F1459, F1460, F1461, F1462, F1463, F1464, F1465, F1466, F1467, F1468, F1469, F1470, F1471, F1472, F1473, F1474, F1475, F1476, F1477, F1478, F1479, F1480, F1481, F1482, F1483, F1484, F1485, F1486, F1487, F1488, F1489, F1490, F1491, F1492, F1493, F1494, F1495, F1496, F1497, F1498, F1499, F1500, F1501, F1502, F1503, F1504, F1505, F1506, F1507, F1508, F1509, F1510, F1511, F1512, F1513, F1514, F1515, F1516, F1517, F1518, F1519, F1520, F1521, F1522, F1523, F1524, F1525, F1526, F1527, F1528, F1529, F1530, F1531, F1532, F1533, F1534, F1535, F1536, F1537, F1538, F1539, F1540, F1541, F1542, F1543, F1544, F1545, F1546, F1547, F1548, F1549, F1550, F1551, F1552, F1553, F1554, F1555, F1556, F1557, F1558, F1559, F1560, F1561, F1562, F1563, F1564, F1565, F1566, F1567, F1568, F1569, F1570, F1571, F1572, F1573, F1574, F1575, F1576, F1577, F1578, F1579, F1580, F1581, F1582, F1583, F1584, F1585, F1586, F1587, F1588, F1589, F1590, F1591, F1592, F1593, F1594, F1595, F1596, F1597, F1598, F1599, F1600, F1601, F1602, F1603, F1604, F1605, F1606, F1607, F1608, F1609, F1610, F1611, F1612, F1613, F1614, F1615, F1616, F1617, F1618, F1619, F1620, F1621, F1622, F1623, F1624, F1625, F1626, F1627, F1628, F1629, F1630, F1631, F1632, F1633, F1634, F1635, F1636, F1637, F1638, F1639, F1640, F1641, F1642, F1643, F1644, F1645, F1646, F1647, F1648, F1649, F1650, F1651, F1652, F1653, F1654, F1655, F1656, F1657, F1658, F1659, F1660, F1661, F1662, F1663, F1664, F1665, F1666, F1667, F1668, F1669, F1670, F1671, F1672, F1673, F1674, F1675, F1676, F1677, F1678, F1679, F1680, F1681, F1682, F1683, F1684, F1685, F1686, F1687, F1688, F1689, F1690, F1691, F1692, F1693, F1694, F1695, F1696, F1697, F1698, F1699, F1700, F1701, F1702, F1703, F1704, F1705, F1706, F1707, F1708, F1709, F1710, F1711, F1712, F1713, F1714, F1715, F1716, F1717, F1718, F1719, F1720, F1721, F1722, F1723, F1724, F1725, F1726, F1727, F1728, F1729, F1730, F1731, F1732, F1733, F1734, F1735, F1736, F1737, F1738, F1739, F1740, F1741, F1742, F1743, F1744, F1745, F1746, F1747, F1748, F1749, F1750, F1751, F1752, F1753, F1754, F1755, F1756, F1757, F1758, F1759, F1760, F1761, F1762, F1763, F1764, F1765, F1766, F1767, F1768, F1769, F1770, F1771, F1772, F1773, F1774, F1775, F1776, F1777, F1778, F1779, F1780, F1781, F1782, F1783, F1784, F1785, F1786, F1787, F1788, F1789, F1790, F1791, F1792, F1793, F1794, F1795, F1796, F1797, F1798, F1799, F1800, F1801, F1802, F1803, F1804, F1805, F1806, F1807, F1808, F1809, F1810, F1811, F1812, F1813, F1814, F1815, F1816, F1817, F1818, F1819, F1820, F1821, F1822, F1823, F1824, F1825, F1826, F1827, F1828, F1829, F1830, F1831, F1832, F1833, F1834, F1835, F1836, F1837, F1838, F1839, F1840, F1841, F1842, F1843, F1844, F1845, F1846, F1847, F1848, F1849, F1850, F1851, F1852, F1853, F1854, F1855, F1856, F1857, F1858, F1859, F1860, F1861, F1862, F1863, F1864, F1865, F1866, F1867, F1868, F1869, F1870, F1871, F1872, F1873, F1874, F1875, F1876, F1877, F1878, F1879, F1880, F1881, F1882, F1883, F1884, F1885, F1886, F1887, F1888, F1889, F1890, F1891, F1892, F1893, F1894, F1895, F1896, F1897, F1898, F1899, F1900, F1901, F1902, F1903, F1904, F1905, F1906, F1907, F1908, F1909, F1910, F1911, F1912, F1913, F1914, F1915, F1916, F1917, F1918, F1919, F1920, F1921, F1922, F1923, F1924, F1925, F1926, F1927, F1928, F1929, F1930, F1931, F1932, F1933, F1934, F1935, F1936, F1937, F1938, F1939, F1940, F1941, F1942, F1943, F1944, F1945, F1946, F1947, F1948, F1949, F1950, F1951, F1952, F1953, F1954, F1955, F1956, F1957, F1958, F1959, F1960, F1961, F1962, F1963, F1964, F1965, F1966, F1967, F1968, F1969, F1970, F1971, F1972, F1973, F1974, F1975, F1976, F1977, F1978, F1979, F1980, F1981, F1982, F1983, F1984, F1985, F1986, F1987, F1988, F1989, F1990, F1991, F1992, F1993, F1994, F1995, F1996, F1997, F1998, F1999, F2000, F2001, F2002, F2003, F2004, F2005, F2006, F2007, F2008, F2009, F2010, F2011, F2012, F2013, F2014, F2015, F2016, F2017, F2018, F2019, F2020, F2021, F2022, F2023, F2024, F2025, F2026, F2027, F2028, F2029, F2030, F2031, F2032, F2033, F2034, F2035, F2036, F2037, F2038, F2039, F2040, F2041, F2042, F2043, F2044, F2045, F2046, F2047, F2048, F2049, F2050, F2051, F2052, F2053, F2054, F2055, F2056, F2057, F2058, F2059, F2060, F2061, F2062, F2063, F2064, F2065, F2066, F2067, F2068, F2069, F2070, F2071, F2072, F2073, F2074, F2075, F2076, F2077, F2078, F2079, F2080, F2081, F2082, F2083, F2084, F2085, F2086, F2087, F2088, F2089, F2090, F2091, F2092, F2093, F2094, F2095, F2096, F2097, F2098, F2099, F2100, F2101, F2102, F2103, F2104, F2105, F2106, F2107, F2108, F2109, F2110, F2111, F2112, F2113, F2114, F2115, F2116, F2117, F2118, F2119, F2120, F2121, F2122, F2123, F2124, F2125, F2126, F2127, F2128, F2129, F2130, F2131, F2132, F2133, F2134, F2135, F2136, F2137, F2138, F2139, F2140, F2141, F2142, F2143, F2144, F2145, F2146, F2147, F2148, F2149, F2150, F2151, F2152, F2153, F2154, F2155, F2156, F2157, F2158, F2159, F2160, F2161, F2162, F2163, F2164, F2165, F2166, F2167, F2168, F2169, F2170, F2171, F2172, F2173, F2174, F2175, F2176, F2177, F2178, F2179, F2180, F2181, F2182, F2183, F2184, F2185, F2186, F2187, F2188, F2189, F2190, F2191, F2192, F2193, F2194, F2195, F2196, F2197, F2198, F2199, F2200, F2201, F2202, F2203, F2204, F2205, F2206, F2207, F2208, F2209, F2210, F2211, F2212, F2213, F2214, F2215, F2216, F2217, F2218, F2219, F2220, F2221, F2222, F2223, F2224, F2225, F2226, F2227, F2228, F2229, F2230, F2231, F2232, F2233, F2234, F2235, F2236, F2237, F2238, F2239, F2240, F2241, F2242, F2243, F2244, F2245, F2246, F2247, F2248, F2249, F2250, F2251, F2252, F2253, F2254, F2255, F2256, F2257, F2258, F2259, F2260, F2261, F2262, F2263, F2264, F2265, F2266, F2267, F2268, F2269, F2270, F2271, F2272, F2273, F2274, F2275, F2276, F2277, F2278, F2279, F2280, F2281, F2282, F2283, F2284, F2285, F2286, F2287, F2288, F2289, F2290, F2291, F2292, F2293, F2294, F2295, F2296, F2297, F2298, F2299, F2300, F2301, F2302, F2303, F2304, F2305, F2306, F2307, F2308, F2309, F2310, F2311, F2312, F2313, F2314, F2315, F2316, F2317, F2318, F2319, F2320, F2321, F2322, F2323, F2324, F2325, F2326, F2327, F2328, F2329, F2330, F2331, F2332, F2333, F2334, F2335, F2336, F2337, F2338, F2339, F2340, F2341, F2342, F2343, F2344, F2345, F2346, F2347, F2348, F2349, F2350, F2351, F2352, F2353, F2354, F2355, F2356, F2357, F2358, F2359, F2360, F2361, F2362, F2363, F2364, F2365, F2366, F2367, F2368, F2369, F2370, F2371, F2372, F2373, F2374, F2375, F2376, F2377, F2378, F2379, F2380, F2381, F2382, F2383, F2384, F2385, F2386, F2387, F2388, F2389, F2390, F2391, F2392, F2393, F2394, F2395, F2396, F2397, F2398, F2399, F2400, F2401, F2402, F2403, F2404, F2405, F2406, F2407, F2408, F2409, F2410, F2411, F2412, F2413, F2414, F2415, F2416, F2417, F2418, F2419, F2420, F2421, F2422, F2423, F2424, F2425, F2426, F2427, F2428, F2429, F2430, F2431, F2432, F2433, F2434, F2435, F2436, F2437, F2438, F2439, F2440, F2441, F2442, F2443, F2444, F2445, F2446, F2447, F2448, F2449, F2450, F2451, F2452, F2453, F2454, F2455, F2456, F2457, F2458, F2459, F2460, F2461, F2462, F2463, F2464, F2465, F2466, F2467, F2468, F2469, F2470, F2471, F2472, F2473, F2474, F2475, F2476, F2477, F2478, F2479, F2480, F2481, F2482, F2483, F2484, F2485, F2486, F2487, F2488, F2489, F2490, F2491, F2492, F2493, F2494, F2495, F2496, F2497, F2498, F2499, F2500, F2501, F2502, F2503, F2504, F2505, F2506, F2507, F2508, F2509, F2510, F2511, F2512, F2513, F2514, F2515, F2516, F2517, F2518, F2519, F2520, F2521, F2522, F2523, F2524, F2525, F2526, F2527, F2528, F2529, F2530, F2531, F2532, F2533, F2534, F2535, F2536, F2537, F2538, F2539, F2540, F2541, F2542, F2543, F2544, F2545, F2546, F2547, F2548, F2549, F2550, F2551, F2552, F2553, F2554, F2555, F2556, F2557, F2558, F2559, F2560, F2561, F2562, F2563, F2564, F2565, F2566, F2567, F2568, F2569, F2570, F2571, F2572, F2573, F2574, F2575, F2576, F2577, F2578, F2579, F2580, F2581, F2582, F2583, F2584, F2585, F2586, F2587, F2588, F2589, F2590, F2591, F2592, F2593, F2594, F2595, F2596, F2597, F2598, F2599, F2600, F2601, F2602, F2603, F2604, F2605, F2606, F2607, F2608, F2609, F2610, F2611, F2612, F2613, F2614, F2615, F2616, F2617, F2618, F2619, F2620, F2621, F2622, F2623, F2624, F2625, F2626, F2627, F2628, F2629, F2630, F2631, F2632, F2633, F2634, F2635, F2636, F2637, F2638, F2639, F2640, F2641, F2642, F2643, F2644, F2645, F2646, F2647, F2648, F2649, F2650, F2651, F2652, F2653, F2654, F2655, F2656, F2657, F2658, F2659, F2660, F2661, F2662, F2663, F2664, F2665, F2666, F2667, F2668, F2669, F2670, F2671, F2672, F2673, F2674, F2675, F2676, F2677, F2678, F2679, F2680, F2681, F2682, F2683, F2684, F2685, F2686, F2687, F2688, F2689, F2690, F2691, F2692, F2693, F2694, F2695, F2696, F2697, F2698, F2699, F2700, F2701, F2702, F2703, F2704, F2705, F2706, F2707, F2708, F2709, F2710, F2711, F2712, F2713, F2714, F2715, F2716, F2717, F2718, F2719, F2720, F2721, F2722, F2723, F2724, F2725, F2726, F2727, F2728, F2729, F2730, F2731, F2732, F2733, F2734, F2735, F2736, F2737, F2738, F2739, F2740, F2741, F2742, F2743, F2744, F2745, F2746, F2747, F2748, F2749, F2750, F2751, F2752, F2753, F2754, F2755, F2756, F2757, F2758, F2759, F2760, F2761, F2762, F2763, F2764, F2765, F2766, F2767, F2768, F2769, F2770, F2771, F2772, F2773, F2774, F2775, F2776, F2777, F2778, F2779, F2780, F2781, F2782, F2783, F2784, F2785, F2786, F2787, F2788, F2789, F2790, F2791, F2792, F2793, F2794, F2795, F2796, F2797, F2798, F2799, F2800, F2801, F2802, F2803, F2804, F2805, F2806, F2807, F2808, F2809, F2810, F2811, F2812, F2813, F2814, F2815, F2816, F2817, F2818, F2819, F2820, F2821, F2822, F2823, F2824, F2825, F2826, F2827, F2828, F2829, F2830, F2831, F2832, F2833, F2834, F2835, F2836, F2837, F2838, F2839, F2840, F2841, F2842, F2843, F2844, F2845, F2846, F2847, F2848, F2849, F2850, F2851, F2852, F2853, F2854, F2855, F2856, F2857, F2858, F2859, F2860, F2861, F2862, F2863, F2864, F2865, F2866, F2867, F2868, F2869, F2870, F2871, F2872, F2873, F2874, F2875, F2876, F2877, F2878, F2879, F2880, F2881, F2882, F2883, F2884, F2885, F2886, F2887, F2888, F2889, F2890, F2891, F2892, F2893, F2894, F2895, F2896, F2897, F2898, F2899, F2900, F2901, F2902, F2903, F2904, F2905, F2906, F2907, F2908, F2909, F2910, F2911, F2912, F2913, F2914, F2915, F2916, F2917, F2918, F2919, F2920, F2921, F2922, F2923, F2924, F2925, F2926, F2927, F2928, F2929, F2930, F2931, F2932, F2933, F2934, F2935, F2936, F2937, F2938, F2939, F2940, F2941, F2942, F2943, F2944, F2945, F2946, F2947, F2948, F2949, F2950, F2951, F2952, F2953, F2954, F2955, F2956, F2957, F2958, F2959, F2960, F2961, F2962, F2963, F2964, F2965, F2966, F2967, F2968, F2969, F2970, F2971, F2972, F2973, F2974, F2975, F2976, F2977, F2978, F2979, F2980, F2981, F2982, F2983, F2984, F2985, F2986, F2987, F2988, F2989, F2990, F2991, F2992, F2993, F2994, F2995, F2996, F2997, F2998, F2999, F3000, F3001, F3002, F3003, F3004, F3005, F3006, F3007, F3008, F3009, F3010, F3011, F3012, F3013, F3014, F3015, F3016, F3017, F3018, F3019, F3020, F3021, F3022, F3023, F3024, F3025, F3026, F3027, F3028, F3029, F3030, F3031, F3032, F3033, F3034, F3035, F3036, F3037, F3038, F3039, F3040, F3041, F3042, F3043, F3044, F3045, F3046, F3047, F3048, F3049, F3050, F3051, F3052, F3053, F3054, F3055, F3056, F3057, F3058, F3059, F3060, F3061, F3062, F3063, F3064, F3065, F3066, F3067, F3068, F3069, F3070, F3071, F3072, F3073, F3074, F3075, F3076, F3077, F3078, F3079, F3080, F3081, F3082, F3083, F3084, F3085, F3086, F3087, F3088, F3089, F3090, F3091, F3092, F3093, F3094, F3095, F3096, F3097, F3098, F3099, F3100, F3101, F3102, F3103, F3104, F3105, F3106, F3107, F3108, F3109, F3110, F3111, F3112, F3113, F3114, F3115, F3116, F3117, F3118, F3119, F3120, F3121, F3122, F3123, F3124, F3125, F3126, F3127, F3128, F3129, F3130, F3131, F3132, F3133, F3134, F3135, F3136, F3137, F3138, F3139, F3140, F3141, F3142, F3143, F3144, F3145, F3146, F3147, F3148, F3149, F3150, F3151, F3152, F3153, F3154, F3155, F3156, F3157, F3158, F3159, F3160, F3161, F3162, F3163, F3164, F3165, F3166, F3167, F3168, F3169, F3170, F3171, F3172, F3173, F3174, F3175, F3176, F3177, F3178, F3179, F3180, F3181, F3182, F3183, F3184, F3185, F3186, F3187, F3188, F3189, F3190, F3191, F3192, F3193, F3194, F3195, F3196, F3197, F3198, F3199, F3200, F3201, F3202, F3203, F3204, F3205, F3206, F3207, F3208, F3209, F3210, F3211, F3212, F3213, F3214, F3215, F3216, F3217, F3218, F3219, F3220, F3221, F3222, F3223, F3224, F3225, F3226, F3227, F3228, F3229, F3230, F3231, F3232, F3233, F3234, F3235, F3236, F3237, F3238, F3239, F3240, F3241, F3242, F3243, F3244, F3245, F3246, F3247, F3248, F3249, F3250, F3251, F3252, F3253, F3254, F3255, F3256, F3257, F3258, F3259, F3260, F3261, F3262, F3263, F3264, F3265, F3266, F3267, F3268, F3269, F3270, F3271, F3272, F3273, F3274, F3275, F3276, F3277, F3278, F3279, F3280, F3281, F3282, F3283, F3284, F3285, F3286, F3287, F3288, F3289, F3290, F3291, F3292, F3293, F3294, F3295, F3296, F3297, F3298, F3299, F3300, F3301, F3302, F3303, F3304, F3305, F3306, F3307, F3308, F3309, F3310, F3311, F3312, F3313, F3314, F3315, F3316, F3317, F3318, F3319, F3320, F3321, F3322, F3323, F3324, F3325, F3326, F3327, F3328, F3329, F3330, F3331, F3332, F3333, F3334, F3335, F3336, F3337, F3338, F3339, F3340, F3341, F3342, F3343, F3344, F3345, F3346, F3347, F3348, F3349, F3350, F3351, F3352, F3353, F3354, F3355, F3356, F3357, F3358, F3359, F3360, F3361, F3362, F3363, F3364, F3365, F3366, F3367, F3368, F3369, F3370, F3371, F3372, F3373, F3374, F3375, F3376, F3377, F3378, F3379, F3380, F3381, F3382, F3383, F3384, F3385, F3386, F3387, F3388, F3389, F3390, F3391, F3392, F3393, F3394, F3395, F3396, F3397, F3398, F3399, F3400, F3401, F3402, F3403, F3404, F3405, F3406, F3407, F3408, F3409, F3410, F3411, F3412, F3413, F3414, F3415, F3416, F3417, F3418, F3419, F3420, F3421, F3422, F3423, F3424, F3425, F3426, F3427, F3428, F3429, F3430, F3431, F3432, F3433, F3434, F3435, F3436, F3437, F3438, F3439, F3440, F3441, F3442, F3443, F3444, F3445, F3446, F3447, F3448, F3449, F3450, F3451, F3452, F3453, F3454, F3455, F3456, F3457, F3458, F3459, F3460, F3461, F3462, F3463, F3464, F3465, F3466, F3467, F3468, F3469, F3470, F3471, F3472, F3473, F3474, F3475, F3476, F3477, F3478, F3479, F3480, F3481, F3482, F3483, F3484, F3485, F3486, F3487, F3488, F3489, F3490, F3491, F3492, F3493, F3494, F3495, F3496, F3497, F3498, F3499, F3500, F3501, F3502, F3503, F3504, F3505, F3506, F3507, F3508, F3509, F3510, F3511, F3512, F3513, F3514, F3515, F3516, F3517, F3518, F3519, F3520, F3521, F3522, F3523, F3524, F3525, F3526, F3527, F3528, F3529, F3530, F3531, F3532, F3533, F3534, F3535, F3536, F3537, F3538, F3539, F3540, F3541, F3542, F3543, F3544, F3545, F3546, F3547, F3548, F3549, F3550, F3551, F3552, F3553, F3554, F3555, F3556, F3557, F3558, F3559, F3560, F3561, F3562, F3563, F3564, F3565, F3566, F3567, F3568, F3569, F3570, F3571, F3572, F3573, F3574, F3575, F3576, F3577, F3578, F3579, F3580, F3581, F3582, F3583, F3584, F3585, F3586, F3587, F3588, F3589, F3590, F3591, F3592, F3593, F3594, F3595, F3596, F3597, F3598, F3599, F3600, F3601, F3602, F3603, F3604, F3605, F3606, F3607, F3608, F3609, F3610, F3611, F3612, F3613, F3614, F3615, F3616, F3617, F3618, F3619, F3620, F3621, F3622, F3623, F3624, F3625, F3626, F3627, F3628, F3629, F3630, F3631, F3632, F3633, F3634, F3635, F3636, F3637, F3638, F3639, F3640, F3641, F3642, F3643, F3644, F3645, F3646, F3647, F3648, F3649, F3650, F3651, F3652, F3653, F3654, F3655, F3656, F3657, F3658, F3659, F3660, F3661, F3662, F3663, F3664, F3665, F3666, F3667, F3668, F3669, F3670, F3671, F3672, F3673, F3674, F3675, F3676, F3677, F3678, F3679, F3680, F3681, F3682, F3683, F3684, F3685, F3686, F3687, F3688, F3689, F3690, F3691, F3692, F3693, F3694, F3695, F3696, F3697, F3698, F3699, F3700, F3701, F3702, F3703, F3704, F3705, F3706, F3707, F3708, F3709, F3710, F3711, F3712, F3713, F3714, F3715, F3716, F3717, F3718, F3719, F3720, F3721, F3722, F3723, F3724, F3725, F3726, F3727, F3728, F3729, F3730, F3731, F3732, F3733, F3734, F3735, F3736, F3737, F3738, F3739, F3740, F3741, F3742, F3743, F3744, F3745, F3746, F3747, F3748, F3749, F3750, F3751, F3752, F3753, F3754, F3755, F3756, F3757, F3758, F3759, F3760, F3761, F3762, F3763, F3764, F3765, F3766, F3767, F3768, F3769, F3770, F3771, F3772, F3773, F3774, F3775, F3776, F3777, F3778, F3779, F3780, F3781, F3782, F3783, F3784, F3785, F3786, F3787, F3788, F3789, F3790, F3791, F3792, F3793, F3794, F3795, F3796, F3797, F3798, F3799, F3800, F3801, F3802, F3803, F3804, F3805, F3806, F3807, F3808, F3809, F3810, F3811, F3812, F3813, F3814, F3815, F3816, F3817, F3818, F3819, F3820, F3821, F3822, F3823, F3824, F3825, F3826, F3827, F3828, F3829, F3830, F3831, F3832, F3833, F3834, F3835, F3836, F3837, F3838, F3839, F3840, F3841, F3842, F3843, F3844, F3845, F3846, F3847, F3848, F3849, F3850, F3851, F3852, F3853, F3854, F3855, F3856, F3857, F3858, F3859, F3860, F3861, F3862, F3863, F3864, F3865, F3866, F3867, F3868, F3869, F3870, F3871, F3872, F3873, F3874, F3875, F3876, F3877, F3878, F3879, F3880, F3881, F3882, F3883, F3884, F3885, F3886, F3887, F3888, F3889, F3890, F3891, F3892, F3893, F3894, F3895, F3896, F3897, F3898, F3899, F3900, F3901, F3902, F3903, F3904, F3905, F3906, F3907, F3908, F3909, F3910, F3911, F3912, F3913, F3914, F3915, F3916, F3917, F3918, F3919, F3920, F3921, F3922, F3923, F3924, F3925, F3926, F3927, F3928, F3929, F3930, F3931, F3932, F3933, F3934, F3935, F3936, F3937, F3938, F3939, F3940, F3941, F3942, F3943, F3944, F3945, F3946, F3947, F3948, F3949, F3950, F3951, F3952, F3953, F3954, F3955, F3956, F3957, F3958, F3959, F3960, F3961, F3962, F3963, F3964, F3965, F3966, F3967, F3968, F3969, F3970, F3971, F3972, F3973, F3974, F3975, F3976, F3977, F3978, F3979, F3980, F3981, F3982, F3983, F3984, F3985, F3986, F3987, F3988, F3989, F3990, F3991, F3992, F3993, F3994, F3995, F3996, F3997, F3998, F3999, F4000, F4001, F4002, F4003, F4004, F4005, F4006, F4007, F4008, F4009, F4010, F4011, F4012, F4013, F4014, F4015, F4016, F4017, F4018, F4019, F4020, F4021, F4022, F4023, F4024, F4025, F4026, F4027, F4028, F4029, F4030, F4031, F4032, F4033, F4034, F4035, F4036, F4037, F4038, F4039, F4040, F4041, F4042, F4043, F4044, F4045, F4046, F4047, F4048, F4049, F4050, F4051, F4052, F4053, F4054, F4055, F4056, F4057, F4058, F4059, F4060, F4061, F4062, F4063, F4064, F4065, F4066, F4067, F4068, F4069, F4070, F4071, F4072, F4073, F4074, F4075, F4076, F4077, F4078, F4079, F4080, F4081, F4082, F4083, F4084, F4085, F4086, F4087, F4088, F4089, F4090, F4091, F4092, F4093, F4094, F4095, F4096, F4097, F4098, F4099, F4100, F4101, F4102, F4103, F4104, F4105, F4106, F4107, F4108, F4109, F4110, F4111, F4112, F4113, F4114, F4115, F4116, F4117, F4118, F4119, F4120, F4121, F4122, F4123, F4124, F4125, F4126, F4127, F4128, F4129, F4130, F4131, F4132, F4133, F4134, F4135, F4136, F4137, F4138, F4139, F4140, F4141, F4142, F4143, F4144, F4145, F4146, F4147, F4148, F4149, F4150, F4151, F4152, F4153, F4154, F4155, F4156, F4157, F4158, F4159, F4160, F4161, F4162, F4163, F4164, F4165, F4166, F4167, F4168, F4169, F4170, F4171, F4172, F4173, F4174, F4175, F4176, F4177, F4178, F4179, F4180, F4181, F4182, F4183, F4184, F4185, F4186, F4187, F4188, F4189, F4190, F4191, F4192, F4193, F4194, F4195, F4196, F4197, F4198, F4199, F4200, F4201, F4202, F4203, F4204, F4205, F4206, F4207, F4208, F4209, F4210, F4211, F4212, F4213, F4214, F4215, F4216, F4217, F4218, F4219, F4220, F4221, F4222, F4223, F4224, F4225, F4226, F4227, F4228, F4229, F4230, F4231, F4232, F4233, F4234, F4235, F4236, F4237, F4238, F4239, F4240, F4241, F4242, F4243, F4244, F4245, F4246, F4247, F4248, F4249, F4250, F4251, F4252, F4253, F4254, F4255, F4256, F4257, F4258, F4259, F4260, F4261, F4262, F4263, F4264, F4265, F4266, F4267, F4268, F4269, F4270, F4271, F4272, F4273, F4274, F4275, F4276, F4277, F4278, F4279, F4280, F4281, F4282, F4283, F4284, F4285, F4286, F4287, F4288, F4289, F4290, F4291, F4292, F4293, F4294, F4295, F4296, F4297, F4298, F4299, F4300, F4301, F4302, F4303, F4304, F4305, F4306, F4307, F4308, F4309, F4310, F4311, F4312, F4313, F4314, F4315, F4316, F4317, F4318, F4319, F4320, F4321, F4322, F4323, F4324, F4325, F4326, F4327, F4328, F4329, F4330, F4331, F4332, F4333, F4334, F4335, F4336, F4337, F4338, F4339, F4340, F4341, F4342, F4343, F4344, F4345, F4346, F4347, F4348, F4349, F4350, F4351, F4352, F4353, F4354, F4355, F4356, F4357, F4358, F4359, F4360, F4361, F4362, F4363, F4364, F4365, F4366, F4367, F4368, F4369, F4370, F4371, F4372, F4373, F4374, F4375, F4376, F4377, F4378, F4379, F4380, F4381, F4382, F4383, F4384, F4385, F4386, F4387, F4388, F4389, F4390, F4391, F4392, F4393, F4394, F4395, F4396, F4397, F4398, F4399, F4400, F4401, F4402, F4403, F4404, F4405, F4406, F4407, F4408, F4409, F4410, F4411, F4412, F4413, F4414, F4415, F4416, F4417, F4418, F4419, F4420, F4421, F4422, F4423, F4424, F4425, F4426, F4427, F4428, F4429, F4430, F4431, F4432, F4433, F4434, F4435, F4436, F4437, F4438, F4439, F4440, F4441, F4442, F4443, F4444, F4445, F4446, F4447, F4448, F4449, F4450, F4451, F4452, F4453, F4454, F4455, F4456, F4457, F4458, F4459, F4460, F4461, F4462, F4463, F4464, F4465, F4466, F4467, F4468, F4469, F4470, F4471, F4472, F4473, F4474, F4475, F4476, F4477, F4478, F4479, F4480, F4481, F4482, F4483, F4484, F4485, F4486, F4487, F4488, F4489, F4490, F4491, F4492, F4493, F4494, F4495, F4496, F4497, F4498, F4499, F4500, F4501, F4502, F4503, F4504, F4505, F4506, F4507, F4508, F4509, F4510, F4511, F4512, F4513, F4514, F4515, F4516, F4517, F4518, F4519, F4520, F4521, F4522, F4523, F4524, F4525, F4526, F4527, F4528, F4529, F4530, F4531, F4532, F4533, F4534, F4535, F4536, F4537, F4538, F4539, F4540, F4541, F4542, F4543, F4544, F4545, F4546, F4547, F4548, F4549, F4550, F4551, F4552, F4553, F4554, F4555, F4556, F4557, F4558, F4559, F4560, F4561, F4562, F4563, F4564, F4565, F4566, F4567, F4568, F4569, F4570, F4571, F4572, F4573, F4574, F4575, F4576, F4577, F4578, F4579, F4580, F4581, F4582, F4583, F4584, F4585, F4586, F4587, F4588, F4589, F4590, F4591, F4592, F4593, F4594, F4595, F4596, F4597, F4598, F4599, F4600, F4601, F4602, F4603, F4604, F4605, F4606, F4607, F4608, F4609, F4610, F4611, F4612, F4613, F4614, F4615, F4616, F4617, F4618, F4619, F4620, F4621, F4622, F4623, F4624, F4625, F4626, F4627, F4628, F4629, F4630, F4631, F4632, F4633, F4634, F4635, F4636, F4637, F4638, F4639, F4640, F4641, F4642, F4643, F4644, F4645, F4646, F4647, F4648, F4649, F4650, F4651, F4652, F4653, F4654, F4655, F4656, F4657, F4658, F4659, F4660, F4661, F4662, F4663, F4664, F4665, F4666, F4667, F4668, F4669, F4670, F4671, F4672, F4673, F4674, F4675, F4676, F4677, F4678, F4679, F4680, F4681, F4682, F4683, F4684, F4685, F4686, F4687, F4688, F4689, F4690, F4691, F4692, F4693, F4694, F4695, F4696, F4697, F4698, F4699, F4700, F4701, F4702, F4703, F4704, F4705, F4706, F4707, F4708, F4709, F4710, F4711, F4712, F4713, F4714, F4715, F4716, F4717, F4718, F4719, F4720, F4721, F4722, F4723, F4724, F4725, F4726, F4727, F4728, F4729, F4730, F4731, F4732, F4733, F4734, F4735, F4736, F4737, F4738, F4739, F4740, F4741, F4742, F4743, F4744, F4745, F4746, F4747, F4748, F4749, F4750, F4751, F4752, F4753, F4754, F4755, F4756, F4757, F4758, F4759, F4760, F4761, F4762, F4763, F4764, F4765, F4766, F4767, F4768, F4769, F4770, F4771, F4772, F4773, F4774, F4775, F4776, F4777, F4778, F4779, F4780, F4781, F4782, F4783, F4784, F4785, F4786, F4787, F4788, F4789, F4790, F4791, F4792, F4793, F4794, F4795, F4796, F4797, F4798, F4799, F4800, F4801, F4802, F4803, F4804, F4805, F4806, F4807, F4808, F4809, F4810, F4811, F4812, F4813, F4814, F4815, F4816, F4817, F4818, F4819, F4820, F4821, F4822, F4823, F4824, F4825, F4826, F4827, F4828, F4829, F4830, F4831, F4832, F4833, F4834, F4835, F4836, F4837, F4838, F4839, F4840, F4841, F4842, F4843, F4844, F4845, F4846, F4847, F4848, F4849, F4850, F4851, F4852, F4853, F4854, F4855, F4856, F4857, F4858, F4859, F4860, F4861, F4862, F4863, F4864, F4865, F4866, F4867, F4868, F4869, F4870, F4871, F4872, F4873, F4874, F4875, F4876, F4877, F4878, F4879, F4880, F4881, F4882, F4883, F4884, F4885, F4886, F4887, F4888, F4889, F4890, F4891, F4892, F4893, F4894, F4895, F4896, F4897, F4898, F4899, F4900, F4901, F4902, F4903, F4904, F4905, F4906, F4907, F4908, F4909, F4910, F4911, F4912, F4913, F4914, F4915, F4916, F4917, F4918, F4919, F4920, F4921, F4922, F4923, F4924, F4925, F4926, F4927, F4928, F4929, F4930, F4931, F4932, F4933, F4934, F4935, F4936, F4937, F4938, F4939, F4940, F4941, F4942, F4943, F4944, F4945, F4946, F4947, F4948, F4949, F4950, F4951, F4952, F4953, F4954, F4955, F4956, F4957, F4958, F4959, F4960, F4961, F4962, F4963, F4964, F4965, F4966, F4967, F4968, F4969, F4970, F4971, F4972, F4973, F4974, F4975, F4976, F4977, F4978, F4979, F4980, F4981, F4982, F4983, F4984, F4985, F4986, F4987, F4988, F4989, F4990, F4991, F4992, F4993, F4994, F4995, F4996, F4997, F4998, F4999, F5000, F5001, F5002, F5003, F5004, F5005, F5006, F5007, F5008, F5009, F5010, F5011, F5012, F5013, F5014, F5015, F5016, F5017, F5018, F5019, F5020, F5021, F5022, F5023, F5024, F5025, F5026, F5027, F5028, F5029, F5030, F5031, F5032, F5033, F5034, F5035, F5036, F5037, F5038, F5039, F5040, F5041, F5042, F5043, F5044, F5045, F5046, F5047, F5048, F5049, F5050, F5051, F5052, F5053, F5054, F5055, F5056, F5057, F5058, F5059, F5060, F5061, F5062, F5063, F5064, F5065, F5066, F5067, F5068, F5069, F5070, F5071, F5072, F5073, F5074, F5075, F5076, F5077, F5078, F5079, F5080, F5081, F5082, F5083, F5084, F5085, F5086, F5087, F5088, F5089, F5090, F5091, F5092, F5093, F5094, F5095, F5096, F5097, F5098, F5099, F5100, F5101, F5102, F5103, F5104, F5105, F5106, F5107, F5108, F5109, F5110, F5111, F5112, F5113, F5114, F5115, F5116, F5117, F5118, F5119, F5120, F5121, F5122, F5123, F5124, F5125, F5126, F5127, F5128, F5129, F5130, F5131, F5132, F5133, F5134, F5135, F5136, F5137, F5138, F5139, F5140, F5141, F5142, F5143, F5144, F5145, F5146, F5147, F5148, F5149, F5150, F5151, F5152, F5153, F5154, F5155, F5156, F5157, F5158, F5159, F5160, F5161, F5162, F5163, F5164, F5165, F5166, F5167, F5168, F5169, F5170, F5171, F5172, F5173, F5174, F5175, F5176, F5177, F5178, F5179, F5180, F5181, F5182, F5183, F5184, F5185, F5186, F5187, F5188, F5189, F5190, F5191, F5192, F5193, F5194, F5195, F5196, F5197, F5198, F5199, F5200, F5201, F5202, F5203, F5204, F5205, F5206, F5207, F5208, F5209, F5210, F5211, F5212, F5213, F5214, F5215, F5216, F5217, F5218, F5219, F5220, F5221, F5222, F5223, F5224, F5225, F5226, F5227, F5228, F5229, F5230, F5231, F5232, F5233, F5234, F5235, F5236, F5237, F5238, F5239, F5240, F5241, F5242, F5243, F5244, F5245, F5246, F5247, F5248, F5249, F5250, F5251, F5252, F5253, F5254, F5255, F5256, F5257, F5258, F5259, F5260, F5261, F5262, F5263, F5264, F5265, F5266, F5267, F5268, F5269, F5270, F5271, F5272, F5273,
+static uint64 F5261(uint64 *a) { CallSpriteObjectInstr(a[0]); return 0; }
+static uint64 F5262(uint64 *a) { HandleSpriteObjects(); return 0; }
+static uint64 F5263(uint64 *a) { SpriteObject_Instr_RepeatLast(); return 0; }
+static uint64 F5264(uint64 *a) { SpriteObject_Instr_Terminate(); return 0; }
+static uint64 F5265(uint64 *a) { SpriteObject_Instr_Goto(); return 0; }
+static uint64 F5266(uint64 *a) { DrawSpriteObjects(); return 0; }
+static uint64 F5267(uint64 *a) { ClearSpriteObjects(); return 0; }
+uint64 (*const kFunctions[5268])(uint64 *) = {
+F0, F1, F2, F3, F4, F5, F6, F7, F8, F9, F10, F11, F12, F13, F14, F15, F16, F17, F18, F19, F20, F21, F22, F23, F24, F25, F26, F27, F28, F29, F30, F31, F32, F33, F34, F35, F36, F37, F38, F39, F40, F41, F42, F43, F44, F45, F46, F47, F48, F49, F50, F51, F52, F53, F54, F55, F56, F57, F58, F59, F60, F61, F62, F63, F64, F65, F66, F67, F68, F69, F70, F71, F72, F73, F74, F75, F76, F77, F78, F79, F80, F81, F82, F83, F84, F85, F86, F87, F88, F89, F90, F91, F92, F93, F94, F95, F96, F97, F98, F99, F100, F101, F102, F103, F104, F105, F106, F107, F108, F109, F110, F111, F112, F113, F114, F115, F116, F117, F118, F119, F120, F121, F122, F123, F124, F125, F126, F127, F128, F129, F130, F131, F132, F133, F134, F135, F136, F137, F138, F139, F140, F141, F142, F143, F144, F145, F146, F147, F148, F149, F150, F151, F152, F153, F154, F155, F156, F157, F158, F159, F160, F161, F162, F163, F164, F165, F166, F167, F168, F169, F170, F171, F172, F173, F174, F175, F176, F177, F178, F179, F180, F181, F182, F183, F184, F185, F186, F187, F188, F189, F190, F191, F192, F193, F194, F195, F196, F197, F198, F199, F200, F201, F202, F203, F204, F205, F206, F207, F208, F209, F210, F211, F212, F213, F214, F215, F216, F217, F218, F219, F220, F221, F222, F223, F224, F225, F226, F227, F228, F229, F230, F231, F232, F233, F234, F235, F236, F237, F238, F239, F240, F241, F242, F243, F244, F245, F246, F247, F248, F249, F250, F251, F252, F253, F254, F255, F256, F257, F258, F259, F260, F261, F262, F263, F264, F265, F266, F267, F268, F269, F270, F271, F272, F273, F274, F275, F276, F277, F278, F279, F280, F281, F282, F283, F284, F285, F286, F287, F288, F289, F290, F291, F292, F293, F294, F295, F296, F297, F298, F299, F300, F301, F302, F303, F304, F305, F306, F307, F308, F309, F310, F311, F312, F313, F314, F315, F316, F317, F318, F319, F320, F321, F322, F323, F324, F325, F326, F327, F328, F329, F330, F331, F332, F333, F334, F335, F336, F337, F338, F339, F340, F341, F342, F343, F344, F345, F346, F347, F348, F349, F350, F351, F352, F353, F354, F355, F356, F357, F358, F359, F360, F361, F362, F363, F364, F365, F366, F367, F368, F369, F370, F371, F372, F373, F374, F375, F376, F377, F378, F379, F380, F381, F382, F383, F384, F385, F386, F387, F388, F389, F390, F391, F392, F393, F394, F395, F396, F397, F398, F399, F400, F401, F402, F403, F404, F405, F406, F407, F408, F409, F410, F411, F412, F413, F414, F415, F416, F417, F418, F419, F420, F421, F422, F423, F424, F425, F426, F427, F428, F429, F430, F431, F432, F433, F434, F435, F436, F437, F438, F439, F440, F441, F442, F443, F444, F445, F446, F447, F448, F449, F450, F451, F452, F453, F454, F455, F456, F457, F458, F459, F460, F461, F462, F463, F464, F465, F466, F467, F468, F469, F470, F471, F472, F473, F474, F475, F476, F477, F478, F479, F480, F481, F482, F483, F484, F485, F486, F487, F488, F489, F490, F491, F492, F493, F494, F495, F496, F497, F498, F499, F500, F501, F502, F503, F504, F505, F506, F507, F508, F509, F510, F511, F512, F513, F514, F515, F516, F517, F518, F519, F520, F521, F522, F523, F524, F525, F526, F527, F528, F529, F530, F531, F532, F533, F534, F535, F536, F537, F538, F539, F540, F541, F542, F543, F544, F545, F546, F547, F548, F549, F550, F551, F552, F553, F554, F555, F556, F557, F558, F559, F560, F561, F562, F563, F564, F565, F566, F567, F568, F569, F570, F571, F572, F573, F574, F575, F576, F577, F578, F579, F580, F581, F582, F583, F584, F585, F586, F587, F588, F589, F590, F591, F592, F593, F594, F595, F596, F597, F598, F599, F600, F601, F602, F603, F604, F605, F606, F607, F608, F609, F610, F611, F612, F613, F614, F615, F616, F617, F618, F619, F620, F621, F622, F623, F624, F625, F626, F627, F628, F629, F630, F631, F632, F633, F634, F635, F636, F637, F638, F639, F640, F641, F642, F643, F644, F645, F646, F647, F648, F649, F650, F651, F652, F653, F654, F655, F656, F657, F658, F659, F660, F661, F662, F663, F664, F665, F666, F667, F668, F669, F670, F671, F672, F673, F674, F675, F676, F677, F678, F679, F680, F681, F682, F683, F684, F685, F686, F687, F688, F689, F690, F691, F692, F693, F694, F695, F696, F697, F698, F699, F700, F701, F702, F703, F704, F705, F706, F707, F708, F709, F710, F711, F712, F713, F714, F715, F716, F717, F718, F719, F720, F721, F722, F723, F724, F725, F726, F727, F728, F729, F730, F731, F732, F733, F734, F735, F736, F737, F738, F739, F740, F741, F742, F743, F744, F745, F746, F747, F748, F749, F750, F751, F752, F753, F754, F755, F756, F757, F758, F759, F760, F761, F762, F763, F764, F765, F766, F767, F768, F769, F770, F771, F772, F773, F774, F775, F776, F777, F778, F779, F780, F781, F782, F783, F784, F785, F786, F787, F788, F789, F790, F791, F792, F793, F794, F795, F796, F797, F798, F799, F800, F801, F802, F803, F804, F805, F806, F807, F808, F809, F810, F811, F812, F813, F814, F815, F816, F817, F818, F819, F820, F821, F822, F823, F824, F825, F826, F827, F828, F829, F830, F831, F832, F833, F834, F835, F836, F837, F838, F839, F840, F841, F842, F843, F844, F845, F846, F847, F848, F849, F850, F851, F852, F853, F854, F855, F856, F857, F858, F859, F860, F861, F862, F863, F864, F865, F866, F867, F868, F869, F870, F871, F872, F873, F874, F875, F876, F877, F878, F879, F880, F881, F882, F883, F884, F885, F886, F887, F888, F889, F890, F891, F892, F893, F894, F895, F896, F897, F898, F899, F900, F901, F902, F903, F904, F905, F906, F907, F908, F909, F910, F911, F912, F913, F914, F915, F916, F917, F918, F919, F920, F921, F922, F923, F924, F925, F926, F927, F928, F929, F930, F931, F932, F933, F934, F935, F936, F937, F938, F939, F940, F941, F942, F943, F944, F945, F946, F947, F948, F949, F950, F951, F952, F953, F954, F955, F956, F957, F958, F959, F960, F961, F962, F963, F964, F965, F966, F967, F968, F969, F970, F971, F972, F973, F974, F975, F976, F977, F978, F979, F980, F981, F982, F983, F984, F985, F986, F987, F988, F989, F990, F991, F992, F993, F994, F995, F996, F997, F998, F999, F1000, F1001, F1002, F1003, F1004, F1005, F1006, F1007, F1008, F1009, F1010, F1011, F1012, F1013, F1014, F1015, F1016, F1017, F1018, F1019, F1020, F1021, F1022, F1023, F1024, F1025, F1026, F1027, F1028, F1029, F1030, F1031, F1032, F1033, F1034, F1035, F1036, F1037, F1038, F1039, F1040, F1041, F1042, F1043, F1044, F1045, F1046, F1047, F1048, F1049, F1050, F1051, F1052, F1053, F1054, F1055, F1056, F1057, F1058, F1059, F1060, F1061, F1062, F1063, F1064, F1065, F1066, F1067, F1068, F1069, F1070, F1071, F1072, F1073, F1074, F1075, F1076, F1077, F1078, F1079, F1080, F1081, F1082, F1083, F1084, F1085, F1086, F1087, F1088, F1089, F1090, F1091, F1092, F1093, F1094, F1095, F1096, F1097, F1098, F1099, F1100, F1101, F1102, F1103, F1104, F1105, F1106, F1107, F1108, F1109, F1110, F1111, F1112, F1113, F1114, F1115, F1116, F1117, F1118, F1119, F1120, F1121, F1122, F1123, F1124, F1125, F1126, F1127, F1128, F1129, F1130, F1131, F1132, F1133, F1134, F1135, F1136, F1137, F1138, F1139, F1140, F1141, F1142, F1143, F1144, F1145, F1146, F1147, F1148, F1149, F1150, F1151, F1152, F1153, F1154, F1155, F1156, F1157, F1158, F1159, F1160, F1161, F1162, F1163, F1164, F1165, F1166, F1167, F1168, F1169, F1170, F1171, F1172, F1173, F1174, F1175, F1176, F1177, F1178, F1179, F1180, F1181, F1182, F1183, F1184, F1185, F1186, F1187, F1188, F1189, F1190, F1191, F1192, F1193, F1194, F1195, F1196, F1197, F1198, F1199, F1200, F1201, F1202, F1203, F1204, F1205, F1206, F1207, F1208, F1209, F1210, F1211, F1212, F1213, F1214, F1215, F1216, F1217, F1218, F1219, F1220, F1221, F1222, F1223, F1224, F1225, F1226, F1227, F1228, F1229, F1230, F1231, F1232, F1233, F1234, F1235, F1236, F1237, F1238, F1239, F1240, F1241, F1242, F1243, F1244, F1245, F1246, F1247, F1248, F1249, F1250, F1251, F1252, F1253, F1254, F1255, F1256, F1257, F1258, F1259, F1260, F1261, F1262, F1263, F1264, F1265, F1266, F1267, F1268, F1269, F1270, F1271, F1272, F1273, F1274, F1275, F1276, F1277, F1278, F1279, F1280, F1281, F1282, F1283, F1284, F1285, F1286, F1287, F1288, F1289, F1290, F1291, F1292, F1293, F1294, F1295, F1296, F1297, F1298, F1299, F1300, F1301, F1302, F1303, F1304, F1305, F1306, F1307, F1308, F1309, F1310, F1311, F1312, F1313, F1314, F1315, F1316, F1317, F1318, F1319, F1320, F1321, F1322, F1323, F1324, F1325, F1326, F1327, F1328, F1329, F1330, F1331, F1332, F1333, F1334, F1335, F1336, F1337, F1338, F1339, F1340, F1341, F1342, F1343, F1344, F1345, F1346, F1347, F1348, F1349, F1350, F1351, F1352, F1353, F1354, F1355, F1356, F1357, F1358, F1359, F1360, F1361, F1362, F1363, F1364, F1365, F1366, F1367, F1368, F1369, F1370, F1371, F1372, F1373, F1374, F1375, F1376, F1377, F1378, F1379, F1380, F1381, F1382, F1383, F1384, F1385, F1386, F1387, F1388, F1389, F1390, F1391, F1392, F1393, F1394, F1395, F1396, F1397, F1398, F1399, F1400, F1401, F1402, F1403, F1404, F1405, F1406, F1407, F1408, F1409, F1410, F1411, F1412, F1413, F1414, F1415, F1416, F1417, F1418, F1419, F1420, F1421, F1422, F1423, F1424, F1425, F1426, F1427, F1428, F1429, F1430, F1431, F1432, F1433, F1434, F1435, F1436, F1437, F1438, F1439, F1440, F1441, F1442, F1443, F1444, F1445, F1446, F1447, F1448, F1449, F1450, F1451, F1452, F1453, F1454, F1455, F1456, F1457, F1458, F1459, F1460, F1461, F1462, F1463, F1464, F1465, F1466, F1467, F1468, F1469, F1470, F1471, F1472, F1473, F1474, F1475, F1476, F1477, F1478, F1479, F1480, F1481, F1482, F1483, F1484, F1485, F1486, F1487, F1488, F1489, F1490, F1491, F1492, F1493, F1494, F1495, F1496, F1497, F1498, F1499, F1500, F1501, F1502, F1503, F1504, F1505, F1506, F1507, F1508, F1509, F1510, F1511, F1512, F1513, F1514, F1515, F1516, F1517, F1518, F1519, F1520, F1521, F1522, F1523, F1524, F1525, F1526, F1527, F1528, F1529, F1530, F1531, F1532, F1533, F1534, F1535, F1536, F1537, F1538, F1539, F1540, F1541, F1542, F1543, F1544, F1545, F1546, F1547, F1548, F1549, F1550, F1551, F1552, F1553, F1554, F1555, F1556, F1557, F1558, F1559, F1560, F1561, F1562, F1563, F1564, F1565, F1566, F1567, F1568, F1569, F1570, F1571, F1572, F1573, F1574, F1575, F1576, F1577, F1578, F1579, F1580, F1581, F1582, F1583, F1584, F1585, F1586, F1587, F1588, F1589, F1590, F1591, F1592, F1593, F1594, F1595, F1596, F1597, F1598, F1599, F1600, F1601, F1602, F1603, F1604, F1605, F1606, F1607, F1608, F1609, F1610, F1611, F1612, F1613, F1614, F1615, F1616, F1617, F1618, F1619, F1620, F1621, F1622, F1623, F1624, F1625, F1626, F1627, F1628, F1629, F1630, F1631, F1632, F1633, F1634, F1635, F1636, F1637, F1638, F1639, F1640, F1641, F1642, F1643, F1644, F1645, F1646, F1647, F1648, F1649, F1650, F1651, F1652, F1653, F1654, F1655, F1656, F1657, F1658, F1659, F1660, F1661, F1662, F1663, F1664, F1665, F1666, F1667, F1668, F1669, F1670, F1671, F1672, F1673, F1674, F1675, F1676, F1677, F1678, F1679, F1680, F1681, F1682, F1683, F1684, F1685, F1686, F1687, F1688, F1689, F1690, F1691, F1692, F1693, F1694, F1695, F1696, F1697, F1698, F1699, F1700, F1701, F1702, F1703, F1704, F1705, F1706, F1707, F1708, F1709, F1710, F1711, F1712, F1713, F1714, F1715, F1716, F1717, F1718, F1719, F1720, F1721, F1722, F1723, F1724, F1725, F1726, F1727, F1728, F1729, F1730, F1731, F1732, F1733, F1734, F1735, F1736, F1737, F1738, F1739, F1740, F1741, F1742, F1743, F1744, F1745, F1746, F1747, F1748, F1749, F1750, F1751, F1752, F1753, F1754, F1755, F1756, F1757, F1758, F1759, F1760, F1761, F1762, F1763, F1764, F1765, F1766, F1767, F1768, F1769, F1770, F1771, F1772, F1773, F1774, F1775, F1776, F1777, F1778, F1779, F1780, F1781, F1782, F1783, F1784, F1785, F1786, F1787, F1788, F1789, F1790, F1791, F1792, F1793, F1794, F1795, F1796, F1797, F1798, F1799, F1800, F1801, F1802, F1803, F1804, F1805, F1806, F1807, F1808, F1809, F1810, F1811, F1812, F1813, F1814, F1815, F1816, F1817, F1818, F1819, F1820, F1821, F1822, F1823, F1824, F1825, F1826, F1827, F1828, F1829, F1830, F1831, F1832, F1833, F1834, F1835, F1836, F1837, F1838, F1839, F1840, F1841, F1842, F1843, F1844, F1845, F1846, F1847, F1848, F1849, F1850, F1851, F1852, F1853, F1854, F1855, F1856, F1857, F1858, F1859, F1860, F1861, F1862, F1863, F1864, F1865, F1866, F1867, F1868, F1869, F1870, F1871, F1872, F1873, F1874, F1875, F1876, F1877, F1878, F1879, F1880, F1881, F1882, F1883, F1884, F1885, F1886, F1887, F1888, F1889, F1890, F1891, F1892, F1893, F1894, F1895, F1896, F1897, F1898, F1899, F1900, F1901, F1902, F1903, F1904, F1905, F1906, F1907, F1908, F1909, F1910, F1911, F1912, F1913, F1914, F1915, F1916, F1917, F1918, F1919, F1920, F1921, F1922, F1923, F1924, F1925, F1926, F1927, F1928, F1929, F1930, F1931, F1932, F1933, F1934, F1935, F1936, F1937, F1938, F1939, F1940, F1941, F1942, F1943, F1944, F1945, F1946, F1947, F1948, F1949, F1950, F1951, F1952, F1953, F1954, F1955, F1956, F1957, F1958, F1959, F1960, F1961, F1962, F1963, F1964, F1965, F1966, F1967, F1968, F1969, F1970, F1971, F1972, F1973, F1974, F1975, F1976, F1977, F1978, F1979, F1980, F1981, F1982, F1983, F1984, F1985, F1986, F1987, F1988, F1989, F1990, F1991, F1992, F1993, F1994, F1995, F1996, F1997, F1998, F1999, F2000, F2001, F2002, F2003, F2004, F2005, F2006, F2007, F2008, F2009, F2010, F2011, F2012, F2013, F2014, F2015, F2016, F2017, F2018, F2019, F2020, F2021, F2022, F2023, F2024, F2025, F2026, F2027, F2028, F2029, F2030, F2031, F2032, F2033, F2034, F2035, F2036, F2037, F2038, F2039, F2040, F2041, F2042, F2043, F2044, F2045, F2046, F2047, F2048, F2049, F2050, F2051, F2052, F2053, F2054, F2055, F2056, F2057, F2058, F2059, F2060, F2061, F2062, F2063, F2064, F2065, F2066, F2067, F2068, F2069, F2070, F2071, F2072, F2073, F2074, F2075, F2076, F2077, F2078, F2079, F2080, F2081, F2082, F2083, F2084, F2085, F2086, F2087, F2088, F2089, F2090, F2091, F2092, F2093, F2094, F2095, F2096, F2097, F2098, F2099, F2100, F2101, F2102, F2103, F2104, F2105, F2106, F2107, F2108, F2109, F2110, F2111, F2112, F2113, F2114, F2115, F2116, F2117, F2118, F2119, F2120, F2121, F2122, F2123, F2124, F2125, F2126, F2127, F2128, F2129, F2130, F2131, F2132, F2133, F2134, F2135, F2136, F2137, F2138, F2139, F2140, F2141, F2142, F2143, F2144, F2145, F2146, F2147, F2148, F2149, F2150, F2151, F2152, F2153, F2154, F2155, F2156, F2157, F2158, F2159, F2160, F2161, F2162, F2163, F2164, F2165, F2166, F2167, F2168, F2169, F2170, F2171, F2172, F2173, F2174, F2175, F2176, F2177, F2178, F2179, F2180, F2181, F2182, F2183, F2184, F2185, F2186, F2187, F2188, F2189, F2190, F2191, F2192, F2193, F2194, F2195, F2196, F2197, F2198, F2199, F2200, F2201, F2202, F2203, F2204, F2205, F2206, F2207, F2208, F2209, F2210, F2211, F2212, F2213, F2214, F2215, F2216, F2217, F2218, F2219, F2220, F2221, F2222, F2223, F2224, F2225, F2226, F2227, F2228, F2229, F2230, F2231, F2232, F2233, F2234, F2235, F2236, F2237, F2238, F2239, F2240, F2241, F2242, F2243, F2244, F2245, F2246, F2247, F2248, F2249, F2250, F2251, F2252, F2253, F2254, F2255, F2256, F2257, F2258, F2259, F2260, F2261, F2262, F2263, F2264, F2265, F2266, F2267, F2268, F2269, F2270, F2271, F2272, F2273, F2274, F2275, F2276, F2277, F2278, F2279, F2280, F2281, F2282, F2283, F2284, F2285, F2286, F2287, F2288, F2289, F2290, F2291, F2292, F2293, F2294, F2295, F2296, F2297, F2298, F2299, F2300, F2301, F2302, F2303, F2304, F2305, F2306, F2307, F2308, F2309, F2310, F2311, F2312, F2313, F2314, F2315, F2316, F2317, F2318, F2319, F2320, F2321, F2322, F2323, F2324, F2325, F2326, F2327, F2328, F2329, F2330, F2331, F2332, F2333, F2334, F2335, F2336, F2337, F2338, F2339, F2340, F2341, F2342, F2343, F2344, F2345, F2346, F2347, F2348, F2349, F2350, F2351, F2352, F2353, F2354, F2355, F2356, F2357, F2358, F2359, F2360, F2361, F2362, F2363, F2364, F2365, F2366, F2367, F2368, F2369, F2370, F2371, F2372, F2373, F2374, F2375, F2376, F2377, F2378, F2379, F2380, F2381, F2382, F2383, F2384, F2385, F2386, F2387, F2388, F2389, F2390, F2391, F2392, F2393, F2394, F2395, F2396, F2397, F2398, F2399, F2400, F2401, F2402, F2403, F2404, F2405, F2406, F2407, F2408, F2409, F2410, F2411, F2412, F2413, F2414, F2415, F2416, F2417, F2418, F2419, F2420, F2421, F2422, F2423, F2424, F2425, F2426, F2427, F2428, F2429, F2430, F2431, F2432, F2433, F2434, F2435, F2436, F2437, F2438, F2439, F2440, F2441, F2442, F2443, F2444, F2445, F2446, F2447, F2448, F2449, F2450, F2451, F2452, F2453, F2454, F2455, F2456, F2457, F2458, F2459, F2460, F2461, F2462, F2463, F2464, F2465, F2466, F2467, F2468, F2469, F2470, F2471, F2472, F2473, F2474, F2475, F2476, F2477, F2478, F2479, F2480, F2481, F2482, F2483, F2484, F2485, F2486, F2487, F2488, F2489, F2490, F2491, F2492, F2493, F2494, F2495, F2496, F2497, F2498, F2499, F2500, F2501, F2502, F2503, F2504, F2505, F2506, F2507, F2508, F2509, F2510, F2511, F2512, F2513, F2514, F2515, F2516, F2517, F2518, F2519, F2520, F2521, F2522, F2523, F2524, F2525, F2526, F2527, F2528, F2529, F2530, F2531, F2532, F2533, F2534, F2535, F2536, F2537, F2538, F2539, F2540, F2541, F2542, F2543, F2544, F2545, F2546, F2547, F2548, F2549, F2550, F2551, F2552, F2553, F2554, F2555, F2556, F2557, F2558, F2559, F2560, F2561, F2562, F2563, F2564, F2565, F2566, F2567, F2568, F2569, F2570, F2571, F2572, F2573, F2574, F2575, F2576, F2577, F2578, F2579, F2580, F2581, F2582, F2583, F2584, F2585, F2586, F2587, F2588, F2589, F2590, F2591, F2592, F2593, F2594, F2595, F2596, F2597, F2598, F2599, F2600, F2601, F2602, F2603, F2604, F2605, F2606, F2607, F2608, F2609, F2610, F2611, F2612, F2613, F2614, F2615, F2616, F2617, F2618, F2619, F2620, F2621, F2622, F2623, F2624, F2625, F2626, F2627, F2628, F2629, F2630, F2631, F2632, F2633, F2634, F2635, F2636, F2637, F2638, F2639, F2640, F2641, F2642, F2643, F2644, F2645, F2646, F2647, F2648, F2649, F2650, F2651, F2652, F2653, F2654, F2655, F2656, F2657, F2658, F2659, F2660, F2661, F2662, F2663, F2664, F2665, F2666, F2667, F2668, F2669, F2670, F2671, F2672, F2673, F2674, F2675, F2676, F2677, F2678, F2679, F2680, F2681, F2682, F2683, F2684, F2685, F2686, F2687, F2688, F2689, F2690, F2691, F2692, F2693, F2694, F2695, F2696, F2697, F2698, F2699, F2700, F2701, F2702, F2703, F2704, F2705, F2706, F2707, F2708, F2709, F2710, F2711, F2712, F2713, F2714, F2715, F2716, F2717, F2718, F2719, F2720, F2721, F2722, F2723, F2724, F2725, F2726, F2727, F2728, F2729, F2730, F2731, F2732, F2733, F2734, F2735, F2736, F2737, F2738, F2739, F2740, F2741, F2742, F2743, F2744, F2745, F2746, F2747, F2748, F2749, F2750, F2751, F2752, F2753, F2754, F2755, F2756, F2757, F2758, F2759, F2760, F2761, F2762, F2763, F2764, F2765, F2766, F2767, F2768, F2769, F2770, F2771, F2772, F2773, F2774, F2775, F2776, F2777, F2778, F2779, F2780, F2781, F2782, F2783, F2784, F2785, F2786, F2787, F2788, F2789, F2790, F2791, F2792, F2793, F2794, F2795, F2796, F2797, F2798, F2799, F2800, F2801, F2802, F2803, F2804, F2805, F2806, F2807, F2808, F2809, F2810, F2811, F2812, F2813, F2814, F2815, F2816, F2817, F2818, F2819, F2820, F2821, F2822, F2823, F2824, F2825, F2826, F2827, F2828, F2829, F2830, F2831, F2832, F2833, F2834, F2835, F2836, F2837, F2838, F2839, F2840, F2841, F2842, F2843, F2844, F2845, F2846, F2847, F2848, F2849, F2850, F2851, F2852, F2853, F2854, F2855, F2856, F2857, F2858, F2859, F2860, F2861, F2862, F2863, F2864, F2865, F2866, F2867, F2868, F2869, F2870, F2871, F2872, F2873, F2874, F2875, F2876, F2877, F2878, F2879, F2880, F2881, F2882, F2883, F2884, F2885, F2886, F2887, F2888, F2889, F2890, F2891, F2892, F2893, F2894, F2895, F2896, F2897, F2898, F2899, F2900, F2901, F2902, F2903, F2904, F2905, F2906, F2907, F2908, F2909, F2910, F2911, F2912, F2913, F2914, F2915, F2916, F2917, F2918, F2919, F2920, F2921, F2922, F2923, F2924, F2925, F2926, F2927, F2928, F2929, F2930, F2931, F2932, F2933, F2934, F2935, F2936, F2937, F2938, F2939, F2940, F2941, F2942, F2943, F2944, F2945, F2946, F2947, F2948, F2949, F2950, F2951, F2952, F2953, F2954, F2955, F2956, F2957, F2958, F2959, F2960, F2961, F2962, F2963, F2964, F2965, F2966, F2967, F2968, F2969, F2970, F2971, F2972, F2973, F2974, F2975, F2976, F2977, F2978, F2979, F2980, F2981, F2982, F2983, F2984, F2985, F2986, F2987, F2988, F2989, F2990, F2991, F2992, F2993, F2994, F2995, F2996, F2997, F2998, F2999, F3000, F3001, F3002, F3003, F3004, F3005, F3006, F3007, F3008, F3009, F3010, F3011, F3012, F3013, F3014, F3015, F3016, F3017, F3018, F3019, F3020, F3021, F3022, F3023, F3024, F3025, F3026, F3027, F3028, F3029, F3030, F3031, F3032, F3033, F3034, F3035, F3036, F3037, F3038, F3039, F3040, F3041, F3042, F3043, F3044, F3045, F3046, F3047, F3048, F3049, F3050, F3051, F3052, F3053, F3054, F3055, F3056, F3057, F3058, F3059, F3060, F3061, F3062, F3063, F3064, F3065, F3066, F3067, F3068, F3069, F3070, F3071, F3072, F3073, F3074, F3075, F3076, F3077, F3078, F3079, F3080, F3081, F3082, F3083, F3084, F3085, F3086, F3087, F3088, F3089, F3090, F3091, F3092, F3093, F3094, F3095, F3096, F3097, F3098, F3099, F3100, F3101, F3102, F3103, F3104, F3105, F3106, F3107, F3108, F3109, F3110, F3111, F3112, F3113, F3114, F3115, F3116, F3117, F3118, F3119, F3120, F3121, F3122, F3123, F3124, F3125, F3126, F3127, F3128, F3129, F3130, F3131, F3132, F3133, F3134, F3135, F3136, F3137, F3138, F3139, F3140, F3141, F3142, F3143, F3144, F3145, F3146, F3147, F3148, F3149, F3150, F3151, F3152, F3153, F3154, F3155, F3156, F3157, F3158, F3159, F3160, F3161, F3162, F3163, F3164, F3165, F3166, F3167, F3168, F3169, F3170, F3171, F3172, F3173, F3174, F3175, F3176, F3177, F3178, F3179, F3180, F3181, F3182, F3183, F3184, F3185, F3186, F3187, F3188, F3189, F3190, F3191, F3192, F3193, F3194, F3195, F3196, F3197, F3198, F3199, F3200, F3201, F3202, F3203, F3204, F3205, F3206, F3207, F3208, F3209, F3210, F3211, F3212, F3213, F3214, F3215, F3216, F3217, F3218, F3219, F3220, F3221, F3222, F3223, F3224, F3225, F3226, F3227, F3228, F3229, F3230, F3231, F3232, F3233, F3234, F3235, F3236, F3237, F3238, F3239, F3240, F3241, F3242, F3243, F3244, F3245, F3246, F3247, F3248, F3249, F3250, F3251, F3252, F3253, F3254, F3255, F3256, F3257, F3258, F3259, F3260, F3261, F3262, F3263, F3264, F3265, F3266, F3267, F3268, F3269, F3270, F3271, F3272, F3273, F3274, F3275, F3276, F3277, F3278, F3279, F3280, F3281, F3282, F3283, F3284, F3285, F3286, F3287, F3288, F3289, F3290, F3291, F3292, F3293, F3294, F3295, F3296, F3297, F3298, F3299, F3300, F3301, F3302, F3303, F3304, F3305, F3306, F3307, F3308, F3309, F3310, F3311, F3312, F3313, F3314, F3315, F3316, F3317, F3318, F3319, F3320, F3321, F3322, F3323, F3324, F3325, F3326, F3327, F3328, F3329, F3330, F3331, F3332, F3333, F3334, F3335, F3336, F3337, F3338, F3339, F3340, F3341, F3342, F3343, F3344, F3345, F3346, F3347, F3348, F3349, F3350, F3351, F3352, F3353, F3354, F3355, F3356, F3357, F3358, F3359, F3360, F3361, F3362, F3363, F3364, F3365, F3366, F3367, F3368, F3369, F3370, F3371, F3372, F3373, F3374, F3375, F3376, F3377, F3378, F3379, F3380, F3381, F3382, F3383, F3384, F3385, F3386, F3387, F3388, F3389, F3390, F3391, F3392, F3393, F3394, F3395, F3396, F3397, F3398, F3399, F3400, F3401, F3402, F3403, F3404, F3405, F3406, F3407, F3408, F3409, F3410, F3411, F3412, F3413, F3414, F3415, F3416, F3417, F3418, F3419, F3420, F3421, F3422, F3423, F3424, F3425, F3426, F3427, F3428, F3429, F3430, F3431, F3432, F3433, F3434, F3435, F3436, F3437, F3438, F3439, F3440, F3441, F3442, F3443, F3444, F3445, F3446, F3447, F3448, F3449, F3450, F3451, F3452, F3453, F3454, F3455, F3456, F3457, F3458, F3459, F3460, F3461, F3462, F3463, F3464, F3465, F3466, F3467, F3468, F3469, F3470, F3471, F3472, F3473, F3474, F3475, F3476, F3477, F3478, F3479, F3480, F3481, F3482, F3483, F3484, F3485, F3486, F3487, F3488, F3489, F3490, F3491, F3492, F3493, F3494, F3495, F3496, F3497, F3498, F3499, F3500, F3501, F3502, F3503, F3504, F3505, F3506, F3507, F3508, F3509, F3510, F3511, F3512, F3513, F3514, F3515, F3516, F3517, F3518, F3519, F3520, F3521, F3522, F3523, F3524, F3525, F3526, F3527, F3528, F3529, F3530, F3531, F3532, F3533, F3534, F3535, F3536, F3537, F3538, F3539, F3540, F3541, F3542, F3543, F3544, F3545, F3546, F3547, F3548, F3549, F3550, F3551, F3552, F3553, F3554, F3555, F3556, F3557, F3558, F3559, F3560, F3561, F3562, F3563, F3564, F3565, F3566, F3567, F3568, F3569, F3570, F3571, F3572, F3573, F3574, F3575, F3576, F3577, F3578, F3579, F3580, F3581, F3582, F3583, F3584, F3585, F3586, F3587, F3588, F3589, F3590, F3591, F3592, F3593, F3594, F3595, F3596, F3597, F3598, F3599, F3600, F3601, F3602, F3603, F3604, F3605, F3606, F3607, F3608, F3609, F3610, F3611, F3612, F3613, F3614, F3615, F3616, F3617, F3618, F3619, F3620, F3621, F3622, F3623, F3624, F3625, F3626, F3627, F3628, F3629, F3630, F3631, F3632, F3633, F3634, F3635, F3636, F3637, F3638, F3639, F3640, F3641, F3642, F3643, F3644, F3645, F3646, F3647, F3648, F3649, F3650, F3651, F3652, F3653, F3654, F3655, F3656, F3657, F3658, F3659, F3660, F3661, F3662, F3663, F3664, F3665, F3666, F3667, F3668, F3669, F3670, F3671, F3672, F3673, F3674, F3675, F3676, F3677, F3678, F3679, F3680, F3681, F3682, F3683, F3684, F3685, F3686, F3687, F3688, F3689, F3690, F3691, F3692, F3693, F3694, F3695, F3696, F3697, F3698, F3699, F3700, F3701, F3702, F3703, F3704, F3705, F3706, F3707, F3708, F3709, F3710, F3711, F3712, F3713, F3714, F3715, F3716, F3717, F3718, F3719, F3720, F3721, F3722, F3723, F3724, F3725, F3726, F3727, F3728, F3729, F3730, F3731, F3732, F3733, F3734, F3735, F3736, F3737, F3738, F3739, F3740, F3741, F3742, F3743, F3744, F3745, F3746, F3747, F3748, F3749, F3750, F3751, F3752, F3753, F3754, F3755, F3756, F3757, F3758, F3759, F3760, F3761, F3762, F3763, F3764, F3765, F3766, F3767, F3768, F3769, F3770, F3771, F3772, F3773, F3774, F3775, F3776, F3777, F3778, F3779, F3780, F3781, F3782, F3783, F3784, F3785, F3786, F3787, F3788, F3789, F3790, F3791, F3792, F3793, F3794, F3795, F3796, F3797, F3798, F3799, F3800, F3801, F3802, F3803, F3804, F3805, F3806, F3807, F3808, F3809, F3810, F3811, F3812, F3813, F3814, F3815, F3816, F3817, F3818, F3819, F3820, F3821, F3822, F3823, F3824, F3825, F3826, F3827, F3828, F3829, F3830, F3831, F3832, F3833, F3834, F3835, F3836, F3837, F3838, F3839, F3840, F3841, F3842, F3843, F3844, F3845, F3846, F3847, F3848, F3849, F3850, F3851, F3852, F3853, F3854, F3855, F3856, F3857, F3858, F3859, F3860, F3861, F3862, F3863, F3864, F3865, F3866, F3867, F3868, F3869, F3870, F3871, F3872, F3873, F3874, F3875, F3876, F3877, F3878, F3879, F3880, F3881, F3882, F3883, F3884, F3885, F3886, F3887, F3888, F3889, F3890, F3891, F3892, F3893, F3894, F3895, F3896, F3897, F3898, F3899, F3900, F3901, F3902, F3903, F3904, F3905, F3906, F3907, F3908, F3909, F3910, F3911, F3912, F3913, F3914, F3915, F3916, F3917, F3918, F3919, F3920, F3921, F3922, F3923, F3924, F3925, F3926, F3927, F3928, F3929, F3930, F3931, F3932, F3933, F3934, F3935, F3936, F3937, F3938, F3939, F3940, F3941, F3942, F3943, F3944, F3945, F3946, F3947, F3948, F3949, F3950, F3951, F3952, F3953, F3954, F3955, F3956, F3957, F3958, F3959, F3960, F3961, F3962, F3963, F3964, F3965, F3966, F3967, F3968, F3969, F3970, F3971, F3972, F3973, F3974, F3975, F3976, F3977, F3978, F3979, F3980, F3981, F3982, F3983, F3984, F3985, F3986, F3987, F3988, F3989, F3990, F3991, F3992, F3993, F3994, F3995, F3996, F3997, F3998, F3999, F4000, F4001, F4002, F4003, F4004, F4005, F4006, F4007, F4008, F4009, F4010, F4011, F4012, F4013, F4014, F4015, F4016, F4017, F4018, F4019, F4020, F4021, F4022, F4023, F4024, F4025, F4026, F4027, F4028, F4029, F4030, F4031, F4032, F4033, F4034, F4035, F4036, F4037, F4038, F4039, F4040, F4041, F4042, F4043, F4044, F4045, F4046, F4047, F4048, F4049, F4050, F4051, F4052, F4053, F4054, F4055, F4056, F4057, F4058, F4059, F4060, F4061, F4062, F4063, F4064, F4065, F4066, F4067, F4068, F4069, F4070, F4071, F4072, F4073, F4074, F4075, F4076, F4077, F4078, F4079, F4080, F4081, F4082, F4083, F4084, F4085, F4086, F4087, F4088, F4089, F4090, F4091, F4092, F4093, F4094, F4095, F4096, F4097, F4098, F4099, F4100, F4101, F4102, F4103, F4104, F4105, F4106, F4107, F4108, F4109, F4110, F4111, F4112, F4113, F4114, F4115, F4116, F4117, F4118, F4119, F4120, F4121, F4122, F4123, F4124, F4125, F4126, F4127, F4128, F4129, F4130, F4131, F4132, F4133, F4134, F4135, F4136, F4137, F4138, F4139, F4140, F4141, F4142, F4143, F4144, F4145, F4146, F4147, F4148, F4149, F4150, F4151, F4152, F4153, F4154, F4155, F4156, F4157, F4158, F4159, F4160, F4161, F4162, F4163, F4164, F4165, F4166, F4167, F4168, F4169, F4170, F4171, F4172, F4173, F4174, F4175, F4176, F4177, F4178, F4179, F4180, F4181, F4182, F4183, F4184, F4185, F4186, F4187, F4188, F4189, F4190, F4191, F4192, F4193, F4194, F4195, F4196, F4197, F4198, F4199, F4200, F4201, F4202, F4203, F4204, F4205, F4206, F4207, F4208, F4209, F4210, F4211, F4212, F4213, F4214, F4215, F4216, F4217, F4218, F4219, F4220, F4221, F4222, F4223, F4224, F4225, F4226, F4227, F4228, F4229, F4230, F4231, F4232, F4233, F4234, F4235, F4236, F4237, F4238, F4239, F4240, F4241, F4242, F4243, F4244, F4245, F4246, F4247, F4248, F4249, F4250, F4251, F4252, F4253, F4254, F4255, F4256, F4257, F4258, F4259, F4260, F4261, F4262, F4263, F4264, F4265, F4266, F4267, F4268, F4269, F4270, F4271, F4272, F4273, F4274, F4275, F4276, F4277, F4278, F4279, F4280, F4281, F4282, F4283, F4284, F4285, F4286, F4287, F4288, F4289, F4290, F4291, F4292, F4293, F4294, F4295, F4296, F4297, F4298, F4299, F4300, F4301, F4302, F4303, F4304, F4305, F4306, F4307, F4308, F4309, F4310, F4311, F4312, F4313, F4314, F4315, F4316, F4317, F4318, F4319, F4320, F4321, F4322, F4323, F4324, F4325, F4326, F4327, F4328, F4329, F4330, F4331, F4332, F4333, F4334, F4335, F4336, F4337, F4338, F4339, F4340, F4341, F4342, F4343, F4344, F4345, F4346, F4347, F4348, F4349, F4350, F4351, F4352, F4353, F4354, F4355, F4356, F4357, F4358, F4359, F4360, F4361, F4362, F4363, F4364, F4365, F4366, F4367, F4368, F4369, F4370, F4371, F4372, F4373, F4374, F4375, F4376, F4377, F4378, F4379, F4380, F4381, F4382, F4383, F4384, F4385, F4386, F4387, F4388, F4389, F4390, F4391, F4392, F4393, F4394, F4395, F4396, F4397, F4398, F4399, F4400, F4401, F4402, F4403, F4404, F4405, F4406, F4407, F4408, F4409, F4410, F4411, F4412, F4413, F4414, F4415, F4416, F4417, F4418, F4419, F4420, F4421, F4422, F4423, F4424, F4425, F4426, F4427, F4428, F4429, F4430, F4431, F4432, F4433, F4434, F4435, F4436, F4437, F4438, F4439, F4440, F4441, F4442, F4443, F4444, F4445, F4446, F4447, F4448, F4449, F4450, F4451, F4452, F4453, F4454, F4455, F4456, F4457, F4458, F4459, F4460, F4461, F4462, F4463, F4464, F4465, F4466, F4467, F4468, F4469, F4470, F4471, F4472, F4473, F4474, F4475, F4476, F4477, F4478, F4479, F4480, F4481, F4482, F4483, F4484, F4485, F4486, F4487, F4488, F4489, F4490, F4491, F4492, F4493, F4494, F4495, F4496, F4497, F4498, F4499, F4500, F4501, F4502, F4503, F4504, F4505, F4506, F4507, F4508, F4509, F4510, F4511, F4512, F4513, F4514, F4515, F4516, F4517, F4518, F4519, F4520, F4521, F4522, F4523, F4524, F4525, F4526, F4527, F4528, F4529, F4530, F4531, F4532, F4533, F4534, F4535, F4536, F4537, F4538, F4539, F4540, F4541, F4542, F4543, F4544, F4545, F4546, F4547, F4548, F4549, F4550, F4551, F4552, F4553, F4554, F4555, F4556, F4557, F4558, F4559, F4560, F4561, F4562, F4563, F4564, F4565, F4566, F4567, F4568, F4569, F4570, F4571, F4572, F4573, F4574, F4575, F4576, F4577, F4578, F4579, F4580, F4581, F4582, F4583, F4584, F4585, F4586, F4587, F4588, F4589, F4590, F4591, F4592, F4593, F4594, F4595, F4596, F4597, F4598, F4599, F4600, F4601, F4602, F4603, F4604, F4605, F4606, F4607, F4608, F4609, F4610, F4611, F4612, F4613, F4614, F4615, F4616, F4617, F4618, F4619, F4620, F4621, F4622, F4623, F4624, F4625, F4626, F4627, F4628, F4629, F4630, F4631, F4632, F4633, F4634, F4635, F4636, F4637, F4638, F4639, F4640, F4641, F4642, F4643, F4644, F4645, F4646, F4647, F4648, F4649, F4650, F4651, F4652, F4653, F4654, F4655, F4656, F4657, F4658, F4659, F4660, F4661, F4662, F4663, F4664, F4665, F4666, F4667, F4668, F4669, F4670, F4671, F4672, F4673, F4674, F4675, F4676, F4677, F4678, F4679, F4680, F4681, F4682, F4683, F4684, F4685, F4686, F4687, F4688, F4689, F4690, F4691, F4692, F4693, F4694, F4695, F4696, F4697, F4698, F4699, F4700, F4701, F4702, F4703, F4704, F4705, F4706, F4707, F4708, F4709, F4710, F4711, F4712, F4713, F4714, F4715, F4716, F4717, F4718, F4719, F4720, F4721, F4722, F4723, F4724, F4725, F4726, F4727, F4728, F4729, F4730, F4731, F4732, F4733, F4734, F4735, F4736, F4737, F4738, F4739, F4740, F4741, F4742, F4743, F4744, F4745, F4746, F4747, F4748, F4749, F4750, F4751, F4752, F4753, F4754, F4755, F4756, F4757, F4758, F4759, F4760, F4761, F4762, F4763, F4764, F4765, F4766, F4767, F4768, F4769, F4770, F4771, F4772, F4773, F4774, F4775, F4776, F4777, F4778, F4779, F4780, F4781, F4782, F4783, F4784, F4785, F4786, F4787, F4788, F4789, F4790, F4791, F4792, F4793, F4794, F4795, F4796, F4797, F4798, F4799, F4800, F4801, F4802, F4803, F4804, F4805, F4806, F4807, F4808, F4809, F4810, F4811, F4812, F4813, F4814, F4815, F4816, F4817, F4818, F4819, F4820, F4821, F4822, F4823, F4824, F4825, F4826, F4827, F4828, F4829, F4830, F4831, F4832, F4833, F4834, F4835, F4836, F4837, F4838, F4839, F4840, F4841, F4842, F4843, F4844, F4845, F4846, F4847, F4848, F4849, F4850, F4851, F4852, F4853, F4854, F4855, F4856, F4857, F4858, F4859, F4860, F4861, F4862, F4863, F4864, F4865, F4866, F4867, F4868, F4869, F4870, F4871, F4872, F4873, F4874, F4875, F4876, F4877, F4878, F4879, F4880, F4881, F4882, F4883, F4884, F4885, F4886, F4887, F4888, F4889, F4890, F4891, F4892, F4893, F4894, F4895, F4896, F4897, F4898, F4899, F4900, F4901, F4902, F4903, F4904, F4905, F4906, F4907, F4908, F4909, F4910, F4911, F4912, F4913, F4914, F4915, F4916, F4917, F4918, F4919, F4920, F4921, F4922, F4923, F4924, F4925, F4926, F4927, F4928, F4929, F4930, F4931, F4932, F4933, F4934, F4935, F4936, F4937, F4938, F4939, F4940, F4941, F4942, F4943, F4944, F4945, F4946, F4947, F4948, F4949, F4950, F4951, F4952, F4953, F4954, F4955, F4956, F4957, F4958, F4959, F4960, F4961, F4962, F4963, F4964, F4965, F4966, F4967, F4968, F4969, F4970, F4971, F4972, F4973, F4974, F4975, F4976, F4977, F4978, F4979, F4980, F4981, F4982, F4983, F4984, F4985, F4986, F4987, F4988, F4989, F4990, F4991, F4992, F4993, F4994, F4995, F4996, F4997, F4998, F4999, F5000, F5001, F5002, F5003, F5004, F5005, F5006, F5007, F5008, F5009, F5010, F5011, F5012, F5013, F5014, F5015, F5016, F5017, F5018, F5019, F5020, F5021, F5022, F5023, F5024, F5025, F5026, F5027, F5028, F5029, F5030, F5031, F5032, F5033, F5034, F5035, F5036, F5037, F5038, F5039, F5040, F5041, F5042, F5043, F5044, F5045, F5046, F5047, F5048, F5049, F5050, F5051, F5052, F5053, F5054, F5055, F5056, F5057, F5058, F5059, F5060, F5061, F5062, F5063, F5064, F5065, F5066, F5067, F5068, F5069, F5070, F5071, F5072, F5073, F5074, F5075, F5076, F5077, F5078, F5079, F5080, F5081, F5082, F5083, F5084, F5085, F5086, F5087, F5088, F5089, F5090, F5091, F5092, F5093, F5094, F5095, F5096, F5097, F5098, F5099, F5100, F5101, F5102, F5103, F5104, F5105, F5106, F5107, F5108, F5109, F5110, F5111, F5112, F5113, F5114, F5115, F5116, F5117, F5118, F5119, F5120, F5121, F5122, F5123, F5124, F5125, F5126, F5127, F5128, F5129, F5130, F5131, F5132, F5133, F5134, F5135, F5136, F5137, F5138, F5139, F5140, F5141, F5142, F5143, F5144, F5145, F5146, F5147, F5148, F5149, F5150, F5151, F5152, F5153, F5154, F5155, F5156, F5157, F5158, F5159, F5160, F5161, F5162, F5163, F5164, F5165, F5166, F5167, F5168, F5169, F5170, F5171, F5172, F5173, F5174, F5175, F5176, F5177, F5178, F5179, F5180, F5181, F5182, F5183, F5184, F5185, F5186, F5187, F5188, F5189, F5190, F5191, F5192, F5193, F5194, F5195, F5196, F5197, F5198, F5199, F5200, F5201, F5202, F5203, F5204, F5205, F5206, F5207, F5208, F5209, F5210, F5211, F5212, F5213, F5214, F5215, F5216, F5217, F5218, F5219, F5220, F5221, F5222, F5223, F5224, F5225, F5226, F5227, F5228, F5229, F5230, F5231, F5232, F5233, F5234, F5235, F5236, F5237, F5238, F5239, F5240, F5241, F5242, F5243, F5244, F5245, F5246, F5247, F5248, F5249, F5250, F5251, F5252, F5253, F5254, F5255, F5256, F5257, F5258, F5259, F5260, F5261, F5262, F5263, F5264, F5265, F5266, F5267,
 };

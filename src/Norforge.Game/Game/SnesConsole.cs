@@ -46,12 +46,17 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
         coroutine_state_0 = 1;   // begins with the reset
     }
 
+    /// <summary>Left with right, up with down: no controller can, but the recorded runs of tools/TasCheck do.</summary>
+    public bool BothWays { get; init; }
+
     /// <param name="buttons">B Y Select Start Up Down Left Right A X L R, from bit 0.</param>
     public void RunFrame(int buttons)
     {
-        // Not both ways at once: no controller can
-        if ((buttons & 0x30) == 0x30) buttons ^= 0x30;
-        if ((buttons & 0xc0) == 0xc0) buttons ^= 0xc0;
+        if (!BothWays)
+        {
+            if ((buttons & 0x30) == 0x30) buttons ^= 0x30;
+            if ((buttons & 0xc0) == 0xc0) buttons ^= 0xc0;
+        }
         _buttons = buttons;
         bug_fix_counter = 1;
         GameLoop.RunOneFrame();

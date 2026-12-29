@@ -42,9 +42,6 @@ public static unsafe partial class GameCode
         0x10, 0x10, 0x20, 0x20, 0x30, 0x30, 0x40, 0x40,
     ]);
     private static readonly ushort g_word_A9C544 = 1;
-    private static readonly ConstTable<sbyte> g_byte_A9F56A = Table<sbyte>([
-        0x10, 0xf, 0xe, 0xd, 0xc, 0xb, 0xa, 9, 8, 7, 6, 5, 4, 3, 2, 1,
-    ]);
     private static readonly delegate*<void>[] off_A9B887 =
     [
         &MotherBomb_FiringDeathBeam_0, &MotherBomb_FiringDeathBeam_1, &MotherBomb_FiringDeathBeam_2,
@@ -7087,48 +7084,6 @@ public static unsafe partial class GameCode
         return (byte)(Get_Shitroid(cur_enemy_index)->shitr_var_02 >= 0x400 || Sign16(samus_x_pos - 128) ? 1 : 0);
     }
 
-    public static void Shitroid_GraduallyAccelerateTowardsPt(ushort k, ushort j, ushort r18, ushort r20, ushort r26)  // 0xA9F46B
-    {
-        short v3;
-        short v5;
-        short v6;
-        short shitr_var_C;
-        short v9;
-        ushort r24 = (ushort)g_byte_A9F56A[j];
-        Shitroid_GraduallyAccelerateHoriz(k, r18, r24, r26);
-        Enemy_Shitroid* E = Get_Shitroid(k);
-        v3 = (short)(E->@base.y_pos - r20);
-        if (v3 != 0)
-            if (v3 >= 0)
-            {
-                ushort RegWord = SnesDivide((ushort)v3, (byte)r24);
-                if (RegWord == 0)
-                    RegWord = 1;
-                ushort r22 = RegWord;
-                shitr_var_C = (short)E->shitr_var_C;
-                if (shitr_var_C >= 0)
-                    shitr_var_C = (short)(shitr_var_C - 8 - r22);
-                v9 = (short)(shitr_var_C - r22);
-                if (Sign16(v9 + 1280))
-                    v9 = -1280;
-                E->shitr_var_C = (ushort)v9;
-            }
-            else
-            {
-                ushort v4 = SnesDivide((ushort)(r20 - E->@base.y_pos), (byte)r24);
-                if (v4 == 0)
-                    v4 = 1;
-                ushort r22 = v4;
-                v5 = (short)E->shitr_var_C;
-                if (v5 < 0)
-                    v5 += (short)(r22 + 8);
-                v6 = (short)(r22 + v5);
-                if (!Sign16(v6 - 1280))
-                    v6 = 1280;
-                E->shitr_var_C = (ushort)v6;
-            }
-    }
-
     public static void Shitroid_Func_GraduallyAccelerateTowards0x400(ushort k, ushort j, ushort r18, ushort r20)  // 0xA9F451
     {
         Shitroid_GraduallyAccelerateTowardsPt(k, j, r18, r20, 1024);
@@ -7142,61 +7097,6 @@ public static unsafe partial class GameCode
     public static void Shitroid_GraduallyAccelerateTowards0x10(ushort k, ushort j, ushort r18, ushort r20)  // 0xA9F466
     {
         Shitroid_GraduallyAccelerateTowardsPt(k, j, r18, r20, 16);
-    }
-
-    public static void Shitroid_GraduallyAccelerateHoriz(ushort k, ushort r18, ushort r24, ushort r26)  // 0xA9F4E6
-    {
-        short v2;
-        short v4;
-        sbyte v5;
-        short v7;
-        short shitr_var_B;
-        short v11;
-        Enemy_Shitroid* E = Get_Shitroid(k);
-        v2 = (short)(E->@base.x_pos - r18);
-        if (v2 != 0)
-            if (v2 >= 0)
-            {
-                ushort RegWord = SnesDivide((ushort)v2, (byte)r24);
-                if (RegWord == 0)
-                    RegWord = 1;
-                ushort r22 = RegWord;
-                shitr_var_B = (short)E->shitr_var_B;
-                if (shitr_var_B >= 0)
-                {
-                    ushort v13 = E->shitr_var_B;
-                    v5 = (sbyte)(Shitroid_CheckIfOnScreen(k) & 1);
-                    ushort v10 = v13;
-                    if (v5 != 0)
-                        v10 = (ushort)(v13 - r26);
-                    shitr_var_B = (short)(v10 - 8 - r22);
-                }
-                v11 = (short)(shitr_var_B - r22);
-                if (Sign16(v11 + 2048))
-                    v11 = -2048;
-                E->shitr_var_B = (ushort)v11;
-            }
-            else
-            {
-                ushort v3 = SnesDivide((ushort)(r18 - E->@base.x_pos), (byte)r24);
-                if (v3 == 0)
-                    v3 = 1;
-                ushort r22 = v3;
-                v4 = (short)E->shitr_var_B;
-                if (v4 < 0)
-                {
-                    ushort v12 = E->shitr_var_B;
-                    v5 = (sbyte)(Shitroid_CheckIfOnScreen(k) & 1);
-                    ushort v6 = v12;
-                    if (v5 != 0)
-                        v6 = (ushort)(r26 + v12);
-                    v4 = (short)(r22 + v6 + 8);
-                }
-                v7 = (short)(r22 + v4);
-                if (!Sign16(v7 - 2048))
-                    v7 = 2048;
-                E->shitr_var_B = (ushort)v7;
-            }
     }
 
     public static byte Shitroid_CheckIfOnScreen(ushort k)  // 0xA9F57A

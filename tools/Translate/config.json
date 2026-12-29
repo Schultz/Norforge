@@ -65,11 +65,18 @@
   "DisablePaletteFx",
   "ClearPaletteFXObjects",
   "SpawnPalfxObject",
-  "PaletteFxHandler"
+  "PaletteFxHandler",
+  "Ridley_Func_104",
+  "Ridley_Func_105",
+  "Ridley_Func_106",
+  "Ridley_Func_107",
+  "Shitroid_GraduallyAccelerateTowardsPt",
+  "Shitroid_GraduallyAccelerateHoriz"
  ],
  "rename": {},
  "hoist": [],
  "roots": [
+  "Shitroid_CheckIfOnScreen",
   "Vector_IRQ",
   "SpcPlayer_Initialize",
   "SpcPlayer_GenerateSamples",
@@ -146,6 +153,18 @@
   "Ridley_Func_89"
  ],
  "patches": {
+  "ProcessEnemyPowerBombInteraction": [
+   [
+    "(ushort)(rx + (rx >> 1) >> 1);",
+    "(ushort)(rx + (rx >> 1) + (rx & 1) >> 1);   // LSR, then ADC: the bit shifted out too, that sm leaves out"
+   ]
+  ],
+  "RestorePpuForMessageBox": [
+   [
+    "        WriteReg(CGDATA, (byte)(palette_buffer[26] >> 8));",
+    "        WriteReg(CGDATA, (byte)(palette_buffer[26] >> 8));\n        HdmaObjectHandler();   // sm leaves these two out\n        HandleSoundEffects();"
+   ]
+  ],
   "DetermineWhichEnemiesToProcess": [["v1->x_width + v1->x_pos - layer1_x_pos)", "v1->x_width + v1->x_pos - layer1_x_pos + View.ReachLeft)"], ["layer1_x_pos + 256 - v1->x_pos", "layer1_x_pos + 256 + View.ReachRight - v1->x_pos"]],
   "CheckIfEnemyIsOnScreen": [["(v0->x_pos - layer1_x_pos)", "(v0->x_pos - layer1_x_pos + View.ReachLeft)"], ["layer1_x_pos + 256 -", "layer1_x_pos + 256 + View.ReachRight -"]],
   "EnemyFunc_ADA3": [["E->x_pos - layer1_x_pos)", "E->x_pos - layer1_x_pos + View.ReachLeft)"], ["layer1_x_pos + 256 -", "layer1_x_pos + 256 + View.ReachRight -"]],
