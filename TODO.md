@@ -55,7 +55,7 @@ Mods are told when one is earned. Off until the player signs in.
 - [x] The whole game played by itself, to 100 % (`tools/TasCheck`): the same as the original from power-on to the credits. It found
       three faults that came from sm's C, put right: the speed of Ridley and the baby Metroid, how high a power bomb reaches enemies, and the
       screen's effects after a message
-- [ ] The same for what a 100 % run does not do: saving and loading, dying, the map and pause screens at length, other ways to play (any %, low %: other TASes)
+- [ ] The same for what a 100 % run does not do: saving and loading, dying, the map and pause screens at length, other ways to play (any % is done, the same as the original too; low %: other TASes)
 - [ ] Play it from start to end by hand: sound, controller, bosses, doors, X-ray and power bombs in widescreen
 - [ ] HD with less work for the processor (shaders), for slower computers
 - [ ] HD water and reflections; motion smoother than 60 pictures a second

@@ -97,7 +97,8 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 
 `TasCheck` compares it with the original itself, over a whole game: [Sniq's 100 % run](https://tasvideos.org/6381S), 222788 frames
 to the ship and then the credits, is the same in Norforge after each of its 159644 turns of the game's loop (position, speed, pose, energy, ammunition, items,
-chance, camera and more). The movie is played once in the emulator [lsnes](https://tasvideos.org/Lsnes) (rr2, bsnes core; about ten minutes,
+chance, camera and more). So is [Sniq's any % run](https://tasvideos.org/3653M), by another route: 129712 frames, 115927 turns.
+The movie is played once in the emulator [lsnes](https://tasvideos.org/Lsnes) (rr2, bsnes core; about ten minutes,
 without sound), with a script that notes what the game has read and has in memory; then Norforge gets the same buttons, in two and a half minutes:
 
     TasCheck record <folder> <movie.lsmv>                 makes the script, and says how to start lsnes with it
