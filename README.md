@@ -79,6 +79,7 @@ F5) and `--no-mods`, the game and its picture are the console's.
     src/Norforge.Reference   for the checks only: calls sm's C, and plays what it did to the picture chip on the C# one
     native/                  smref_api.c takes the place of sm's main.c; build.ps1 makes the DLL
     tools/SmDiff             the checks
+    tools/TasCheck           plays a recorded run of the whole game in Norforge, and compares it with what an emulator had
     tools/SmTrace            lists the C functions that a part of the game really runs
     tools/Translate          makes Game/Banks/, Structs.cs and Constants.cs from sm's C; needs Python with pycparser
     tools/Names              makes Game/Names.cs (variables, registers, addresses) from sm's headers
@@ -94,10 +95,21 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
     AchievementsCheck                       Norforge's achievements, and RetroAchievements against a server of its own: they are asked nothing
     AchievementsCheck serve <port>          that server alone, for the game or the launcher with --achievements-host http://127.0.0.1:<port>
 
+`TasCheck` compares it with the original itself, over a whole game: [Sniq's 100 % run](https://tasvideos.org/6381S), 222788 frames
+to the ship and then the credits, is the same in Norforge after each of its 159644 turns of the game's loop (position, speed, pose, energy, ammunition, items,
+chance, camera and more). The movie is played once in the emulator [lsnes](https://tasvideos.org/Lsnes) (rr2, bsnes core; about ten minutes,
+without sound), with a script that notes what the game has read and has in memory; then Norforge gets the same buttons, in two and a half minutes:
+
+    TasCheck record <folder> <movie.lsmv>                 makes the script, and says how to start lsnes with it
+    TasCheck <folder> <supermetroid_assets.dat> [from] [to] [memory]   from one room to another: several can run at once
+
+Where the console was late (loading, doors, messages) Norforge is not: there the two are put in step again, and after a door what
+chance did in the meantime (the enemies, the random number) is taken from the console. What is not compared: picture and sound.
+
 The others compare the game with the C:
 
 They need Visual Studio's C++ tools: they compare with sm's C, of which `native/build.ps1` makes a DLL. sm's source is as it is,
-but for two faults that `native/build.ps1` puts right in copies.
+but for five faults that `native/build.ps1` puts right in copies.
 
     pwsh native/build.ps1
     dotnet build Norforge.slnx -c Release

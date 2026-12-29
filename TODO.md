@@ -48,15 +48,14 @@ Mods are told when one is earned. Off until the player signs in.
 - [ ] Try it with a real account: so far only with a server of the checks' own
 - [ ] What was earned with no connection is lost if the game is closed before it is back: keep it, if their rules allow
 - [ ] Ask RAdmin to add Norforge to the clients they know, or players see an "Unknown Emulator" warning
-- [ ] Before it is given to others: a run of the whole game, start to end. An achievement earned by a fault of the port cannot be taken back
+- [ ] Before it is given to others: a run of the whole game by hand, start to end (the 100 % TAS goes through). An achievement earned by a fault of the port cannot be taken back
 
 ## 3. The game
 
-- [ ] The whole game played by itself, to 100 %: a tool-assisted run ([Sniq's](https://tasvideos.org/6381S), 222788 frames, made for the
-      very ROM that Norforge takes; it uses no memory corruption and never leaves the rooms). Its buttons as they are part from the game
-      in Ceres: they count the frames where the console was late, and Norforge has none. To do: play it in an accurate emulator (lsnes),
-      note the buttons of each frame that the game did play and what its memory was, then give Norforge these, and compare room by room;
-      where they part, say so and go on from the emulator's state
+- [x] The whole game played by itself, to 100 % (`tools/TasCheck`): the same as the original from power-on to the credits. It found
+      three faults that came from sm's C, put right: the speed of Ridley and the baby Metroid, how high a power bomb reaches enemies, and the
+      screen's effects after a message
+- [ ] The same for what a 100 % run does not do: saving and loading, dying, the map and pause screens at length, other ways to play (any %, low %: other TASes)
 - [ ] Play it from start to end by hand: sound, controller, bosses, doors, X-ray and power bombs in widescreen
 - [ ] HD with less work for the processor (shaders), for slower computers
 - [ ] HD water and reflections; motion smoother than 60 pictures a second

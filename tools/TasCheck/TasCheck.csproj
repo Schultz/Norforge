@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Plays a tool-assisted run in Norforge, against what an emulator recorded of it: see Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <None Include="record.lua" CopyToOutputDirectory="PreserveNewest" />
+    <ProjectReference Include="..\..\src\Norforge.Achievements\Norforge.Achievements.csproj" />
+  </ItemGroup>
+</Project>
