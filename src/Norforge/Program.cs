@@ -1,8 +1,8 @@
 using Norforge;
 using Norforge.Api.Loading;
 
-// Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n [--list part]] [--achievements-host http://127.0.0.1:port]
-string? rom = null, data = null, profile = null, modList = null, shot = null, export = null, host = null;
+// Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n|--run file.run [--list part]] [--achievements-host http://127.0.0.1:port]
+string? rom = null, data = null, profile = null, modList = null, shot = null, export = null, run = null, host = null;
 bool mods = true;
 int frames = 0;
 int? list = null;
@@ -20,6 +20,7 @@ try
             case "--export": export = Path.GetFullPath(args[++i]); break;
             case "--size": size = args[++i].Split('x') is [var w, var h] ? (int.Parse(w), int.Parse(h)) : throw new FormatException(); break;
             case "--shot": shot = Path.GetFullPath(args[++i]); break;
+            case "--run": run = Path.GetFullPath(args[++i]); break;
             case "--achievements-host": host = args[++i]; break;   // for the checks
             case "--list": list = int.Parse(args[++i]); break;   // the achievements' list, open in the picture
             case "--frames": frames = int.Parse(args[++i]); break;
@@ -29,7 +30,7 @@ try
 }
 catch (Exception e) when (e is IndexOutOfRangeException or ArgumentException or FormatException)
 {
-    Console.Error.WriteLine("Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n [--list part]] [--achievements-host http://127.0.0.1:port]");
+    Console.Error.WriteLine("Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n|--run file.run [--list part]] [--achievements-host http://127.0.0.1:port]");
     return 2;
 }
 
@@ -59,7 +60,12 @@ if (export != null)
     return 0;
 }
 
-using var game = new NorforgeGame(data, rom, mods ? modFolders : [], size, shot, frames, list, host);
+if (run != null && (shot == null || list != null))
+{
+    Console.Error.WriteLine("--run is for --shot, without --list");
+    return 2;
+}
+using var game = new NorforgeGame(data, rom, mods ? modFolders : [], size, shot, frames, run, list, host);
 game.Run();
 ModLoader.UnloadAll();
 return game.Failed ? 1 : 0;

@@ -14,6 +14,7 @@
   <Folder Name="/tools/">
     <Project Path="tools/AchievementsCheck/AchievementsCheck.csproj" />
     <Project Path="tools/LauncherCheck/LauncherCheck.csproj" />
+    <Project Path="tools/PlayMcp/PlayMcp.csproj" />
     <Project Path="tools/SmDiff/SmDiff.csproj" />
     <Project Path="tools/TasCheck/TasCheck.csproj" />
   </Folder>

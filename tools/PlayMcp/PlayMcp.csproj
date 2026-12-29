@@ -1,0 +1,11 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- An MCP server (stdio): an AI plays Norforge with it, and sees what it did. See Program.cs and the README. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <PackageReference Include="System.IO.Hashing" Version="10.0.*" />
+    <ProjectReference Include="..\..\src\Norforge.Api\Norforge.Api.csproj" />
+    <Compile Include="..\..\src\Norforge\Png.cs" Link="Png.cs" />
+  </ItemGroup>
+</Project>

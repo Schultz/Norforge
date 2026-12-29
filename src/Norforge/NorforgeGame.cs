@@ -19,6 +19,7 @@ public sealed class NorforgeGame : Game
     private readonly GraphicsDeviceManager _graphics;
     private readonly string? _shot;
     private readonly int _shotFrames;
+    private readonly string? _shotRun;
     private readonly byte[] _pixels = new byte[View.MaxWidth * Ppu.Height * 4];
     private readonly Settings _settings = Settings.Load();
     private readonly byte[] _sound = new byte[SamplesPerFrame * 4];
@@ -45,7 +46,7 @@ public sealed class NorforgeGame : Game
     /// <summary>The picture asked for (--shot) could not be made.</summary>
     public bool Failed { get; private set; }
 
-    public NorforgeGame(string data, string? rom, string[] modFolders, (int Width, int Height)? size, string? shot, int shotFrames, int? shotList, string? achievementsHost)
+    public NorforgeGame(string data, string? rom, string[] modFolders, (int Width, int Height)? size, string? shot, int shotFrames, string? shotRun, int? shotList, string? achievementsHost)
     {
         _shotList = shotList;
         _achievementsHost = achievementsHost;
@@ -54,6 +55,7 @@ public sealed class NorforgeGame : Game
         _modFolders = modFolders;
         _shot = shot;
         _shotFrames = shotFrames;
+        _shotRun = shotRun;
         var (width, height) = size ?? (_settings.Widescreen ? 398 * 4 : 256 * 4, Ppu.Height * 4);
         _graphics = new GraphicsDeviceManager(this) { PreferredBackBufferWidth = width, PreferredBackBufferHeight = height };
         if (_settings.Fullscreen && shot == null)
@@ -99,15 +101,16 @@ public sealed class NorforgeGame : Game
         foreach (Control control in Controls.All)
             if (Enum.TryParse(control.Name, out Api.Buttons button) && Enum.TryParse(Controls.Get(_settings, control, true), out Api.PadButton pad))
                 Api.Game.Prompts.Pads[button] = pad;
-        _achievements = new PlayerAchievements(_data, _settings, _notices);
+        if (_shotRun == null)   // a run is nobody's play: it earns nothing
+            _achievements = new PlayerAchievements(_data, _settings, _notices);
         if (_modFolders.Length > 0)
             ModLoader.LoadAll(_modFolders, Environment.CurrentDirectory, _settings.ModsOff);
-        _console = new SnesConsole(assets, Path.Combine("saves", "sm.srm"));
+        _console = new SnesConsole(assets, _shotRun == null ? Path.Combine("saves", "sm.srm") : null);   // a run has its own save, and leaves the player's
         _console.BeforePicture = Api.Game.Prompts.BeforePicture;
         _console.AfterPicture = Api.Game.Prompts.AfterPicture;
         ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
-        _achievements.Begin(_console, assets.RomHash, _achievementsHost);
+        _achievements?.Begin(_console, assets.RomHash, _achievementsHost);
         if (_shot != null)
             return;
         try
@@ -259,7 +262,16 @@ public sealed class NorforgeGame : Game
         base.UnloadContent();
     }
 
-    // --shot: the frames as fast as they go with no button, the last one through the same drawing, to a file
+    // What tools/PlayMcp writes: a line for each time that the buttons change, and beside it the save it began with
+    private static List<(int Buttons, int Frames)> ReadRun(SnesConsole console, string file)
+    {
+        string save = Path.ChangeExtension(file, ".srm");
+        if (File.Exists(save))
+            File.ReadAllBytes(save).AsSpan(0, console.Save.Length).CopyTo(console.Save);
+        return [.. File.ReadLines(file).Where(line => line != "wide").Select(line => line.Split(' ')).Select(parts => (Convert.ToInt32(parts[0], 16), int.Parse(parts[1])))];
+    }
+
+    // --shot: the frames as fast as they go with no button, or a run's, the last one through the same drawing, to a file
     private void TakeShot(string file)
     {
         Failed = _console == null;
@@ -271,11 +283,12 @@ public sealed class NorforgeGame : Game
                 _achievements.Pump();
                 Thread.Sleep(20);
             }
-            for (int i = 0; i < _shotFrames; i++)
-            {
-                RunFrame(_console, 0);
-                _achievements?.Pump();
-            }
+            foreach (var (buttons, frames) in _shotRun == null ? [(0, _shotFrames)] : ReadRun(_console, _shotRun))
+                for (int i = 0; i < frames; i++)
+                {
+                    RunFrame(_console, buttons);
+                    _achievements?.Pump();
+                }
             using var target = new RenderTarget2D(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
             Rectangle place = Place(target.Width, target.Height);
             _picture!.Prepare(_pixels, place);

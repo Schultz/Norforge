@@ -95,6 +95,7 @@ To try it: `NorforgeLauncher --updates http://127.0.0.1:<port>/`, from an unpack
     native/                  smref_api.c takes the place of sm's main.c; build.ps1 makes the DLL
     tools/SmDiff             the checks
     tools/TasCheck           plays a recorded run of the whole game in Norforge, and compares it with what an emulator had
+    tools/PlayMcp            an MCP server: an AI plays the game and sees it (below)
     tools/SmTrace            lists the C functions that a part of the game really runs
     tools/Translate          makes Game/Banks/, Structs.cs and Constants.cs from sm's C; needs Python with pycparser
     tools/Names              makes Game/Names.cs (variables, registers, addresses) from sm's headers
@@ -104,9 +105,26 @@ works on the console's memory (`Ram`) and registers (`IMachine`), as the origina
 in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do not edit these files, but the tool's
 `config.json` (patches, and functions written by hand instead), or replace a function by one of your own.
 
+## An AI that plays: the MCP server
+
+`tools/PlayMcp` lets a program that speaks [MCP](https://modelcontextprotocol.io), such as Claude Code, play Norforge: it holds buttons for so many
+frames, and gets the picture and what is known of Samus, the room and its enemies. The game waits between two calls. It can keep a moment and
+go back to it, start at any save station, give items, read the memory, listen to how loud it is, and write a run (`save_run`) that does the same each
+time: good to show a fault. It has no window, and only reads the game's data that the launcher made: the player's saves are not touched, and nothing is sent anywhere,
+but the program that plays gets the pictures.
+
+    dotnet build tools/PlayMcp -c Release
+    claude mcp add norforge -- "<this folder>/tools/PlayMcp/bin/Release/net10.0/PlayMcp.exe"
+
+The files it writes go to `norforge-play` in the system's temporary folder (`--write folder`: elsewhere). The game itself draws the end of a run as players see it, with
+the mods' lights and HD; it earns no achievements:
+
+    Norforge --run <file.run> --shot picture.png --size 1280x720
+
 ## Checks
 
     LauncherCheck <Norforge.exe> <rom>      all that the launcher's page can ask, and its updates from a server of its own, in a folder of its own, without a window
+    PlayMcp [supermetroid_assets.dat] --check   the MCP server's tools; that going back and playing a run again lead to the same
     AchievementsCheck                       Norforge's achievements, and RetroAchievements against a server of its own: they are asked nothing
     AchievementsCheck serve <port>          that server alone, for the game or the launcher with --achievements-host http://127.0.0.1:<port>
 
@@ -120,7 +138,8 @@ without sound), with a script that notes what the game has read and has in memor
     TasCheck <folder> <supermetroid_assets.dat> [from] [to] [memory]   from one room to another: several can run at once
 
 Where the console was late (loading, doors, messages) Norforge is not: there the two are put in step again, and after a door what
-chance did in the meantime (the enemies, the random number) is taken from the console. What is not compared: picture and sound.
+chance did in the meantime (the enemies, the random number) is taken from the console. What is not compared: picture and sound. (The pictures were once, every 120th turn of both runs, 2298 of them: 1456 the same, and in those looked at of the others
+only waves, fog and fades at another moment.)
 
 The others compare the game with the C:
 

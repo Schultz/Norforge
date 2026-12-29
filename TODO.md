@@ -56,12 +56,33 @@ Mods are told when one is earned. Off until the player signs in.
 - [x] The whole game played by itself, to 100 % (`tools/TasCheck`): the same as the original from power-on to the credits. It found
       three faults that came from sm's C, put right: the speed of Ridley and the baby Metroid, how high a power bomb reaches enemies, and the
       screen's effects after a message
-- [ ] The same for what a 100 % run does not do: saving and loading, dying, the map and pause screens at length, other ways to play (any % is done, the same as the original too; low %: other TASes)
-- [ ] Play it from start to end by hand: sound, controller, bosses, doors, X-ray and power bombs in widescreen
+- [x] Another way to play: any %, the same as the original too
+- [x] Looked at with `tools/PlayMcp`: saving, loading, dying, map and pause; both runs in widescreen, a picture of each room; bosses, X-ray and power bombs there. Put right: the X-ray and
+      Kraid were cut at the console's screen, and the lamp shone beside the X-ray
+- [ ] Play it from start to end by hand, with a real controller and ears: what no check can judge
+- [ ] Low % and other routes: other TASes
+- [ ] At the ship and the save stations the save is written when "Save completed." closes, as in the original: who quits the game while it is shown loses it. Write it before
 - [ ] HD with less work for the processor (shaders), for slower computers
 - [ ] HD water and reflections; motion smoother than 60 pictures a second
 - [ ] The title and other mode 7 scenes in widescreen
 - [ ] The translated code (`Game/Banks`) made readable, part by part
+
+### Ideas, many from Triforge
+
+In the order they seem worth it. None is begun.
+
+- [ ] A fault told with a key: the buttons since power on, the picture and the log in one file, that the player sends or not. Runs are the same each time already (`save_run`)
+- [ ] Save states, some slots of them, and a key to go back a few seconds (`Moment.cs` in `tools/PlayMcp` is the beginning). Off with RetroAchievements if their rules say so
+- [ ] A key for a picture to a file
+- [ ] Fast, balanced or beautiful with one choice, tried on the player's computer at the first start
+- [ ] Brightness; the size and place of the energy and the map; how strong the lights are, in the launcher
+- [ ] The game starts with no sound device, and follows when headphones are put in: to try
+- [ ] A crash told in the launcher, with what to do
+- [ ] L, R, Start and Select together: back to the choice of the game
+- [ ] Controllers that are not known: a page to teach their buttons; the game with the controller while another window is in front, as a choice
+- [ ] The Steam Deck: its keyboard, the launcher closed while the game runs
+- [ ] Music packs (MSU-1), translations of the game's texts
+- [ ] The MCP server for who makes mods: rooms, enemies and pictures looked at and changed
 
 ## 4. Randomizers
 
