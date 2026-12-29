@@ -93,6 +93,7 @@ public sealed class Ppu
     private byte[] _pixels = [];
     private int _pitch, _width = 256, _left, _right, _origin;   // of the sides that are drawn; where the 256 begin
     private readonly ushort[] _shade = new ushort[BufferWidth];
+    private (int First, int Last) _sideWindow;   // of this line
 
     public bool ForcedBlank { get; private set; } = true;
     public int Brightness { get; private set; }
@@ -121,6 +122,8 @@ public sealed class Ppu
     /// <summary>How much is seen of the sides, 0 to 256, for a line from 0.</summary>
     public Action<int, Span<ushort>>? SideShade { get; set; }
     public bool SpreadsHud { get; set; } = true;
+    /// <summary>The second window as it goes on beside the 256, for a line from 0, when it is not straight there: the X-ray's beam. First and last column; none when the last is before the first.</summary>
+    public Func<int, (int First, int Last)>? SideWindow { get; set; }
     /// <summary>
     /// The sprites as the chip has them: 32 and 34 of their tiles on a line, and those far away seen at the wrong side of the 256.
     /// False: all of them (none blinks), where they are.
@@ -200,6 +203,16 @@ public sealed class Ppu
         // A window up to the end of the 256 goes on beside them
         int left1 = _window1Left == 0 ? -_left : _window1Left, right1 = _window1Right == 255 ? 255 + _right : _window1Right;
         int left2 = _window2Left == 0 ? -_left : _window2Left, right2 = _window2Right == 255 ? 255 + _right : _window2Right;
+        if (SideWindow != null && (flags & 8) != 0 && (_left | _right) != 0)
+        {
+            var (first, last) = _sideWindow;
+            (first, last) = (Math.Max(first, -_left), Math.Min(last, 255 + _right));
+            if (!two)
+                (left2, right2) = last < 0 || first > 255 ? (first, last) : (0, -1);   // on one side only
+            else
+                (left2, right2) = (_window2Left == 0 && first < 0 ? first : _window2Left, _window2Right == 255 && last > 255 ? last : _window2Right);
+            two = left2 <= right2;
+        }
         if (one)
         {
             if (left1 > s.Edges[0])
@@ -472,6 +485,8 @@ public sealed class Ppu
             layerOf.Fill(Backdrop >> 8);
             return;
         }
+        if (SideWindow != null)
+            _sideWindow = SideWindow(y - 1);
         ushort[] main = _lines[0], sub = _lines[1];
         main.AsSpan().Fill(Backdrop);
         DrawLayers(y, 0);

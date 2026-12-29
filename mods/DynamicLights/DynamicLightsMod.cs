@@ -157,7 +157,12 @@ public sealed class DynamicLightsMod : Mod
         // So that she is never lost in the dark
         Add(lights, new(samus.X, samus.Y, 56, White * 0.32f) { Shadows = false });
 
-        if (samus.Aim is { } aim && !samus.InBall)
+        if (samus.XRay is { } ray)   // in the lamp's place, and seen to the picture's end
+        {
+            Add(lights, new(ray.X, ray.Y, 420, LightColor.White) { Direction = ray.Direction, Spread = Math.Max(ray.Spread, 2), Haze = 0.1f, Shadows = false });
+            _lampKnown = false;
+        }
+        else if (samus.Aim is { } aim && !samus.InBall)
         {
             float turn = MathF.IEEERemainder(aim.Direction - _lampDirection, 360);
             _lampDirection = _lampKnown ? _lampDirection + turn * 0.3f : aim.Direction;

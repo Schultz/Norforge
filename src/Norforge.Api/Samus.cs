@@ -54,6 +54,19 @@ public sealed class Samus
     public (int X, int Y)? Grapple =>
         Ram.grapple_beam_length != 0 && Ram.grapple_beam_function != Rtl.Low(Fn.GrappleBeamFunc_Inactive) ? (Ram.grapple_beam_end_x_pos, Ram.grapple_beam_end_y_pos) : null;
 
+    /// <summary>Her X-ray's beam: where it begins, which way as in <see cref="Aim"/>, and how wide it is open, in degrees. Null when she does not use it.</summary>
+    public (int X, int Y, float Direction, float Spread)? XRay
+    {
+        get
+        {
+            // (These two are the X-ray's while time stands still for it: 256 are a full turn, 0 is up)
+            if (Ram.time_is_frozen_flag == 0 || (Ram.fx_layer_blending_config_c & 0x7000) == 0 || Ram.demo_input_pre_instr is 0 or > 2)
+                return null;
+            var (x, y) = View.XrayFrom();
+            return (x, y, ((Ram.xray_angle * 360f / 256) + 270) % 360, Ram.demo_input * 720f / 256);
+        }
+    }
+
     /// <summary>The power bomb going off: its middle and how far it reaches. Null when there is none.</summary>
     public (int X, int Y, int Radius)? PowerBombBlast => (Ram.power_bomb_explosion_status & 0x8000) != 0
         ? (Ram.power_bomb_explosion_x_pos, Ram.power_bomb_explosion_y_pos, Math.Max(Ram.power_bomb_explosion_radius, Ram.power_bomb_pre_explosion_flash_radius) >> 8) : null;
