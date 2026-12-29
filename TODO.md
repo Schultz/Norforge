@@ -60,6 +60,8 @@ Mods are told when one is earned. Off until the player signs in.
 
 ## 4. Randomizers
 
+### Seeds of the community
+
 Seeds of [VARIA](https://varia.run/) ([code](https://github.com/theonlydude/RandomMetroidSolver), Python, MIT) and of
 [Map Rando](https://maprando.com) ([code](https://github.com/blkerby/MapRandomizer), Rust, MIT but for the folders with a license of
 their own), played exactly as they are made. Read on 2026-12-27.
@@ -82,6 +84,21 @@ picture, sound). New versions of the randomizers then work with nothing to do. T
 - [ ] Mods with a seed: those that only look and draw first
 - [ ] Achievements with a seed: RetroAchievements off (another game to them); of Norforge's own, those that still mean something
 - [ ] Later: make seeds from the launcher, with their own programs, and the same seed as their sites give for the same settings and version
+
+### Norforge's own
+
+A randomizer in C#, as a mod, the way
+[Triforge's](https://github.com/Lejiww/Triforge-mods/blob/main/RANDOMIZER.md) is made: the game stays C#, and the seed is rules on top of
+it. HD, widescreen, lights and other mods go on as they are. Its seeds are its own: those of VARIA and Map Rando are for the part above.
+
+- [ ] In the mod API, what it needs: the item at each place, doors and their colors, where the game starts, bosses, the escape, texts
+- [ ] The logic: what can be reached with what, by how hard the player wants it. To look at first: VARIA's (MIT), and
+      [sm-json-data](https://github.com/kjbranch/sm-json-data) (its license is still to be read)
+- [ ] Items shuffled first, every seed possible to finish; then areas, bosses and doors
+- [ ] A seed for each save, chosen when a new game starts, with a code to share: the same code and version give the same seed
+- [ ] A tracker over the game, which only knows what the player has seen, and a spoiler to open after
+- [ ] Checks: thousands of seeds made and solved by the logic, then some finished by hand
+- [ ] Achievements: RetroAchievements off, Norforge's own as with the community's seeds, and some of the randomizer's
 
 ## 5. Mods
 
