@@ -165,6 +165,7 @@
     "        WriteReg(CGDATA, (byte)(palette_buffer[26] >> 8));\n        HdmaObjectHandler();   // sm leaves these two out\n        HandleSoundEffects();"
    ]
   ],
+  "DisplayMessageBox_Async": [["message_box_index = 24;", "message_box_index = 24;\n        SaveFile.SaveAhead();   // the player's file, before this message and not after"]],
   "DetermineWhichEnemiesToProcess": [["v1->x_width + v1->x_pos - layer1_x_pos)", "v1->x_width + v1->x_pos - layer1_x_pos + View.ReachLeft)"], ["layer1_x_pos + 256 - v1->x_pos", "layer1_x_pos + 256 + View.ReachRight - v1->x_pos"]],
   "CheckIfEnemyIsOnScreen": [["(v0->x_pos - layer1_x_pos)", "(v0->x_pos - layer1_x_pos + View.ReachLeft)"], ["layer1_x_pos + 256 -", "layer1_x_pos + 256 + View.ReachRight -"]],
   "EnemyFunc_ADA3": [["E->x_pos - layer1_x_pos)", "E->x_pos - layer1_x_pos + View.ReachLeft)"], ["layer1_x_pos + 256 -", "layer1_x_pos + 256 + View.ReachRight -"]],

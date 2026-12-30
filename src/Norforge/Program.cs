@@ -1,7 +1,7 @@
 using Norforge;
 using Norforge.Api.Loading;
 
-// Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n|--run file.run [--list part]] [--achievements-host http://127.0.0.1:port]
+// Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n|--run file.run|report.zip [--list part]] [--achievements-host http://127.0.0.1:port]
 string? rom = null, data = null, profile = null, modList = null, shot = null, export = null, run = null, host = null;
 bool mods = true;
 int frames = 0;
@@ -30,7 +30,7 @@ try
 }
 catch (Exception e) when (e is IndexOutOfRangeException or ArgumentException or FormatException)
 {
-    Console.Error.WriteLine("Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n|--run file.run [--list part]] [--achievements-host http://127.0.0.1:port]");
+    Console.Error.WriteLine("Norforge [rom] [--data folder] [--profile folder] [--no-mods] [--list-mods file] [--export folder] [--size 1920x1080] [--shot file.png --frames n|--run file.run|report.zip [--list part]] [--achievements-host http://127.0.0.1:port]");
     return 2;
 }
 
@@ -66,6 +66,12 @@ if (run != null && (shot == null || list != null))
     return 2;
 }
 using var game = new NorforgeGame(data, rom, mods ? modFolders : [], size, shot, frames, run, list, host);
-game.Run();
+try
+{
+    game.Run();
+}
+catch (Exception e) when (game.ReportCrash(e))   // never caught: it only looks, while all is still there
+{
+}
 ModLoader.UnloadAll();
 return game.Failed ? 1 : 0;

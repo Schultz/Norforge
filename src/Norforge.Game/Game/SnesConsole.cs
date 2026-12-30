@@ -7,7 +7,8 @@ namespace Norforge.SuperMetroid;
 /// <summary>The console with the game in it, all of it C#: its memories, registers, picture and sound. One a process.</summary>
 public sealed unsafe class SnesConsole : IMachine, Dma.IBus
 {
-    private const int RamSize = 0x20000, SaveSize = 0x2000, Lines = 262, Margin = 0x20000;
+    public const int SaveSize = 0x2000;
+    private const int RamSize = 0x20000, Lines = 262, Margin = 0x20000;
 
     private readonly byte* _ram, _save, _rom;
     private readonly GameAssets _assets;
@@ -233,8 +234,12 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
     {
         if (_saveFile == null)
             return;
+        bool again = SaveFile.WroteAhead;
+        SaveFile.WroteAhead = false;
         File.WriteAllBytes(_saveFile + ".new", Save.ToArray());
-        if (File.Exists(_saveFile))
+        if (again)
+            File.Move(_saveFile + ".new", _saveFile, true);
+        else if (File.Exists(_saveFile))
             File.Replace(_saveFile + ".new", _saveFile, _saveFile + ".bak");
         else
             File.Move(_saveFile + ".new", _saveFile);

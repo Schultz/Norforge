@@ -21,6 +21,7 @@ internal sealed class Tools
     private readonly Session _game;
     public Tool[] All { get; }
     public string Folder => _game.Folder;
+    public string Sum => _game.Sum;
 
     public Tools(Session game)
     {
@@ -67,7 +68,7 @@ internal sealed class Tools
                 return Protocol.Text($"Loudness of each second, 0 to 100: {string.Join(' ', loud)}\nSamples at the limit: {clipped}\n{_game.WriteSound(seconds)}");
             }),
             new("save_run", "Writes the buttons since power on, and the save it began with, to play them again: the same happens each time. The game itself shows its end, with lights and HD: Norforge --run file.run --shot picture.png", false, [new("name", "string", "Letters and digits", true)], SaveRun),
-            new("play_run", "Turns the power on and plays such a file.", false, [new("name", "string", "", true), new("frames", "integer", "Only the first ones")], PlayRun),
+            new("play_run", "Turns the power on and plays such a file, or the one in a report that a player made (F8 in the game): its about.txt says with which mods; here there are none.", false, [new("name", "string", "Of one that save_run wrote"), new("report", "string", "Or the whole path of a report's .zip"), new("frames", "integer", "Only the first ones")], PlayRun),
         ];
     }
 
@@ -374,20 +375,23 @@ internal sealed class Tools
 
     private JsonArray PlayRun(JsonObject a)
     {
-        string file = RunFile(a);
+        string file = Text(a, "report") is { } report ? Path.GetFullPath(report) : Text(a, "name") != null ? RunFile(a) : throw new Refusal("Give a name, or a report");
         if (!File.Exists(file))
             throw new Refusal($"There is no {file}");
+        RecordedRun run;
+        try
+        {
+            run = RecordedRun.Read(file);
+        }
+        catch (InvalidDataException e)
+        {
+            throw new Refusal(e.Message);
+        }
         int most = Number(a, "frames") ?? int.MaxValue;
-        string[] lines = File.ReadAllLines(file);
-        bool wide = lines is ["wide", ..];
-        var parts = lines.Skip(wide ? 1 : 0).Select(l => l.Split(' ')).Select(l => (Convert.ToInt32(l[0], 16), int.Parse(l[1], CultureInfo.InvariantCulture))).ToList();
-        string save = Path.ChangeExtension(file, ".srm");
-        _game.PowerOn(File.Exists(save) ? File.ReadAllBytes(save) : null);
-        _game.SetView(wide);
-        foreach (var (buttons, frames) in parts)
-            for (int i = 0; i < frames && _game.Frame < most; i++)
-                _game.RunFrame(buttons);
-        return Shown(_game.Picture(false), Describe(false));
+        _game.PowerOn(run.Save);
+        _game.Play(run, most);
+        string end = run.End == null || _game.Frame < run.Frames ? "" : _game.Sum == run.End ? "\nIt ended as when it was made." : "\nIt did not end as when it was made: another version, or a mod that changes the game.";
+        return Shown(_game.Picture(false), Describe(false) + end);
     }
 
     private static string? Text(JsonObject a, string name) => (string?)a[name];

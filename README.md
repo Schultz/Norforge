@@ -57,7 +57,9 @@ share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 | F4 | Widescreen on or off |
 | F5 | HD on or off |
 | F6 | The list of achievements; the game waits |
+| F8 | A report of a problem, to a file |
 | F11 | Full screen |
+| F12 | A screenshot, to a file |
 
 In the launcher's options, **Picture quality** sets HD and the lights at once: Fast (neither), Balanced (the lights), Beautiful (both). On the computer it
 was made on, a frame of a wide 1080p picture took about 2.5, 3.5 and 8.4 ms, of the 16.7 there are.
@@ -68,6 +70,19 @@ In widescreen nothing is shown past the ends of a room, nor of a part of it that
 rooms of one screen, the menus and the title. Enemies move and shots go on as far as is seen; `"wideGame": false` in `settings.json`, beside the
 saves, keeps that to the console's screen. With widescreen or HD on, sprites no longer blink when there are many. With both off (F4,
 F5) and `--no-mods`, the game and its picture are the console's.
+
+At the ship, the save is in the file as soon as the player said yes: the original writes it only when "Save completed." closes, some six seconds later.
+
+## Reports and screenshots
+
+F8 writes a report in the profile's `Reports` folder: a .zip with the picture, the buttons of every frame since the game started, the save it began with,
+the mods, their log, and what computer it is. A game that stops on an error writes one too, without the picture. Nothing is sent, and there is nothing of the ROM, of an account,
+nor the name of the player's folder in it. Then
+
+    Norforge --run <report.zip> --shot picture.png --size 1280x720
+
+plays it again to the same moment, and says if it ended the same (a mod that changes the game must be there too). A long game takes minutes: about a thousand frames a second.
+Screenshots (F12) are in `Screenshots`, without the black beside the picture.
 
 ## A package for players
 
@@ -113,7 +128,7 @@ in `Game/Banks/`, is made by `tools/Translate/translate.py` from sm's source: do
 `tools/PlayMcp` lets a program that speaks [MCP](https://modelcontextprotocol.io), such as Claude Code, play Norforge: it holds buttons for so many
 frames, and gets the picture and what is known of Samus, the room and its enemies. The game waits between two calls. It can keep a moment and
 go back to it, start at any save station, give items, read the memory, listen to how loud it is, and write a run (`save_run`) that does the same each
-time: good to show a fault. It has no window, and only reads the game's data that the launcher made: the player's saves are not touched, and nothing is sent anywhere,
+time: good to show a fault. It plays the players' reports too (`play_run`). It has no window, and only reads the game's data that the launcher made: the player's saves are not touched, and nothing is sent anywhere,
 but the program that plays gets the pictures.
 
     dotnet build tools/PlayMcp -c Release

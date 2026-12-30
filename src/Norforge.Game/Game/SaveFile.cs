@@ -75,6 +75,24 @@ public static unsafe class SaveFile
         Machine.WriteSaveFile();
     }
 
+    /// <summary>
+    /// At the ship, once the player said yes: the file as it will be when "Save completed." closes, where the original saves. Who stops the
+    /// game before that has it. The console's memory stays as it was: to the game nothing happened.
+    /// </summary>
+    internal static void SaveAhead()
+    {
+        byte[] memory = new Span<byte>(g_ram, 0x20000).ToArray(), save = new Span<byte>(g_sram, SnesConsole.SaveSize).ToArray();
+        *(ushort*)used_save_stations_and_elevators |= 1;   // as GunshipTop_13
+        load_station_index = 0;
+        SaveToSram(selected_save_slot);
+        memory.CopyTo(new Span<byte>(g_ram, memory.Length));
+        save.CopyTo(new Span<byte>(g_sram, save.Length));
+        WroteAhead = true;
+    }
+
+    /// <summary>The file is the save that is about to be made: that one takes its place, and what was there before both stays beside it.</summary>
+    internal static bool WroteAhead { get; set; }
+
     public static void Copy(int from, int to)
     {
         SlotBytes(from).CopyTo(SlotBytes(to));

@@ -556,6 +556,7 @@ public static unsafe partial class GameCode
         if (!(message_box_index == 28 && save_confirmation_selection != 2))
             goto end_3;
         message_box_index = 24;
+        SaveFile.SaveAhead();   // the player's file, before this message and not after
         ClearMessageBoxBg3Tilemap();
         QueueSfx1_Max6(0x2E);
         my_counter = 160;

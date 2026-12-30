@@ -170,6 +170,8 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
                 Open(Text("what") switch
                 {
                     "profile" => ProfileStore.Chosen.Folder,
+                    "reports" => Path.Combine(ProfileStore.Chosen.Folder, "Reports"),
+                    "screenshots" => Path.Combine(ProfileStore.Chosen.Folder, "Screenshots"),
                     "mods" => Folders.Mods,
                     "deleted" => Folders.Deleted,
                     _ => Folders.Player,

@@ -47,6 +47,24 @@ internal static class Check
         That("and on from it the same", Call("press", new() { ["buttons"] = "right*60, a*30" }).Picture == before);
         Call("start");
         That("a run leads to the same", !Call("play_run", new() { ["name"] = "check" }).Failed && Memory() == memory);
+        // As the game reports it: the picture changed on the way
+        Directory.CreateDirectory(tools.Folder);
+        string report = Path.Combine(tools.Folder, "report.zip");
+        void Pack(string end)
+        {
+            using var zip = System.IO.Compression.ZipFile.Open(report, System.IO.Compression.ZipArchiveMode.Create);
+            using var to = new StreamWriter(zip.CreateEntry("fault.run").Open());
+            to.Write($"width 398\n000 50\nwidth 512\n000 60\n008 5\nwidth 256\n000 30\n{end}");
+        }
+        Pack("end 0123");
+        That("a report is played, and told when it ends otherwise", Call("play_run", new() { ["report"] = report }).Text.Contains("did not end"));
+        string sum = tools.Sum;
+        File.Delete(report);
+        Pack($"end {sum}");
+        That("and when it ends the same", Call("play_run", new() { ["report"] = report }).Text.Contains("ended as when"));
+        File.WriteAllText(Path.Combine(tools.Folder, "bad.run"), "zzz\n");
+        That("a file that is no run is refused", Call("play_run", new() { ["name"] = "bad" }).Failed && Call("play_run").Failed);
+
         Call("start");
         Call("press", new() { ["buttons"] = "none*20", ["pictures"] = 0 });
         Call("go_back", new() { ["name"] = "here" });

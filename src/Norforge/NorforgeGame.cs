@@ -42,6 +42,9 @@ public sealed class NorforgeGame : Game
     private bool _letGo;   // what closed it is still held: not for the game
     private readonly int? _shotList;
     private SnesConsole? _console;   // null: no data yet
+    private RecordedRun _run = new();   // all of it since the start, for a report
+    private bool _wantsPicture, _wantsReport;   // at the next drawing
+    private Task<Notice>? _writing;   // a file, and what to say then
 
     /// <summary>The picture asked for (--shot) could not be made.</summary>
     public bool Failed { get; private set; }
@@ -108,6 +111,7 @@ public sealed class NorforgeGame : Game
         _console = new SnesConsole(assets, _shotRun == null ? Path.Combine("saves", "sm.srm") : null);   // a run has its own save, and leaves the player's
         _console.BeforePicture = Api.Game.Prompts.BeforePicture;
         _console.AfterPicture = Api.Game.Prompts.AfterPicture;
+        _run = new RecordedRun { Save = _console.Save.ToArray(), WidensGame = View.WidensGame };
         ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
         _achievements?.Begin(_console, assets.RomHash, _achievementsHost);
@@ -131,6 +135,16 @@ public sealed class NorforgeGame : Game
         _achievements?.Pump();
         if (_input.Pressed("FullScreen"))
             _graphics.ToggleFullScreen();
+        if (_writing is { IsCompleted: true })
+        {
+            _notices.Say(_writing.Result);
+            _writing = null;
+        }
+        if (_console != null && _writing == null)
+        {
+            _wantsPicture |= _input.Pressed("Screenshot");
+            _wantsReport |= _input.Pressed("Report");
+        }
         bool widescreen = _input.Pressed("Widescreen"), hd = _input.Pressed("Hd");
         if (widescreen || hd)
         {
@@ -199,6 +213,8 @@ public sealed class NorforgeGame : Game
 
     private void RunFrame(SnesConsole console, int buttons)
     {
+        if (_shotRun == null)
+            _run.Add(buttons, View.Width);
         console.RunFrame(ModHost.BeginFrame(buttons));
         ModHost.EndFrame();
         _achievements?.Frame();
@@ -212,7 +228,12 @@ public sealed class NorforgeGame : Game
     {
         if (windowWidth <= 0 || windowHeight <= 0)
             return;   // minimized
-        View.Width = _settings.Widescreen ? (int)Math.Round((double)Ppu.Height * windowWidth / windowHeight / 2) * 2 : 256;
+        ChoosePicture(console, _settings.Widescreen ? (int)Math.Round((double)Ppu.Height * windowWidth / windowHeight / 2) * 2 : 256);
+    }
+
+    private void ChoosePicture(SnesConsole console, int pictureWidth)
+    {
+        View.Width = pictureWidth;
         if (_picture != null && _pictureWidth == View.Width && _pictureHd == _settings.Hd)
             return;
         _picture?.Dispose();
@@ -232,12 +253,85 @@ public sealed class NorforgeGame : Game
     {
         if (_picture != null)
             _picture.Prepare(_pixels, Place(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
+        if (_picture != null && (_wantsPicture || _wantsReport) && _writing == null)
+            KeepPicture();
         GraphicsDevice.Clear(Color.Black);
         if (_picture != null)
             _picture.Draw(Place(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
         _list?.Draw(CloseKey);
         _notices.Draw();
         base.Draw(gameTime);
+    }
+
+    // What is seen, without the black beside it; the files are written while the game goes on
+    private void KeepPicture()
+    {
+        var (width, height) = (GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+        Rectangle place = Place(width, height);
+        if (_list == null)
+            (width, height, place) = (place.Width, place.Height, new Rectangle(0, 0, place.Width, place.Height));
+        uint[] pixels = Drawn(width, height, place, _list, false);
+        if (_wantsReport)
+        {
+            var (run, about, log) = Told(null);
+            _writing = Task.Run(() => Written("Report saved", "To send it, find it in the launcher: About, Open reports.", () => Report.Write(run, about, log, () => Png.Pack(pixels, width))));
+        }
+        else
+            _writing = Task.Run(() => Written("Screenshot saved", "", () => File.WriteAllBytes(Report.FreeName("Screenshots", ".png"), Png.Pack(pixels, width))));
+        _wantsReport = _wantsPicture = false;
+    }
+
+    private static Notice Written(string title, string text, Action write)
+    {
+        try
+        {
+            write();
+            return new(title, text);
+        }
+        catch (Exception e) when (e is IOException or UnauthorizedAccessException)
+        {
+            return new("The file could not be saved", e.Message);
+        }
+    }
+
+    // A copy: the game goes on with its own
+    private (RecordedRun Run, string About, string Log) Told(Exception? stoppedOn)
+    {
+        var run = new RecordedRun { Save = _run.Save, WidensGame = _run.WidensGame, End = stoppedOn == null ? RecordedRun.SumOf(_console!) : null };
+        run.Parts.AddRange(_run.Parts);
+        return (run, Report.About(run, _settings, GraphicsAdapter.DefaultAdapter.Description, $"{Window.ClientBounds.Width} x {Window.ClientBounds.Height}", stoppedOn), ModLog.Read());
+    }
+
+    /// <summary>Leaves a report of what stops the game. Always false.</summary>
+    public bool ReportCrash(Exception e)
+    {
+        if (_console == null || _shot != null)
+            return false;
+        try
+        {
+            var (run, about, log) = Told(e);
+            Console.Error.WriteLine($"A report of this: {Report.Write(run, about, log, null)}");
+        }
+        catch (Exception other)
+        {
+            Console.Error.WriteLine($"No report of this: {other.Message}");
+        }
+        return false;
+    }
+
+    private uint[] Drawn(int width, int height, Rectangle place, AchievementsScreen? list, bool notices)
+    {
+        using var target = new RenderTarget2D(GraphicsDevice, width, height);
+        GraphicsDevice.SetRenderTarget(target);
+        GraphicsDevice.Clear(Color.Black);
+        _picture!.Draw(place);
+        list?.Draw(CloseKey);
+        if (notices)
+            _notices.Draw(true);
+        GraphicsDevice.SetRenderTarget(null);
+        var pixels = new uint[width * height];
+        target.GetData(pixels);
+        return pixels;
     }
 
     private string CloseKey => Controls.Get(_settings, Controls.All.First(c => c.Name == "Achievements"), false) is { Length: > 0 } key ? key : "Escape";
@@ -255,20 +349,12 @@ public sealed class NorforgeGame : Game
 
     protected override void UnloadContent()
     {
+        _writing?.Wait();
         _achievements?.Dispose();
         _achievements = null;
         _notices.Dispose();
         _pen.Dispose();
         base.UnloadContent();
-    }
-
-    // What tools/PlayMcp writes: a line for each time that the buttons change, and beside it the save it began with
-    private static List<(int Buttons, int Frames)> ReadRun(SnesConsole console, string file)
-    {
-        string save = Path.ChangeExtension(file, ".srm");
-        if (File.Exists(save))
-            File.ReadAllBytes(save).AsSpan(0, console.Save.Length).CopyTo(console.Save);
-        return [.. File.ReadLines(file).Where(line => line != "wide").Select(line => line.Split(' ')).Select(parts => (Convert.ToInt32(parts[0], 16), int.Parse(parts[1])))];
     }
 
     // --shot: the frames as fast as they go with no button, or a run's, the last one through the same drawing, to a file
@@ -283,28 +369,34 @@ public sealed class NorforgeGame : Game
                 _achievements.Pump();
                 Thread.Sleep(20);
             }
-            foreach (var (buttons, frames) in _shotRun == null ? [(0, _shotFrames)] : ReadRun(_console, _shotRun))
+            RecordedRun run = new();
+            if (_shotRun != null)
+            {
+                run = RecordedRun.Read(_shotRun);
+                run.Save?.CopyTo(_console.Save);
+                // One of the console's picture is seen wide, but the game stays the console's
+                View.WidensGame = run.WidensGame && run.Parts.Any(p => p.Width != 0);
+            }
+            else
+                run.Parts.Add(new(0, _shotFrames, 0));
+            foreach (var (buttons, frames, width) in run.Parts)
+            {
+                if (width != 0)
+                    ChoosePicture(_console, width);
                 for (int i = 0; i < frames; i++)
                 {
                     RunFrame(_console, buttons);
                     _achievements?.Pump();
                 }
-            using var target = new RenderTarget2D(GraphicsDevice, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
-            Rectangle place = Place(target.Width, target.Height);
-            _picture!.Prepare(_pixels, place);
-            GraphicsDevice.SetRenderTarget(target);
-            GraphicsDevice.Clear(Color.Black);
-            _picture.Draw(place);
-            if (_shotList is { } section)
-            {
-                var list = new AchievementsScreen(GraphicsDevice, _batch, _pen, _achievements!);
-                list.Choose(section);
-                list.Draw(CloseKey);
             }
-            _notices.Draw(true);
-            GraphicsDevice.SetRenderTarget(null);
-            using var stream = File.Create(file);
-            target.SaveAsPng(stream, target.Width, target.Height);
+            if (run.End != null)
+                Console.WriteLine(run.End == RecordedRun.SumOf(_console) ? "The run ended as when it was made" : "The run did not end as when it was made: another version, or a mod that changes the game");
+            var (across, down) = (_graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
+            Rectangle place = Place(across, down);
+            _picture!.Prepare(_pixels, place);
+            AchievementsScreen? list = _shotList == null ? null : new AchievementsScreen(GraphicsDevice, _batch, _pen, _achievements!);
+            list?.Choose(_shotList!.Value);
+            File.WriteAllBytes(file, Png.Pack(Drawn(across, down, place, list, true), across));
         }
         Exit();
     }

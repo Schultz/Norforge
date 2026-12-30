@@ -39,12 +39,14 @@ internal sealed class Session
         Keep("power on");
     }
 
-    public void SetView(bool wide)
+    public void SetView(bool wide) => SetWidth(wide ? RecordedRun.Wide : 256);
+
+    private void SetWidth(int width)
     {
-        View.Width = wide ? 398 : 256;   // 16:9
+        View.Width = width;
         Array.Clear(_pixels);
         _console.Ppu.SetOutput(_pixels, View.Width * 4);
-        _console.Ppu.ChipSprites = !wide;
+        _console.Ppu.ChipSprites = width == 256;
         _smoother = null;
     }
 
@@ -65,6 +67,26 @@ internal sealed class Session
         _heard.AddRange(_sound);
         if (_heard.Count > 60 * 60 * 5 * _sound.Length)   // the last minutes
             _heard.RemoveRange(0, 60 * 60 * _sound.Length);
+    }
+
+    public string Sum => RecordedRun.SumOf(_console);
+
+    /// <summary>From the power on.</summary>
+    public void Play(RecordedRun run, int most)
+    {
+        View.WidensGame = run.WidensGame;
+        SetView(false);
+        foreach (var (buttons, frames, width) in run.Parts)
+        {
+            if (Math.Max(width, 256) != View.Width)
+            {
+                Altered |= Frame > 0;   // save_run knows one view only
+                SetWidth(Math.Max(width, 256));
+            }
+            for (int i = 0; i < frames && Frame < most; i++)
+                RunFrame(buttons);
+        }
+        Altered |= View.Width is not (256 or RecordedRun.Wide) || !run.WidensGame;
     }
 
     public void Keep(string name) => _kept[name] = (new Moment(_console), [.. _pressed], Began, Altered, Wide);

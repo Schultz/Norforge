@@ -61,7 +61,7 @@ Mods are told when one is earned. Off until the player signs in.
       Kraid were cut at the console's screen, and the lamp shone beside the X-ray
 - [ ] Play it from start to end by hand, with a real controller and ears: what no check can judge
 - [ ] Low % and other routes: other TASes
-- [ ] At the ship and the save stations the save is written when "Save completed." closes, as in the original: who quits the game while it is shown loses it. Write it before
+- [x] At the ship the save was written when "Save completed." closes, as in the original: who quit while it was shown lost it. Now before (the save stations always did)
 - [ ] HD with less work for the processor (shaders), for slower computers
 - [ ] HD water and reflections; motion smoother than 60 pictures a second
 - [ ] The title and other mode 7 scenes in widescreen
@@ -71,17 +71,20 @@ Mods are told when one is earned. Off until the player signs in.
 
 In the order they seem worth it. Only what is ticked is begun.
 
-- [ ] A fault told with a key: the buttons since power on, the picture and the log in one file, that the player sends or not. Runs are the same each time already (`save_run`)
+- [x] A fault told with a key (F8), and by itself when the game stops on an error: the buttons since the start, the picture and the log in one file, that the player sends or not
 - [ ] Save states, some slots of them, and a key to go back a few seconds (`Moment.cs` in `tools/PlayMcp` is the beginning). Off with RetroAchievements if their rules say so
-- [ ] A key for a picture to a file
+- [x] A key for a picture to a file (F12)
 - [x] Fast, balanced or beautiful with one choice, in the launcher's options
 - [ ] The best of the three for the player's computer, tried at the first start
 - [ ] Brightness; the size and place of the energy and the map; how strong the lights are, in the launcher
 - [ ] The game starts with no sound device, and follows when headphones are put in: to try
-- [ ] A crash told in the launcher, with what to do
+- [ ] A crash told in the launcher, with what to do: open the report it left
 - [ ] L, R, Start and Select together: back to the choice of the game
 - [ ] Controllers that are not known: a page to teach their buttons; the game with the controller while another window is in front, as a choice
 - [ ] The Steam Deck: its keyboard, the launcher closed while the game runs
+- [ ] Fans' patches (.ips, .ups, .bps) on a profile's game, as Triforge 1.11 does: the patch goes on the player's own ROM in memory, and makes game data of its own for
+      that profile. What is data plays (pictures, colors, texts, music, rooms); the ROM's program does not, and the launcher says how much of it a patch changes. Hacks with
+      new items or rules, and the randomizers' seeds, need the 65816 of part 4
 - [ ] Music packs (MSU-1), translations of the game's texts
 - [ ] The MCP server for who makes mods: rooms, enemies and pictures looked at and changed
 

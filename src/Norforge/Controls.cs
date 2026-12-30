@@ -13,6 +13,7 @@ internal static class Controls
         new("Up", "Up", "DPadUp"), new("Down", "Down", "DPadDown"), new("Left", "Left", "DPadLeft"), new("Right", "Right", "DPadRight"),
         new("A", "X", "B"), new("X", "S", "Y"), new("L", "C", "LeftShoulder"), new("R", "V", "RightShoulder"),
         new("FastForward", "Tab", ""), new("Widescreen", "F4", ""), new("Hd", "F5", ""), new("FullScreen", "F11", ""), new("Achievements", "F6", ""),
+        new("Screenshot", "F12", ""), new("Report", "F8", ""),
     ];
 
     /// <summary>The keys that MonoGame sees on every system, but those that belong to the system.</summary>

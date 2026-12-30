@@ -162,7 +162,7 @@ function drawOptions() {
 const controls = [
   ['Moving', [['Up', 'Up'], ['Down', 'Down'], ['Left', 'Left'], ['Right', 'Right']]],
   ['Samus', [['A', 'Jump', 'A'], ['X', 'Shoot', 'X'], ['B', 'Run', 'B'], ['Select', 'Next item', 'Select'], ['Y', 'Put the item away', 'Y'], ['L', 'Aim down', 'L'], ['R', 'Aim up', 'R'], ['Start', 'Map and equipment', 'Start']]],
-  ['Norforge', [['FastForward', 'Fast forward, held'], ['Widescreen', 'Widescreen on or off'], ['Hd', 'HD on or off'], ['FullScreen', 'Full screen'], ['Achievements', 'List of achievements']]],
+  ['Norforge', [['FastForward', 'Fast forward, held'], ['Widescreen', 'Widescreen on or off'], ['Hd', 'HD on or off'], ['FullScreen', 'Full screen'], ['Achievements', 'List of achievements'], ['Screenshot', 'Save a screenshot'], ['Report', 'Report a problem']]],
 ];
 const signs = { "'": 'OemQuotes', ',': 'OemComma', '-': 'OemMinus', '.': 'OemPeriod', '/': 'OemQuestion', ';': 'OemSemicolon', '=': 'OemPlus', '[': 'OemOpenBrackets', '\\': 'OemPipe', ']': 'OemCloseBrackets', '`': 'OemTilde' };
 const places = {
@@ -377,11 +377,18 @@ function drawUpdate() {
     el('div.row', {}, newer ? el('button.quiet', { 'data-key': 'update', onclick: update }, `Update to ${newer}`) : el('button.quiet', { 'data-key': 'update', onclick: () => act('lookForUpdate') }, 'Look for updates')));
 }
 
+const keyFor = name => { const { key, pad } = state.controls.find(c => c.name === name); return key ? labelOf(key, false) : pad ? labelOf(pad, true) : 'the key you choose in Controls'; };
+
 function drawAbout() {
   return [
     el('h2', {}, 'Norforge ' + state.version),
     el('p.lead', {}, 'Super Metroid on the PC from your own ROM, in C#, open to mods. Fan-made, with no link to Nintendo.'),
     ...(state.update ? [drawUpdate()] : []),
+    el('section', {}, el('h3', {}, 'Something went wrong in the game?'),
+      el('p.lead', {}, `Press ${keyFor('Report')} when it happens. Norforge saves a report with a screenshot, every button you pressed since the game started, your save and your list of mods, so that it can be seen again. Nothing is sent: attach the file yourself when you tell about the problem.`),
+      el('div.row', {}, el('button.quiet', { onclick: () => act('open', { what: 'reports' }) }, 'Open reports'))),
+    el('section', {}, el('h3', {}, 'Screenshots'), el('p.lead', {}, `${keyFor('Screenshot')} saves one while you play. Those of ${chosen().name} are here.`),
+      el('div.row', {}, el('button.quiet', { onclick: () => act('open', { what: 'screenshots' }) }, 'Open screenshots'))),
     el('section', {}, el('h3', {}, 'Files'), el('p.lead', {}, state.folder),
       el('div.row', {}, el('button.quiet', { onclick: () => act('open', { what: 'player' }) }, 'Open folder'), el('button.quiet', { onclick: () => act('open', { what: 'deleted' }) }, 'Open deleted things')))];
 }
