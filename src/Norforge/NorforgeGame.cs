@@ -17,6 +17,7 @@ public sealed class NorforgeGame : Game
     private const int SamplesPerFrame = 735;   // 44100 Hz at 60 frames a second
 
     private readonly GraphicsDeviceManager _graphics;
+    private readonly FullScreen _fullScreen;
     private readonly string? _shot;
     private readonly int _shotFrames;
     private readonly string? _shotRun;
@@ -61,12 +62,7 @@ public sealed class NorforgeGame : Game
         _shotRun = shotRun;
         var (width, height) = size ?? (_settings.Widescreen ? 398 * 4 : 256 * 4, Ppu.Height * 4);
         _graphics = new GraphicsDeviceManager(this) { PreferredBackBufferWidth = width, PreferredBackBufferHeight = height };
-        if (_settings.Fullscreen && shot == null)
-        {
-            // Of the desktop: the screen keeps its own size
-            _graphics.HardwareModeSwitch = false;
-            _graphics.IsFullScreen = true;
-        }
+        _fullScreen = new FullScreen(_graphics, Window);
         _input = new PlayerInput(_settings);
         View.WidensGame = _settings.WideGame;
         IsFixedTimeStep = true;
@@ -78,6 +74,13 @@ public sealed class NorforgeGame : Game
             if (_console == null && e.Files.Length > 0)
                 Start(e.Files[0]);
         };
+    }
+
+    protected override void Initialize()
+    {
+        if (_settings.Fullscreen && _shot == null)
+            _fullScreen.Start();
+        base.Initialize();
     }
 
     protected override void LoadContent()
@@ -112,7 +115,7 @@ public sealed class NorforgeGame : Game
         _console.BeforePicture = Api.Game.Prompts.BeforePicture;
         _console.AfterPicture = Api.Game.Prompts.AfterPicture;
         _run = new RecordedRun { Save = _console.Save.ToArray(), WidensGame = View.WidensGame, Patched = assets.Patch == null ? null : assets.RomHash };
-        ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
+        ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight - _fullScreen.RowsBelow);
         Window.Title = "Norforge";
         _achievements?.Begin(_console, assets, _achievementsHost);
         if (_shot != null)
@@ -134,7 +137,7 @@ public sealed class NorforgeGame : Game
         _input.Read();
         _achievements?.Pump();
         if (_input.Pressed("FullScreen"))
-            _graphics.ToggleFullScreen();
+            _fullScreen.Toggle();
         if (_writing is { IsCompleted: true })
         {
             _notices.Say(_writing.Result);
@@ -168,7 +171,7 @@ public sealed class NorforgeGame : Game
                 Safely(key);
         if (_console != null && _list == null)
         {
-            ChoosePicture(_console, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+            ChoosePicture(_console, Seen.Width, Seen.Height);
             int buttons = IsActive ? _input.Snes() : 0;
             _letGo &= buttons != 0;
             if (_letGo)
@@ -185,7 +188,7 @@ public sealed class NorforgeGame : Game
     private void UseList(AchievementsScreen list)
     {
         if (_console != null)
-            ChoosePicture(_console, GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+            ChoosePicture(_console, Seen.Width, Seen.Height);
         if (!IsActive)
             return;
         var (x, y) = _input.Steps();
@@ -249,15 +252,19 @@ public sealed class NorforgeGame : Game
         console.Ppu.ChipSprites = !_settings.Hd && !_settings.Widescreen;
     }
 
+    /// <summary>The part of the window that is on the screen.</summary>
+    private Viewport Seen => new(0, 0, GraphicsDevice.PresentationParameters.BackBufferWidth, GraphicsDevice.PresentationParameters.BackBufferHeight - _fullScreen.RowsBelow);
+
     protected override void Draw(GameTime gameTime)
     {
         if (_picture != null)
-            _picture.Prepare(_pixels, Place(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
+            _picture.Prepare(_pixels, Place(Seen.Width, Seen.Height));
         if (_picture != null && (_wantsPicture || _wantsReport) && _writing == null)
             KeepPicture();
         GraphicsDevice.Clear(Color.Black);
+        GraphicsDevice.Viewport = Seen;   // for all that is drawn from here on
         if (_picture != null)
-            _picture.Draw(Place(GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height));
+            _picture.Draw(Place(Seen.Width, Seen.Height));
         _list?.Draw(CloseKey);
         _notices.Draw();
         base.Draw(gameTime);
@@ -266,7 +273,7 @@ public sealed class NorforgeGame : Game
     // What is seen, without the black beside it; the files are written while the game goes on
     private void KeepPicture()
     {
-        var (width, height) = (GraphicsDevice.Viewport.Width, GraphicsDevice.Viewport.Height);
+        var (width, height) = (Seen.Width, Seen.Height);
         Rectangle place = Place(width, height);
         if (_list == null)
             (width, height, place) = (place.Width, place.Height, new Rectangle(0, 0, place.Width, place.Height));
@@ -299,7 +306,7 @@ public sealed class NorforgeGame : Game
     {
         var run = new RecordedRun { Save = _run.Save, WidensGame = _run.WidensGame, End = stoppedOn == null ? RecordedRun.SumOf(_console!) : null };
         run.Parts.AddRange(_run.Parts);
-        return (run, Report.About(run, _settings, GraphicsAdapter.DefaultAdapter.Description, $"{Window.ClientBounds.Width} x {Window.ClientBounds.Height}", stoppedOn), ModLog.Read());
+        return (run, Report.About(run, _settings, GraphicsAdapter.DefaultAdapter.Description, $"{Window.ClientBounds.Width} x {Window.ClientBounds.Height - _fullScreen.RowsBelow}", stoppedOn), ModLog.Read());
     }
 
     /// <summary>Leaves a report of what stops the game. Always false.</summary>

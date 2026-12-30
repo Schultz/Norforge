@@ -64,7 +64,7 @@ some large hacks cannot be finished. A patch must be made for the ROM above, and
 | F5 | HD on or off |
 | F6 | The list of achievements; the game waits |
 | F8 | A report of a problem, to a file |
-| F11 | Full screen |
+| F11 | Full screen: a window over the whole screen, so that an HDR screen stays as bright |
 | F12 | A screenshot, to a file |
 
 In the launcher's options, **Picture quality** sets HD and the lights at once: Fast (neither), Balanced (the lights), Beautiful (both). On the computer it
