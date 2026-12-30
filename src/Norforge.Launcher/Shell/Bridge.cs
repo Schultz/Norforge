@@ -14,6 +14,9 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
     private static readonly JsonSerializerOptions s_json = new(JsonSerializerDefaults.Web);
     private readonly SemaphoreSlim _oneByOne = new(1);
     private bool _busy, _over;
+    /// <summary>What a file is, when the page must ask the player before anything is done with it: "mod" or "patch", and the patches in it.</summary>
+    private (string What, string[] Patches)? _is;
+    private static List<Patches.Found> s_found = [];   // in the last file; one of them is asked for by its name
 
     /// <summary>The launcher's own, for the one that an update starts.</summary>
     public string[] Arguments { get; init; } = [];
@@ -43,6 +46,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
         int id = 0;
         string? error = null, picture = null;
         object? achievements = null;
+        _is = null;
         try
         {
             using JsonDocument json = JsonDocument.Parse(message);
@@ -65,7 +69,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             error = $"That did not work: {e.Message}";
         }
         _busy = false;
-        send(JsonSerializer.Serialize(new { id, ok = error == null, error, picture, achievements, state = State() }, s_json));
+        send(JsonSerializer.Serialize(new { id, ok = error == null, error, picture, achievements, what = _is?.What, patches = _is?.Patches, state = State() }, s_json));
         if (_over)
             Close();
     }
@@ -105,8 +109,18 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
                 if (openFile("A mod", "Norforge mod", ["*.zip"]) is { } mod)
                     Install(mod);
                 break;
+            case "choosePatch":
+                if (openFile("A patch for Super Metroid", "Patch", ["*.ips", "*.ups", "*.bps", "*.zip"]) is { } patch)
+                    LookAt(Path.GetFileName(patch), File.ReadAllBytes(patch));
+                break;
+            case "patch":   // one of those the page was told of
+                Working();
+                Patches.Put(ProfileStore.Chosen, s_found.Find(p => p.Name == Text("name")) ?? throw new Refusal("Choose the patch's file again."), asked.GetProperty("fresh").GetBoolean());
+                s_found = [];
+                break;
+            case "removePatch": Patches.Remove(ProfileStore.Chosen); break;
             case "drop":
-                Dropped(Text("name") ?? "", asked.GetProperty("data").GetBytesFromBase64());
+                Dropped(Text("name") ?? "", asked.GetProperty("data").GetBytesFromBase64(), asked.TryGetProperty("sure", out JsonElement sure) && sure.GetBoolean());
                 break;
 
             case "choose": ProfileStore.Choose(Asked()); break;
@@ -208,9 +222,29 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
         settings.Save(profile.Folder);
     }
 
-    // The page has a dropped file's bytes, not its place
-    private void Dropped(string name, byte[] data)
+    private void LookAt(string name, byte[] data)
     {
+        GameData.Load();   // refused here, without the ROM
+        s_found = Patches.In(name, data);
+        if (s_found.Count == 0)
+            throw new Refusal($"There is no patch (.ips, .ups or .bps) in {name}. If it is a .rar or a .7z, unpack it first.");
+        _is = ("patch", [.. s_found.Select(p => p.Name)]);
+    }
+
+    // The page has a dropped file's bytes, not its place
+    /// <param name="sure">The player said yes to a mod.</param>
+    private void Dropped(string name, byte[] data, bool sure)
+    {
+        if (Patches.IsPatchName(name) || Patches.In(name, data).Count > 0)
+        {
+            LookAt(name, data);
+            return;
+        }
+        if (!sure && Path.GetExtension(name).Equals(".zip", StringComparison.OrdinalIgnoreCase))
+        {
+            _is = ("mod", []);
+            return;
+        }
         string folder = Path.Combine(Folders.Own, "dropped"), file = Path.Combine(folder, Path.GetFileName(name));
         if (name.Length == 0 || name.AsSpan().ContainsAny(Path.GetInvalidFileNameChars()))
             throw new Refusal("That file's name cannot be used.");
@@ -228,7 +262,7 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             else if (Path.GetExtension(file).Equals(".zip", StringComparison.OrdinalIgnoreCase))
                 Install(file);
             else
-                throw new Refusal($"{name} is neither a ROM (.sfc, .smc) nor a mod (.zip).");
+                throw new Refusal($"{name} is not a ROM (.sfc, .smc), a patch (.ips, .ups, .bps) or a mod (.zip).");
         }
         finally
         {
@@ -271,7 +305,8 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             ready = GameData.Ready,
             playing = RunningGame.Profile?.Id,
             chosen = chosen.Id,
-            profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile), achievements = ProfileAchievements.Count(p) }),
+            profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile), achievements = ProfileAchievements.Count(p), patch = Patches.Of(p)?.Name }),
+            patch = Patches.Of(chosen) is { } its ? new { its.Name, changed = its.Changed.Select(c => c.ToString()), its.Rooms, its.RoomsChanged, its.RoomsNew, its.RoomsLacking, its.Program } : null,
             backups = Backups.Of(chosen),
             options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume, settings.Achievements, settings.RetroAchievements },
             quality = PictureQuality.Of(chosen),

@@ -74,7 +74,7 @@ function drawPlay() {
   const p = chosen(), here = state.playing === p.id;
   return [
     el('div.row', {}, el('button.go', { 'data-key': 'play', disabled: !!state.playing, onclick: () => act('play') }, state.playing ? 'Playing' : 'Play'),
-      el('span', {}, here ? 'The game is running.' : p.lastPlayed ? `Last played ${day(p.lastPlayed)}, ${long(p.secondsPlayed)} in all` : 'Not played yet')),
+      el('span', {}, here ? 'The game is running.' : p.lastPlayed ? `Last played ${day(p.lastPlayed)}, ${long(p.secondsPlayed)} in all` : 'Not played yet', p.patch && el('br'), p.patch && `With the patch ${p.patch}`)),
     el('div', { id: 'saves' }, p.saves.map((s, i) => drawSave(s, i)))];
 }
 
@@ -92,7 +92,59 @@ function drawMods() {
   return [
     el('div.row', {}, el('h2', {}, 'Mods'), el('button.quiet.push', { onclick: addMod }, 'Add a mod'), el('button.quiet', { onclick: () => act('open', { what: 'mods' }) }, 'Open folder')),
     el('p.lead', {}, `On or off for ${chosen().name}. Changes take effect the next time the game starts.`),
-    el('div.list', {}, state.mods.length ? state.mods.map(drawMod) : el('p', {}, 'There are no mods yet. Add one, or drop its .zip on this window.'))];
+    el('div.list', {}, state.mods.length ? state.mods.map(drawMod) : el('p', {}, 'There are no mods yet. Add one, or drop its .zip on this window.')),
+    drawPatch()];
+}
+
+// ---- A fan's patch on the profile's game
+
+const parts = {
+  Rooms: 'rooms', RoomLook: 'the look of the rooms', SamusLook: 'the look of Samus', SamusMoves: 'how Samus moves', Weapons: 'weapons', Items: 'items, doors and blocks', Enemies: 'enemies',
+  Music: 'music and sounds', Texts: 'menus and texts', Map: 'the map', Story: 'the story',
+};
+const listed = all => all.length < 2 ? all.join('') : all.slice(0, -1).join(', ') + ' and ' + all.at(-1);
+
+function aboutPatch(p) {
+  const counts = [p.roomsChanged && `${p.roomsChanged} changed`, p.roomsNew && `${p.roomsNew} new`].filter(Boolean).join(', ');
+  const rooms = p.roomsLacking === 1 ? 'one room has' : `${p.roomsLacking} of its ${p.rooms} rooms have`;
+  return [
+    p.changed.length > 0 && el('p', {}, `It changes ${listed(p.changed.map(c => c === 'Rooms' && counts ? `rooms (${counts})` : parts[c]))}.`),
+    p.roomsLacking * 5 > p.rooms || p.program > 1000
+      ? el('p.bad', {}, `It also changes a lot of the game's program, which Norforge cannot play. ${p.roomsLacking ? `${rooms[0].toUpperCase() + rooms.slice(1)} something that will be missing or do nothing. ` : ''}You may get stuck.`)
+      : p.roomsLacking ? el('p', {}, `It also changes some of the game's program, which Norforge cannot play: ${rooms} something that may be missing or do nothing.`)
+      : p.program > 0 && el('p', {}, 'It also changes a little of the game\'s program. Norforge does not play that part.')];
+}
+
+function drawPatch() {
+  const p = state.patch;
+  return el('section', {},
+    el('div.row', {}, el('h3', {}, 'Patch'), el('button.quiet.push', { 'data-key': 'patch', disabled: state.busy, onclick: () => choosePatch() }, p ? 'Replace the patch' : 'Add a patch')),
+    el('p.lead', {}, 'Fans change Super Metroid with patches (.ips, .ups or .bps files): other rooms, another look, a translation. Norforge puts one on your own copy of the game, for this profile only.'),
+    p && el('div.list', {}, el('div.card', {}, el('div', {}, el('h3', {}, p.name), aboutPatch(p)), el('button.quiet.danger', { onclick: removePatch }, 'Remove'))));
+}
+
+async function choosePatch() {
+  const answer = await ask('choosePatch');
+  if (!answer.ok) say(answer.error, true);
+  else if (answer.patches) await putPatch(answer.patches);
+}
+
+// One of those in the player's file; on this profile, or on a new one
+async function putPatch(names) {
+  const which = names.length > 1 && el('select', { 'aria-label': 'Patch' }, names.map(n => el('option', { value: n }, n)));
+  const saves = chosen().saves.some(Boolean);
+  const where = await dialog(el('form', { method: 'dialog' }, el('h2', {}, names.length > 1 ? 'Which patch?' : `Play with ${names[0]}?`), which && el('p', {}, which),
+    el('p', {}, saves ? `Take a new profile to start from the beginning. On ${chosen().name}, the game goes on from its saves, which may not fit another adventure. They are backed up first.` : 'Your ROM and your other profiles stay as they are.'),
+    el('div.row', {}, el('button.quiet', { type: 'button', onclick: () => $('ask').close('') }, 'Cancel'), el('button.quiet', { value: 'this' }, `On ${chosen().name}`), el('button.quiet', { value: 'new', autofocus: saves }, 'On a new profile'))));
+  if (!where) return;
+  const answer = await ask('patch', { name: which ? which.value : names[0], fresh: where === 'new' });
+  if (!answer.ok) return dialog(el('form', { method: 'dialog' }, el('h2', {}, 'This patch cannot be played'), el('p', {}, answer.error), el('div.row', {}, el('button.quiet', { value: 'yes' }, 'Close'))));
+  dialog(el('form', { method: 'dialog' }, el('h2', {}, `${state.patch.name} is ready`), aboutPatch(state.patch), el('p', {}, 'RetroAchievements is off with a patch. Norforge\'s own achievements go on.'), el('div.row', {}, el('button.quiet', { value: 'yes' }, 'Close'))));
+}
+
+async function removePatch() {
+  if (await confirmed(`Remove ${state.patch.name}?`, `${chosen().name} plays the original game again, with the saves it has now. They are backed up first.`, 'Remove'))
+    act('removePatch', {}, 'Removed.');
 }
 
 function drawMod(m) {
@@ -328,7 +380,7 @@ function drawProfiles() {
     el('div.row', {}, el('h2', {}, 'Profiles'), el('button.quiet.push', { onclick: newProfile }, 'New profile')),
     el('p.lead', {}, 'Each has its own saves, options and choice of mods.'),
     el('div.list', {}, state.profiles.map(p => el(p.id === state.chosen ? 'div.card.chosen' : 'div.card', {},
-      el('div', {}, el('h3', {}, p.name), el('p', {}, p.lastPlayed ? `Last played ${day(p.lastPlayed)}, ${long(p.secondsPlayed)} in all` : 'Not played yet'), el('p', {}, `${p.achievements.earned} of ${p.achievements.all} achievements`)),
+      el('div', {}, el('h3', {}, p.name), el('p', {}, p.lastPlayed ? `Last played ${day(p.lastPlayed)}, ${long(p.secondsPlayed)} in all` : 'Not played yet'), el('p', {}, `${p.achievements.earned} of ${p.achievements.all} achievements`), p.patch && el('p', {}, `Patch: ${p.patch}`)),
       el('button.quiet', { onclick: () => rename(p) }, 'Rename'),
       el('button.quiet', { onclick: () => act('duplicate', { profile: p.id }, 'Copied, with its saves.') }, 'Duplicate'),
       state.profiles.length > 1 && el('button.quiet.danger', { onclick: () => deleteProfile(p) }, 'Delete'),
@@ -443,11 +495,14 @@ addEventListener('drop', async e => {
   const file = e.dataTransfer.files[0];
   if (!file) return;
   if (file.size > 64 << 20) return say('That file is too large to be dropped: use the button.', true);
-  const zip = /\.zip$/i.test(file.name);
-  if (zip && !await confirmed('Add this mod?', `${file.name} is a program and can do anything on this computer that you can. Only add mods from people you trust.`, 'Add')) return;
   const reader = new FileReader();
   reader.onload = async () => {
-    if (await act('drop', { name: file.name, data: reader.result.split(',')[1] ?? '' }, zip ? 'Added.' : 'Ready to play.') && !zip) showPicture();
+    const dropped = { name: file.name, data: reader.result.split(',')[1] ?? '' }, answer = await ask('drop', dropped);
+    if (!answer.ok) say(answer.error, true);
+    else if (answer.what === 'patch') putPatch(answer.patches);
+    else if (answer.what === 'mod') {
+      if (await confirmed('Add this mod?', `${file.name} is a program and can do anything on this computer that you can. Only add mods from people you trust.`, 'Add')) act('drop', { ...dropped, sure: true }, 'Added.');
+    } else { say('Ready to play.'); showPicture(); }
   };
   reader.readAsDataURL(file);
 });

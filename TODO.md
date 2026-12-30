@@ -82,9 +82,11 @@ In the order they seem worth it. Only what is ticked is begun.
 - [ ] L, R, Start and Select together: back to the choice of the game
 - [ ] Controllers that are not known: a page to teach their buttons; the game with the controller while another window is in front, as a choice
 - [ ] The Steam Deck: its keyboard, the launcher closed while the game runs
-- [ ] Fans' patches (.ips, .ups, .bps) on a profile's game, as Triforge 1.11 does: the patch goes on the player's own ROM in memory, and makes game data of its own for
-      that profile. What is data plays (pictures, colors, texts, music, rooms); the ROM's program does not, and the launcher says how much of it a patch changes. Hacks with
-      new items or rules, and the randomizers' seeds, need the 65816 of part 4
+- [x] Fans' patches (.ips, .ups, .bps) on a profile's game, one in each: what is data plays, the ROM's program does not, and the launcher says how much of it a
+      patch changes. 24 hacks tried (`tools/PatchCheck`): each room entered and walked in
+- [ ] Several patches on one profile, in an order, each on or off
+- [ ] Patches in .rar and .7z: unpacked by hand so far
+- [ ] The small programs that many hacks share, in C#: what `PatchCheck look` finds most often first
 - [ ] Music packs (MSU-1), translations of the game's texts
 - [ ] The MCP server for who makes mods: rooms, enemies and pictures looked at and changed
 

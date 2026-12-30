@@ -9,8 +9,8 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ConstTable<short> g_word_A3A76D = Table<short>([2, 0, -2, 0]);
-    private static readonly ConstTable<short> g_word_A3A775 = Table<short>([0, -2, 0, 2]);
+    private static readonly ConstTable<short> g_word_A3A76D = Table<short>([2, 0, -2, 0], at: 0xA3A76D);
+    private static readonly ConstTable<short> g_word_A3A775 = Table<short>([0, -2, 0, 2], at: 0xA3A775);
     private static readonly delegate*<void>[] off_A39540 =
     [
         &Elevator_Func_1, &Elevator_Func_2, &Elevator_Func_3, &Elevator_Func3b,
@@ -603,7 +603,7 @@ public static unsafe partial class GameCode
     {
         if (door_transition_flag_elevator_zebetites == 0)
             if (((uint)elevator_status << 16 | elevator_flags) != 0)
-                off_A39540[elevator_status]();
+                off_A39540[Within(elevator_status, off_A39540.Length)]();
     }
 
     public static void Elevator_Func_1()  // 0xA39548
@@ -768,9 +768,9 @@ public static unsafe partial class GameCode
         E->ptfwss_var_00 = 0;
         if (CheckIfEnemyTouchesSamus(cur_enemy_index) != 0)
             E->ptfwss_var_00 = 1;
-        off_A39C97[E->ptfwss_var_02]();
+        off_A39C97[Within(E->ptfwss_var_02, off_A39C97.Length)]();
         int v3 = Get_PlatformThatFallsWithSamus(cur_enemy_index)->ptfwss_var_00;
-        off_A39C9B[v3]();
+        off_A39C9B[Within(v3, off_A39C9B.Length)]();
         if (E->ptfwss_var_00 != E->ptfwss_var_06)
             E->ptfwss_var_F = 0;
         E->ptfwss_var_06 = E->ptfwss_var_00;
@@ -1266,7 +1266,7 @@ public static unsafe partial class GameCode
     {
         ushort v0 = (ushort)(2 * Get_Mochtroid(cur_enemy_index)->mochtr_var_F);
         Get_Mochtroid(cur_enemy_index)->mochtr_var_F = 0;
-        off_A3A7A4[v0 >> 1]();
+        off_A3A7A4[Within(v0 >> 1, off_A3A7A4.Length)]();
     }
 
     public static void Mochtroid_Func_1()  // 0xA3A7AA
@@ -3277,7 +3277,7 @@ public static unsafe partial class GameCode
     public static void Metroid_Main()  // 0xA3EB98
     {
         Enemy_Metroid* E = Get_Metroid(cur_enemy_index);
-        off_A3EC09[E->metroid_var_F]((ushort)(samus_y_pos - 8));
+        off_A3EC09[Within(E->metroid_var_F, off_A3EC09.Length)]((ushort)(samus_y_pos - 8));
         ushort r24 = (ushort)(E->@base.vram_tiles_index | E->@base.palette_index);
         int v2 = E->metroid_var_00 >> 1;
         sprite_x_pos[v2] = E->@base.x_pos;

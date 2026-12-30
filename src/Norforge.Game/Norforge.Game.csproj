@@ -2,5 +2,6 @@
   <!-- The original game: the SNES hardware (Snes/) and the game's code (Game/). No MonoGame here. -->
   <ItemGroup>
     <InternalsVisibleTo Include="Norforge.Api" />
+    <InternalsVisibleTo Include="PatchCheck" />
   </ItemGroup>
 </Project>

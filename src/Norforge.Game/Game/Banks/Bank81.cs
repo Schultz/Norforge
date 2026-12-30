@@ -9,7 +9,7 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ConstTable<ushort> kFileSelectMap_AreaIndexes = Table<ushort>([0, 3, 5, 1, 4, 2]);
+    private static readonly ConstTable<ushort> kFileSelectMap_AreaIndexes = Table<ushort>([0, 3, 5, 1, 4, 2], at: 0x81AAA0);
     private static readonly delegate*<void>[] kGameOverMenuFuncs =
     [
         &GameOverMenu_0_FadeOutConfigGfx, &GameOverMenu_1_Init, &GameOverMenu_2_PlayMusic, &GameOverMenu_3_FadeIn,
@@ -30,17 +30,17 @@ public static unsafe partial class GameCode
     ];
     private static readonly ConstTable<ushort> kActiveAreaMapForegroundColors = Table<ushort>([
         0, 0xa, 0x10, 0x16, 0x24, 0x2a,
-    ]);
+    ], at: 0x81A4CE);
     private static readonly ConstTable<ushort> kInactiveAreaMapForegroundColors = Table<ushort>([
         0x30, 0x3a, 0x40, 0x46, 0x54, 0x5a,
-    ]);
+    ], at: 0x81A4DA);
     private static readonly byte kExpandingSquareTransitionSpeed = 4;
     private static readonly ConstTable<ushort> kAreaSelectMapLabelPositions = Table<ushort>([
         0x5b, 0x32, 0x2a, 0x7f, 0x5e, 0xb5, 0xce, 0x50, 0xce, 0x9f, 0x87, 0x8b,
-    ]);
+    ], at: 0x81AA1C);
     private static readonly ConstTable<ushort> kRoomSelectMapExpandingSquareTimers = Table<ushort>([
         0x33, 0x35, 0x2d, 0x33, 0x33, 0x22,
-    ]);
+    ], at: 0x81AA94);
     private static ushort* g_off_93A1A1 => (ushort*)RomPtr(0x93A1A1);
     private static ushort* g_word_82C749 => (ushort*)RomPtr(0x82C749);
     private static ushort* kAreaMapForegroundColors => (ushort*)RomPtr(0x81A40E);
@@ -273,7 +273,7 @@ public static unsafe partial class GameCode
 
     public static void GameOverMenu()
     {
-        kGameOverMenuFuncs[menu_index]();
+        kGameOverMenuFuncs[Within(menu_index, kGameOverMenuFuncs.Length)]();
     }
 
     public static void GameOverMenu_3_FadeIn()  // 0x8190CD
@@ -403,7 +403,7 @@ public static unsafe partial class GameCode
 
     public static void FileSelectMap()
     {
-        kFileSelectMapFuncs[menu_index]();
+        kFileSelectMapFuncs[Within(menu_index, kFileSelectMapFuncs.Length)]();
     }
 
     public static void FileSelectMap_22()  // 0x819E7B

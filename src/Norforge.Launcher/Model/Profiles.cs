@@ -82,7 +82,7 @@ internal static class ProfileStore
     public static Profile Duplicate(Profile from)
     {
         Profile copy = Make($"{from.Name} copy"[..Math.Min(from.Name.Length + 5, 40)]);
-        foreach (string part in (string[])["saves", "ModSettings"])
+        foreach (string part in (string[])["saves", "ModSettings", PlayerAssets.PatchFolder])
             if (Directory.Exists(Path.Combine(from.Folder, part)))
                 Folders.Copy(Path.Combine(from.Folder, part), Path.Combine(copy.Folder, part));
         if (File.Exists(Path.Combine(from.Folder, AchievementBook.FileName)))

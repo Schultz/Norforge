@@ -9,7 +9,7 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ConstTable<short> g_word_B39E77 = Table<short>([2, 3, 4]);
+    private static readonly ConstTable<short> g_word_B39E77 = Table<short>([2, 3, 4], at: 0xB39E77);
     private static ushort* g_off_B3882B => (ushort*)RomPtr(0xB3882B);
     private static ushort* g_off_B38833 => (ushort*)RomPtr(0xB38833);
     private static ushort* g_off_B3946B => (ushort*)RomPtr(0xB3946B);

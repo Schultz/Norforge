@@ -14,7 +14,7 @@ public static unsafe partial class GameCode
         0, 1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 2, 2, 2, 3, 0, 3, 0, 0, 3, 0, 3, 3, 3, 3, 3, 1, 0,
         1, 0, 0, 1, 0, 1, 1, 1, 1, 1, 2, 0, 2, 0, 0, 2, 0, 2, 2, 2, 2, 2, 3, 0, 3, 0, 0, 3, 0, 3, 3, 3, 3, 3, 0, 0, 1,
         0, 0, 0, 0, 1, 0, 0, 1, 1, 0, 0, 2, 0, 0, 0, 0, 2, 0, 0, 2, 2, 0, 0, 3, 0, 0, 0, 0, 3, 0, 0, 3, 3,
-    ]);
+    ], at: 0xA0872D);
     private static readonly delegate*<ushort, byte>[] funcs_758EE =
     [
         &CalculateAngleFromXY_1, &CalculateAngleFromXY_2, &CalculateAngleFromXY_4, &CalculateAngleFromXY_7,
@@ -25,7 +25,7 @@ public static unsafe partial class GameCode
     ];
     private static readonly ConstTable<byte> byte_A0C435 = Table<byte>([
         0, 1, 0x82, 0x83, 0, 0x81, 2, 0x83, 0, 1, 2, 0x83, 0, 0x81, 0x82, 0x83, 0x80, 0x81, 0x82, 0x83,
-    ]);
+    ], at: 0xA0C435);
     private static readonly delegate*<EnemyBlockCollInfo*, byte>[] off_A0C859 =
     [
         &ClearCarry_13, &EnemyBlockCollHorizReact_Slope, &ClearCarry_13, &ClearCarry_13, &ClearCarry_13,
@@ -392,7 +392,7 @@ public static unsafe partial class GameCode
                     v3 += 8;
                     v2 += 8;
                 }
-                while (v2 != r18);
+                while ((short)(r18 - v2) > 0);   // of a patch's wrong enemy, the size may be no multiple of 8
                 load_data++;
                 v1 += 7;
             }
@@ -3523,12 +3523,12 @@ public static unsafe partial class GameCode
         if (y_r20 < x_r18)
         {
             ushort div = SnesDivide((ushort)(y_r20 << 8), (byte)x_r18);
-            return funcs_7587D[idx](div);
+            return funcs_7587D[Within(idx, funcs_7587D.Length)](div);
         }
         else
         {
             ushort div = SnesDivide((ushort)(x_r18 << 8), (byte)y_r20);
-            return funcs_758EE[idx](div);
+            return funcs_758EE[Within(idx, funcs_758EE.Length)](div);
         }
     }
 
@@ -3852,9 +3852,10 @@ public static unsafe partial class GameCode
     {
         cur_block_index = (ushort)(k >> 1);
         byte rv = 0;
+        int steps = 0;   // of a patch's blocks, two can send to each other
         do
             rv = off_A0C859[(level_data[cur_block_index] & 0xf000) >> 12](ebci);
-        while ((rv & 0x80) != 0);
+        while ((rv & 0x80) != 0 && ++steps < 256);
         return rv;
     }
 
@@ -3862,9 +3863,10 @@ public static unsafe partial class GameCode
     {
         cur_block_index = (ushort)(k >> 1);
         byte rv = 0;
+        int steps = 0;   // of a patch's blocks, two can send to each other
         do
             rv = off_A0C88D[(level_data[cur_block_index] & 0xf000) >> 12](ebci);
-        while ((rv & 0x80) != 0);
+        while ((rv & 0x80) != 0 && ++steps < 256);
         return rv;
     }
 

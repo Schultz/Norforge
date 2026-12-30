@@ -27,7 +27,7 @@ public static unsafe partial class GameCode
         2, 2, 1, 1, 1, 20, 20, 20, 20, 20, 20, 20, 20, 16, 14, 12, 10, 8, 6, 4, 2, 16, 14, 12, 10, 8, 6, 4, 2, 0, 0,
         0, 0, 0, 0, 0, 0, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 15, 12, 9, 6, 3, 20, 20, 20, 20, 20, 20, 14, 11,
         8, 5, 2, 0, 0, 0, 0, 0, 16, 13, 10, 7, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    ]);
+    ], at: 0x94892B);
     private static readonly ConstTable<byte> Bank94_kAlignYPos_Tab0 = Table<byte>([
         8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 16, 16, 16, 16, 16, 16, 16, 16, 0, 0, 0, 0, 0, 0, 0, 0, 16,
         16, 16, 16, 16, 16, 16, 16, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
@@ -45,16 +45,16 @@ public static unsafe partial class GameCode
         1, 20, 20, 20, 20, 20, 20, 20, 20, 16, 14, 12, 10, 8, 6, 4, 2, 16, 14, 12, 10, 8, 6, 4, 2, 0, 0, 0, 0, 0, 0,
         0, 0, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 20, 15, 12, 9, 6, 3, 20, 20, 20, 20, 20, 20, 14, 11, 8, 5, 2, 0,
         0, 0, 0, 0, 16, 13, 10, 7, 4, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    ]);
+    ], at: 0x948B2B);
     private static readonly ConstTable<byte> kTab948E54 = Table<byte>([
         0, 0, 0x80, 0x80, 0, 0x80, 0, 0x80, 0, 0, 0, 0x80, 0, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80, 0x80,
-    ]);
+    ], at: 0x948E54);
     private static readonly ConstTable<ushort> kBlockColl_Horiz_Slope_NonSquare_Tab = Table<ushort>([
         0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100, 0, 0x100,
         0, 0x100, 0, 0x100, 0, 0x100, 0x1000, 0xb0, 0x1000, 0xb0, 0, 0x100, 0, 0x100, 0x1000, 0xc0, 0, 0x100, 0x1000,
         0xc0, 0x1000, 0xc0, 0x800, 0xd8, 0x800, 0xd8, 0x600, 0xf0, 0x600, 0xf0, 0x600, 0xf0, 0x4000, 0x80, 0x4000,
         0x80, 0x6000, 0x50, 0x6000, 0x50, 0x6000, 0x50,
-    ]);
+    ], at: 0x948586);
     private static readonly delegate*<PostGrappleCollInfo*, ushort>[] kPostGrappleColl_Horiz =
     [
         &ClearCarry_0, &PostGrappleColl_Horiz_Slope, &ClearCarry_0, &ClearCarry_0, &ClearCarry_0, &ClearCarry_0,
@@ -100,7 +100,7 @@ public static unsafe partial class GameCode
     ];
     private static readonly ConstTable<ushort> g_off_949B06 = Table<ushort>([
         0x9a06, 0x9a26, 0x9a46, 0x9a66, 0x9a86, 0x9aa6, 0x9ac6, 0x9ae6,
-    ]);
+    ], at: 0x949B06);
     private static readonly delegate*<void>[] off_949966 =
     [
         &BlockInsideReact_SpecialAir_Default, &BlockInsideReact_SpecialAir_Default,
@@ -176,10 +176,10 @@ public static unsafe partial class GameCode
     ]);
     private static readonly ConstTable<ushort> g_word_94AAF7 = Table<ushort>([
         0, 0, 0x10, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    ]);
+    ], at: 0x94AAF7);
     private static readonly ConstTable<ushort> g_word_94AB70 = Table<ushort>([
         60, 16, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    ]);
+    ], at: 0x94AB70);
     private static readonly delegate*<CollInfo*, byte>[] kBlockReactLut_AB90 =
     [
         &ClearCarry_10, &SetCarry_3, &BlockReact_AA64_SpikeAir, &ClearCarry_10, &ClearCarry_10, &BlockReact_HorizExt,
@@ -801,13 +801,15 @@ public static unsafe partial class GameCode
 
     public static byte BlockColl_Horiz_SpikeBlock(CollInfo* ci)
     {
-        kBlockColl_SpikeBlock[BTS[cur_block_index]]();
+        if (BTS[cur_block_index] < kBlockColl_SpikeBlock.Length)
+            kBlockColl_SpikeBlock[BTS[cur_block_index]]();
         return BlockColl_Horiz_SolidShootGrappleBlock(ci);
     }
 
     public static byte BlockColl_Vert_SpikeBlock(CollInfo* ci)  // 0x94905D
     {
-        kBlockColl_SpikeBlock[BTS[cur_block_index]]();
+        if (BTS[cur_block_index] < kBlockColl_SpikeBlock.Length)
+            kBlockColl_SpikeBlock[BTS[cur_block_index]]();
         return BlockColl_Vert_SolidShootGrappleBlock(ci);
     }
 
@@ -1170,7 +1172,8 @@ public static unsafe partial class GameCode
 
     public static byte BlockInsideReact_SpikeAir(CollInfo* ci)
     {
-        kBlockInsideReact_SpikeAir[BTS[cur_block_index]]();
+        if (BTS[cur_block_index] < kBlockInsideReact_SpikeAir.Length)
+            kBlockInsideReact_SpikeAir[BTS[cur_block_index]]();
         return 0;
     }
 
@@ -1234,7 +1237,7 @@ public static unsafe partial class GameCode
             SpawnPLM(*(ushort*)&v3[2 * (v0 & 0x7F)]);
         }
         else
-            off_949966[v0]();
+            off_949966[Within(v0, off_949966.Length)]();
         return 0;
     }
 
@@ -1927,7 +1930,7 @@ public static unsafe partial class GameCode
 
     private static readonly ConstTable<ushort> kBlockReactGrapple_GrappleBlockPlm = Table<ushort>([
         0xd0d8, 0xd0dc, 0xd0e0, 0xd0d8,
-    ]);
+    ], at: 0x94A7F5);
     public static byte BlockReactGrapple_GrappleBlock(CollInfo* ci)  // 0x94A7D1
     {
         grapple_beam_flags &= 0x7fff;
@@ -1940,7 +1943,7 @@ public static unsafe partial class GameCode
     private static readonly ConstTable<ushort> kBlockReactGrapple_SpikeBlockPlm = Table<ushort>([
         0xd0e4, 0xd0e4, 0xd0e4, 0xd0e8, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4, 0xd0e4,
         0xd0e4, 0xd0e4, 0xd0e4,
-    ]);
+    ], at: 0x94A81B);
     public static byte BlockReactGrapple_SpikeBlock(CollInfo* ci)  // 0x94A7FD
     {
         if ((BTS[cur_block_index] & 0x80) != 0)

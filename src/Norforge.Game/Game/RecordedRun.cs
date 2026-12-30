@@ -10,7 +10,7 @@ namespace Norforge.SuperMetroid;
 /// </summary>
 /// <remarks>
 /// As text, a line for each change: "100 4", the buttons as <see cref="SnesConsole.RunFrame"/> has them, and for how many frames; "width 398", from there on;
-/// "wide" is the same as that one. "consolegame": <see cref="View.WidensGame"/> is off. "end ..." is <see cref="SumOf"/> after the last frame.
+/// "wide" is the same as that one. "consolegame": <see cref="View.WidensGame"/> is off. "patched ...": <see cref="Patched"/>. "end ..." is <see cref="SumOf"/> after the last frame.
 /// The save is in a .srm of the same name beside it. Both can be in a .zip: a report.
 /// </remarks>
 public sealed class RecordedRun
@@ -25,6 +25,10 @@ public sealed class RecordedRun
     public byte[]? Save { get; set; }
     public bool WidensGame { get; set; } = true;
     public string? End { get; set; }
+    /// <summary>The MD5 of the ROM that a patch made (<see cref="GameAssets.RomHash"/>); null: the original game.</summary>
+    public string? Patched { get; set; }
+    /// <summary>It is a run of the game with this data.</summary>
+    public bool IsFor(GameAssets assets) => Patched == (assets.Patch == null ? null : assets.RomHash);
     public int Frames => Parts.Sum(p => p.Frames);
 
     public void Add(int buttons, int width)
@@ -48,6 +52,8 @@ public sealed class RecordedRun
     {
         if (!WidensGame)
             to.Write("consolegame\n");
+        if (Patched != null)
+            to.Write($"patched {Patched}\n");
         int width = 0;
         foreach (Part part in Parts)
         {
@@ -94,6 +100,7 @@ public sealed class RecordedRun
                 case ["wide"]: width = Wide; break;
                 case ["consolegame"]: run.WidensGame = false; break;
                 case ["width", var w] when int.TryParse(w, CultureInfo.InvariantCulture, out width): break;
+                case ["patched", var rom]: run.Patched = rom; break;
                 case ["end", var sum]: run.End = sum; break;
                 case [var b, var n] when int.TryParse(b, NumberStyles.HexNumber, CultureInfo.InvariantCulture, out int buttons) && int.TryParse(n, CultureInfo.InvariantCulture, out int frames) && frames > 0:
                     run.Parts.Add(new(buttons, frames, width));

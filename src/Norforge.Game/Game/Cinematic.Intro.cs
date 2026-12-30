@@ -153,7 +153,7 @@ public static unsafe partial class Cinematic
                     SetFunction(Fn.CinematicFunction_Intro_Func73);
                 return;
             case Fn.CinematicFunction_Intro_Func73: StartGame(); return;
-            default: throw NotPorted(ea);
+            default: NotPorted(ea); return;
         }
     }
 
@@ -404,7 +404,7 @@ public static unsafe partial class Cinematic
             case Fn.CinematicFunction_Intro_Func25: ThenWait(Fn.CinematicFunction_Intro_Func11); return j;
             case Fn.CinematicFunction_Intro_Func28: ThenWait(Fn.CinematicFunction_Intro_Func12); return j;
             case Fn.CinematicFunction_Intro_Func31: ThenWait(Fn.CinematicFunction_Intro_Func15); return j;
-            default: throw NotPorted(ea);
+            default: NotPorted(ea); return j;
         }
 
         static void ShowFirstHalf(params ReadOnlySpan<ushort> lines)
@@ -429,7 +429,7 @@ public static unsafe partial class Cinematic
             case Fn.CinematicFunction_Intro_Func24: SecondHalfAtButton(0xD3BB, 0xD15D); return;
             case Fn.CinematicFunction_Intro_Func27: SecondHalfAtButton(0xD3D1, 0xD259, 0xD2A5); return;
             case Fn.CinematicFunction_Intro_Func30: SecondHalfAtButton(0xD3E7, 0xD30D); return;
-            default: throw NotPorted(ea);
+            default: NotPorted(ea); return;
         }
 
         void SecondHalfAtButton(ushort program, params ReadOnlySpan<ushort> lines)
@@ -817,7 +817,7 @@ public static unsafe partial class Cinematic
                     SetPreInstr(i, Fn.CinematicSprPreInstr_nullsub_300);
                 Place(parameter != 0 ? 224 : 112, 87, 0x800);
                 return;
-            default: throw NotPorted(ea);
+            default: NotPorted(ea); return;
         }
 
         void Place(int x, int y, ushort palette) => PlaceSprite(i, x, y, palette);
@@ -861,7 +861,7 @@ public static unsafe partial class Cinematic
                 screen_fade_delay = 1;
                 screen_fade_counter = 1;
                 return j;
-            default: throw NotPorted(ea);
+            default: NotPorted(ea); return j;
         }
     }
 
@@ -915,7 +915,7 @@ public static unsafe partial class Cinematic
             case Fn.CinematicFunction_Intro_Func62: Drift(i, 0x1000); return;
             case Fn.CinematicFunction_Intro_Func64: Drift(i, 0x800); return;
             case Fn.CinematicFunction_Intro_Func66: Move(i, -0x2000, 0); return;
-            default: throw NotPorted(ea);
+            default: NotPorted(ea); return;
         }
 
         static void LeaveWithSamus(int i)

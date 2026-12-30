@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Checks what a patch makes of the game: see Program.cs. -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\Norforge.Game\Norforge.Game.csproj" />
+    <Compile Include="..\PlayMcp\Moment.cs" />
+  </ItemGroup>
+</Project>

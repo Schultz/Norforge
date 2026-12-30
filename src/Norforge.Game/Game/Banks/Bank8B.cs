@@ -11,39 +11,39 @@ public static unsafe partial class GameCode
 {
     private static readonly ConstTable<ushort> kMoveUnusedSpritesMasks = Table<ushort>([
         0x5555, 0x5554, 0x5550, 0x5540, 0x5500, 0x5400, 0x5000, 0x4000,
-    ]);
+    ], at: 0x8B8F26);
     private static readonly ConstTable<ushort> kCinematicPal1 = Table<ushort>([
         0x1000, 0x6bf5, 0x2e41, 0x2da1, 0x2d01, 0x5e5f, 0x183f, 0x1014, 0x80a, 0x404, 0x4f9f, 0x3ed8, 0x2e12, 0x6f70,
         0x7fff, 0x5ee0,
-    ]);
+    ], at: 0x8BA2B7);
     private static readonly ConstTable<ushort> kCinematicPal2 = Table<ushort>([
         0x3800, 0x6bf5, 0x6e1, 0x641, 0x5a1, 0x5e5f, 0x183f, 0x1014, 0x80a, 0x404, 0x4f9f, 0x3ed8, 0x2e12, 0x6f70,
         0x7fff, 0x5ee0,
-    ]);
+    ], at: 0x8BA2D7);
     private static readonly ConstTable<ushort> kCinematicPal3 = Table<ushort>([
         0x3800, 0x77f8, 0x1344, 0x12a4, 0x1204, 0x6abf, 0x249f, 0x1c77, 0x146d, 0x1067, 0x5bff, 0x4b38, 0x3a72,
         0x7bd3, 0x7fff, 0x6b43,
-    ]);
+    ], at: 0x8BA2F7);
     private static readonly ConstTable<ushort> kCinematicPal4 = Table<ushort>([
         0x3800, 0x7ffb, 0x1fa7, 0x1f07, 0x1e67, 0x771f, 0x30ff, 0x28da, 0x20d0, 0x1cca, 0x67ff, 0x579b, 0x46d5,
         0x7bd6, 0x7fff, 0x77a6,
-    ]);
+    ], at: 0x8BA317);
     private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_6_Tab = Table<short>([
         0x5c, 0x58, 0x63, 0x58, 0x59, 0x5d, 0x60, 0x5b, 0x66, 0x5e, 0x63, 0x60,
-    ]);
+    ], at: 0x8BA97C);
     private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_7_Tab0 = Table<short>([
         -1, 0x4000, 0, 0x4000, -1, -0x8000, -1, 0x2000, 0, -0x8000, 0, 0x2000,
-    ]);
+    ], at: 0x8BA9EA);
     private static readonly ConstTable<ushort> kSetSomeStuffForSpriteObject_7_Tab1 = Table<ushort>([
         0xfffe, 0, 0xfffe, 0xc000, 0xfffe, 0xa000, 0xfffe, 0x8000, 0xfffe, 0x6000, 0xfffe, 0x4000, 0xfffe, 0x2000,
         0xffff, 0, 0xffff, 0xc000, 0xffff, 0xa000, 0xffff, 0x8000, 0xffff, 0x6000, 0xffff, 0x4000, 0xffff, 0x2000, 0,
         0, 0, 0x2000, 0, 0x4000, 0, 0x6000, 0, 0x8000, 0, 0xa000, 0, 0xc000, 0, 0xe000, 1, 0, 1, 0x2000, 1, 0x4000, 1,
         0x6000, 1, 0x8000, 1, 0xa000, 1, 0xc000, 1, 0xe000, 2, 0, 2, 0x2000, 2, 0x4000, 2, 0x6000, 2, 0x8000, 2,
         0xa000, 2, 0xc000, 2, 0xe000, 0x9dad, 0x991b, 0x1b7d, 0x97ad, 0x991a, 0x1a7d,
-    ]);
+    ], at: 0x8BAA02);
     private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_9_Tab0 = Table<short>([
         -1, 0, -1, -0x8000, 1, 0, 0, -0x8000, -1, -0x8000,
-    ]);
+    ], at: 0x8BAB35);
     private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_9_Tab2 = Table<short>([
         -2, 0, -2, -0x4000, -2, -0x6000, -2, -0x8000, -2, 0x6000, -2, 0x4000, -2, 0x2000, -1, 0, -1, -0x4000, -1,
         -0x6000, -1, -0x8000, -1, 0x6000, -1, 0x4000, -1, 0x2000, 0, 0, 0, 0x2000, 0, 0x4000, 0, 0x6000, 0, -0x8000,
@@ -52,7 +52,7 @@ public static unsafe partial class GameCode
         0x2000, 3, 0x4000, 3, 0x6000, 3, -0x8000, 3, -0x6000, 3, -0x4000, 3, -0x2000, 4, 0, 4, 0x2000, 4, 0x4000, 4,
         0x6000, 4, -0x8000, 4, -0x6000, 4, -0x4000, 4, -0x2000, 5, 0, 5, 0x2000, 5, 0x4000, 5, 0x6000, 5, -0x8000, 5,
         -0x6000, 5, -0x4000, 5, -0x2000,
-    ]);
+    ], at: 0x8BAB49);
     private static readonly ConstTable<short> kSetSomeStuffForSpriteObject_9_Tab1 = Table<short>([
         -3, 0, -3, -0x4000, -3, -0x6000, -3, -0x8000, -3, 0x6000, -3, 0x4000, -3, 0x2000, -2, 0, -2, -0x4000, -2,
         -0x6000, -2, -0x8000, -2, 0x6000, -2, 0x4000, -2, 0x2000, -1, 0, -1, -0x4000, -1, -0x6000, -1, -0x8000, -1,
@@ -62,64 +62,64 @@ public static unsafe partial class GameCode
         0x6000, 3, -0x8000, 3, -0x6000, 3, -0x4000, 3, -0x2000, 4, 0, 4, 0x2000, 4, 0x4000, 4, 0x6000, 4, -0x8000, 4,
         -0x6000, 4, -0x4000, 4, -0x2000, 5, 0, 5, 0x2000, 5, 0x4000, 5, 0x6000, 5, -0x8000, 5, -0x6000, 5, -0x4000, 5,
         -0x2000,
-    ]);
+    ], at: 0x8BAC41);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func42_Tab0 = Table<ushort>([
         0x70, 0xc0, 0x80, 0xe8,
-    ]);
+    ], at: 0x8BB8B5);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func42_Tab1 = Table<ushort>([
         0x50, 0x40, 0x38, 0x58,
-    ]);
+    ], at: 0x8BB8BD);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func45_Tab0 = Table<ushort>([
         0, 0xffff, 0, 0xffff,
-    ]);
+    ], at: 0x8BB985);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func46_Tab0 = Table<ushort>([
         0, 0x10, 0xfff0, 0xfff8, 8,
-    ]);
+    ], at: 0x8BB9B6);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func46_Tab1 = Table<ushort>([
         0, 0xfff0, 8, 0xfff0, 8,
-    ]);
+    ], at: 0x8BB9C0);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func46_Tab2 = Table<ushort>([
         1, 0x10, 0x20, 0x30, 0x40,
     ]);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func47_Tab0 = Table<ushort>([
         0x10, 0xfff0, 0xfff0,
-    ]);
-    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func47_Tab1 = Table<ushort>([0, 4, 0xfff8]);
-    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func47_Tab2 = Table<ushort>([1, 8, 0x10]);
+    ], at: 0x8BB9FD);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func47_Tab1 = Table<ushort>([0, 4, 0xfff8], at: 0x8BBA03);
+    private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func47_Tab2 = Table<ushort>([1, 8, 0x10], at: 0x8BBA09);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func78_Tab0 = Table<ushort>([
         1, 16, 32, 48, 64,
     ]);
     private static readonly ConstTable<short> kCinematicFunction_Intro_Func78_Tab1 = Table<short>([
         16, -16, 16, -16, 0,
-    ]);
+    ], at: 0x8BC475);
     private static readonly ConstTable<short> kCinematicFunction_Intro_Func78_Tab2 = Table<short>([
         -16, 16, 16, -16, 0,
-    ]);
+    ], at: 0x8BC47F);
     private static readonly ConstTable<short> g_word_8BC4EB = Table<short>([
         14, -8, 8, 12, -16, 12, -8, -14, 0, 0, 16, 14, -12, 4, -8, -16,
-    ]);
-    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab0 = Table<short>([1, 4, 8, 16]);
-    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab1 = Table<short>([8, 12, -8, -12]);
-    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab2 = Table<short>([-4, 8, -10, 12]);
+    ], at: 0x8BC4EB);
+    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab0 = Table<short>([1, 4, 8, 16], at: 0x8BC56A);
+    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab1 = Table<short>([8, 12, -8, -12], at: 0x8BC572);
+    private static readonly ConstTable<short> kCinematicFunction_Intro_Func81_Tab2 = Table<short>([-4, 8, -10, 12], at: 0x8BC57A);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func118_Tab0 = Table<ushort>([
         0, 0x800, 0x1000, 0x1800, 0x2000, 0x2800, 0x3000, 0x3800, 0x4000, 0x4800, 0x5000, 0x5800, 0x6000, 0x6800,
         0x7000, 0x7800,
-    ]);
+    ], at: 0x8BDB5D);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func118_Tab1 = Table<ushort>([
         0, 0x800, 0x1000, 0x1800, 0x2000, 0x2800, 0x3000, 0x3800, 0, 0x800, 0x1000, 0x1800, 0x2000, 0x2800, 0x3000,
         0x3800,
-    ]);
+    ], at: 0x8BDB7D);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func121_Tab0 = Table<ushort>([
         0, 0x8000, 0, 0x8000, 0, 0x8000, 0, 0x8000, 0xffff, 0x8000, 0xffff, 0x8000, 0, 0x8000, 0, 0x8000, 0, 0x8000,
         0, 0x8000, 0xffff, 0x8000, 0xffff, 0x8000, 0, 0x8000, 0, 0x8000, 0xffff, 0x8000, 0xffff, 0x8000,
-    ]);
+    ], at: 0x8BDD02);
     private static readonly ConstTable<ushort> kCinematicFunction_Intro_Func123_Tab0 = Table<ushort>([
         1, 0, 1, 0, 1, 0, 0xffff, 0, 0xffff, 0, 1, 0, 1, 0, 0xffff, 0,
-    ]);
+    ], at: 0x8BDDAD);
     private static readonly ConstTable<ushort> g_word_8BDE43 = Table<ushort>([
         0, 0x6f7b, 0x4a52, 0x1ce7, 0, 0x5ad6, 0x4a52, 0x35ad, 0x2529, 0x7fff, 0x56b5, 0x294a, 0x4210, 0x2d6b, 0x18c6,
         0x7fff,
-    ]);
+    ], at: 0x8BDE43);
     private static ushort* g_off_8BE70D => (ushort*)RomPtr(0x8BE70D);
     private static ushort* g_off_8CBC5D => (ushort*)RomPtr(0x8CBC5D);
     private static ushort* g_word_8BA72B => (ushort*)RomPtr(0x8BA72B);
@@ -1622,9 +1622,9 @@ public static unsafe partial class GameCode
         QueueMusic_Delayed8(5);
     }
 
-    private static readonly StartDmaCopy* unk_8B9BFF = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8B9C37 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7f }, das = 0x1000 }], 1);
-    private static readonly StartDmaCopy* unk_8B9C57 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7f }, das = 0x4000 }], 1);
+    private static readonly StartDmaCopy* unk_8B9BFF = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8B9BFF);
+    private static readonly StartDmaCopy* unk_8B9C37 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7f }, das = 0x1000 }], 1, at: 0x8B9C37);
+    private static readonly StartDmaCopy* unk_8B9C57 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8B9C57);
     public static void LoadTitleSequenceGraphics()  // 0x8B9B87
     {
         short v1;
@@ -2046,13 +2046,13 @@ public static unsafe partial class GameCode
     {
     }
 
-    private static readonly StartDmaCopy* unk_8BA469 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x8000 }], 1);
-    private static readonly StartDmaCopy* unk_8BA489 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0x7f }, das = 0x0900 }], 1);
-    private static readonly StartDmaCopy* unk_8BA4A9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x9000, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BA4C9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe000, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BA4E9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x9800, bank = 0x7f }, das = 0x2000 }], 1);
-    private static readonly StartDmaCopy* unk_8BA509 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xd200, bank = 0x9a }, das = 0x2000 }], 1);
-    private static readonly StartDmaCopy* unk_8BA529 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xb800, bank = 0x7f }, das = 0x2400 }], 1);
+    private static readonly StartDmaCopy* unk_8BA469 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x8000 }], 1, at: 0x8BA469);
+    private static readonly StartDmaCopy* unk_8BA489 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0x7f }, das = 0x0900 }], 1, at: 0x8BA489);
+    private static readonly StartDmaCopy* unk_8BA4A9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x9000, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BA4A9);
+    private static readonly StartDmaCopy* unk_8BA4C9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe000, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BA4C9);
+    private static readonly StartDmaCopy* unk_8BA4E9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x9800, bank = 0x7f }, das = 0x2000 }], 1, at: 0x8BA4E9);
+    private static readonly StartDmaCopy* unk_8BA509 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xd200, bank = 0x9a }, das = 0x2000 }], 1, at: 0x8BA509);
+    private static readonly StartDmaCopy* unk_8BA529 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xb800, bank = 0x7f }, das = 0x2400 }], 1, at: 0x8BA529);
     public static void CinematicFunction_Intro_Initial()  // 0x8BA395
     {
         ushort j;
@@ -2222,7 +2222,7 @@ public static unsafe partial class GameCode
             cinematic_function = Low(Fn.CinematicFunc_Intro_SetupTextPage2);
     }
 
-    private static readonly StartDmaCopy* unk_8BA689 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7e }, das = 0x0600 }], 1);
+    private static readonly StartDmaCopy* unk_8BA689 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7e }, das = 0x0600 }], 1, at: 0x8BA689);
     public static void CinematicFunc_Intro_SetupTextPage2()  // 0x8BA66F
     {
         ClearJapaneseTextTiles();
@@ -3572,9 +3572,9 @@ public static unsafe partial class GameCode
         button_config_aim_up_R = button_config_aim_up_R_saved;
     }
 
-    private static readonly StartDmaCopy* unk_8BBD04 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BBD3C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7f }, das = 0x0300 }], 1);
-    private static readonly StartDmaCopy* unk_8BBD5C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7f }, das = 0x4000 }], 1);
+    private static readonly StartDmaCopy* unk_8BBD04 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BBD04);
+    private static readonly StartDmaCopy* unk_8BBD3C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7f }, das = 0x0300 }], 1, at: 0x8BBD3C);
+    private static readonly StartDmaCopy* unk_8BBD5C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BBD5C);
     public static void CinematicFunction_Intro_Func54()  // 0x8BBCA0
     {
         short v1;
@@ -3865,10 +3865,10 @@ public static unsafe partial class GameCode
         SaveToSram(selected_save_slot);
     }
 
-    private static readonly StartDmaCopy* unk_8BC19C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BC1D4 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x18, a1 = new LongPtr { addr = 0x4600, bank = 0x7f }, das = 0x0600 }], 1);
-    private static readonly StartDmaCopy* unk_8BC1F4 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7f }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BC214 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xd200, bank = 0x9a }, das = 0x1a00 }], 1);
+    private static readonly StartDmaCopy* unk_8BC19C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BC19C);
+    private static readonly StartDmaCopy* unk_8BC1D4 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x18, a1 = new LongPtr { addr = 0x4600, bank = 0x7f }, das = 0x0600 }], 1, at: 0x8BC1D4);
+    private static readonly StartDmaCopy* unk_8BC1F4 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BC1F4);
+    private static readonly StartDmaCopy* unk_8BC214 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xd200, bank = 0x9a }, das = 0x1a00 }], 1, at: 0x8BC214);
     public static void CinematicFunctionBlackoutFromCeres()  // 0x8BC11B
     {
         short j;
@@ -4151,9 +4151,9 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly StartDmaCopy* unk_8BC6E4 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x18, a1 = new LongPtr { addr = 0x4300, bank = 0x7f }, das = 0x0300 }], 1);
-    private static readonly StartDmaCopy* unk_8BC704 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x9000, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BC724 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7f }, das = 0x4000 }], 1);
+    private static readonly StartDmaCopy* unk_8BC6E4 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x18, a1 = new LongPtr { addr = 0x4300, bank = 0x7f }, das = 0x0300 }], 1, at: 0x8BC6E4);
+    private static readonly StartDmaCopy* unk_8BC704 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x9000, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BC704);
+    private static readonly StartDmaCopy* unk_8BC724 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BC724);
     public static void CinematicFunction_Intro_Func86()  // 0x8BC699
     {
         SetupPpu_4_Mode1();
@@ -4468,10 +4468,10 @@ public static unsafe partial class GameCode
             HandleCinematicBgObjects();
     }
 
-    private static readonly StartDmaCopy* unk_8BD4FC = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0x7f }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD51C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0x7f }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD53C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7f }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD55C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1);
+    private static readonly StartDmaCopy* unk_8BD4FC = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BD4FC);
+    private static readonly StartDmaCopy* unk_8BD51C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BD51C);
+    private static readonly StartDmaCopy* unk_8BD53C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BD53C);
+    private static readonly StartDmaCopy* unk_8BD55C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BD55C);
     public static void CinematicFunctionEscapeFromCebes()  // 0x8BD480
     {
         short j;
@@ -4593,9 +4593,9 @@ public static unsafe partial class GameCode
                 cinematic_function = Low(Fn.CinematicFunction_Intro_Func112);
     }
 
-    private static readonly StartDmaCopy* unk_8BD746 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD766 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD79B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x4000 }], 1);
+    private static readonly StartDmaCopy* unk_8BD746 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x4000 }], 1, at: 0x8BD746);
+    private static readonly StartDmaCopy* unk_8BD766 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x4000 }], 1, at: 0x8BD766);
+    private static readonly StartDmaCopy* unk_8BD79B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x4000 }], 1, at: 0x8BD79B);
     public static void CinematicFunction_Intro_Func112()  // 0x8BD731
     {
         WriteReg(VMADDL, 0);
@@ -4645,15 +4645,15 @@ public static unsafe partial class GameCode
             cinematic_function = Low(Fn.CinematicFunction_Intro_Func114);
     }
 
-    private static readonly StartDmaCopy* unk_8BD84C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x6000, bank = 0x7e }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD86C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x6000, bank = 0x7e }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD8A1 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x6000, bank = 0x7e }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD8C1 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0x7f }, das = 0x6000 }], 1);
-    private static readonly StartDmaCopy* unk_8BD8E1 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe000, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BD901 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe800, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BD921 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xf000, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BD941 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xf800, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BD961 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xa000, bank = 0x7e }, das = 0x1000 }], 1);
+    private static readonly StartDmaCopy* unk_8BD84C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x6000, bank = 0x7e }, das = 0x4000 }], 1, at: 0x8BD84C);
+    private static readonly StartDmaCopy* unk_8BD86C = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x6000, bank = 0x7e }, das = 0x4000 }], 1, at: 0x8BD86C);
+    private static readonly StartDmaCopy* unk_8BD8A1 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x19, a1 = new LongPtr { addr = 0x6000, bank = 0x7e }, das = 0x4000 }], 1, at: 0x8BD8A1);
+    private static readonly StartDmaCopy* unk_8BD8C1 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0x7f }, das = 0x6000 }], 1, at: 0x8BD8C1);
+    private static readonly StartDmaCopy* unk_8BD8E1 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe000, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BD8E1);
+    private static readonly StartDmaCopy* unk_8BD901 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe800, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BD901);
+    private static readonly StartDmaCopy* unk_8BD921 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xf000, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BD921);
+    private static readonly StartDmaCopy* unk_8BD941 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xf800, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BD941);
+    private static readonly StartDmaCopy* unk_8BD961 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xa000, bank = 0x7e }, das = 0x1000 }], 1, at: 0x8BD961);
     public static void CinematicFunction_Intro_Func115()  // 0x8BD837
     {
         WriteReg(VMADDL, 0);
@@ -4977,14 +4977,14 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly StartDmaCopy* unk_8BDF39 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe800, bank = 0x7f }, das = 0x0100 }], 1);
-    private static readonly StartDmaCopy* unk_8BDF59 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xf000, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BDF79 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xc000, bank = 0x7f }, das = 0x1000 }], 1);
-    private static readonly StartDmaCopy* unk_8BDF99 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x6000, bank = 0x7e }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BDFB9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x2000 }], 1);
-    private static readonly StartDmaCopy* unk_8BDFD9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe000, bank = 0x7f }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_8BE027 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_8BE04B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1);
+    private static readonly StartDmaCopy* unk_8BDF39 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe800, bank = 0x7f }, das = 0x0100 }], 1, at: 0x8BDF39);
+    private static readonly StartDmaCopy* unk_8BDF59 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xf000, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BDF59);
+    private static readonly StartDmaCopy* unk_8BDF79 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xc000, bank = 0x7f }, das = 0x1000 }], 1, at: 0x8BDF79);
+    private static readonly StartDmaCopy* unk_8BDF99 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x6000, bank = 0x7e }, das = 0x4000 }], 1, at: 0x8BDF99);
+    private static readonly StartDmaCopy* unk_8BDFB9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x2000 }], 1, at: 0x8BDFB9);
+    private static readonly StartDmaCopy* unk_8BDFD9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe000, bank = 0x7f }, das = 0x0800 }], 1, at: 0x8BDFD9);
+    private static readonly StartDmaCopy* unk_8BE027 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x4000 }], 1, at: 0x8BE027);
+    private static readonly StartDmaCopy* unk_8BE04B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x0, bank = 0x7f }, das = 0x4000 }], 1, at: 0x8BE04B);
     public static void CinematicFunction_Intro_Func126()  // 0x8BDE80
     {
         SetupPpu_7_Mode1();

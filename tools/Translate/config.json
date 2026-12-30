@@ -153,6 +153,19 @@
   "Ridley_Func_89"
  ],
  "patches": {
+  "LayerBlendingHandler": [["            v0 = kLayerBlendFuncTable[v1 >> 1](v0);", "            if (v1 >> 1 < kLayerBlendFuncTable.Length)   // a patch's own is not here\n                v0 = kLayerBlendFuncTable[v1 >> 1](v0);"]],
+  "LoadFXHeader": [["            kFxTypeFuncPtrs[FD->type >> 1]();", "            if (FD->type >> 1 < kFxTypeFuncPtrs.Length)\n                kFxTypeFuncPtrs[FD->type >> 1]();"]],
+  "BlockColl_Horiz_SpikeBlock": [["        kBlockColl_SpikeBlock[BTS[cur_block_index]]();", "        if (BTS[cur_block_index] < kBlockColl_SpikeBlock.Length)\n            kBlockColl_SpikeBlock[BTS[cur_block_index]]();"]],
+  "BlockColl_Vert_SpikeBlock": [["        kBlockColl_SpikeBlock[BTS[cur_block_index]]();", "        if (BTS[cur_block_index] < kBlockColl_SpikeBlock.Length)\n            kBlockColl_SpikeBlock[BTS[cur_block_index]]();"]],
+  "BlockInsideReact_SpikeAir": [["        kBlockInsideReact_SpikeAir[BTS[cur_block_index]]();", "        if (BTS[cur_block_index] < kBlockInsideReact_SpikeAir.Length)\n            kBlockInsideReact_SpikeAir[BTS[cur_block_index]]();"]],
+  "DoorTransitionFunction_LoadMoreThings_Async": [["bg_data_ptr = kUpdateBackgroundCommands[v1]((ushort)(bg_data_ptr + 2));", "bg_data_ptr = v1 < kUpdateBackgroundCommands.Length ? kUpdateBackgroundCommands[v1]((ushort)(bg_data_ptr + 2)) : (ushort)0;"]],
+  "LoadLibraryBackground": [["bg_data_ptr = kLoadLibraryBackgroundFuncs[v1 >> 1]((ushort)(bg_data_ptr + 2));", "bg_data_ptr = v1 >> 1 < kLoadLibraryBackgroundFuncs.Length ? kLoadLibraryBackgroundFuncs[v1 >> 1]((ushort)(bg_data_ptr + 2)) : (ushort)0;"]],
+  "EnemyBlockCollReact_Horiz": [["byte rv = 0;", "byte rv = 0;\n        int steps = 0;   // of a patch's blocks, two can send to each other"], ["while ((rv & 0x80) != 0);", "while ((rv & 0x80) != 0 && ++steps < 256);"]],
+  "EnemyBlockCollReact_Vert": [["byte rv = 0;", "byte rv = 0;\n        int steps = 0;   // of a patch's blocks, two can send to each other"], ["while ((rv & 0x80) != 0);", "while ((rv & 0x80) != 0 && ++steps < 256);"]],
+  "InvalidInterrupt_Crash": [["        Unreachable();", "        if (Assets?.Patch != null)\n            return;   // where the original stops on purpose, as at a shot with no damage: a patch has its own program there\n        Unreachable();"]],
+  "ProcessPlmDrawInstruction": [["        while (true)", "        for (int pieces = 0; pieces < 256; pieces++)   // of a patch's block with no picture here, the list may not end"], ["level_data[dst + i * t >> 1]", "level_data[(ushort)(dst + i * t) >> 1]"], ["level_data[dst + i * 2 >> 1]", "level_data[(ushort)(dst + i * 2) >> 1]"]],
+  "LoadEnemyTileData": [["while (v2 != r18);", "while ((short)(r18 - v2) > 0);   // of a patch's wrong enemy, the size may be no multiple of 8"]],
+  "HandleRoomDefStateSelect": [["v1 = CallRoomDefStateSelect((uint)(event_pointer | 0x8F0000), (ushort)(v1 + 2));", "v1 = event_pointer is 0xE5E6 or 0xE5FF or 0xE612 or 0xE629 or 0xE652 or 0xE669 ? CallRoomDefStateSelect((uint)(event_pointer | 0x8F0000), (ushort)(v1 + 2)) : GamePatch.StateSelect(event_pointer, v1);"]],
   "ProcessEnemyPowerBombInteraction": [
    [
     "(ushort)(rx + (rx >> 1) >> 1);",

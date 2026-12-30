@@ -14,9 +14,9 @@ public static unsafe partial class GameCode
         &PlmSetup_QuicksandSurface_0, &PlmSetup_QuicksandSurface_1, &PlmSetup_QuicksandSurface_2,
         &PlmSetup_QuicksandSurface_0,
     ];
-    private static readonly ConstTable<ushort> g_word_84B48B = Table<ushort>([0x200, 0x200]);
-    private static readonly ConstTable<ushort> g_word_84B48F = Table<ushort>([0x120, 0x100]);
-    private static readonly ConstTable<ushort> g_word_84B493 = Table<ushort>([0x280, 0x380]);
+    private static readonly ConstTable<ushort> g_word_84B48B = Table<ushort>([0x200, 0x200], at: 0x84B48B);
+    private static readonly ConstTable<ushort> g_word_84B48F = Table<ushort>([0x120, 0x100], at: 0x84B48F);
+    private static readonly ConstTable<ushort> g_word_84B493 = Table<ushort>([0x280, 0x380], at: 0x84B493);
     private static ushort* kDowardGateLeftBlockBts => (ushort*)RomPtr(0x84C71A);
     private static ushort* kDowardGatePlmListPtrs => (ushort*)RomPtr(0x84C70A);
     private static ushort* kDowardGateRightBlockBts => (ushort*)RomPtr(0x84C72A);
@@ -318,17 +318,17 @@ public static unsafe partial class GameCode
         ushort* p = (ushort*)RomPtr_84orRAM(plm_instruction_draw_ptr[v1]);
         ushort dst = plm_block_indices[v1];
         ushort dst_base = dst;
-        while (true)
+        for (int pieces = 0; pieces < 256; pieces++)   // of a patch's block with no picture here, the list may not end
         {
             ushort v4 = *p++;
             if ((v4 & 0x8000) != 0)
             {
                 for (int i = 0, t = room_width_in_blocks * 2; i < (byte)v4; i++)
-                    level_data[dst + i * t >> 1] = *p++;
+                    level_data[(ushort)(dst + i * t) >> 1] = *p++;
             }
             else
                 for (int i = 0; i < (byte)v4; i++)
-                    level_data[dst + i * 2 >> 1] = *p++;
+                    level_data[(ushort)(dst + i * 2) >> 1] = *p++;
             if (*p == 0)
                 break;
             dst = (ushort)(dst_base + 2 * ((sbyte)*p + (sbyte)(*p >> 8) * room_width_in_blocks));
@@ -1875,7 +1875,7 @@ public static unsafe partial class GameCode
 
     private static readonly ConstTable<ushort> g_word_84B876 = Table<ushort>([
         0x72b, 0x1bf, 0xff50, 0x50a, 0x167, 0xff20, 0x244, 0x100, 0xff20, 0x8000,
-    ]);
+    ], at: 0x84B876);
     public static void PlmPreInstr_AdvanceLavaSamusMovesLeft(ushort k)  // 0x84B846
     {
         int v1 = k >> 1;

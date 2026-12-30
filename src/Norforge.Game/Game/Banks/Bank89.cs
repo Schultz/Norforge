@@ -85,7 +85,8 @@ public static unsafe partial class GameCode
         if (FD->type != 0)
         {
             fx_tilemap_ptr = kFxTypeTilemapPtrs[FD->type >> 1];
-            kFxTypeFuncPtrs[FD->type >> 1]();
+            if (FD->type >> 1 < kFxTypeFuncPtrs.Length)
+                kFxTypeFuncPtrs[FD->type >> 1]();
         }
         if (FD->palette_fx_bitset != 0)
         {

@@ -9,7 +9,7 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ConstTable<ushort> g_word_A686F1 = Table<ushort>([0x1000, 0x1800]);
+    private static readonly ConstTable<ushort> g_word_A686F1 = Table<ushort>([0x1000, 0x1800], at: 0xA686F1);
     private static readonly ushort g_word_A68DBB = 5;
     private static readonly ushort g_word_A68DBD = 0xa;
     private static readonly ushort g_word_A68DBF = 0xf;
@@ -54,26 +54,26 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_A68E0D = 0x10;
     private static readonly ushort g_word_A68E0F = 0xc;
     private static readonly ushort g_word_A68E11 = 8;
-    private static readonly ConstTable<ushort> g_word_A695F6 = Table<ushort>([0x190, 0xf0, 0xf0, 0x190]);
-    private static readonly ConstTable<ushort> g_word_A695FE = Table<ushort>([0xffe8, 0xfff4, 0x18, 0xc]);
-    private static readonly ConstTable<ushort> g_word_A69606 = Table<ushort>([0x180, 0x100, 0x100, 0x180]);
+    private static readonly ConstTable<ushort> g_word_A695F6 = Table<ushort>([0x190, 0xf0, 0xf0, 0x190], at: 0xA695F6);
+    private static readonly ConstTable<ushort> g_word_A695FE = Table<ushort>([0xffe8, 0xfff4, 0x18, 0xc], at: 0xA695FE);
+    private static readonly ConstTable<ushort> g_word_A69606 = Table<ushort>([0x180, 0x100, 0x100, 0x180], at: 0xA69606);
     private static readonly ConstTable<ushort> g_word_A69A48 = Table<ushort>([
         0xfe00, 0xfb00, 0xfc00, 0xfb00, 0x200, 0xfb00, 0x400, 0xfb00,
-    ]);
+    ], at: 0xA69A48);
     private static readonly ushort g_word_A6B288 = 8;
-    private static readonly ConstTable<ushort> g_word_A6BBEB = Table<ushort>([0x40, 0, 0xd0]);
-    private static readonly ConstTable<ushort> g_word_A6BC62 = Table<ushort>([0xb0, 0, 0x50]);
+    private static readonly ConstTable<ushort> g_word_A6BBEB = Table<ushort>([0x40, 0, 0xd0], at: 0xA6BBEB);
+    private static readonly ConstTable<ushort> g_word_A6BC62 = Table<ushort>([0xb0, 0, 0x50], at: 0xA6BC62);
     private static readonly ConstTable<short> g_word_A6C66E = Table<short>([
         -24, -24, -20, 20, 16, -30, 30, -3, 14, -13, -2, 18, -2, -32, -31, 8, -4, -10, 19, 19,
-    ]);
-    private static readonly ConstTable<short> g_word_A6CF54 = Table<short>([0x20, 0, -32]);
+    ], at: 0xA6C66E);
+    private static readonly ConstTable<short> g_word_A6CF54 = Table<short>([0x20, 0, -32], at: 0xA6CF54);
     private static readonly ConstTable<ushort> g_word_A6D9ED = Table<ushort>([
         0xc, 0xe, 0x10, 0x12, 0x1c, 0x20, 0x28, 0x30,
-    ]);
+    ], at: 0xA6D9ED);
     private static readonly ConstTable<byte> byte_A6BD04 = Table<byte>([
         0x80, 0x80, 0x80, 0, 0xff, 0x80, 0x80, 0xff, 0xff, 0xff, 0x80, 0, 0, 0x80, 0x80, 0x80, 0x80, 0xff, 0xff, 0xff,
         0x80, 0x80, 0, 0x80, 0x80, 0, 0, 0x80,
-    ]);
+    ], at: 0xA6BD04);
     private static readonly delegate*<void>[] off_A6CB21 =
     [
         &locret_A6CB20, &Ridley_CBC0, &Ridley_Func_71, &Ridley_Func_72, &Ridley_CBC7, &Ridley_CBCE, &Ridley_Func_73,
@@ -2087,7 +2087,7 @@ public static unsafe partial class GameCode
         ;
     }
 
-    private static readonly ConstTable<ushort> g_word_A6B439 = Table<ushort>([4, 8, 0xa, 0xc]);
+    private static readonly ConstTable<ushort> g_word_A6B439 = Table<ushort>([4, 8, 0xa, 0xc], at: 0xA6B439);
     public static ushort Ridley_Func_7()  // 0xA6B42E
     {
         return g_word_A6B439[Get_Ridley(0)->ridley_var_12];
@@ -3440,7 +3440,7 @@ public static unsafe partial class GameCode
     public static void Ridley_Func_70()  // 0xA6CAF5
     {
         Ridley_Func_91();
-        off_A6CB21[tilemap_stuff[0]]();
+        off_A6CB21[Within(tilemap_stuff[0], off_A6CB21.Length)]();
         Ridley_Func_86();
         Ridley_Func_87();
         Enemy_Ridley* E = Get_Ridley(0);

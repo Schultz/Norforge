@@ -11,6 +11,7 @@ OUT = 'src/Norforge.Game/Game/Banks/'
 HERE = os.path.dirname(os.path.abspath(__file__))
 read = lambda f: open(SM + f, encoding='utf-8', errors='replace').read().replace('\r', '')
 CONFIG = json.load(open(os.path.join(HERE, 'config.json')))
+TABLES = json.load(open(os.path.join(HERE, 'tables.json')))
 
 # ---------------------------------------------------------------- types
 U8, S8, U16, S16, U32, S32 = [('i', s, g) for s in (1, 2, 4) for g in (False, True)]
@@ -968,6 +969,18 @@ romtables['kBlockShotBombedReactionShootablePlm'] = ('uint16', 0x949ea6, 'sm_94.
 romtables['kDeadMonsters_TileData'] = ('uint8', 0xB70000 | enums['addr_kDeadMonsters_TileData'], 'sm_a9.c', False)
 
 types_of = lambda x: (ctype(x.decl.type.type), params(x.decl.type)[1], 'static' in x.decl.storage or 'inline' in x.decl.funcspec)
+# A table of functions at a place that the data says: a patch's data can say one that is not there. Not where a mask or a check already keeps it in
+FUNCTIONS = set()
+def within(line, body):
+    for m in reversed(list(re.finditer(r'(\w+)\[', line))):
+        if m[1] not in FUNCTIONS or m[1] + '.Length' in body: continue
+        end, deep = m.end(), 1
+        while deep: deep += {'[': 1, ']': -1}.get(line[end], 0); end += 1
+        at = line[m.end():end - 1]
+        if line[end:end + 1] == '(' and not re.search(r'& (0x)?[0-9A-Fa-f]+$|>> 12$|>> 4$|^\d+$', at):
+            line = f'{line[:m.end()]}Within({at}, {m[1]}.Length){line[end - 1:]}'
+    return line
+
 def cover(n, body):
     """To see what a test reaches: every block of the function says so (SmDiff writes GameCode.Reached to a file)."""
     out = [f'        Reached.Add("{n}");']
@@ -1090,6 +1103,7 @@ namespace Norforge.SuperMetroid;
 
 '''
 os.makedirs(OUT, exist_ok=True)
+FUNCTIONS.update(re.findall(r'delegate\*<.*>\[\] (\w+) =', '\n'.join('\n'.join(u.fields) + '\n' + '\n'.join('\n'.join(own) for _, own, _, _ in u.out) for u in units)))
 for u in units:
     body = []
     kept = [(n, own, h, b) for n, own, h, b in u.out if n in want]
@@ -1106,6 +1120,7 @@ for u in units:
             fl.append(f'    private static {cs(typedefs[t])}* {r} => {"" if t == "uint8" else "(" + cs(typedefs[t]) + "*)"}RomPtr(0x{a:06X});')
     parts = fl + [''] if fl else []
     for n, own, h, b in kept:
+        b = [within(line, '\n'.join(b)) for line in b]
         parts += own + (['    ' + h.replace('  //', '  //')] + ['    {'] + b + ['    }', ''])
     if not kept and not fl: continue
     while parts and not parts[-1]: parts.pop()
@@ -1123,6 +1138,10 @@ for f, text in texts.items():
     new = re.sub(r'\(\(byte\*\)(\w+)\.At \+ ([^()]*)\)', r'\1.Bytes(\2)', new)
     new = re.sub(r'\*\((\w+)\.At \+ ([^()]*)\)', r'\1[\2]', new)
     new = re.sub(r'&(g_byte_\w+)\.At\[((?:[^\[\]]|\[[^\]]*\])*)\]', r'\1.Bytes(\2)', new)
+    # Where the ROM has it (tables.json, by tools/RomMap): filled from the game's data, which a patch may have changed
+    for name, at in TABLES.get(f[4:-3], {}).items():
+        new, n = re.subn(r'(readonly \S+ %s = Table<[^;]*)\);' % name, rf'\1, at: 0x{at});', new, count=1)
+        if not n: print('no table', f, name)
     if new != text: open(OUT + f, 'w', encoding='utf-8', newline='\n').write(new)
 
 # ---------------------------------------------------------------- structs and constants

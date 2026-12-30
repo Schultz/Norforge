@@ -16,7 +16,11 @@ public static unsafe class Decompress
             ready.CopyTo(new Span<byte>(to, ready.Length));
         }
         else
-            Unpack(g_rom, source, to, int.MaxValue);
+            try
+            {
+                Unpack(g_rom, source, to, (int)Math.Clamp(g_ram + 0x20000 - to, 0, 0x20000));
+            }
+            catch (InvalidDataException) when (Assets?.Patch != null) { }   // a room that the patch left broken: seen so
     }
 
     public static byte[] Unpack(byte[] rom, uint address)

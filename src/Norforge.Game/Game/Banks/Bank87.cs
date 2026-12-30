@@ -293,7 +293,7 @@ public static unsafe partial class GameCode
 
     private static readonly ConstTable<ushort> kAnimtilesInstr_Write8PaletteColors = Table<ushort>([
         0x3800, 0x7f58, 0x6ed5, 0x5a71, 0x49ee, 0x356a, 0x24e7, 0x1083,
-    ]);
+    ], at: 0x87839C);
     public static ushort AnimtilesInstr_Write8PaletteColors(ushort k, ushort j)  // 0x87837F
     {
         ushort v2 = *(ushort*)RomPtr(0x87, j);

@@ -15,8 +15,9 @@ Super Metroid on the PC from your own ROM, on its way to being a C# engine open 
 | Window, buttons | C#, MonoGame |
 | Game's data | Made once from your ROM, which is not needed after; mods can replace any of it |
 | Mods | C#: an API with events, Samus, rooms, enemies and lights ([how](docs/MODDING.md)) |
-| Achievements | 69 of its own in each profile, no account needed; mods can add theirs; F6: the list, in the game. RetroAchievements' too for who has an account there (casual mode), off once a mod changes how the game plays |
+| Achievements | 69 of its own in each profile, no account needed; mods can add theirs; F6: the list, in the game. RetroAchievements' too for who has an account there (casual mode), off once a mod or a patch changes the game |
 | Launcher | Profiles, mods, options, keys and controller, achievements, backups of the saves; with the mouse, the keyboard or a controller |
+| Fans' patches | One in each profile (.ips, .ups, .bps, or in a .zip): rooms, looks, music, texts, numbers. What a hack changes in the ROM's program is not played |
 | Dynamic lights with shadows | The mod `mods/DynamicLights`; F2: on or off |
 | Your controller's buttons on the screen, Xbox or PlayStation | The mod `mods/ButtonPrompts`; F3: the other kind |
 | Widescreen | The room goes on beside the game's own 256 columns, up to 21:9; F4: on or off |
@@ -45,6 +46,11 @@ file. A later version that needs other data makes it again by itself if the ROM 
 The data and the saves are in `%LOCALAPPDATA%\Norforge` (`--data folder`: elsewhere); a profile's saves and options in its `Profiles`
 folder, the mods you add in `Mods`, and what you delete in `Launcher\deleted`; the RetroAchievements account (never the password) is in `Achievements`. The data is Nintendo's, for you alone: do not
 share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
+
+**Patches.** On the launcher's Mods page (or dropped on its window), a fan's patch goes on your own copy of the game, for one profile: the patch
+and the data made with it are in the profile's `Patch` folder. Norforge plays what it changes in the data: rooms, pictures, colors, music, texts, enemies' and
+Samus's numbers. The program is Norforge's own, so new code of a hack does nothing here: the launcher says how many rooms need some, and
+some large hacks cannot be finished. A patch must be made for the ROM above, and make one of 4 MB at most. RetroAchievements is off with one.
 
 | Keys, unless changed in the launcher | |
 |---|---|
@@ -143,6 +149,8 @@ the mods' lights and HD; it earns no achievements:
 
     LauncherCheck <Norforge.exe> <rom>      all that the launcher's page can ask, and its updates from a server of its own, in a folder of its own, without a window
     PlayMcp [supermetroid_assets.dat] --check   the MCP server's tools; that going back and playing a run again lead to the same
+    PatchCheck <supermetroid_assets.dat>    patches of each kind, made there, and what is told of them; `look <patch>...`: what one changes;
+                                            `rooms [patch]`: the title, the demos, and each room entered and walked in
     AchievementsCheck                       Norforge's achievements, and RetroAchievements against a server of its own: they are asked nothing
     AchievementsCheck serve <port>          that server alone, for the game or the launcher with --achievements-host http://127.0.0.1:<port>
 

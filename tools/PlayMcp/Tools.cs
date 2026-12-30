@@ -387,6 +387,8 @@ internal sealed class Tools
         {
             throw new Refusal(e.Message);
         }
+        if (!run.IsFor(Rtl.Assets!))
+            throw new Refusal(run.Patched == null ? "It is of the original game, and this one has a patch: start this program with the original's data" : "It is of a game with a patch (its about.txt has the name): start this program with the data of a profile that has it, Patch/supermetroid_assets.dat in its folder");
         int most = Number(a, "frames") ?? int.MaxValue;
         _game.PowerOn(run.Save);
         _game.Play(run, most);

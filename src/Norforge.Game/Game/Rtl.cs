@@ -29,6 +29,8 @@ public static unsafe class Rtl
         g_sram = sram;
         g_rom = rom;
         Machine = machine;
+        foreach (var (at, table, size) in s_tables)
+            Copy((void*)table, RomPtr(at), size);
     }
 
     public static void WriteReg(int reg, int value) => Machine.WriteReg((ushort)reg, (byte)value);
@@ -54,6 +56,9 @@ public static unsafe class Rtl
     /// <summary>To add a 16-bit address of the bank to.</summary>
     public static byte* RomBankBase(int bank) => RomPtr((uint)bank << 16 | 0x8000) - 0x8000;
     public static ushort Word(byte* p) => Unsafe.ReadUnaligned<ushort>(p);
+    /// <summary>Which function of a table. A patch's data can ask for one that only its own program has: the first is taken then.</summary>
+    public static int Within(int i, int count) =>
+        (uint)i < (uint)count ? i : Assets?.Patch != null ? 0 : throw new IndexOutOfRangeException($"There is no function {i} in a table of {count}");
     public static ushort RomWord(int bank, int address) => Word(RomPtr(bank, (ushort)address));
 
     /// <summary>The 16-bit address of a place in memory.</summary>
@@ -125,13 +130,21 @@ public static unsafe class Rtl
     private static readonly Dictionary<string, nint> s_texts = [];
 
     /// <summary>A table with an address, never freed. count: at least so many entries, the rest 0.</summary>
-    public static ConstTable<T> Table<T>(ReadOnlySpan<T> values, int count = 0) where T : unmanaged
+    /// <param name="at">Where the ROM has these values: read from there, as a patch or a mod may have changed them. 0: not known.</param>
+    public static ConstTable<T> Table<T>(ReadOnlySpan<T> values, int count = 0, uint at = 0) where T : unmanaged
     {
         count = Math.Max(count, values.Length);
         var table = (T*)NativeMemory.AllocZeroed((nuint)count, (nuint)sizeof(T));
         values.CopyTo(new Span<T>(table, count));
+        if (at != 0)
+        {
+            s_tables.Add((at, (nint)table, values.Length * sizeof(T)));
+            if (g_rom != null)
+                Copy(table, RomPtr(at), values.Length * sizeof(T));
+        }
         return new(table, count);
     }
+    private static readonly List<(uint At, nint Table, int Size)> s_tables = [];
     public static ConstTable<T> Table<T>(int count) where T : unmanaged => Table<T>([], count);
 
     /// <summary>C's comma: does the first ones in order, and is the last.</summary>

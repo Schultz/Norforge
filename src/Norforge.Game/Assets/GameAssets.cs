@@ -1,5 +1,6 @@
 using System.IO.Compression;
 using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace Norforge;
 
@@ -18,7 +19,9 @@ public sealed class GameAssets
     /// <param name="Packed">Where the ROM has each unpacked thing: the game asks for them by these addresses.</param>
     /// <param name="Sound">The same for the blocks for the sound chip.</param>
     /// <param name="RomHash">The MD5 of the ROM without a copier's header: how RetroAchievements knows the game.</param>
-    private sealed record Index(int Version, string RomHash, SortedDictionary<string, string> Packed, SortedDictionary<string, string> Sound);
+    /// <param name="Patch">What is known of the patch it was made with; null: none.</param>
+    private sealed record Index(int Version, string RomHash, SortedDictionary<string, string> Packed, SortedDictionary<string, string> Sound,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] PatchInfo? Patch = null);
 
     private readonly SortedDictionary<string, byte[]> _files;
     private readonly Dictionary<uint, string> _packed, _sound;
@@ -27,6 +30,9 @@ public sealed class GameAssets
         (RomHash, _files, _packed, _sound) = (romHash, files, packed, sound);
 
     public string RomHash { get; }
+
+    /// <summary>The patch on the player's ROM that this data was made with (<see cref="PatchedGame"/>); null: the original game.</summary>
+    public PatchInfo? Patch { get; internal set; }
 
     public IEnumerable<string> Names => _files.Keys;
 
@@ -52,14 +58,15 @@ public sealed class GameAssets
     /// <summary>The name of what the ROM has at this address.</summary>
     public string? NameOf(uint address) => _packed.GetValueOrDefault(address);
 
-    /// <summary>The banks at their places, 4 MB, the last one twice.</summary>
+    /// <summary>The banks at their places, 4 MB, the last one twice if there are no more than 3.</summary>
     public byte[] MakeImage()
     {
         byte[] image = new byte[0x400000];
         foreach (var (name, data) in _files)
             if (name.StartsWith("banks/"))
                 data.CopyTo(image, (Convert.ToInt32(name["banks/".Length..], 16) & 0x7f) << 15);
-        image.AsSpan(0x200000, 0x100000).CopyTo(image.AsSpan(0x300000));
+        if (!_files.Keys.Any(name => string.CompareOrdinal(name, "banks/E0") >= 0 && name.StartsWith("banks/")))   // a patch can fill them
+            image.AsSpan(0x200000, 0x100000).CopyTo(image.AsSpan(0x300000));
         return image;
     }
 
@@ -80,6 +87,13 @@ public sealed class GameAssets
         }
     }
 
+    /// <summary>Of data that has no <see cref="Problem"/>, without reading the rest.</summary>
+    public static PatchInfo? PatchOf(string path)
+    {
+        using ZipArchive zip = ZipFile.OpenRead(path);
+        return ReadIndex(zip).Patch;
+    }
+
     public static GameAssets Load(string path)
     {
         using ZipArchive zip = ZipFile.OpenRead(path);
@@ -94,7 +108,7 @@ public sealed class GameAssets
             stream.ReadExactly(data);
             files[Path.ChangeExtension(entry.FullName, null)] = data;
         }
-        return new(index.RomHash, files, ByAddress(index.Packed), ByAddress(index.Sound));
+        return new(index.RomHash, files, ByAddress(index.Packed), ByAddress(index.Sound)) { Patch = index.Patch };
 
         static Dictionary<uint, string> ByAddress(SortedDictionary<string, string> from) => from.ToDictionary(p => Convert.ToUInt32(p.Key, 16), p => p.Value);
     }
@@ -113,7 +127,7 @@ public sealed class GameAssets
         using (var zip = new ZipArchive(file, ZipArchiveMode.Create))
         {
             using (Stream stream = NewEntry(zip, IndexName))
-                JsonSerializer.Serialize(stream, new Index(Version, RomHash, ByText(_packed), ByText(_sound)), new JsonSerializerOptions { WriteIndented = true });
+                JsonSerializer.Serialize(stream, new Index(Version, RomHash, ByText(_packed), ByText(_sound), Patch), new JsonSerializerOptions { WriteIndented = true });
             foreach (var (name, data) in _files)
             {
                 using Stream stream = NewEntry(zip, name + ".bin");

@@ -44,16 +44,18 @@ internal sealed class PlayerAchievements : IAchievementKeeper, IDisposable
         }
     }
 
-    public void Begin(SnesConsole console, string romHash, string? host)
+    public void Begin(SnesConsole console, GameAssets assets, string? host)
     {
         if (_book != null)
             _watch = new GameWatch(_book, Earned);
         if (!_settings.RetroAchievements || Account.Load(_player) == null)
             return;
-        if (Gameplay.ChangedBy is { } mod)
+        if (assets.Patch is { } patch)
+            _notices.Say("RetroAchievements is off", $"{patch.Name} changes the game.");
+        else if (Gameplay.ChangedBy is { } mod)
             _notices.Say("RetroAchievements is off", $"{mod} changes how the game plays.");
         else
-            _retro = RetroPlay.Start(_player, console, romHash, _notices, host);
+            _retro = RetroPlay.Start(_player, console, assets.RomHash, _notices, host);
     }
 
     /// <summary>Norforge's own are earned in this profile.</summary>

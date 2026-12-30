@@ -23,7 +23,7 @@ public static unsafe partial class GameCode
     ];
     private static readonly ConstTable<byte> kSamus_Pose_Func2_Tab = Table<byte>([
         2, 1, 1, 0, 6, 2, 8, 2, 1, 6, 2, 2, 2, 6, 2, 2, 2, 6, 6, 6, 6, 2, 6, 2, 2, 2, 2, 2,
-    ]);
+    ], at: 0x918332);
     private static readonly delegate*<void>[] kDemoSetFuncPtrs_0 =
     [
         &DemoSetFunc_0, &DemoSetFunc_1, &DemoSetFunc_1, &DemoSetFunc_2, &DemoSetFunc_1, &DemoSetFunc_3,
@@ -90,7 +90,7 @@ public static unsafe partial class GameCode
         &Samus_HandleTransitionsC_4, &Samus_HandleTransitionsC_5, &Samus_HandleTransitionsC_6,
         &Samus_HandleTransitionsC_7, &Samus_HandleTransitionsC_8,
     ];
-    private static readonly ConstTable<ushort> word_91ED36 = Table<ushort>([5, 5, 9, 9, 0, 0, 0, 0, 0, 0, 0, 0]);
+    private static readonly ConstTable<ushort> word_91ED36 = Table<ushort>([5, 5, 9, 9, 0, 0, 0, 0, 0, 0, 0, 0], at: 0x91ED36);
     private static readonly delegate*<byte>[] kSamus_HandleTransitionsB_1 =
     [
         &Samus_HandleTransitionsB_1_0, &Samus_HandleTransitionsB_1_0, &Samus_HandleTransitionsB_1_0,
@@ -122,7 +122,7 @@ public static unsafe partial class GameCode
     ];
     private static readonly ConstTable<byte> g_byte_91F0F3 = Table<byte>([
         1, 0, 0, 0, 0, 2, 0, 4, 0, 4, 4, 4, 4, 0, 4, 0, 0,
-    ]);
+    ], at: 0x91F0F3);
     private static readonly ushort g_word_909EB5 = 1;
     private static readonly ushort g_word_909EB7 = 0;
     private static readonly delegate*<byte>[] off_91F4A2 =
@@ -148,7 +148,7 @@ public static unsafe partial class GameCode
     ];
     private static readonly ConstTable<ushort> kSamusFunc_F468_Shinespark = Table<ushort>([
         0xd106, 0xd106, 0xd0ab, 0xd0ab, 0xd0d7, 0xd0d7,
-    ]);
+    ], at: 0x91FAFC);
     private static readonly ushort Bank91_kSamusPhys_AnimDelayInWater = 3;
     private static readonly ushort Bank91_kSamusPhys_AnimDelayInAcid = 2;
     private static readonly delegate*<void>[] kHandleJumpTrans =
@@ -198,7 +198,7 @@ public static unsafe partial class GameCode
 
     public static void Samus_InputHandler()  // 0x918000
     {
-        kSamusInputHandlers[samus_movement_type]();
+        kSamusInputHandlers[Within(samus_movement_type, kSamusInputHandlers.Length)]();
     }
 
     public static void Samus_Input_00_Standing()  // 0x91804D
@@ -964,11 +964,11 @@ public static unsafe partial class GameCode
             v3 = 4;
         if (off_screen)
         {
-            kXrayHdmaFuncs[v3 >> 1](ctx);
+            kXrayHdmaFuncs[Within(v3 >> 1, kXrayHdmaFuncs.Length)](ctx);
         }
         else
         {
-            kXrayHdmaOnScreen_Funcs[v3 >> 1](ctx);
+            kXrayHdmaOnScreen_Funcs[Within(v3 >> 1, kXrayHdmaOnScreen_Funcs.Length)](ctx);
         }
     }
 
@@ -1548,7 +1548,7 @@ public static unsafe partial class GameCode
 
     public static void Samus_HandlePalette()
     {
-        if ((samus_special_super_palette_flags & 0x8000) == 0 && ((HandleBeamChargePalettes() & 1) != 0 || (off_91D72D[timer_for_shine_timer]() & 1) == 0))
+        if ((samus_special_super_palette_flags & 0x8000) == 0 && ((HandleBeamChargePalettes() & 1) != 0 || (off_91D72D[Within(timer_for_shine_timer, off_91D72D.Length)]() & 1) == 0))
             CopyToSamusSuitPalette(off_91D727[samus_suit_palette_index >> 1]);
         HandleMiscSamusPalette();
     }
@@ -2138,7 +2138,7 @@ public static unsafe partial class GameCode
 
     private static readonly ConstTable<byte> byte_91E291 = Table<byte>([
         1, 1, 0, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0,
-    ]);
+    ], at: 0x91E291);
     public static byte Xray_Initialize()  // 0x91E16D
     {
         if (cooldown_timer == 7 && bomb_counter == 5 && samus_x_speed_divisor == 2 || !Sign16(samus_pose - kPose_A4_FaceR_LandJump) && (Sign16(samus_pose - kPose_A8_FaceR_Grappling) || !Sign16(samus_pose - kPose_E0_FaceR_LandJump_AimU) && Sign16(samus_pose - kPose_E8_FaceR_Drained_CrouchFalling)) || game_state != 8 || power_bomb_explosion_status != 0 || samus_y_speed != 0 || samus_y_subspeed != 0 || byte_91E291[samus_prev_movement_type] == 0)
@@ -2264,7 +2264,7 @@ public static unsafe partial class GameCode
 
     public static void SomeMotherBrainScripts(ushort a)
     {
-        if ((kSomeMotherBrainScripts[a]() & 1) != 0)
+        if ((kSomeMotherBrainScripts[Within(a, kSomeMotherBrainScripts.Length)]() & 1) != 0)
         {
             samus_last_different_pose = samus_prev_pose;
             *(ushort*)Ptr(ref samus_last_different_pose_x_dir) = *(ushort*)Ptr(ref samus_prev_pose_x_dir);
@@ -2367,7 +2367,7 @@ public static unsafe partial class GameCode
 
     public static void SamusFunc_E633()
     {
-        off_91E6E1[samus_movement_type]();
+        off_91E6E1[Within(samus_movement_type, off_91E6E1.Length)]();
         if ((equipped_items & 0x2000) != 0)
         {
             if (samus_has_momentum_flag != 0 && speed_boost_counter == 0)
@@ -2534,7 +2534,7 @@ public static unsafe partial class GameCode
     public static void Samus_HandleTransFromBlockColl()
     {
         if (input_to_pose_calc != 0)
-            kSamus_HandleTransFromBlockColl[(byte)input_to_pose_calc]();
+            kSamus_HandleTransFromBlockColl[Within((byte)input_to_pose_calc, kSamus_HandleTransFromBlockColl.Length)]();
     }
 
     public static void Samus_HandleTransFromBlockColl_3()  // 0x91E8D8
@@ -2570,7 +2570,7 @@ public static unsafe partial class GameCode
     public static void Samus_HandleTransFromBlockColl_1()  // 0x91E931
     {
         if ((byte)(input_to_pose_calc >> 8) != 4)
-            if ((off_91E951[(byte)(input_to_pose_calc >> 8)]() & 1) != 0)
+            if ((off_91E951[Within((byte)(input_to_pose_calc >> 8), off_91E951.Length)]() & 1) != 0)
                 samus_momentum_routine_index = 0;
             else
                 samus_momentum_routine_index = 5;
@@ -2780,7 +2780,7 @@ public static unsafe partial class GameCode
         SamusFunc_F433();
         Samus_SetAnimationFrameIfPoseChanged();
         LABEL_7:
-        kSamus_HandleTransitionsC[samus_hurt_switch_index]();
+        kSamus_HandleTransitionsC[Within(samus_hurt_switch_index, kSamus_HandleTransitionsC.Length)]();
         LABEL_15:
         samus_last_different_pose = samus_prev_pose;
         *(ushort*)Ptr(ref samus_last_different_pose_x_dir) = *(ushort*)Ptr(ref samus_prev_pose_x_dir);
@@ -2795,7 +2795,7 @@ public static unsafe partial class GameCode
         {
             samus_pose = samus_new_pose_interrupted;
             if ((SamusFunc_F404() & 1) == 0)
-                kSamus_HandleTransitionsB[samus_special_transgfx_index]();
+                kSamus_HandleTransitionsB[Within(samus_special_transgfx_index, kSamus_HandleTransitionsB.Length)]();
             goto LABEL_15;
         }
         Samus_CheckWalkedIntoSomething();
@@ -2803,7 +2803,7 @@ public static unsafe partial class GameCode
         {
             samus_pose = samus_new_pose;
             if ((SamusFunc_F404() & 1) == 0)
-                kSamus_HandleTransitionsA[samus_momentum_routine_index]();
+                kSamus_HandleTransitionsA[Within(samus_momentum_routine_index, kSamus_HandleTransitionsA.Length)]();
             goto LABEL_15;
         }
         LABEL_16:
@@ -2881,7 +2881,7 @@ public static unsafe partial class GameCode
 
     public static void Samus_HandleTransitionsB_1()
     {
-        kSamus_HandleTransitionsB_1[samus_prev_movement_type2]();
+        kSamus_HandleTransitionsB_1[Within(samus_prev_movement_type2, kSamus_HandleTransitionsB_1.Length)]();
         Samus_SetSpeedForKnockback_Y();
         bomb_jump_dir = 0;
         samus_contact_damage_index = 0;
@@ -3095,7 +3095,7 @@ public static unsafe partial class GameCode
 
     public static void Samus_HandleTransitionsA_5()
     {
-        kSamus_HandleTransitionsA_5[(byte)input_to_pose_calc]();
+        kSamus_HandleTransitionsA_5[Within((byte)input_to_pose_calc, kSamus_HandleTransitionsA_5.Length)]();
     }
 
     public static void Samus_HandleTransitionsA_5_4()  // 0x91EFDF
@@ -3133,7 +3133,7 @@ public static unsafe partial class GameCode
         HandleLandingSoundEffectsAndGfx();
         if ((byte)(input_to_pose_calc >> 8) == 4)
             SamusFunc_F1D3();
-        else if ((kSamus_HandleTransitionsA_5_1[(byte)(input_to_pose_calc >> 8)]() & 1) == 0)
+        else if ((kSamus_HandleTransitionsA_5_1[Within((byte)(input_to_pose_calc >> 8), kSamus_HandleTransitionsA_5_1.Length)]() & 1) == 0)
         {
             UNUSED_word_7E0A18 = 0;
             samus_x_accel_mode = 0;
@@ -3167,7 +3167,7 @@ public static unsafe partial class GameCode
 
     public static void HandleLandingGraphics()
     {
-        off_91F0AE[area_index]();
+        off_91F0AE[Within(area_index, off_91F0AE.Length)]();
     }
 
     public static void HandleLandingGraphics_Ceres()  // 0x91F0BE
@@ -3500,7 +3500,7 @@ public static unsafe partial class GameCode
 
     public static void SamusFunc_F468()
     {
-        if ((off_91F4A2[samus_movement_type]() & 1) != 0)
+        if ((off_91F4A2[Within(samus_movement_type, off_91F4A2.Length)]() & 1) != 0)
         {
             *(ushort*)Ptr(ref samus_pose_x_dir) = *(ushort*)(&kPoseParams[0].pose_x_dir + 8 * samus_pose);
             if ((*(ushort*)Ptr(ref samus_pose_x_dir) & 0xFF00) == 3584)
@@ -3699,10 +3699,10 @@ public static unsafe partial class GameCode
         v0 = (ushort)(2 * (samus_pose - 53));
         LABEL_4:
         samus_momentum_routine_index = 7;
-        return off_91F790[v0 >> 1]();
+        return off_91F790[Within(v0 >> 1, off_91F790.Length)]();
         end_1:
         ;
-        return off_91F7A8[samus_pose - 219]();
+        return off_91F7A8[Within(samus_pose - 219, off_91F7A8.Length)]();
         goto end_2;
         else_2:
         ;
@@ -3961,7 +3961,7 @@ public static unsafe partial class GameCode
 
     public static void HandleJumpTransition()
     {
-        kHandleJumpTrans[samus_movement_type]();
+        kHandleJumpTrans[Within(samus_movement_type, kHandleJumpTrans.Length)]();
     }
 
     public static void HandleJumpTransition_WallJump()  // 0x91FC08
@@ -4100,7 +4100,7 @@ public static unsafe partial class GameCode
         if (samus_collision_flag != 0)
             solid_enemy_collision_flags |= 2;
         samus_space_to_move_down_enemy = (ushort)(amt >> 16);
-        if (off_91FE8A[solid_enemy_collision_flags]() != 0)
+        if (off_91FE8A[Within(solid_enemy_collision_flags, off_91FE8A.Length)]() != 0)
         {
             samus_pose = samus_prev_pose;
             return;
@@ -4113,7 +4113,7 @@ public static unsafe partial class GameCode
         if (samus_collision_flag != 0)
             block_collision_flags |= 2;
         samus_space_to_move_down_blocks = (ushort)(amt >> 16);
-        if (off_91FE92[block_collision_flags]() != 0)
+        if (off_91FE92[Within(block_collision_flags, off_91FE92.Length)]() != 0)
             samus_pose = samus_prev_pose;
     }
 

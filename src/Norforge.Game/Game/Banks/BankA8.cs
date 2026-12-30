@@ -9,8 +9,8 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ConstTable<short> g_word_A890CA = Table<short>([-8, 8, 0, 0]);
-    private static readonly ConstTable<short> g_word_A890D2 = Table<short>([0, 0, -8, 8]);
+    private static readonly ConstTable<short> g_word_A890CA = Table<short>([-8, 8, 0, 0], at: 0xA890CA);
+    private static readonly ConstTable<short> g_word_A890D2 = Table<short>([0, 0, -8, 8], at: 0xA890D2);
     private static readonly ushort g_word_A89050 = 0x80;
     private static readonly ushort g_word_A89052 = 0xb0;
     private static readonly ushort g_word_A89054 = 0x80;
@@ -23,22 +23,22 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_A89AA6 = 0x78;
     private static readonly ConstTable<ushort> g_word_A89AA8 = Table<ushort>([
         0xffc0, 0xffc0, 0, 0xffc0, 0x40, 0, 0xffc0, 0, 0, 0, 0x40, 0, 0xffc0, 0x40, 0, 0x40, 0x40, 0x40,
-    ]);
+    ], at: 0xA89AA8);
     private static readonly ConstTable<ushort> g_word_A89ACC = Table<ushort>([
         1, 8, 1, 8, 1, 7, 1, 7, 2, 6, 2, 6, 3, 5, 3, 5, 0xffff,
-    ]);
+    ], at: 0xA89ACC);
     private static readonly ConstTable<ushort> kWreckedShipGhost_Palette = Table<ushort>([
         0x3800, 0x57ff, 0x42f7, 0x929, 0xa5, 0x4f5a, 0x36b5, 0x2610, 0x1dce, 0x1df, 0x1f, 0x18, 0xa, 0x6b9, 0xea,
         0x45,
-    ]);
+    ], at: 0xA899AC);
     private static readonly ushort g_word_A89D32 = 1;
     private static readonly ushort g_word_A89D34 = 1;
-    private static readonly ConstTable<short> g_word_A8C277 = Table<short>([-12, -16, -20]);
-    private static readonly ConstTable<short> g_word_A8C27D = Table<short>([-20, -16, -12]);
+    private static readonly ConstTable<short> g_word_A8C277 = Table<short>([-12, -16, -20], at: 0xA8C277);
+    private static readonly ConstTable<short> g_word_A8C27D = Table<short>([-20, -16, -12], at: 0xA8C27D);
     private static readonly ushort g_word_A8C19F = 0x40;
     private static readonly ConstTable<ushort> g_word_A8C1A1 = Table<ushort>([
         0, 1, 2, 3, 2, 1, 0, 0xffff, 0xfffe, 0xfffd, 0xfffe, 0xffff,
-    ]);
+    ], at: 0xA8C1A1);
     private static readonly ushort g_word_A8C1B9 = 0;
     private static readonly ushort g_word_A8C1BB = 0;
     private static readonly ushort g_word_A8C1BD = 0;
@@ -50,16 +50,16 @@ public static unsafe partial class GameCode
     private static readonly ConstTable<short> g_word_A8CCC1 = Table<short>([
         0x1f, 0x18, 0xf, 8, 0x40, 0x18, 0xf, 8, 0x1f, 0x10, 0xf, 8, 0x1f, 0x18, 0x10, 8, 0x1f, 0x18, 0xf, 0x40, 0xf,
         8, 0x1f, 0x18, 0x10, 0x18, 0xf, 8, 0x1f, 0x10, -1,
-    ]);
+    ], at: 0xA8CCC1);
     private static readonly ConstTable<short> g_word_A8D871 = Table<short>([
         0xc0, 0xe0, 0, 0x20, 0x40, 0x40, 0x60, 0x80, 0xa0, 0xc0,
-    ]);
+    ], at: 0xA8D871);
     private static readonly ConstTable<short> g_word_A8D885 = Table<short>([
         0x3ff, 0x4ff, 0x5ff, 0x6ff, 0x7ff, 0x8ff, 0x9ff, 0xaff,
-    ]);
+    ], at: 0xA8D885);
     private static readonly ConstTable<short> g_word_A8D895 = Table<short>([
         3, 1, 4, 1, 5, 2, 6, 2, 7, 2, 8, 3, 9, 3, 0xa, 4, 0xb, 4, 0xc, 5, 0xd, 5, 0xe, 6, 0xf, 6,
-    ]);
+    ], at: 0xA8D895);
     private static readonly ushort g_word_A8DCC7 = 0x50;
     private static readonly ushort g_word_A8DCCB = 0x70;
     private static readonly ushort g_word_A8F180 = 0x60;
@@ -1654,7 +1654,7 @@ public static unsafe partial class GameCode
     public static void NorfairLavaMan_Init()  // 0xA8AF8B
     {
         ushort v0 = (ushort)(2 * Get_NorfairLavaMan(cur_enemy_index)->nlmn_parameter_1);
-        g_off_A8AF4F[v0 >> 1]();
+        g_off_A8AF4F[Within(v0 >> 1, g_off_A8AF4F.Length)]();
         NorfairLavaMan_Func_4();
         NorfairLavaMan_Func_5(cur_enemy_index);
     }

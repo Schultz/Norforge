@@ -40,7 +40,7 @@ public static unsafe partial class GameCode
     ];
     private static readonly ConstTable<byte> kCrocoEraseLineMasks = Table<byte>([
         0x7f, 0xbf, 0xdf, 0xef, 0xf7, 0xfb, 0xfd, 0xfe,
-    ]);
+    ], at: 0xA49BBD);
     private static ushort* g_off_A48B79 => (ushort*)RomPtr(0xA48B79);
     private static ushort* g_word_A49156 => (ushort*)RomPtr(0xA49156);
     private static ushort* g_word_A498CA => (ushort*)RomPtr(0xA498CA);
@@ -88,7 +88,7 @@ public static unsafe partial class GameCode
     public static ushort* Crocomire_Instr_1(ushort k, ushort* jp)
     {
         ushort crocom_var_C = Get_Crocomire(cur_enemy_index)->crocom_var_C;
-        return off_A486B3[crocom_var_C >> 1](crocom_var_C, jp);
+        return off_A486B3[Within(crocom_var_C >> 1, off_A486B3.Length)](crocom_var_C, jp);
     }
 
     public static ushort* Crocomire_Func_2(ushort k, ushort* jp)  // 0xA486DE
@@ -562,7 +562,7 @@ public static unsafe partial class GameCode
     public static void Crocomire_Main()
     {
         int v0 = Get_Crocomire(0)->crocom_var_A >> 1;
-        off_A48C14[v0]();
+        off_A48C14[Within(v0, off_A48C14.Length)]();
         Crocomire_Func_30();
         Crocomire_Func_31();
     }

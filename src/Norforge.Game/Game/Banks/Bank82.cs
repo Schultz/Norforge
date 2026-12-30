@@ -26,12 +26,12 @@ public static unsafe partial class GameCode
     ];
     private static readonly ConstTable<ushort> kMapScrollingSpeedTable = Table<ushort>([
         0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 8, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0,
-    ]);
+    ], at: 0x8292E4);
     private static readonly ConstTable<byte> k0x80Shr = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
     private static readonly ConstTable<byte> k0x80Shr_0 = Table<byte>([0x80, 0x40, 0x20, 0x10, 8, 4, 2, 1]);
-    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_Spritemap = Table<ushort>([0x28, 0x29]);
-    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_Y = Table<ushort>([0x18, 0xe8]);
-    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_X = Table<ushort>([0xd0, 0xd0]);
+    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_Spritemap = Table<ushort>([0x28, 0x29], at: 0x82C182);
+    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_Y = Table<ushort>([0x18, 0xe8], at: 0x82C186);
+    private static readonly ConstTable<ushort> kPauseLrButtonPressedHighlight_X = Table<ushort>([0xd0, 0xd0], at: 0x82C18A);
     private static readonly delegate*<void>[] kSetPauseScreenButtonLabelPalettes_Funcs =
     [
         &SetPauseScreenButtonLabelPalettes_0, &SetPauseScreenButtonLabelPalettes_1,
@@ -54,34 +54,34 @@ public static unsafe partial class GameCode
         0x39e, 0x77d, 0xb5c, 0xf5b, 0x133a, 0x171a, 0x1f19, 0x22f8, 0x26d7, 0x2ad6, 0x2eb6, 0x3695, 0x3a94, 0x3e73,
         0x4253, 0x4a52, 0x4a52, 0x4253, 0x3e73, 0x3a94, 0x3695, 0x2eb6, 0x2ad6, 0x26d7, 0x22f8, 0x1f19, 0x171a,
         0x133a, 0xf5b, 0xb5c, 0x77d, 0x39e,
-    ]);
+    ], at: 0x82AD5D);
     private static readonly ConstTable<ushort> kEquipmentScreenGlowingArrowPalettes1 = Table<ushort>([
         0x156, 0x155, 0x554, 0x954, 0xd53, 0xd52, 0x1152, 0x1551, 0x1970, 0x1d70, 0x1d6f, 0x216e, 0x256e, 0x296d,
         0x296c, 0x318c, 0x318c, 0x296c, 0x296d, 0x256e, 0x216e, 0x1d6f, 0x1d70, 0x1970, 0x1551, 0x1152, 0xd52, 0xd53,
         0x954, 0x554, 0x155, 0x156,
-    ]);
+    ], at: 0x82AD9D);
     private static readonly ConstTable<ushort> kEquipmentScreenTilemap_MANUAL = Table<ushort>([
         0x3d46, 0x3d47, 0x3d48, 0x3d49,
-    ]);
+    ], at: 0x82BF22);
     private static readonly ConstTable<ushort> kEquipmentScreenTilemap_AUTO = Table<ushort>([
         0x3d56, 0x3d57, 0x3d58, 0x3d59,
-    ]);
+    ], at: 0x82BF2A);
     private static readonly ushort kReserveTankEnergyTransferPerFrame = 1;
     private static readonly ConstTable<ushort> kEquipmentScreenReserveTank_X = Table<ushort>([
         0x18, 0x20, 0x28, 0x30, 0x38, 0x40,
-    ]);
+    ], at: 0x82C1D6);
     private static readonly ushort kEquipmentScreenReserveTank_Y = 0x60;
     private static readonly ConstTable<ushort> kPartialReserveTankSpritemapIds = Table<ushort>([
         0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27,
-    ]);
+    ], at: 0x82B3D9);
     private static readonly ConstTable<ushort> kMap_Criteria_SavePoints = Table<ushort>([
         0xd8, 0x28, 0x90, 0x38, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe, 0xfffe,
         0xfffe, 0xfffe,
-    ]);
-    private static readonly ConstTable<ushort> kMap_SamusPositionIndicator_Delays = Table<ushort>([8, 4, 8, 4]);
+    ], at: 0x82C853);
+    private static readonly ConstTable<ushort> kMap_SamusPositionIndicator_Delays = Table<ushort>([8, 4, 8, 4], at: 0x82BA25);
     private static readonly ConstTable<ushort> kMap_SamusPositionIndicator_SpritemapIds = Table<ushort>([
         0x5f, 0x60, 0x61, 0x60,
-    ]);
+    ], at: 0x82BA2D);
     private static readonly delegate*<ushort, ushort>[] kUpdateBackgroundCommands =
     [
         &UpdateBackgroundCommand_0_Finish, &UpdateBackgroundCommand_2_TransferToVram,
@@ -444,10 +444,10 @@ public static unsafe partial class GameCode
         while (v0 != 0);
     }
 
-    private static readonly StartDmaCopy* unk_8282F8 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xb200, bank = 0x9a }, das = 0x2000 }], 1);
+    private static readonly StartDmaCopy* unk_8282F8 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xb200, bank = 0x9a }, das = 0x2000 }], 1, at: 0x8282F8);
     private static readonly StartDmaCopy* unk_828318 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xd200, bank = 0x9a }, das = 0x2e00 }], 1);
-    private static readonly StartDmaCopy* unk_828338 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7e }, das = 0x1000 }], 1);
-    private static readonly StartDmaCopy* unk_828358 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7e }, das = 0x0800 }], 1);
+    private static readonly StartDmaCopy* unk_828338 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7e }, das = 0x1000 }], 1, at: 0x828338);
+    private static readonly StartDmaCopy* unk_828358 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7e }, das = 0x0800 }], 1, at: 0x828358);
     public static void LoadStdBG3andSpriteTilesClearTilemaps()  // 0x8282E2
     {
         WriteReg(VMADDL, 0);
@@ -854,7 +854,7 @@ public static unsafe partial class GameCode
         }
         else
             for (int i = 0; i < 3; ++i)
-                kSfxHandlers[sfx_state[i]]((ushort)i);
+                kSfxHandlers[Within(sfx_state[i], kSfxHandlers.Length)]((ushort)i);
     }
 
     public static void SfxHandlers_0_SendToApu(ushort j)  // 0x828A2C
@@ -1094,7 +1094,7 @@ public static unsafe partial class GameCode
         WriteReg(MDMAEN, 2);
     }
 
-    private static readonly StartDmaCopy* unk_828DAE = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xdf5c, bank = 0x7e }, das = 0x1000 }], 1);
+    private static readonly StartDmaCopy* unk_828DAE = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xdf5c, bank = 0x7e }, das = 0x1000 }], 1, at: 0x828DAE);
     public static void RestoreBG2TilemapFromPauseScreen()  // 0x828D96
     {
         WriteRegWord(VMADDL, (reg_BG2SC & 0xFC) << 8);
@@ -1145,9 +1145,9 @@ public static unsafe partial class GameCode
         next_gameplay_CGADSUB = pausemenu_bak_CGADSUB;
     }
 
-    private static readonly StartDmaCopy* unk_828E8B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0xb6 }, das = 0x4000 }], 1);
-    private static readonly StartDmaCopy* unk_828EAB = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xc000, bank = 0xb6 }, das = 0x2000 }], 1);
-    private static readonly StartDmaCopy* unk_828ECB = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xb200, bank = 0x9a }, das = 0x2000 }], 1);
+    private static readonly StartDmaCopy* unk_828E8B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x8000, bank = 0xb6 }, das = 0x4000 }], 1, at: 0x828E8B);
+    private static readonly StartDmaCopy* unk_828EAB = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xc000, bank = 0xb6 }, das = 0x2000 }], 1, at: 0x828EAB);
+    private static readonly StartDmaCopy* unk_828ECB = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xb200, bank = 0x9a }, das = 0x2000 }], 1, at: 0x828ECB);
     public static void LoadPauseMenuTilesAndClearBG2()  // 0x828E75
     {
         WriteReg(VMADDL, 0);
@@ -1167,9 +1167,9 @@ public static unsafe partial class GameCode
         WriteReg(MDMAEN, 2);
     }
 
-    private static readonly StartDmaCopy* unk_828EF0 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe000, bank = 0xb6 }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_828F10 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x80, a1 = new LongPtr { addr = 0xe400, bank = 0xb6 }, das = 0x0400 }], 1);
-    private static readonly StartDmaCopy* unk_828F30 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x80, a1 = new LongPtr { addr = 0xe800, bank = 0xb6 }, das = 0x0800 }], 1);
+    private static readonly StartDmaCopy* unk_828EF0 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xe000, bank = 0xb6 }, das = 0x0800 }], 1, at: 0x828EF0);
+    private static readonly StartDmaCopy* unk_828F10 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x80, a1 = new LongPtr { addr = 0xe400, bank = 0xb6 }, das = 0x0400 }], 1, at: 0x828F10);
+    private static readonly StartDmaCopy* unk_828F30 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 0, bbad = 0x80, a1 = new LongPtr { addr = 0xe800, bank = 0xb6 }, das = 0x0800 }], 1, at: 0x828F30);
     public static void LoadPauseScreenBaseTilemaps()  // 0x828EDA
     {
         WriteReg(VMADDL, 0);
@@ -1310,7 +1310,7 @@ public static unsafe partial class GameCode
 
     public static void MainPauseRoutine()
     {
-        kPauseMenuFuncs[menu_index]();
+        kPauseMenuFuncs[Within(menu_index, kPauseMenuFuncs.Length)]();
     }
 
     public static void PauseMenu_0_MapScreen()  // 0x829120
@@ -1431,7 +1431,7 @@ public static unsafe partial class GameCode
 
     public static void MapScrolling()
     {
-        kMapScrollingFuncs[map_scrolling_direction]();
+        kMapScrollingFuncs[Within(map_scrolling_direction, kMapScrollingFuncs.Length)]();
     }
 
     public static void MapScrolling_0_None()  // 0x829278
@@ -1558,7 +1558,7 @@ public static unsafe partial class GameCode
         return 0;
     }
 
-    private static readonly StartDmaCopy* unk_8293E9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7e }, das = 0x1000 }], 1);
+    private static readonly StartDmaCopy* unk_8293E9 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x4000, bank = 0x7e }, das = 0x1000 }], 1, at: 0x8293E9);
     public static void LoadPauseMenuMapTilemapAndAreaLabel()  // 0x8293C3
     {
         reg_BG1HOFS = reg_BG4HOFS;
@@ -1977,7 +1977,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly StartDmaCopy* unk_82A2D4 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xd200, bank = 0x9a }, das = 0x1000 }], 1);
+    private static readonly StartDmaCopy* unk_82A2D4 = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xd200, bank = 0x9a }, das = 0x1000 }], 1, at: 0x82A2D4);
     public static void ClearSamusBeamTiles()  // 0x82A2BE
     {
         WriteReg(VMADDL, 0);
@@ -2150,7 +2150,7 @@ public static unsafe partial class GameCode
 
     public static void SetPauseScreenButtonLabelPalettes()
     {
-        kSetPauseScreenButtonLabelPalettes_Funcs[pausemenu_button_label_mode]();
+        kSetPauseScreenButtonLabelPalettes_Funcs[Within(pausemenu_button_label_mode, kSetPauseScreenButtonLabelPalettes_Funcs.Length)]();
     }
 
     public static void SetPauseScreenButtonLabelPalettes_2()  // 0x82A628
@@ -2487,7 +2487,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly StartDmaCopy* unk_82AC3B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x3800, bank = 0x7e }, das = 0x0800 }], 1);
+    private static readonly StartDmaCopy* unk_82AC3B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x3800, bank = 0x7e }, das = 0x0800 }], 1, at: 0x82AC3B);
     public static void EquipmentScreenTransferBG1Tilemap()  // 0x82AC22
     {
         WriteReg(VMADDL, 0);
@@ -2500,7 +2500,7 @@ public static unsafe partial class GameCode
 
     public static void EquipmentScreenMain()
     {
-        kEquipmentScreenCategories[(byte)pausemenu_equipment_category_item]();
+        kEquipmentScreenCategories[Within((byte)pausemenu_equipment_category_item, kEquipmentScreenCategories.Length)]();
         EquipmentScreenDrawItemSelector();
         EquipmentScreenDisplayReserveTankAmount();
         WriteSamusWireframeTilemapAndQueue();
@@ -2508,7 +2508,7 @@ public static unsafe partial class GameCode
 
     public static void EquipmentScreenCategory_Tanks()
     {
-        kEquipmentScreenCategory_TanksFuncs[(byte)(pausemenu_equipment_category_item >> 8)]();
+        kEquipmentScreenCategory_TanksFuncs[Within((byte)(pausemenu_equipment_category_item >> 8), kEquipmentScreenCategory_TanksFuncs.Length)]();
         EquipmentScreenHandleDpad();
         EquipmentScreenGlowingArrow();
     }
@@ -2541,7 +2541,7 @@ public static unsafe partial class GameCode
         if ((byte)pausemenu_equipment_category_item != 0)
             EquipmentScreenGlowingArrowSolidOff();
         else
-            kEquipmentScreenGlowingArrowFuncs[(byte)(pausemenu_equipment_category_item >> 8)]();
+            kEquipmentScreenGlowingArrowFuncs[Within((byte)(pausemenu_equipment_category_item >> 8), kEquipmentScreenGlowingArrowFuncs.Length)]();
     }
 
     public static void EquipmentScreenGlowingArrowAnimated()  // 0x82AD29
@@ -3104,7 +3104,7 @@ public static unsafe partial class GameCode
             DrawMenuSpritemap(0x63, (ushort)(kMap_Criteria_SavePoints[0] - reg_BG1HOFS), (ushort)(kMap_Criteria_SavePoints[1] - reg_BG1VOFS), 3584);
     }
 
-    private static readonly ConstTable<byte> kShlBit = Table<byte>([1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80]);
+    private static readonly ConstTable<byte> kShlBit = Table<byte>([1, 2, 4, 8, 0x10, 0x20, 0x40, 0x80], at: 0x82B7C9);
     public static void DrawSaveStationMapIcon(ushort a, ushort k, ushort r3)  // 0x82B798
     {
         ushort R34 = a;
@@ -4188,7 +4188,7 @@ public static unsafe partial class GameCode
             do
             {
                 v1 = *(ushort*)RomPtr(0x8F, bg_data_ptr) >> 1;
-                bg_data_ptr = kUpdateBackgroundCommands[v1]((ushort)(bg_data_ptr + 2));
+                bg_data_ptr = v1 < kUpdateBackgroundCommands.Length ? kUpdateBackgroundCommands[v1]((ushort)(bg_data_ptr + 2)) : (ushort)0;
             }
             while (bg_data_ptr != 0);
         next_2:
@@ -4519,7 +4519,7 @@ public static unsafe partial class GameCode
             do
             {
                 ushort v1 = *(ushort*)RomPtr(0x8F, bg_data_ptr);
-                bg_data_ptr = kLoadLibraryBackgroundFuncs[v1 >> 1]((ushort)(bg_data_ptr + 2));
+                bg_data_ptr = v1 >> 1 < kLoadLibraryBackgroundFuncs.Length ? kLoadLibraryBackgroundFuncs[v1 >> 1]((ushort)(bg_data_ptr + 2)) : (ushort)0;
             }
             while (bg_data_ptr != 0);
     }

@@ -25,6 +25,7 @@ internal static unsafe class AssetExport
             Save(Path.Combine(folder, "raw", name + ".bin"), assets.Get(name));
 
         byte[] banks = assets.MakeImage();
+        bool patched = assets.Patch != null;
         var sets = new Tiles?[AssetBuilder.TileSets];
         for (int i = 0; i < sets.Length; i++)
         {
@@ -39,12 +40,12 @@ internal static unsafe class AssetExport
 
         int pictures = 0;
         var rooms = new List<object>();
-        foreach (int room in AssetBuilder.Rooms(banks))
+        foreach (int room in AssetBuilder.Rooms(banks, patched))
         {
             byte* header = Rtl.RomPtr(0x8F, (ushort)room);
             var states = new List<object>();
             var drawn = new HashSet<(string?, int)>();
-            foreach (int at in AssetBuilder.States(banks, room))
+            foreach (int at in AssetBuilder.States(banks, room, patched))
             {
                 byte* state = Rtl.RomPtr(0x8F, (ushort)at);
                 string? level = assets.NameOf((uint)(Rtl.Word(state) | state[2] << 16));
@@ -59,7 +60,7 @@ internal static unsafe class AssetExport
             rooms.Add(new
             {
                 room = $"{room:X4}", area = ((Area)header[1]).ToString(), mapX = header[2], mapY = header[3], widthInScreens = header[4], heightInScreens = header[5],
-                doorsTo = AssetBuilder.Doors(banks, room).Select(d => $"{Rtl.RomWord(0x83, d):X4}"), states,
+                doorsTo = AssetBuilder.Doors(banks, room, patched).Select(d => $"{Rtl.RomWord(0x83, d):X4}"), states,
             });
         }
         Save(Path.Combine(folder, "rooms.json"), JsonSerializer.SerializeToUtf8Bytes(rooms, new JsonSerializerOptions { WriteIndented = true }));

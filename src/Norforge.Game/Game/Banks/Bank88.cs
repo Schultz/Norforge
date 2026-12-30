@@ -37,26 +37,26 @@ public static unsafe partial class GameCode
     public static ushort k_out;
     private static readonly ConstTable<short> g_word_88C46E = Table<short>([
         0, 1, 1, 0, 0, -1, -1, 0, 0, 1, 1, 0, 0, -1, -1, 0,
-    ]);
+    ], at: 0x88C46E);
     private static readonly SpawnHdmaObject_Args* unk_88A7EF = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x0f, addr = 0xad76 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88A80B = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x0f, addr = 0xad89 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88B08C = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x11, addr = 0xb0ac }], 1);
     private static readonly ConstTable<ushort> kFirefleaFlashingShades = Table<ushort>([
         0, 0x100, 0x200, 0x300, 0x400, 0x500, 0x600, 0x500, 0x400, 0x300, 0x200, 0x100,
-    ]);
+    ], at: 0x88B058);
     private static readonly ConstTable<ushort> kFirefleaDarknessShades = Table<ushort>([
         0, 0x600, 0xc00, 0x1200, 0x1800, 0x1900,
-    ]);
+    ], at: 0x88B070);
     private static readonly ConstTable<ushort> g_word_88B256 = Table<ushort>([
         0x46, 1, 0x46, 3, 0x46, 2, 0x46, 1, 0x46, 1, 0x46, 2, 0x46, 2, 0x46, 1, 0x8000,
-    ]);
+    ], at: 0x88B256);
     private static readonly SpawnHdmaObject_Args* unk_88B289 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x12, addr = 0xc3e1 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88B291 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x10, addr = 0xc3f0 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88B2B1 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x12, addr = 0xc3e1 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88B2B9 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x10, addr = 0xc3f0 }], 1);
     private static readonly ConstTable<byte> kLavaSoundEffects = Table<byte>([
         0x12, 0x13, 0x14, 0x12, 0x13, 0x14, 0x12, 0x13,
-    ]);
+    ], at: 0x88B3A1);
     private static readonly SpawnHdmaObject_Args* unk_88C40F = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x11, addr = 0xd856 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88C41F = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x42, field_1 = 0x0f, addr = 0xd847 }], 1);
     private static readonly SpawnHdmaObject_Args* unk_88DF38 = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x00, field_1 = 0x2c, addr = 0xdf4f }], 1);
@@ -361,7 +361,8 @@ public static unsafe partial class GameCode
         if ((byte)fx_layer_blending_config_c != 0)
         {
             InitializeLayerBlending();
-            v0 = kLayerBlendFuncTable[v1 >> 1](v0);
+            if (v1 >> 1 < kLayerBlendFuncTable.Length)   // a patch's own is not here
+                v0 = kLayerBlendFuncTable[v1 >> 1](v0);
         }
         if ((fx_layer_blending_config_c & 0x8000) == 0)
         {
@@ -380,7 +381,7 @@ public static unsafe partial class GameCode
     {
         if (room_ptr == addr_kRoom_a66a)
             j = 6;
-        kLayerBlendPowerBombFuncs[j >> 1]();
+        kLayerBlendPowerBombFuncs[Within(j >> 1, kLayerBlendPowerBombFuncs.Length)]();
     }
 
     public static void sub_8882AC()  // 0x8882AC
@@ -965,7 +966,7 @@ public static unsafe partial class GameCode
             }
         }
         fx_layer_blending_config_c |= (ushort)v1;
-        kHdmaobjPreInstr_XrayFuncs[demo_input_pre_instr]((ushort)(2 * demo_input_pre_instr));
+        kHdmaobjPreInstr_XrayFuncs[Within(demo_input_pre_instr, kHdmaobjPreInstr_XrayFuncs.Length)]((ushort)(2 * demo_input_pre_instr));
     }
 
     private static readonly SpawnHdmaObject_Args* unk_888ABA = Table<SpawnHdmaObject_Args>([new SpawnHdmaObject_Args { field_0 = 0x40, field_1 = 0x28, addr = 0x8ace }], 1);
@@ -2776,7 +2777,7 @@ public static unsafe partial class GameCode
 
     public static void HdmaobjPreInstr_VariaSuitPickup(ushort k)
     {
-        if ((off_88E04E[substate]() & 1) != 0)
+        if ((off_88E04E[Within(substate, off_88E04E.Length)]() & 1) != 0)
         {
             reg_COLDATA[0] = suit_pickup_color_math_R;
             reg_COLDATA[1] = suit_pickup_color_math_G;
@@ -2787,7 +2788,7 @@ public static unsafe partial class GameCode
 
     public static void HdmaobjPreInstr_GravitySuitPickup(ushort k)
     {
-        if ((off_88E084[substate]() & 1) != 0)
+        if ((off_88E084[Within(substate, off_88E084.Length)]() & 1) != 0)
         {
             reg_COLDATA[0] = suit_pickup_color_math_R;
             reg_COLDATA[1] = suit_pickup_color_math_G;

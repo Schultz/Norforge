@@ -67,6 +67,8 @@ internal static class Report
         text.Append($"{RuntimeInformation.OSDescription}, {RuntimeInformation.ProcessArchitecture}, {Environment.ProcessorCount} processors, {graphics}\n");
         text.Append($"Window {window}, widescreen {OnOff(settings.Widescreen)}, HD {OnOff(settings.Hd)}, enemies in the wide picture {OnOff(settings.WideGame)}\n");
         text.Append($"Mods: {(ModLoader.Loaded.Count == 0 ? "none" : string.Join(", ", ModLoader.Loaded.Select(m => $"{m.Id} {m.Version}")))}\n");
+        if (Rtl.Assets?.Patch is { } patch)
+            text.Append($"Patch: {patch.Name} (the ROM it makes: MD5 {Rtl.Assets.RomHash}). The run needs it too\n");
         if (Gameplay.ChangedBy is { } mod)
             text.Append($"{mod} changed how the game plays: the run needs it too\n");
         text.Append($"{run.Frames} frames since the start, {TimeSpan.FromSeconds(run.Frames / 60):hh\\:mm\\:ss}\n");

@@ -91,7 +91,7 @@ public static unsafe partial class Cinematic
             case Fn.ProcessCinematicBgObject_DrawChar: DrawLetter(i, drawing, place); return;
             case Fn.ProcessCinematicBgObject_DrawToTextTilemap: DrawTiles(TextMap, drawing, place); return;
             case Fn.ProcessCinematicBgObject_DrawToBgTilemap: DrawTiles((ushort*)(g_ram + 0x3800), drawing, place); return;
-            case var other: throw NotPorted(other);
+            case var other: NotPorted(other); return;
         }
     }
 
@@ -145,7 +145,7 @@ public static unsafe partial class Cinematic
             case Fn.CinematicBgInstr_SpawnMarkerWaitInput_Page4: EndPage(Fn.CinematicFunction_Intro_Func12, 0xD425); return j;
             case Fn.CinematicBgInstr_SpawnMarkerWaitInput_Page5: EndPage(Fn.CinematicFunction_Intro_Func15, 0xD431); return j;
             case Fn.CinematicBgInstr_Func17: FadeOut(Fn.CinematicFunction_Intro_Func34); return j;
-            default: throw NotPorted(ea);
+            default: NotPorted(ea); return j;
         }
 
         static void FadeOut(uint function)  // 0x8BB240, 0x8BC0A2
@@ -238,5 +238,10 @@ public static unsafe partial class Cinematic
         QueueJapaneseText();
     }
 
-    private static InvalidOperationException NotPorted(uint ea) => new($"{ea:X6} is not of the title or the intro: not ported yet");
+    // A patch's own function does nothing here
+    private static void NotPorted(uint ea)
+    {
+        if (Assets?.Patch == null)
+            throw new InvalidOperationException($"{ea:X6} is not of the title or the intro: not ported yet");
+    }
 }

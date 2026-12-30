@@ -13,10 +13,18 @@ public static class RomFile
     /// <summary>The ROM as the console sees it: 4 MB, the last one twice.</summary>
     public static byte[] Load(string path)
     {
-        byte[] data = File.ReadAllBytes(path), rom = new byte[0x400000];
-        data.AsSpan(data.Length - Size).CopyTo(rom);
-        rom.AsSpan(0x200000, 0x100000).CopyTo(rom.AsSpan(0x300000));
-        return rom;
+        byte[] data = File.ReadAllBytes(path);
+        return Whole(data.AsSpan(data.Length - Size));
+    }
+
+    /// <summary>One of 3 MB, or more after a patch, made 4 MB in the same way.</summary>
+    internal static byte[] Whole(ReadOnlySpan<byte> rom)
+    {
+        byte[] whole = new byte[0x400000];
+        rom.CopyTo(whole);
+        if (rom.Length <= Size)
+            whole.AsSpan(0x200000, 0x100000).CopyTo(whole.AsSpan(0x300000));
+        return whole;
     }
 
     /// <summary>Why the file cannot be played; null: it can.</summary>

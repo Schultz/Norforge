@@ -21,7 +21,7 @@ public static unsafe partial class GameCode
     private static readonly ConstTable<short> g_word_A28E80 = Table<short>([
         -16, -16, -16, -16, -15, -15, -15, -15, -15, -14, -13, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -4, 0, 0,
         -16, -16, -16, -15, -15, -15, -14, -13, -12, -11, -10, -9, -8, -7, -6, -5, -4, -3, -3, -2, 0, 0, 0, 0,
-    ]);
+    ], at: 0xA28E80);
     private static readonly delegate*<void>[] off_A28718 = [&BouncingGoofball_State0, &BouncingGoofball_State1];
     private static readonly delegate*<void>[] off_A2A3D3 =
     [
@@ -182,7 +182,7 @@ public static unsafe partial class GameCode
             goto end_1;
         LABEL_9:
         E->bgl_var_A = E->bgl_var_03;
-        off_A28718[E->bgl_var_01]();
+        off_A28718[Within(E->bgl_var_01, off_A28718.Length)]();
         return;
         end_1:
         ;
@@ -1376,7 +1376,7 @@ public static unsafe partial class GameCode
     public static void MaridiaSpikeyShell_Main()  // 0xA2A47E
     {
         Enemy_MaridiaSpikeyShell* e = Get_MaridiaSpikeyShell(cur_enemy_index);
-        off_A2A3D3[(short)e->mssl_var_E + 2]();
+        off_A2A3D3[Within((short)e->mssl_var_E + 2, off_A2A3D3.Length)]();
     }
 
     public static void MaridiaSpikeyShell_1()  // 0xA2A48A
@@ -4010,7 +4010,7 @@ public static unsafe partial class GameCode
     public static void TimedShutter_Func_5(ushort k)  // 0xA2EB11
     {
         int v1 = Get_TimedShutter(k)->tsr_var_F;
-        off_A2EB1A[v1]();
+        off_A2EB1A[Within(v1, off_A2EB1A.Length)]();
     }
 
     public static void TimedShutter_Func_6()  // 0xA2EB25
@@ -4076,7 +4076,7 @@ public static unsafe partial class GameCode
         Enemy_TimedShutter* E = Get_TimedShutter(k);
         E->tsr_var_40 = E->@base.y_pos;
         ushort v2 = (ushort)(2 * E->tsr_var_F);
-        off_A2EC3A[v2 >> 1]();
+        off_A2EC3A[Within(v2 >> 1, off_A2EC3A.Length)]();
         if (CheckIfEnemyTouchesSamus(k) != 0)
         {
             short v4 = (short)(E->@base.y_pos - E->tsr_var_40);
@@ -4228,7 +4228,7 @@ public static unsafe partial class GameCode
     public static void RisingFallingPlatform_Func_2()
     {
         int v0 = Get_RisingFallingPlatform(cur_enemy_index)->rfpm_var_07 >> 1;
-        off_A2EDFB[v0]();
+        off_A2EDFB[Within(v0, off_A2EDFB.Length)]();
     }
 
     public static void RisingFallingPlatform_Func_3()  // 0xA2EF15
@@ -4445,7 +4445,7 @@ public static unsafe partial class GameCode
     public static void HorizontalShootableShutter_Func_2()
     {
         int v0 = Get_RisingFallingPlatform(cur_enemy_index)->rfpm_var_07 >> 1;
-        off_A2F107[v0]();
+        off_A2F107[Within(v0, off_A2F107.Length)]();
     }
 
     public static void HorizontalShootableShutter_Func_3()  // 0xA2F230

@@ -36,7 +36,7 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_A7CD9F = 0x100;
     private static readonly ushort g_word_A7CDA1 = 0xf000;
     private static readonly ushort g_word_A7CDA3 = 8;
-    private static readonly ConstTable<byte> g_byte_A7CDA5 = Table<byte>([6, 6, 8, 8, 6, 8, 6, 8]);
+    private static readonly ConstTable<byte> g_byte_A7CDA5 = Table<byte>([6, 6, 8, 8, 6, 8, 6, 8], at: 0xA7CDA5);
     private static readonly ushort g_word_A7E900 = 0xfffd;
     private static readonly ushort g_word_A7E902 = 0;
     private static readonly ushort g_word_A7E906 = 0;
@@ -55,9 +55,9 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_A7F4D7 = 0;
     private static readonly ushort g_word_A7F4D9 = 0;
     private static readonly ushort g_word_A7F4DB = 0x1000;
-    private static readonly StartDmaCopy* unk_A7C26B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7e }, das = 0x0400 }], 1);
-    private static readonly StartDmaCopy* unk_A7C28D = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x0800 }], 1);
-    private static readonly StartDmaCopy* unk_A7C2BD = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7e }, das = 0x0400 }], 1);
+    private static readonly StartDmaCopy* unk_A7C26B = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7e }, das = 0x0400 }], 1, at: 0xA7C26B);
+    private static readonly StartDmaCopy* unk_A7C28D = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x2000, bank = 0x7e }, das = 0x0800 }], 1, at: 0xA7C28D);
+    private static readonly StartDmaCopy* unk_A7C2BD = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x5000, bank = 0x7e }, das = 0x0400 }], 1, at: 0xA7C2BD);
     private static readonly delegate*<ushort, void>[] funcs_A2A79 =
     [
         &Etecoon_Func_13, &Etecoon_Func_14, &Etecoon_Func_15,
@@ -1729,8 +1729,8 @@ public static unsafe partial class GameCode
         SpawnHardcodedPlm(new SpawnHardcodedPlmArgs { field_0 = 0x05, field_1 = 0x1b, field_2 = 0xb7bb });
     }
 
-    private static readonly StartDmaCopy* unk_A7C21E = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xa716, bank = 0xa7 }, das = 0x0200 }], 1);
-    private static readonly StartDmaCopy* unk_A7C23E = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xb200, bank = 0x9a }, das = 0x0800 }], 1);
+    private static readonly StartDmaCopy* unk_A7C21E = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xa716, bank = 0xa7 }, das = 0x0200 }], 1, at: 0xA7C21E);
+    private static readonly StartDmaCopy* unk_A7C23E = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0xb200, bank = 0x9a }, das = 0x0800 }], 1, at: 0xA7C23E);
     public static byte UnpauseHook_Kraid_IsDead()  // 0xA7C1FB
     {
         ScreenOff();
@@ -3936,7 +3936,7 @@ public static unsafe partial class GameCode
         {
             E->etecoon_var_A = g_word_A7E900;
             E->etecoon_var_B = g_word_A7E902;
-            funcs_A2A79[(byte)E->etecoon_parameter_2](k);
+            funcs_A2A79[Within((byte)E->etecoon_parameter_2, funcs_A2A79.Length)](k);
             Get_Etecoon(k)->@base.instruction_timer = 1;
         }
     }

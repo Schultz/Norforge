@@ -14,84 +14,84 @@ public static unsafe partial class GameCode
     private static readonly ushort g_word_AAB09A = 3;
     private static readonly ConstTable<short> g_word_AAC3EE = Table<short>([
         -9, -6, -7, 5, -16, -7, 0, 0, 9, 6, 7, -5, 16, 7, 0, 0,
-    ]);
-    private static readonly ConstTable<short> g_word_AAC40E = Table<short>([0, -6, -6, -7, 0, 0, 0, 0]);
+    ], at: 0xAAC3EE);
+    private static readonly ConstTable<short> g_word_AAC40E = Table<short>([0, -6, -6, -7, 0, 0, 0, 0], at: 0xAAC40E);
     private static readonly ConstTable<short> g_word_AAC440 = Table<short>([
         -9, -6, -7, 5, -16, -7, 0, 0, 9, 6, 7, -5, 16, 7, 0, 0,
-    ]);
-    private static readonly ConstTable<short> g_word_AAC460 = Table<short>([0, -6, -6, -7, 0, 0, 0, 0]);
+    ], at: 0xAAC440);
+    private static readonly ConstTable<short> g_word_AAC460 = Table<short>([0, -6, -6, -7, 0, 0, 0, 0], at: 0xAAC460);
     private static readonly ConstTable<short> g_word_AAC4BD = Table<short>([
         -5, 0, -5, -19, -16, -7, 0, -7, -17, -18, 5, 0, 5, 19, 16, 7, 0, 7, 17, 18,
-    ]);
+    ], at: 0xAAC4BD);
     private static readonly ConstTable<short> g_word_AAC532 = Table<short>([
         -5, 0, -5, -19, -16, -7, 0, -7, -17, -18, 5, 0, 5, 0x13, 0x10, 7, 0, 7, 0x11, 0x12,
-    ]);
-    private static readonly ConstTable<short> g_word_AAC95F = Table<short>([0xdb, 0x1a8]);
-    private static readonly ConstTable<short> g_word_AAC963 = Table<short>([0xb3, 0x90]);
-    private static readonly ConstTable<short> g_word_AAC96B = Table<short>([0x2800, 0x2800]);
-    private static readonly ConstTable<short> g_word_AAC96F = Table<short>([0x12, 0x12]);
-    private static readonly ConstTable<short> g_word_AAC973 = Table<short>([0x30, 0x29]);
+    ], at: 0xAAC532);
+    private static readonly ConstTable<short> g_word_AAC95F = Table<short>([0xdb, 0x1a8], at: 0xAAC95F);
+    private static readonly ConstTable<short> g_word_AAC963 = Table<short>([0xb3, 0x90], at: 0xAAC963);
+    private static readonly ConstTable<short> g_word_AAC96B = Table<short>([0x2800, 0x2800], at: 0xAAC96B);
+    private static readonly ConstTable<short> g_word_AAC96F = Table<short>([0x12, 0x12], at: 0xAAC96F);
+    private static readonly ConstTable<short> g_word_AAC973 = Table<short>([0x30, 0x29], at: 0xAAC973);
     private static readonly ConstTable<ushort> kTorizo_Palette = Table<ushort>([
         0x3800, 0x3ff, 0x33b, 0x216, 0x113, 0x6b1e, 0x4a16, 0x3591, 0x20e9, 0x1580, 0x1580, 0x1580, 0x1580, 0x1580,
         0x1580, 0x1580,
-    ]);
+    ], at: 0xAA8687);
     private static readonly ConstTable<ushort> kTorizo_Palettes_1 = Table<ushort>([
         0x3800, 0x2df, 0x1d7, 0xac, 0x5a73, 0x41ad, 0x2d08, 0x1863, 0x1486, 0x145, 0x145, 0x145, 0x7fff, 0x145, 0x145,
         0,
-    ]);
+    ], at: 0xAA86A7);
     private static readonly ConstTable<ushort> kTorizo_Palettes_2 = Table<ushort>([
         0x3800, 0x679f, 0x5299, 0x252e, 0x14aa, 0x5efc, 0x4657, 0x35b2, 0x2d70, 0x5b7f, 0x3df8, 0x2d0e, 0x5f5f,
         0x5e1a, 0x5d35, 0xc63,
-    ]);
+    ], at: 0xAA86C7);
     private static readonly ConstTable<ushort> kTorizo_Palettes_3 = Table<ushort>([
         0x3800, 0x4aba, 0x35b2, 0x847, 3, 0x4215, 0x2970, 0x18cb, 0x1089, 0x463a, 0x28b3, 0x1809, 0x6f7f, 0x51fd,
         0x4113, 0xc63,
-    ]);
+    ], at: 0xAA86E7);
     private static readonly ConstTable<ushort> kTorizo_Palettes_4 = Table<ushort>([
         0x3800, 0x56ba, 0x41b2, 0x1447, 0x403, 0x4e15, 0x3570, 0x24cb, 0x1868, 0x6f7f, 0x51f8, 0x410e, 0x31f, 0x1da,
         0xf5, 0xc63,
-    ]);
+    ], at: 0xAA8707);
     private static readonly ConstTable<ushort> kTorizo_Palettes_5 = Table<ushort>([
         0x3800, 0x4215, 0x2d0d, 2, 0, 0x3970, 0x20cb, 0xc26, 0x403, 0x463a, 0x28b3, 0x1809, 0x6f7f, 0x51fd, 0x4113,
         0xc63,
-    ]);
+    ], at: 0xAA8727);
     private static readonly ConstTable<ushort> kTorizo_Palettes_6 = Table<ushort>([
         0x3800, 0x6ab5, 0x49b0, 0x1c45, 0xc01, 0x5613, 0x416d, 0x2cc9, 0x2066, 0x5714, 0x31cc, 0x14e3, 0x5630, 0x3569,
         0x1883, 0xc66,
-    ]);
+    ], at: 0xAA8747);
     private static readonly ConstTable<ushort> kTorizo_Palettes_7 = Table<ushort>([
         0x3800, 0x5610, 0x350b, 0x800, 0, 0x416e, 0x2cc8, 0x1823, 0xc01, 0x6a31, 0x4caa, 0x2406, 0x7f7b, 0x75f4,
         0x4d10, 0xc63,
-    ]);
+    ], at: 0xAA8767);
     private static readonly ConstTable<ushort> kTorizo_Palettes_8 = Table<ushort>([
         0x3800, 0x4bbe, 0x6b9, 0xa8, 0, 0x173a, 0x276, 0x1f2, 0x14d, 0x73e0, 0x4f20, 0x2a20, 0x7fe0, 0x5aa0, 0x5920,
         0x43,
-    ]);
+    ], at: 0xAA8787);
     private static readonly ConstTable<ushort> kTorizo_Palettes_10 = Table<ushort>([
         0x3800, 0x3719, 0x214, 3, 0, 0x295, 0x1d1, 0x14d, 0xa8, 0x4b40, 0x25e0, 0xe0, 0x6b40, 0x4600, 0x4480, 0,
-    ]);
+    ], at: 0xAA87A7);
     private static readonly ConstTable<short> g_word_AAD59A = Table<short>([
         -5, 0, -5, -19, -16, -7, 0, -7, -17, -18, 5, 0, 5, 19, 16, 7, 0, 7, 17, 18,
-    ]);
+    ], at: 0xAAD59A);
     private static readonly ConstTable<ushort> g_word_AADEE9 = Table<ushort>([
         0, 0x20, 0x60, 0xc0, 0x140, 0x1a0, 0x1e0,
-    ]);
+    ], at: 0xAADEE9);
     private static readonly ConstTable<ushort> kChozoStatue_Palette = Table<ushort>([
         0x3800, 0x633f, 0x4a9f, 0x2ddf, 0x6739, 0x4e73, 0x318c, 0x18c6, 0x27ff, 0x1af7, 0xdce, 0xc6, 0x3fff, 0x2b39,
         0x7fff, 0,
-    ]);
+    ], at: 0xAAE31D);
     private static readonly ConstTable<short> kChozoStatue_Palettes = Table<short>([
         0x3800, 0x633f, 0x4a9f, 0x2ddf, 0x4210, 0x318c, 0x2108, 0x1084, 0x27ff, 0x1af7, 0xdce, 0xc6, 0x3fff, 0x2b39,
         0x5294, 0,
-    ]);
+    ], at: 0xAAE33D);
     private static readonly ConstTable<short> kChozoStatue_Palettes2 = Table<short>([
         0x3800, 0x633f, 0x4a9f, 0x2ddf, 0x2f7c, 0x2295, 0x118d, 0x8e8, 0x27ff, 0x1af7, 0xdce, 0xc6, 0x3fff, 0x2b39,
         0x73df, 0x43,
-    ]);
+    ], at: 0xAAE35D);
     private static readonly ConstTable<short> kChozoStatue_Palettes3 = Table<short>([
         0x3800, 0x633f, 0x4a9f, 0x2ddf, 0x2295, 0x118d, 0x8e8, 0x85, 0x27ff, 0x1af7, 0xdce, 0xc6, 0x3fff, 0x2b39,
         0x5294, 1,
-    ]);
+    ], at: 0xAAE37D);
     private static ushort* g_off_AAC967 => (ushort*)RomPtr(0xAAC967);
     private static ushort* g_off_AAD810 => (ushort*)RomPtr(0xAAD810);
     private static ushort* g_off_AADD15 => (ushort*)RomPtr(0xAADD15);

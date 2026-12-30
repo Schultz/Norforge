@@ -9,38 +9,38 @@ namespace Norforge.SuperMetroid;
 
 public static unsafe partial class GameCode
 {
-    private static readonly ConstTable<ushort> g_word_A98B5D = Table<ushort>([0x10, 0x10, 8, 8, 0x10]);
-    private static readonly ConstTable<ushort> g_word_A98B67 = Table<ushort>([0x20, 0x20, 0x18, 0x18, 0x20]);
-    private static readonly ConstTable<ushort> g_word_A98B71 = Table<ushort>([0xf8, 0xf8, 0xf0, 0xf0, 0xf6]);
-    private static readonly ConstTable<ushort> g_word_A98C61 = Table<ushort>([0xfff8, 2, 0xfffc, 6]);
-    private static readonly ConstTable<byte> g_byte_A98F7D = Table<byte>([9, 0x12]);
+    private static readonly ConstTable<ushort> g_word_A98B5D = Table<ushort>([0x10, 0x10, 8, 8, 0x10], at: 0xA98B5D);
+    private static readonly ConstTable<ushort> g_word_A98B67 = Table<ushort>([0x20, 0x20, 0x18, 0x18, 0x20], at: 0xA98B67);
+    private static readonly ConstTable<ushort> g_word_A98B71 = Table<ushort>([0xf8, 0xf8, 0xf0, 0xf0, 0xf6], at: 0xA98B71);
+    private static readonly ConstTable<ushort> g_word_A98C61 = Table<ushort>([0xfff8, 2, 0xfffc, 6], at: 0xA98C61);
+    private static readonly ConstTable<byte> g_byte_A98F7D = Table<byte>([9, 0x12], at: 0xA98F7D);
     private static readonly ConstTable<ushort> g_word_A98F7F = Table<ushort>([
         0x3d, 0x54, 0x20, 0x35, 0x5a, 0x43, 0x67, 0x29,
-    ]);
-    private static readonly ConstTable<short> g_word_A993BB = Table<short>([0, -1, 0, 1]);
-    private static readonly ConstTable<short> g_word_A993C3 = Table<short>([0, 1, -1, 1]);
+    ], at: 0xA98F7F);
+    private static readonly ConstTable<short> g_word_A993BB = Table<short>([0, -1, 0, 1], at: 0xA993BB);
+    private static readonly ConstTable<short> g_word_A993C3 = Table<short>([0, 1, -1, 1], at: 0xA993C3);
     private static readonly ConstTable<ushort> g_word_A99E0F = Table<ushort>([
         0x6f, 0x6f, 0x6f, 0x7e, 0x6f, 0x6f, 0x7e, 0x6f, 0x6f, 0x7e, 0x7e, 0x6f, 0x6f,
-    ]);
+    ], at: 0xA99E0F);
     private static readonly ConstTable<ushort> g_word_A9B393 = Table<ushort>([
         8, 0x6c, 0x18, 0x80, 9, 0x90, 0x18, 0x74,
-    ]);
-    private static readonly ConstTable<byte> g_byte_A9B546 = Table<byte>([0, 1, 1, 0, 0, 0, 0, 0]);
-    private static readonly ConstTable<byte> g_byte_A9B5A1 = Table<byte>([2, 1, 1, 0, 0, 0, 0, 0]);
+    ], at: 0xA9B393);
+    private static readonly ConstTable<byte> g_byte_A9B546 = Table<byte>([0, 1, 1, 0, 0, 0, 0, 0], at: 0xA9B546);
+    private static readonly ConstTable<byte> g_byte_A9B5A1 = Table<byte>([2, 1, 1, 0, 0, 0, 0, 0], at: 0xA9B5A1);
     private static readonly ConstTable<short> g_word_A9B72C = Table<short>([
         -1, -17, 0, 0, -1, -1, 0, -1, 0, 0, -1, 0, 0, 0, -17, -1, -1, -1, 0, 0, 0, -17, -1, -1, -1, -1, -1, -1,
-    ]);
-    private static readonly ConstTable<short> g_word_A9BCA6 = Table<short>([-8, 6, -4, 2, 3, -6, 8, 0]);
-    private static readonly ConstTable<short> g_word_A9BCB6 = Table<short>([-7, 2, 5, -4, 6, -2, -6, 7]);
+    ], at: 0xA9B72C);
+    private static readonly ConstTable<short> g_word_A9BCA6 = Table<short>([-8, 6, -4, 2, 3, -6, 8, 0], at: 0xA9BCA6);
+    private static readonly ConstTable<short> g_word_A9BCB6 = Table<short>([-7, 2, 5, -4, 6, -2, -6, 7], at: 0xA9BCB6);
     private static readonly ConstTable<byte> g_byte_A9BEEE = Table<byte>([
         2, 0, 2, 0, 6, 0, 6, 0, 8, 0, 8, 0, 10, 0, 10, 0,
-    ]);
+    ], at: 0xA9BEEE);
     private static readonly ConstTable<ushort> g_word_A9BEFE = Table<ushort>([
         0x500, 0x500, 0x200, 0x200, 0xc0, 0xc0, 0x40, 0x40,
-    ]);
+    ], at: 0xA9BEFE);
     private static readonly ConstTable<short> g_word_A9C049 = Table<short>([
         0x10, 0x10, 0x20, 0x20, 0x30, 0x30, 0x40, 0x40,
-    ]);
+    ], at: 0xA9C049);
     private static readonly ushort g_word_A9C544 = 1;
     private static readonly delegate*<void>[] off_A9B887 =
     [
@@ -2644,7 +2644,7 @@ public static unsafe partial class GameCode
     public static void MotherBomb_FiringDeathBeam()
     {
         int v0 = Get_MotherBrain(0)->mbn_var_17;
-        off_A9B887[v0]();
+        off_A9B887[Within(v0, off_A9B887.Length)]();
     }
 
     public static void MotherBomb_FiringDeathBeam_0()  // 0xA9B88F

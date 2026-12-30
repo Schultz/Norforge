@@ -36,7 +36,7 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
         _ram = (byte*)NativeMemory.AllocZeroed(Margin + RamSize + Margin) + Margin;
         _save = (byte*)NativeMemory.AllocZeroed(SaveSize);
         byte[] banks = assets.MakeImage();
-        _rom = (byte*)NativeMemory.Alloc((nuint)banks.Length);
+        _rom = (byte*)NativeMemory.AllocZeroed((nuint)(Margin + banks.Length + Margin)) + Margin;   // for what a patch gets wrong
         banks.CopyTo(new Span<byte>(_rom, banks.Length));
         _assets = assets;
         _saveFile = saveFile;
@@ -224,7 +224,11 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
     public void UploadToApu(uint address)
     {
         if (_assets.SoundBlock(address) is not { } block)
+        {
+            if (_assets.Patch != null)
+                return;   // music that could not be read: silence
             throw new InvalidDataException($"There is no sound at {address:X6}");
+        }
         fixed (byte* data = block)
             Sound.Upload(data);
     }

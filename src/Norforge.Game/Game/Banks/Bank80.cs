@@ -26,15 +26,15 @@ public static unsafe partial class GameCode
         0x2c0b, 0x2c0c, 0x2c0d, 0x2c32, 0x2c0f, 0x2c09, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f,
         0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c0f, 0x2c12,
         0x2c12, 0xa824, 0x2815, 0x2c16, 0x2c1e,
-    ]);
+    ], at: 0x8098CB);
     private static readonly ConstTable<ushort> kHudTilemaps_Missiles = Table<ushort>([
         0x344b, 0x3449, 0x744b, 0x344c, 0x344a, 0x744c, 0x3434, 0x7434, 0x3435, 0x7435, 0x3436, 0x7436, 0x3437,
         0x7437, 0x3438, 0x7438, 0x3439, 0x7439, 0x343a, 0x743a, 0x343b, 0x743b,
-    ]);
+    ], at: 0x8099A3);
     private static readonly ConstTable<ushort> kEnergyTankIconTilemapOffsets = Table<ushort>([
         0x42, 0x44, 0x46, 0x48, 0x4a, 0x4c, 0x4e, 2, 4, 6, 8, 0xa, 0xc, 0xe,
-    ]);
-    private static readonly ConstTable<ushort> kHudItemTilemapOffsets = Table<ushort>([0x14, 0x1c, 0x22, 0x28, 0x2e]);
+    ], at: 0x809CCE);
+    private static readonly ConstTable<ushort> kHudItemTilemapOffsets = Table<ushort>([0x14, 0x1c, 0x22, 0x28, 0x2e], at: 0x809D6E);
     private static readonly delegate*<byte>[] kTimerProcessFuncs =
     [
         &ProcessTimer_Empty, &ProcessTimer_CeresStart, &ProcessTimer_MotherBrainStart, &ProcessTimer_InitialDelay,
@@ -160,6 +160,8 @@ public static unsafe partial class GameCode
 
     public static void InvalidInterrupt_Crash()  // 0x808573
     {
+        if (Assets?.Patch != null)
+            return;   // where the original stops on purpose, as at a shot with no damage: a patch has its own program there
         Unreachable();
         for (; ; )
         { }
@@ -506,7 +508,7 @@ public static unsafe partial class GameCode
 
     public static void Vector_IRQ()
     {
-        kIrqHandlers[cur_irq_handler >> 1]();
+        kIrqHandlers[Within(cur_irq_handler >> 1, kIrqHandlers.Length)]();
     }
 
     public static void AddMissilesToHudTilemap()
@@ -554,7 +556,7 @@ public static unsafe partial class GameCode
         }
     }
 
-    private static readonly StartDmaCopy* unk_809A8F = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x988b, bank = 0x80 }, das = 0x0040 }], 1);
+    private static readonly StartDmaCopy* unk_809A8F = Table<StartDmaCopy>([new StartDmaCopy { chan = 1, dmap = 1, bbad = 0x18, a1 = new LongPtr { addr = 0x988b, bank = 0x80 }, das = 0x0040 }], 1, at: 0x809A8F);
     public static void InitializeHud()  // 0x809A79
     {
         WriteRegWord(VMADDL, addr_unk_605800);
@@ -708,7 +710,7 @@ public static unsafe partial class GameCode
 
     public static byte ProcessTimer()
     {
-        return kTimerProcessFuncs[(byte)timer_status]();
+        return kTimerProcessFuncs[Within((byte)timer_status, kTimerProcessFuncs.Length)]();
     }
 
     public static byte ProcessTimer_CeresStart()  // 0x809E09
@@ -805,7 +807,7 @@ public static unsafe partial class GameCode
         2, 1, 2, 2, 1, 2, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1,
         2, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 2, 1, 2,
         2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 1, 2, 2, 2, 1, 2, 2,
-    ]);
+    ], at: 0x809EEC);
     public static byte ProcessTimer_Decrement()  // 0x809EA9
     {
         if (DecrementDecimal(Ptr(ref timer_centiseconds), kTimerCentisecondDecrements[nmi_frame_counter_word & 0x7f]))

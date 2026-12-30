@@ -215,19 +215,63 @@ try
 
     // Mods: the game's own, under another name, stands for one that the player adds
     string light = Path.Combine(Folders.GameMods, "DynamicLights", "DynamicLights.dll");
-    Refused("a mod that the game has", "drop", new { name = "m.zip", data = Zip(("DynamicLights/DynamicLights.dll", File.ReadAllBytes(light))) });
-    state = Ask("drop", new { name = "m.zip", data = Zip(("a/b/MyMod.dll", File.ReadAllBytes(light)), ("a/b/data/x.txt", [1]), ("readme.txt", [1])) });
+    Refused("a mod that the game has", "drop", new { name = "m.zip", sure = true, data = Zip(("DynamicLights/DynamicLights.dll", File.ReadAllBytes(light))) });
+    state = Ask("drop", new { name = "m.zip", sure = true, data = Zip(("a/b/MyMod.dll", File.ReadAllBytes(light)), ("a/b/data/x.txt", [1]), ("readme.txt", [1])) });
     Check("a mod added from inside its .zip, with its files", File.Exists(Path.Combine(Folders.Mods, "MyMod", "data", "x.txt")) && state["mods"]!.AsArray().Count == 3);
-    state = Ask("drop", new { name = "m.zip", data = Zip(("MyMod.dll", File.ReadAllBytes(light))) });
+    state = Ask("drop", new { name = "m.zip", sure = true, data = Zip(("MyMod.dll", File.ReadAllBytes(light))) });
     Check("again, alone in it: put in the place of the first", state["mods"]!.AsArray().Count == 3 && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod", "data")));
-    Refused("a .zip with no mod", "drop", new { name = "m.zip", data = Zip(("x.dll", [1, 2, 3])) });
-    Refused("a .zip that leads out of its folder", "drop", new { name = "m.zip", data = Zip(("../../out.txt", [1]), ("MyMod.dll", File.ReadAllBytes(light))) });
+    Refused("a .zip with no mod", "drop", new { name = "m.zip", sure = true, data = Zip(("x.dll", [1, 2, 3])) });
+    Refused("a .zip that leads out of its folder", "drop", new { name = "m.zip", sure = true, data = Zip(("../../out.txt", [1]), ("MyMod.dll", File.ReadAllBytes(light))) });
     Check("nothing went out", !File.Exists(Path.Combine(folder, "out.txt")) && !File.Exists(Path.Combine(folder, "..", "out.txt")));
-    Refused("a broken .zip", "drop", new { name = "m.zip", data = "AAAA" });
+    Refused("a broken .zip", "drop", new { name = "m.zip", sure = true, data = "AAAA" });
     Refused("the game's mod removed", "removeMod", new { folder = "DynamicLights" });
     state = Ask("removeMod", new { folder = "MyMod" });
     Check("a mod removed", state["mods"]!.AsArray().Count == 2 && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod")));
     Check("no work left", !Directory.GetFileSystemEntries(Folders.Own).Any(f => Path.GetFileName(f) is var n && (n.StartsWith("installing") || n.StartsWith("dropped") || n.StartsWith("mods-"))));
+
+    // Patches: of the check's own
+    {
+        byte[] Ips(params (int At, byte[] Data)[] pieces) => [.. "PATCH"u8, .. pieces.SelectMany(p => (byte[])[(byte)(p.At >> 16), (byte)(p.At >> 8), (byte)p.At, 0, (byte)p.Data.Length, .. p.Data]), .. "EOF"u8];
+        byte[] suit = Ips((0xD9402, [0x1F, 0x7C, 0x1F, 0x7C])), program = Ips((0x146, [0xEA, 0xEA])), title = Ips((0x70000, [1, 2, 3, 4, 5]));
+        string Data(byte[] of) => Convert.ToBase64String(of);
+        JsonNode Dropped(string name, string data) => Send("drop", new { name, data });
+        string mine = (string)state["chosen"]!, there = Path.Combine(Folders.Profiles, mine, "Patch");
+        int count = state["profiles"]!.AsArray().Count, away = Directory.GetDirectories(Folders.Deleted).Length;
+        Check("no patch at first", state["patch"] == null && !Directory.Exists(there));
+        JsonNode told = Dropped("Pink_suit.ips", Data(suit));
+        Check("a patch dropped: the page is told, and nothing is done yet", (string?)told["what"] == "patch" && (string?)told["patches"]![0] == "Pink suit" && told["state"]!["patch"] == null);
+        state = Ask("patch", new { name = "Pink suit", fresh = false });
+        Check("put on the profile, with what it changes", (string?)state["patch"]?["name"] == "Pink suit" && state["patch"]!["changed"]!.AsArray().Select(c => (string)c!).SequenceEqual(["SamusLook"]) && (int)state["patch"]!["program"]! == 0);
+        Check("kept in its folder, the original's data as it was", File.ReadAllBytes(Path.Combine(there, "Pink suit.ips")).AsSpan().SequenceEqual(suit) && File.Exists(Path.Combine(there, "supermetroid_assets.dat"))
+            && Norforge.GameAssets.PatchOf(Path.Combine(folder, "supermetroid_assets.dat")) == null);
+        Refused("one that was not asked about", "patch", new { name = "Pink suit", fresh = false });
+        Dropped("p.ips", Data(program));
+        Refused("one of the program only", "patch", new { name = "p", fresh = true });
+        Check("no profile is made for it", (state = Ask("choose", new { profile = mine }))["profiles"]!.AsArray().Count == count && (string?)state["patch"]?["name"] == "Pink suit");
+        told = Dropped("two.zip", Zip(("a/One.ips", suit), ("b/One.ips", title), ("readme.txt", [1])));
+        Check("several in a .zip", told["patches"]!.AsArray().Select(n => (string)n!).SequenceEqual(["One", "One (2)"]));
+        state = Ask("patch", new { name = "One (2)", fresh = true });
+        Check("on a new profile, with its name and the options of this one", state["profiles"]!.AsArray().Count == count + 1 && (string)Of(state, (string)state["chosen"]!)["name"]! == "One (2)" && (string?)state["patch"]?["name"] == "One (2)");
+        string its = (string)state["chosen"]!;
+        state = Ask("duplicate", new { profile = its });
+        string copy = (string)state["chosen"]!;
+        Check("a copy has it too", copy != its && (string?)state["patch"]?["name"] == "One (2)");
+        Ask("deleteProfile", new { profile = copy });
+        Ask("deleteProfile", new { profile = its });
+        Ask("choose", new { profile = mine });
+        chosenFile = Path.Combine(folder, "chosen.ips");
+        File.WriteAllBytes(chosenFile, title);
+        Check("from the button", (string?)Send("choosePatch", null)["patches"]?[0] == "chosen");
+        state = Ask("patch", new { name = "chosen", fresh = false });
+        Check("in the place of the first, which is kept aside", (string?)state["patch"]?["name"] == "chosen" && Directory.GetFiles(there).Length == 2 && Directory.GetDirectories(Folders.Deleted).Length == away + 3);
+        Refused("a damaged one", "drop", new { name = "x.zip", data = Data([.. "PK\u0003\u0004"u8, 1, 2, 3]) });
+        Refused("a file that is none", "drop", new { name = "x.ips", data = Data([1, 2, 3]) });
+        state = Ask("removePatch");
+        Check("removed", state["patch"] == null && !Directory.Exists(there));
+        Refused("twice", "removePatch");
+        Check("a .zip with no patch is asked about as a mod", (string?)Dropped("m.zip", Zip(("MyMod.dll", File.ReadAllBytes(light))))["what"] == "mod" && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod")));
+        chosenFile = rom;
+    }
 
     // Play
     Folders.Set(folder, Environment.ProcessPath);

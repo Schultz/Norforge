@@ -93,7 +93,7 @@ public sealed class NorforgeGame : Game
     /// <param name="rom">Only needed when the game's data was not made yet.</param>
     private void Start(string? rom)
     {
-        if (PlayerAssets.Get(_data, rom, out string problem) is not { } assets)
+        if (PlayerAssets.Get(_data, Environment.CurrentDirectory, rom, out string problem) is not { } assets)
         {
             Console.Error.WriteLine(problem);
             Window.Title = $"Norforge: {problem}";
@@ -111,10 +111,10 @@ public sealed class NorforgeGame : Game
         _console = new SnesConsole(assets, _shotRun == null ? Path.Combine("saves", "sm.srm") : null);   // a run has its own save, and leaves the player's
         _console.BeforePicture = Api.Game.Prompts.BeforePicture;
         _console.AfterPicture = Api.Game.Prompts.AfterPicture;
-        _run = new RecordedRun { Save = _console.Save.ToArray(), WidensGame = View.WidensGame };
+        _run = new RecordedRun { Save = _console.Save.ToArray(), WidensGame = View.WidensGame, Patched = assets.Patch == null ? null : assets.RomHash };
         ChoosePicture(_console, _graphics.PreferredBackBufferWidth, _graphics.PreferredBackBufferHeight);
         Window.Title = "Norforge";
-        _achievements?.Begin(_console, assets.RomHash, _achievementsHost);
+        _achievements?.Begin(_console, assets, _achievementsHost);
         if (_shot != null)
             return;
         try
@@ -373,6 +373,8 @@ public sealed class NorforgeGame : Game
             if (_shotRun != null)
             {
                 run = RecordedRun.Read(_shotRun);
+                if (!run.IsFor(Rtl.Assets!))
+                    throw new InvalidDataException(run.Patched == null ? "The run is of the original game, and this profile has a patch" : "The run is of a game with a patch: play it with a profile that has it (--profile). A report's about.txt has its name");
                 run.Save?.CopyTo(_console.Save);
                 // One of the console's picture is seen wide, but the game stays the console's
                 View.WidensGame = run.WidensGame && run.Parts.Any(p => p.Width != 0);

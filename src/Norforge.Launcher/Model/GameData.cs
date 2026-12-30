@@ -28,6 +28,9 @@ internal static class GameData
                 throw new Refusal(RomFile.Problem(rom) ?? "The game's data could not be made.");
     }
 
+    /// <summary>The original game's, for a patch to be put on.</summary>
+    public static GameAssets Load() => Ready ? GameAssets.Load(File) : throw new Refusal("A patch changes your own copy of the game. Give the launcher your Super Metroid ROM first, then the patch.");
+
     /// <summary>A moment of the game's own demo, in the rain, in HD: played here, seen by nobody. Kept.</summary>
     public static byte[]? Picture()
     {

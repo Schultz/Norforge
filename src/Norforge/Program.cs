@@ -51,7 +51,7 @@ if (modList != null)
 
 if (export != null)
 {
-    if (PlayerAssets.Get(data, rom, out string problem) is not { } assets)
+    if (PlayerAssets.Get(data, profile, rom, out string problem) is not { } assets)
     {
         Console.Error.WriteLine(problem);
         return 1;
