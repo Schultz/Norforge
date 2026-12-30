@@ -96,6 +96,30 @@ try
     Check("another profile has its own", (bool)state["options"]!["hd"]! && (bool)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "DynamicLights")!["on"]!);
     Refused("an option there is not", "option", new { name = "speed", value = true });
 
+    // The picture in one choice
+    {
+        bool Lit() => (bool)state["mods"]!.AsArray().First(m => (string)m!["folder"]! == "DynamicLights")!["on"]!;
+        bool Is(string quality, bool lights, bool hd) => (string?)state["quality"] == quality && Lit() == lights && (bool)state["options"]!["hd"]! == hd;
+        Check("as it comes: beautiful", Is("beautiful", true, true));
+        state = Ask("option", new { name = "widescreen", value = false });
+        state = Ask("quality", new { value = "fast" });
+        Check("fast: no lights, no HD, the rest as it was", Is("fast", false, false) && !(bool)state["options"]!["widescreen"]!);
+        state = Ask("quality", new { value = "balanced" });
+        Check("balanced: the lights", Is("balanced", true, false));
+        state = Ask("mod", new { folder = "DynamicLights", on = false });
+        state = Ask("option", new { name = "hd", value = true });
+        Check("HD alone is the player's own", state["quality"] == null);
+        string lights = Path.Combine(Folders.Profiles, first, "ModSettings", "DynamicLights", "settings.json");
+        Directory.CreateDirectory(Path.GetDirectoryName(lights)!);
+        File.WriteAllText(lights, """{ "on": false, "haze": 0.5 }""");
+        state = Ask("mod", new { folder = "DynamicLights", on = true });
+        Check("lights put out in the game too", state["quality"] == null);
+        state = Ask("quality", new { value = "beautiful" });
+        Check("beautiful lights them again, the mod's other settings kept", Is("beautiful", true, true) && File.ReadAllText(lights).Contains("0.5"));
+        Refused("a quality there is not", "quality", new { value = "best" });
+        Ask("option", new { name = "widescreen", value = true });
+    }
+
     // Norforge's own achievements: with no account, and before a game was played
     {
         JsonArray Own() => Send("achievements", null)["achievements"]!["own"]!.AsArray();

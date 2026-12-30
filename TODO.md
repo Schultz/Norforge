@@ -69,12 +69,13 @@ Mods are told when one is earned. Off until the player signs in.
 
 ### Ideas, many from Triforge
 
-In the order they seem worth it. None is begun.
+In the order they seem worth it. Only what is ticked is begun.
 
 - [ ] A fault told with a key: the buttons since power on, the picture and the log in one file, that the player sends or not. Runs are the same each time already (`save_run`)
 - [ ] Save states, some slots of them, and a key to go back a few seconds (`Moment.cs` in `tools/PlayMcp` is the beginning). Off with RetroAchievements if their rules say so
 - [ ] A key for a picture to a file
-- [ ] Fast, balanced or beautiful with one choice, tried on the player's computer at the first start
+- [x] Fast, balanced or beautiful with one choice, in the launcher's options
+- [ ] The best of the three for the player's computer, tried at the first start
 - [ ] Brightness; the size and place of the energy and the map; how strong the lights are, in the launcher
 - [ ] The game starts with no sound device, and follows when headphones are put in: to try
 - [ ] A crash told in the launcher, with what to do

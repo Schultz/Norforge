@@ -108,14 +108,32 @@ internal static class ModShelf
         settings.Save(profile.Folder);
     }
 
+    public static bool IsOn(Profile profile, string folder) => !profile.Settings.ModsOff.Contains(folder, StringComparer.OrdinalIgnoreCase);
+
+    /// <summary>By the mod's own key, in the game: "on" in its settings.</summary>
+    public static bool IsSwitchedOff(Profile profile, string folder) =>
+        All.FirstOrDefault(m => string.Equals(m.Folder, folder, StringComparison.OrdinalIgnoreCase)) is { Id: not null } mod
+        && Settings(profile, mod)["on"] is JsonValue value && value.TryGetValue(out bool on) && !on;
+
+    public static void SwitchOn(Profile profile, string folder)
+    {
+        if (IsSwitchedOff(profile, folder))
+            Keep(profile, Get(folder), "on", true);
+    }
+
     /// <summary>In the mod's own settings, which a profile has in its folder. What else is there stays.</summary>
     public static void Choose(Profile profile, string folder, string option, string value)
     {
         InstalledMod mod = Get(folder);
         if (mod.Options.FirstOrDefault(o => o.Name == option)?.Choices.Contains(value) != true)
             throw new Refusal("That cannot be chosen for this mod.");
+        Keep(profile, mod, option, value);
+    }
+
+    private static void Keep(Profile profile, InstalledMod mod, string name, JsonNode value)
+    {
         JsonObject settings = Settings(profile, mod);
-        settings[option] = value;
+        settings[name] = value;
         string file = SettingsFile(profile, mod);
         Directory.CreateDirectory(System.IO.Path.GetDirectoryName(file)!);
         File.WriteAllText(file, settings.ToJsonString(s_indented));

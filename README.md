@@ -59,6 +59,9 @@ share the file. `Norforge --export folder` writes it as pictures, WAV and JSON.
 | F6 | The list of achievements; the game waits |
 | F11 | Full screen |
 
+In the launcher's options, **Picture quality** sets HD and the lights at once: Fast (neither), Balanced (the lights), Beautiful (both). On the computer it
+was made on, a frame of a wide 1080p picture took about 2.5, 3.5 and 8.4 ms, of the 16.7 there are.
+
 A controller works too. `--no-mods` starts the game without mods, `--size 1920x1080` in a window of that size.
 
 In widescreen nothing is shown past the ends of a room, nor of a part of it that the game keeps hidden: it is black there, as beside

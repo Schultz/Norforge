@@ -135,6 +135,10 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
                 ModShelf.Remove(Text("folder") ?? "");
                 ModShelf.Refresh();
                 break;
+            case "quality":
+                RunningGame.MustNotPlay(ProfileStore.Chosen);   // it writes them too
+                PictureQuality.Choose(ProfileStore.Chosen, Text("value"));
+                break;
             case "option": SetOption(ProfileStore.Chosen, Text("name"), asked.GetProperty("value")); break;
 
             case "control": SetControl(ProfileStore.Chosen, Text("name"), asked.GetProperty("pad").GetBoolean(), Text("value") ?? ""); break;
@@ -268,8 +272,9 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile), achievements = ProfileAchievements.Count(p) }),
             backups = Backups.Of(chosen),
             options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume, settings.Achievements, settings.RetroAchievements },
+            quality = PictureQuality.Of(chosen),
             controls = Controls.All.Select(c => new { c.Name, key = Controls.Get(settings, c, false), pad = Controls.Get(settings, c, true) }),
-            mods = ModShelf.All.Select(m => new { m.Folder, m.Id, m.Name, m.Version, m.Author, m.Description, m.Needs, m.Problem, m.OfTheGame, options = m.Options.Select(o => new { o.Name, o.Title, o.Choices, value = ModShelf.Chosen(chosen, m, o) }), on = !settings.ModsOff.Contains(m.Folder, StringComparer.OrdinalIgnoreCase) }),
+            mods = ModShelf.All.Select(m => new { m.Folder, m.Id, m.Name, m.Version, m.Author, m.Description, m.Needs, m.Problem, m.OfTheGame, options = m.Options.Select(o => new { o.Name, o.Title, o.Choices, value = ModShelf.Chosen(chosen, m, o) }), on = ModShelf.IsOn(chosen, m.Folder) }),
             retro = new { user = PlayerAccount.Name, possible = AchievementClient.Available },
             folder = Folders.Player,
         };

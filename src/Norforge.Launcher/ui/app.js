@@ -129,17 +129,30 @@ async function removeMod(m) {
 
 const options = [
   ['widescreen', 'Widescreen', 'Shows the room beside the original picture, up to 21:9.'],
-  ['hd', 'HD', 'Four times the resolution, with smooth edges. Turn it off if the game is slow.'],
+  ['hd', 'HD', 'Four times the resolution, with smooth edges. What asks most of the computer.'],
   ['wideGame', 'Enemies move across the wide picture', 'Off: only near the original screen, as on the console.'],
   ['fullscreen', 'Start in full screen', 'Off: in a window.'],
 ];
+
+const qualities = [
+  ['fast', 'Fast', 'The original pixels, no added lights. For slower computers.'],
+  ['balanced', 'Balanced', 'Dark rooms with lights and shadows, in the original pixels.'],
+  ['beautiful', 'Beautiful', 'The lights, and HD with smooth edges.'],
+];
+
+function drawQuality() {
+  const help = qualities.find(q => q[0] === state.quality)?.[2] ?? 'Your own mix of HD and the Dynamic Lights mod. Choose one to replace it.';
+  return el('div.card', {}, el('div', {}, el('h3', {}, 'Picture quality'), el('p', {}, help)),
+    el('div.row', { role: 'group', 'aria-label': 'Picture quality' }, qualities.map(([value, name]) =>
+      el('button.quiet', { 'aria-pressed': String(value === state.quality), 'data-key': 'quality-' + value, onclick: () => act('quality', { value }) }, name))));
+}
 
 function drawOptions() {
   const volume = el('input', { type: 'range', min: 0, max: 100, step: 5, value: state.options.volume, 'aria-label': 'Volume', 'data-key': 'volume' });
   volume.onchange = () => act('option', { name: 'volume', value: Number(volume.value) });
   return [
     el('h2', {}, 'Options'), el('p.lead', {}, `For ${chosen().name}. Changes take effect the next time the game starts.`),
-    el('div.list', {}, options.map(([name, title, help]) =>
+    el('div.list', {}, drawQuality(), options.map(([name, title, help]) =>
       el('div.card', {}, el('div', {}, el('h3', {}, title), el('p', {}, help)), toggle('option-' + name, title, state.options[name], value => act('option', { name, value })))),
       el('div.card', {}, el('div', {}, el('h3', {}, 'Volume')), volume))];
 }
