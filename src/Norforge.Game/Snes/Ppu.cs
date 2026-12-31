@@ -1,3 +1,6 @@
+using System.Runtime.InteropServices;
+using System.Runtime.Intrinsics;
+
 namespace Norforge.Snes;
 
 /// <summary>What a background has beside the SNES's 256 columns: its own tile map again, the tiles of its two ends, other tiles, or nothing.</summary>
@@ -75,6 +78,9 @@ public sealed class Ppu
     // 31 entries past the end: a sum of two colors needs no clamp
     private readonly byte[] _brightness = new byte[32 + 31], _brightnessHalf = new byte[64];
     private int _brightnessOf = -1;
+    // Each of the chip's colors as it is seen, at each brightness so far; and those of this line
+    private readonly uint[]?[] _shownAt = new uint[16][];
+    private uint[] _shown = [];
 
     /// <summary>
     /// When set: for each pixel of the picture, what is seen there. The low four bits are the layer (0 to 2: BG1 to BG3,
@@ -154,10 +160,19 @@ public sealed class Ppu
             for (int i = 0; i < 32; i++)
                 _brightnessHalf[i * 2] = _brightnessHalf[i * 2 + 1] = _brightness[i] = (byte)((i << 3 | i >> 2) * Brightness / 15);
             _brightness.AsSpan(32).Fill(_brightness[31]);
+            _shown = _shownAt[Brightness] ??= ShownColors();
         }
         _objLine.AsSpan().Fill(Backdrop);
         _lineHasSprites = !ForcedBlank && EvaluateSprites(line - 1);
         DrawLine(line);
+    }
+
+    private uint[] ShownColors()
+    {
+        var shown = new uint[0x8000];
+        for (int c = 0; c < shown.Length; c++)
+            shown[c] = (uint)(_brightness[c >> 10] | _brightness[c >> 5 & 0x1f] << 8 | _brightness[c & 0x1f] << 16);
+        return shown;
     }
 
     /// <summary>The picture is over: the sprite memory's address goes back to the one the game set.</summary>
@@ -331,12 +346,15 @@ public sealed class Ppu
                     int z = ((tile & 0x2000) != 0 ? front : back) + ((tile & 0x1c00) >> paletteShift);
                     bool flip = (tile & 0x4000) != 0;
                     int to = at + MaxExtraSide;
-                    for (int i = 0; i < count; i++)
-                    {
-                        int pixel = TilePixel(bits >> (flip ? first + i : 7 - first - i));
-                        if (pixel != 0 && z > line[to + i])
-                            line[to + i] = (ushort)(z + pixel);
-                    }
+                    if (count == 8)
+                        LayTile(EightPixels(bits, flip), (ushort)z, line.AsSpan(to, 8));
+                    else   // cut: at an end of the line, a window, or where the sides begin
+                        for (int i = 0; i < count; i++)
+                        {
+                            int pixel = TilePixel(bits >> (flip ? first + i : 7 - first - i));
+                            if (pixel != 0 && z > line[to + i])
+                                line[to + i] = (ushort)(z + pixel);
+                        }
                 }
                 at += count;
             }
@@ -344,6 +362,34 @@ public sealed class Ppu
     }
 
     private static int TilePixel(uint bits) => (int)(bits & 1 | bits >> 7 & 2 | bits >> 14 & 4 | bits >> 21 & 8);
+
+    // For each byte of a tile's row, its 8 bits as 8 bytes of 0 or 1: the first pixel in the lowest byte, and the same mirrored
+    private static readonly ulong[] s_bitsToRight = SpreadBits(false), s_bitsToLeft = SpreadBits(true);
+
+    private static ulong[] SpreadBits(bool flip)
+    {
+        var spread = new ulong[256];
+        for (int b = 0; b < 256; b++)
+            for (int i = 0; i < 8; i++)
+                spread[b] |= (ulong)(b >> (flip ? i : 7 - i) & 1) << 8 * i;
+        return spread;
+    }
+
+    /// <summary>A tile's row, 8 bits of each of its planes, as the numbers of its 8 pixels, a byte each: 8 times <see cref="TilePixel"/>.</summary>
+    private static ulong EightPixels(uint bits, bool flip)
+    {
+        ulong[] spread = flip ? s_bitsToLeft : s_bitsToRight;
+        return spread[bits & 0xff] | spread[bits >> 8 & 0xff] << 1 | spread[bits >> 16 & 0xff] << 2 | spread[bits >> 24] << 3;
+    }
+
+    /// <summary>Lays 8 pixels at once over those that are farther back; 0 is see-through.</summary>
+    private static void LayTile(ulong pixels, ushort z, Span<ushort> line)
+    {
+        var under = Vector128.Create<ushort>(line);
+        var over = Vector128.WidenLower(Vector128.CreateScalar(pixels).AsByte());
+        var shows = Vector128.GreaterThan(over, Vector128<ushort>.Zero) & Vector128.GreaterThan(Vector128.Create(z), under);
+        Vector128.ConditionalSelect(shows, over + Vector128.Create(z), under).CopyTo(line);
+    }
 
     private void DrawMode7(int y, int screen)
     {
@@ -393,8 +439,12 @@ public sealed class Ppu
         {
             if ((spans.Bits & 1 << span) != 0)
                 continue;
-            for (int i = spans.Edges[span] + MaxExtraSide, end = spans.Edges[span + 1] + MaxExtraSide; i < end; i++)
-                line[i] = Math.Max(line[i], _objLine[i]);
+            int from = spans.Edges[span] + MaxExtraSide, count = spans.Edges[span + 1] - spans.Edges[span];
+            ReadOnlySpan<ushort> sprites = _objLine.AsSpan(from, count);
+            Span<ushort> to = line.AsSpan(from, count);
+            for (int i = 0; i < sprites.Length; i++)
+                if (sprites[i] > to[i])
+                    to[i] = sprites[i];
         }
     }
 
@@ -475,7 +525,7 @@ public sealed class Ppu
 
     private void DrawLine(int y)
     {
-        var output = System.Runtime.InteropServices.MemoryMarshal.Cast<byte, uint>(_pixels.AsSpan((y - 1) * _pitch, _width * 4));
+        var output = MemoryMarshal.Cast<byte, uint>(_pixels.AsSpan((y - 1) * _pitch, _width * 4));
         Span<byte> layerOf = Layers != null ? Layers.AsSpan((y - 1) * _width, _width) : default;
         if (Fine != null)
             FineShown.AsSpan((y - 1) * _width, _width).Clear();
@@ -496,8 +546,10 @@ public sealed class Ppu
         if (!layerOf.IsEmpty)
         {
             layerOf.Fill(Backdrop >> 8);
-            for (int x = -_left; x < 256 + _right; x++)
-                layerOf[x + _origin] = (byte)(main[x + MaxExtraSide] >> 8);
+            ReadOnlySpan<ushort> seen = main.AsSpan(MaxExtraSide - _left, 256 + _left + _right);
+            Span<byte> told = layerOf.Slice(_origin - _left, seen.Length);
+            for (int i = 0; i < seen.Length; i++)
+                told[i] = (byte)(seen[i] >> 8);
         }
 
         bool subDrawn = false;
@@ -516,6 +568,8 @@ public sealed class Ppu
         int math = spans.Bits & ColorWindowBits[_preventMathMode] ^ ColorWindowBits[_preventMathMode + 4];
         int fixedColor = _fixedR | _fixedG << 5 | _fixedB << 10;
         byte[] full = _brightness, half = _halfColor ? _brightnessHalf : _brightness;
+        uint[] shown = _shown;
+        ushort[] colors = Cgram;
 
         for (int span = 0; span < spans.Count; span++)
         {
@@ -523,20 +577,29 @@ public sealed class Ppu
             int layers = (math & 1 << span) != 0 ? _mathEnabled : 0;
             if (fixedColor == 0 && !_halfColor && !subDrawn)
                 layers = 0;   // the math would change nothing
-            for (int x = spans.Edges[span]; x < spans.Edges[span + 1]; x++)
+            int start = spans.Edges[span], count = spans.Edges[span + 1] - start;
+            ReadOnlySpan<ushort> from = main.AsSpan(start + MaxExtraSide, count), under = sub.AsSpan(start + MaxExtraSide, count);
+            var to = output.Slice(start + _origin, count);
+            if (layers == 0 && mask != 0)
             {
-                int i = x + MaxExtraSide;
-                int color = Cgram[main[i] & 0xff];
+                // Nothing mixed
+                for (int i = 0; i < from.Length; i++)
+                    to[i] = shown[colors[from[i] & 0xff] & 0x7fff];
+                continue;
+            }
+            for (int i = 0; i < from.Length; i++)
+            {
+                int color = colors[from[i] & 0xff];
                 int r = color & mask, g = color >> 5 & mask, b = color >> 10 & mask;
                 byte[] map = full;
-                if ((layers & 1 << (main[i] >> 8 & 0xf)) != 0)
+                if ((layers & 1 << (from[i] >> 8 & 0xf)) != 0)
                 {
                     int other = fixedColor;
                     if (!_addSubscreen)
                         map = half;
-                    else if ((sub[i] & 0xff) != 0)   // (over the subscreen's backdrop: the fixed color, never halved)
+                    else if ((under[i] & 0xff) != 0)   // (over the subscreen's backdrop: the fixed color, never halved)
                     {
-                        other = Cgram[sub[i] & 0xff];
+                        other = colors[under[i] & 0xff];
                         map = half;
                     }
                     int r2 = other & 0x1f, g2 = other >> 5 & 0x1f, b2 = other >> 10 & 0x1f;
@@ -553,7 +616,7 @@ public sealed class Ppu
                         b += b2;
                     }
                 }
-                output[x + _origin] = (uint)(map[b] | map[g] << 8 | map[r] << 16);
+                to[i] = (uint)(map[b] | map[g] << 8 | map[r] << 16);
             }
         }
         if (Fine != null && Mode == 7 && (_screenEnabled[0] & 1) != 0 && (_screenWindowed[0] & 1) == 0)
