@@ -51,8 +51,9 @@ function el(kind, more = {}, ...children) {
 const tabs = { play: ['Play', drawPlay], mods: ['Mods', drawMods], options: ['Options', drawOptions], controls: ['Controls', drawControls], achievements: ['Achievements', drawAchievements], profiles: ['Profiles', drawProfiles], about: ['About', drawAbout] };
 const chosen = () => state.profiles.find(p => p.id === state.chosen);
 
+let heldFocus;   // what had the focus, while it cannot have it: the launcher is busy
 function draw() {
-  const focused = document.activeElement?.dataset?.key, scrolled = $('page').scrollTop;
+  const focused = document.activeElement?.dataset?.key ?? heldFocus, scrolled = $('page').scrollTop;
   document.body.className = tab === 'play' ? 'home' : '';
   $('tabs').replaceChildren(...Object.entries(tabs).map(([id, [name]]) =>
     el('button', { role: 'tab', 'aria-selected': String(id === tab), 'data-key': 'tab-' + id, onclick: () => go(id) }, name)));
@@ -60,7 +61,9 @@ function draw() {
   $('who').replaceChildren(el('small', {}, 'Profile'), el('button', { 'data-key': 'who', title: 'Choose another profile', onclick: () => go('profiles') }, chosen().name));
   $('page').replaceChildren(...tabs[tab][1]());
   $('page').scrollTop = scrolled;
-  if (focused) document.querySelector(`[data-key="${CSS.escape(focused)}"]`)?.focus();
+  const again = focused && document.querySelector(`[data-key="${CSS.escape(focused)}"]`);
+  heldFocus = state.busy && again?.disabled ? focused : undefined;
+  again?.focus();
 }
 
 function go(id) { tab = id; $('page').scrollTop = 0; draw(); if (id === 'achievements') showAchievements(); }
@@ -74,7 +77,7 @@ function drawPlay() {
   const p = chosen(), here = state.playing === p.id;
   return [
     el('div.row', {}, el('button.go', { 'data-key': 'play', disabled: !!state.playing, onclick: () => act('play') }, state.playing ? 'Playing' : 'Play'),
-      el('span', {}, here ? 'The game is running.' : p.lastPlayed ? `Last played ${day(p.lastPlayed)}, ${long(p.secondsPlayed)} in all` : 'Not played yet', p.patch && el('br'), p.patch && `With the patch ${p.patch}`)),
+      el('span', {}, here ? 'The game is running.' : p.lastPlayed ? `Last played ${day(p.lastPlayed)}, ${long(p.secondsPlayed)} in all` : 'Not played yet', p.patch && el('br'), p.patch && `With ${p.patch}`)),
     el('div', { id: 'saves' }, p.saves.map((s, i) => drawSave(s, i)))];
 }
 
@@ -93,14 +96,14 @@ function drawMods() {
     el('div.row', {}, el('h2', {}, 'Mods'), el('button.quiet.push', { onclick: addMod }, 'Add a mod'), el('button.quiet', { onclick: () => act('open', { what: 'mods' }) }, 'Open folder')),
     el('p.lead', {}, `On or off for ${chosen().name}. Changes take effect the next time the game starts.`),
     el('div.list', {}, state.mods.length ? state.mods.map(drawMod) : el('p', {}, 'There are no mods yet. Add one, or drop its .zip on this window.')),
-    drawPatch()];
+    drawPatches()];
 }
 
-// ---- A fan's patch on the profile's game
+// ---- Fans' patches on the profile's game
 
 const parts = {
   Rooms: 'rooms', RoomLook: 'the look of the rooms', SamusLook: 'the look of Samus', SamusMoves: 'how Samus moves', Weapons: 'weapons', Items: 'items, doors and blocks', Enemies: 'enemies',
-  Music: 'music and sounds', Texts: 'menus and texts', Map: 'the map', Story: 'the story',
+  Music: 'music and sounds', Texts: 'menus and texts', Map: 'the map', Story: 'the story', Rules: 'some of the game\'s rules',
 };
 const listed = all => all.length < 2 ? all.join('') : all.slice(0, -1).join(', ') + ' and ' + all.at(-1);
 
@@ -115,12 +118,25 @@ function aboutPatch(p) {
       : p.program > 0 && el('p', {}, 'It also changes a little of the game\'s program. Norforge does not play that part.')];
 }
 
-function drawPatch() {
-  const p = state.patch;
+// What a patch and one before it both change
+const aboutClashes = over => over.map(o => el('p', {}, o.parts.length
+  ? `It and ${o.name} both change ${listed(o.parts.map(c => parts[c]))}: where they change the same, this one is played.`
+  : `It has something of its own where ${o.name} has too: one of them may not be complete.`));
+
+function drawPatches() {
+  const all = state.patches;
+  const last = all.length - 1;
   return el('section', {},
-    el('div.row', {}, el('h3', {}, 'Patch'), el('button.quiet.push', { 'data-key': 'patch', disabled: state.busy, onclick: () => choosePatch() }, p ? 'Replace the patch' : 'Add a patch')),
-    el('p.lead', {}, 'Fans change Super Metroid with patches (.ips, .ups or .bps files): other rooms, another look, a translation. Norforge puts one on your own copy of the game, for this profile only.'),
-    p && el('div.list', {}, el('div.card', {}, el('div', {}, el('h3', {}, p.name), aboutPatch(p)), el('button.quiet.danger', { onclick: removePatch }, 'Remove'))));
+    el('div.row', {}, el('h3', {}, 'Patches'), el('button.quiet.push', { 'data-key': 'patch', disabled: state.busy, onclick: () => choosePatch() }, 'Add a patch')),
+    el('p.lead', {}, 'Fans change Super Metroid with patches (.ips, .ups or .bps files): other rooms, another look, a translation. Norforge puts them on your own copy of the game, for this profile only.'
+      + (last > 0 ? ' They go on in this order. Where two change the same, the lower one is played.' : '')),
+    last >= 0 && el('div.list', {}, all.map((p, i) => el('div.card', {},
+      el('div', {}, el('h3', {}, p.name), p.about && aboutPatch(p.about), aboutClashes(p.over)),
+      last > 0 && el('div.row', { role: 'group', 'aria-label': `Order of ${p.name}` },
+        el('button.quiet', { 'aria-label': `Move ${p.name} up`, title: 'Up', 'data-key': 'patchUp-' + p.name, disabled: state.busy || i === 0, onclick: () => act('movePatch', { name: p.name, by: -1 }) }, '↑'),
+        el('button.quiet', { 'aria-label': `Move ${p.name} down`, title: 'Down', 'data-key': 'patchDown-' + p.name, disabled: state.busy || i === last, onclick: () => act('movePatch', { name: p.name, by: 1 }) }, '↓')),
+      el('button.quiet.danger', { disabled: state.busy, onclick: () => removePatch(p) }, 'Remove'),
+      toggle('patch-' + p.name, p.name, p.on, on => act('turnPatch', { name: p.name, on }))))));
 }
 
 async function choosePatch() {
@@ -137,14 +153,17 @@ async function putPatch(names) {
     el('p', {}, saves ? `Take a new profile to start from the beginning. On ${chosen().name}, the game goes on from its saves, which may not fit another adventure. They are backed up first.` : 'Your ROM and your other profiles stay as they are.'),
     el('div.row', {}, el('button.quiet', { type: 'button', onclick: () => $('ask').close('') }, 'Cancel'), el('button.quiet', { value: 'this' }, `On ${chosen().name}`), el('button.quiet', { value: 'new', autofocus: saves }, 'On a new profile'))));
   if (!where) return;
-  const answer = await ask('patch', { name: which ? which.value : names[0], fresh: where === 'new' });
+  const name = which ? which.value : names[0];
+  const answer = await ask('patch', { name, fresh: where === 'new' });
   if (!answer.ok) return dialog(el('form', { method: 'dialog' }, el('h2', {}, 'This patch cannot be played'), el('p', {}, answer.error), el('div.row', {}, el('button.quiet', { value: 'yes' }, 'Close'))));
-  dialog(el('form', { method: 'dialog' }, el('h2', {}, `${state.patch.name} is ready`), aboutPatch(state.patch), el('p', {}, 'RetroAchievements is off with a patch. Norforge\'s own achievements go on.'), el('div.row', {}, el('button.quiet', { value: 'yes' }, 'Close'))));
+  const its = state.patches.find(p => p.name === name);
+  dialog(el('form', { method: 'dialog' }, el('h2', {}, `${name} is ready`), its.about && aboutPatch(its.about), aboutClashes(its.over), el('p', {}, 'RetroAchievements is off with a patch. Norforge\'s own achievements go on.'), el('div.row', {}, el('button.quiet', { value: 'yes' }, 'Close'))));
 }
 
-async function removePatch() {
-  if (await confirmed(`Remove ${state.patch.name}?`, `${chosen().name} plays the original game again, with the saves it has now. They are backed up first.`, 'Remove'))
-    act('removePatch', {}, 'Removed.');
+async function removePatch(p) {
+  const others = state.patches.some(o => o.on && o !== p);
+  if (await confirmed(`Remove ${p.name}?`, `${chosen().name} plays ${others ? 'on with the other patches' : 'the original game again'}, with the saves it has now. They are backed up first.`, 'Remove'))
+    act('removePatch', { name: p.name }, 'Removed.');
 }
 
 function drawMod(m) {

@@ -228,7 +228,7 @@ public static unsafe partial class GameCode
 
     public static ushort* SpacePirates_Instr_PlaySfx(ushort k, ushort* jp)  // 0xB2EF93
     {
-        QueueSfx2_Max6(0x66);
+        QueueSfx2_Max6(Code(0xB2EF95, 0x66));
         return jp;
     }
 

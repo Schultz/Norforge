@@ -1,23 +1,52 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+
 namespace Norforge;
 
 /// <summary>
 /// The game's data in the player's folder: made the first time from their ROM, then read. The launcher, built with this
-/// file too, makes it in the same way. A profile with a patch has data of its own, made from that one, in its Patch folder.
+/// file too, makes it in the same way. A profile with patches has data of its own, made from that one, in its Patch folder.
 /// </summary>
 internal static class PlayerAssets
 {
     // Where the ROM was, never a copy of it: a later Norforge that makes other data finds it there by itself, if it still is
     private const string RomNote = "rom.txt";
 
-    /// <summary>In a profile's folder: the patch, as the player gave it, and the data made with it.</summary>
+    /// <summary>In a profile's folder: the patches, as the player gave them, their order, and the data made with them.</summary>
     public const string PatchFolder = "Patch";
+    private const string PatchList = "patches.json";
 
-    /// <summary>The patch's file; null: the profile has none.</summary>
-    public static string? PatchOf(string profile)
+    /// <param name="File">Its name in the folder.</param>
+    /// <param name="About">What it does by itself, known when it was put there.</param>
+    public sealed record PatchEntry(string File, bool On, PatchInfo? About = null)
     {
-        string folder = Path.Combine(profile, PatchFolder);
-        return Directory.Exists(folder) ? Directory.GetFiles(folder).FirstOrDefault(f => RomPatch.Kinds.Contains(Path.GetExtension(f).ToLowerInvariant())) : null;
+        [JsonIgnore] public string Name => Path.GetFileNameWithoutExtension(File);
     }
+
+    /// <summary>In their order: where two change the same, the later one's is played. A file that no list has is on, after the others.</summary>
+    public static List<PatchEntry> PatchesOf(string profile)
+    {
+        string folder = Path.Combine(profile, PatchFolder), list = Path.Combine(folder, PatchList);
+        if (!Directory.Exists(folder))
+            return [];
+        var there = Directory.GetFiles(folder).Select(f => Path.GetFileName(f)!).Where(f => RomPatch.Kinds.Contains(Path.GetExtension(f).ToLowerInvariant())).Order(StringComparer.Ordinal).ToList();
+        List<PatchEntry> all = [];
+        try
+        {
+            if (File.Exists(list))
+                all = (JsonSerializer.Deserialize<List<PatchEntry>>(File.ReadAllText(list), s_json) ?? []).Where(p => there.Remove(p.File)).ToList();
+        }
+        catch (JsonException) { }   // as without it
+        return [.. all, .. there.Select(f => new PatchEntry(f, true))];
+    }
+
+    public static void SavePatches(string profile, IEnumerable<PatchEntry> patches) =>
+        File.WriteAllText(Path.Combine(profile, PatchFolder, PatchList), JsonSerializer.Serialize(patches, s_json));
+    private static readonly JsonSerializerOptions s_json = new() { WriteIndented = true };
+
+    /// <summary>Those that are on, to be put on the game.</summary>
+    public static List<PatchFile> Read(string profile, IEnumerable<PatchEntry> patches) =>
+        [.. patches.Where(p => p.On).Select(p => new PatchFile(p.Name, File.ReadAllBytes(Path.Combine(profile, PatchFolder, p.File))))];
 
     public static string PatchedFile(string profile) => Path.Combine(profile, PatchFolder, GameAssets.FileName);
 
@@ -30,18 +59,19 @@ internal static class PlayerAssets
         if (!Ready(folder, rom, out problem))
             return null;
         string file = Path.Combine(folder, GameAssets.FileName), patched = PatchedFile(profile);
-        if (PatchOf(profile) is not { } patch)
+        List<PatchFile> patches = Read(profile, PatchesOf(profile));
+        if (patches.Count == 0)
             return GameAssets.Load(file);
-        if (GameAssets.Problem(patched) is { } why)
+        if ((GameAssets.Problem(patched) ?? (GameAssets.StampOf(patched) == PatchedGame.Stamp(patches) ? null : "it is of other patches")) is { } why)
         {
-            Console.WriteLine($"Making {patched} with the patch: {why}");
+            Console.WriteLine($"Making {patched} with the patches: {why}");
             try
             {
-                PatchedGame.Make(GameAssets.Load(file), File.ReadAllBytes(patch), Path.GetFileNameWithoutExtension(patch)).Save(patched);
+                PatchedGame.Make(GameAssets.Load(file), patches).Save(patched);
             }
             catch (InvalidDataException e)
             {
-                problem = $"the patch cannot be put on the game: {e.Message}";
+                problem = $"the patches cannot be put on the game: {e.Message}";
                 return null;
             }
         }

@@ -547,7 +547,7 @@ public static unsafe partial class GameCode
 
     public static ushort* Torizo_Instr_17(ushort k, ushort* jp)  // 0xAAC610
     {
-        QueueSfx2_Max6(0x27);
+        QueueSfx2_Max6(Code(0xAAC610, 0x27));
         return jp;
     }
 
@@ -650,9 +650,9 @@ public static unsafe partial class GameCode
     {
         Torizo_C620(k);
         Enemy_Torizo* E = Get_Torizo(k);
-        if ((E->toriz_parameter_2 & 0x8000) != 0 || E->@base.health >= 0x15E)
+        if ((E->toriz_parameter_2 & 0x8000) != 0 || E->@base.health >= Code(0xAAC70A, 0x15E))
         {
-            if ((E->toriz_parameter_2 & 0x4000) != 0 || E->@base.health >= 0x64)
+            if ((E->toriz_parameter_2 & 0x4000) != 0 || E->@base.health >= Code(0xAAC72B, 0x64))
                 CallEnemyPreInstr((uint)(E->toriz_var_F | 0xAA0000));
             else
             {
@@ -763,7 +763,7 @@ public static unsafe partial class GameCode
             E->@base.instruction_timer = 1;
             E->toriz_var_B = 256;
             earthquake_type = 4;
-            earthquake_timer = 32;
+            earthquake_timer = Code(0xAAC878, 32);
         }
         else
             E->toriz_var_B += E->toriz_var_C;
@@ -788,8 +788,11 @@ public static unsafe partial class GameCode
             E->toriz_var_F = addr_locret_AAC95E;
             E->@base.current_instruction = g_off_AAC967[v2];
             E->@base.spritemap_pointer = addr_kTorizo_ExtSprmap_87D0;
-            E->@base.x_pos = (ushort)g_word_AAC95F[v2];
-            E->@base.y_pos = (ushort)g_word_AAC963[v2];
+            if (!SharedCode.Has(HackRule.TorizoStaysPut))
+            {
+                E->@base.x_pos = (ushort)g_word_AAC95F[v2];
+                E->@base.y_pos = (ushort)g_word_AAC963[v2];
+            }
             E->toriz_var_A = 0;
             E->toriz_var_B = 256;
             for (int i = 30; i >= 0; i -= 2)
@@ -822,7 +825,8 @@ public static unsafe partial class GameCode
             else
             {
                 Torizo_C250();
-                SpawnBombTorizoHaze();
+                if (!SharedCode.Has(HackRule.NoTorizoHaze))
+                    SpawnBombTorizoHaze();
             }
         }
     }
@@ -955,7 +959,7 @@ public static unsafe partial class GameCode
 
     public static ushort* Torizo_Instr_46(ushort k, ushort* jp)  // 0xAAD39F
     {
-        QueueSfx2_Max6(0x48);
+        QueueSfx2_Max6(Code(0xAAD39F, 0x48));
         return jp;
     }
 
@@ -1057,7 +1061,7 @@ public static unsafe partial class GameCode
     public static ushort* Torizo_Instr_51(ushort k, ushort* jp)  // 0xAAD4FD
     {
         Enemy_Torizo* E = Get_Torizo(k);
-        if (E->toriz_var_09 < 8 && ((CompareDistToSamus_X(k, 0x20) & 1) != 0 || (Torizo_Func_12(k) & 0x8000) != 0))
+        if (E->toriz_var_09 < 8 && ((CompareDistToSamus_X(k, Code(0xAAD506, 0x20)) & 1) != 0 || (Torizo_Func_12(k) & 0x8000) != 0))
             return jp + 1;
         E->toriz_var_09 = 0;
         Torizo_C22D(k);
@@ -1102,7 +1106,7 @@ public static unsafe partial class GameCode
     public static void Torizo_Func_9(ushort k)  // 0xAAD5C2
     {
         Enemy_Torizo* E = Get_Torizo(cur_enemy_index);
-        if (samus_y_pos > 0x140 && samus_x_pos > 0x170)
+        if (samus_y_pos > Code(0xAAD5C2, 0x140) && samus_x_pos > Code(0xAAD5CA, 0x170))
         {
             ++E->@base.current_instruction;
             ++E->@base.current_instruction;
@@ -1189,7 +1193,7 @@ public static unsafe partial class GameCode
             v2 = (ushort)(2 * collision_detection_index);
             v3 = (ushort)(projectile_type[collision_detection_index] & 0xF00);
             E->toriz_var_05 = v3;
-            if (v3 == 256)
+            if (v3 == Code(0xAAD693, 256))
             {
                 Torizo_D6D1(cur_enemy_index, v2);
                 return;
@@ -1197,7 +1201,7 @@ public static unsafe partial class GameCode
             if (!(v3 != 512))
                 goto else_1;
         LABEL_11:
-            E->toriz_parameter_2 |= 0x2000;
+            E->toriz_parameter_2 |= Code(0xAAD6A0, 0x2000);
             Torizo_D6A6();
             goto end_1;
         else_1:
@@ -1605,8 +1609,8 @@ public static unsafe partial class GameCode
 
     public static ushort* Shaktool_Instr_9(ushort k, ushort* jp)  // 0xAAE429
     {
-        fx_timer = 32;
-        fx_y_vel = 64;
+        fx_timer = Code(0xAAE429, 32);
+        fx_y_vel = Code(0xAAE42F, 64);
         return jp;
     }
 
@@ -1634,13 +1638,13 @@ public static unsafe partial class GameCode
 
     public static ushort* Shaktool_Instr_8(ushort k, ushort* jp)  // 0xAAE57F
     {
-        QueueSfx2_Max6(0x1C);
+        QueueSfx2_Max6(Code(0xAAE57F, 0x1C));
         return jp;
     }
 
     public static ushort* Shaktool_Instr_13(ushort k, ushort* jp)  // 0xAAE587
     {
-        QueueSfx2_Max6(0x4B);
+        QueueSfx2_Max6(Code(0xAAE587, 0x4B));
         return jp;
     }
 

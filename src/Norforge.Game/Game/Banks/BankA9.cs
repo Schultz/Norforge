@@ -424,7 +424,7 @@ public static unsafe partial class GameCode
     {
         Enemy_MotherBrainBody* E = Get_MotherBrainBody(0);
         E->mbby_var_A = Low(Fn.MotherBrainBody_FakeDeath_Descent_1);
-        E->mbby_var_F = 64;
+        E->mbby_var_F = Code(0xA98823, 64);
         MotherBrainBody_FakeDeath_Descent_1();
     }
 
@@ -436,7 +436,7 @@ public static unsafe partial class GameCode
             CallSomeSamusCode(0);
             *(ushort*)scrolls = scrolls[0];
             E->mbby_var_A = Low(Fn.MotherBrainBody_FakeDeath_Descent_2);
-            E->mbby_var_F = 32;
+            E->mbby_var_F = Code(0xA98847, 32);
             MotherBrainBody_FakeDeath_Descent_2();
         }
     }
@@ -449,7 +449,7 @@ public static unsafe partial class GameCode
             QueueMusic_Delayed8(0);
             QueueMusic_Delayed8(0xFF21);
             E->mbby_var_A = Low(Fn.MotherBrainBody_FakeDeath_Descent_3);
-            E->mbby_var_F = 12;
+            E->mbby_var_F = Code(0xA98866, 12);
             MotherBrainBody_FakeDeath_Descent_3();
         }
     }
@@ -461,7 +461,7 @@ public static unsafe partial class GameCode
         {
             CallSomeSamusCode(1);
             E->mbby_var_A = Low(Fn.MotherBrainBody_FakeDeath_Descent_4);
-            E->mbby_var_F = 8;
+            E->mbby_var_F = Code(0xA9887E, 8);
             MotherBrainBody_FakeDeath_Descent_4();
         }
     }
@@ -486,7 +486,7 @@ public static unsafe partial class GameCode
         Enemy_MotherBrain* E = Get_MotherBrain(0);
         if ((--E->mbn_var_F & 0x8000) != 0)
         {
-            E->mbn_var_F = 8;
+            E->mbn_var_F = Code(0xA988B7, 8);
             ushort v2 = (ushort)(E->mbn_var_37 + 1);
             E->mbn_var_37 = v2;
             if ((MotherBrain_FadeToGray_FakeDeath((ushort)(v2 - 1)) & 1) != 0)
@@ -510,10 +510,10 @@ public static unsafe partial class GameCode
         v1 = (short)(E->mbn_var_38 - 1);
         if (v1 < 0)
         {
-            E->mbn_var_38 = 8;
+            E->mbn_var_38 = Code(0xA988E9, 8);
             v2 = (short)(E->mbn_var_39 - 1);
             if (v2 < 0)
-                v2 = 7;
+                v2 = (short)Code(0xA988F7, 7);
             E->mbn_var_39 = (ushort)v2;
             int v3 = (ushort)(4 * v2) >> 1;
             *eproj_spawn_pt = new Point16U { x = g_word_A98929[v3], y = g_word_A98929[v3 + 1] };
@@ -731,7 +731,7 @@ public static unsafe partial class GameCode
     public static void MotherBrainsTubesFalling_Main_NonMain(ushort k)  // 0xA98B88
     {
         Enemy_MotherBrainsTubesFalling* E = Get_MotherBrainsTubesFalling(k);
-        ushort v2 = (ushort)(E->mbtfg_var_C + 6);
+        ushort v2 = (ushort)(E->mbtfg_var_C + Code(0xA98B8C, 6));
         E->mbtfg_var_C = v2;
         Enemy_IncreaseYpos(k, v2);
         if ((short)(E->@base.y_pos - E->mbtfg_var_B) < 0)
@@ -769,7 +769,7 @@ public static unsafe partial class GameCode
     public static void MotherBrainsTubesFalling_Falling(ushort k)  // 0xA98BD6
     {
         Enemy_MotherBrainsTubesFalling* E = Get_MotherBrainsTubesFalling(k);
-        ushort v2 = (ushort)(E->mbtfg_var_C + 6);
+        ushort v2 = (ushort)(E->mbtfg_var_C + Code(0xA98BDA, 6));
         E->mbtfg_var_C = v2;
         Enemy_IncreaseYpos(k, v2);
         ushort ypos = E->@base.y_pos;
@@ -866,9 +866,9 @@ public static unsafe partial class GameCode
         Enemy_MotherBrainBody* E0 = Get_MotherBrainBody(0);
         E0->@base.properties &= 0xfbff;
         E->@base.properties &= 0xfbff;
-        E->@base.health = 18000;
+        E->@base.health = Code(0xA98D67, 18000);
         E0->mbby_var_A = Low(Fn.MotherBrainBody_FakeDeath_Ascent_8_Pause);
-        E0->mbby_var_F = 128;
+        E0->mbby_var_F = Code(0xA98D73, 128);
         MotherBrainBody_FakeDeath_Ascent_8_Pause();
     }
 
@@ -878,7 +878,7 @@ public static unsafe partial class GameCode
         if ((--E->mbby_var_F & 0x8000) != 0)
         {
             E->mbby_var_A = Low(Fn.MotherBrainBody_FakeDeath_Ascent_9_PrepareRise);
-            E->mbby_var_F = 32;
+            E->mbby_var_F = Code(0xA98D85, 32);
             MotherBrainBody_FakeDeath_Ascent_9_PrepareRise();
         }
     }
@@ -893,7 +893,7 @@ public static unsafe partial class GameCode
             E1->@base.properties |= 0x100;
             MotherBrain_SetBrainInstrs(addr_stru_A99C21);
             E->mbn_var_A = Low(Fn.MotherBrainBody_FakeDeath_Ascent_10_LoadLegTiles);
-            E->mbn_var_F = 256;
+            E->mbn_var_F = Code(0xA98DAE, 256);
             MotherBrainBody_FakeDeath_Ascent_10_LoadLegTiles();
         }
     }
@@ -933,9 +933,9 @@ public static unsafe partial class GameCode
         reg_BG2HOFS = 0xffe5;
         reg_BG2VOFS = 0xff27;
         QueueMusic_Delayed8(5);
-        earthquake_type = 2;
+        earthquake_type = Code(0xA98E1E, 2);
         earthquake_timer = 256;
-        E1->mbn_var_34 = 80;
+        E1->mbn_var_34 = Code(0xA98E2A, 80);
         E1->mbn_var_31 = 1;
         E1->mbn_var_32 = 8;
         E1->mbn_var_33 = 6;
@@ -946,7 +946,7 @@ public static unsafe partial class GameCode
     {
         Enemy_MotherBrain* E = Get_MotherBrain(0);
         ushort v1;
-        if ((nmi_frame_counter_word & 3) != 0 || After(Do(&MotherBrain_SpawnDustCloudsForAscent), After(reg_BG2VOFS += 2, After(v1 = (ushort)(E->@base.y_pos - 2), After(E->@base.y_pos = v1, v1 >= 0xBD)))))
+        if ((nmi_frame_counter_word & Code(0xA98E50, 3)) != 0 || After(Do(&MotherBrain_SpawnDustCloudsForAscent), After(reg_BG2VOFS += 2, After(v1 = (ushort)(E->@base.y_pos - 2), After(E->@base.y_pos = v1, v1 >= 0xBD)))))
         {
         }
         else
@@ -977,7 +977,7 @@ public static unsafe partial class GameCode
         Enemy_MotherBrain* E0 = Get_MotherBrain(0);
         if ((--E0->mbn_var_F & 0x8000) != 0)
         {
-            E0->mbn_var_F = 4;
+            E0->mbn_var_F = Code(0xA98EAF, 4);
             ushort v3 = (ushort)(E0->mbn_var_37 + 1);
             E0->mbn_var_37 = v3;
             if ((MotherBrain_FadeFromGray_FakeDeath((ushort)(v3 - 1)) & 1) != 0)
@@ -988,9 +988,9 @@ public static unsafe partial class GameCode
                 E1->mbn_var_12 = 1;
                 E1->mbn_var_32 = 6;
                 E1->mbn_var_33 = 6;
-                E1->mbn_var_34 = 1280;
+                E1->mbn_var_34 = Code(0xA98EE1, 1280);
                 E0->mbn_var_A = Low(Fn.MotherBrainBody_2ndphase_16_ShakeHeadMenacingly);
-                E0->mbn_var_F = 23;
+                E0->mbn_var_F = Code(0xA98EEE, 23);
             }
         }
     }
@@ -1003,7 +1003,7 @@ public static unsafe partial class GameCode
             MotherBrain_SetBrainInstrs(addr_kMotherBrain_Ilist_9B7F);
             E->mbn_var_A = Low(Fn.MotherBrainBody_2ndphase_17_BringHeadBackUp);
             Get_MotherBrain(0x40)->mbn_var_34 = 64;
-            E->mbn_var_F = 256;
+            E->mbn_var_F = Code(0xA98F0E, 256);
             MotherBrainBody_2ndphase_17_BringHeadBackUp();
         }
     }
@@ -1680,7 +1680,7 @@ public static unsafe partial class GameCode
 
     public static ushort MotherBrain_Instr_SetMainShakeTimer50(ushort k)  // 0xA99B77
     {
-        Get_MotherBrain(0x40)->mbn_var_00 = 50;
+        Get_MotherBrain(0x40)->mbn_var_00 = Code(0xA99B77, 50);
         return k;
     }
 
@@ -1818,7 +1818,7 @@ public static unsafe partial class GameCode
         if ((MotherBrain_MakeWalkBackwards(0x28, 6) & 1) != 0)
         {
             E->mbn_var_A = Low(Fn.MotherBrain_Phase3_Death_1);
-            E->mbn_var_F = 128;
+            E->mbn_var_F = Code(0xA9AF0C, 128);
             MotherBrain_Phase3_Death_1();
         }
     }
@@ -1840,10 +1840,10 @@ public static unsafe partial class GameCode
             Enemy_MotherBrain* E1 = Get_MotherBrain(0x40);
             E1->mbn_var_32 = 6;
             E1->mbn_var_33 = 6;
-            E1->mbn_var_34 = 1280;
+            E1->mbn_var_34 = Code(0xA9AF40, 1280);
             Enemy_MotherBrain* E = Get_MotherBrain(0);
             E->mbn_var_A = Low(Fn.MotherBrain_Phase3_Death_3);
-            E->mbn_var_F = 32;
+            E->mbn_var_F = Code(0xA9AF4D, 32);
         }
     }
 
@@ -1891,7 +1891,7 @@ public static unsafe partial class GameCode
         Enemy_MotherBrain* E = Get_MotherBrain(0);
         if ((--E->mbn_var_F & 0x8000) != 0)
         {
-            E->mbn_var_F = 16;
+            E->mbn_var_F = Code(0xA9AFC2, 16);
             ushort v2 = (ushort)(E->mbn_var_37 + 1);
             E->mbn_var_37 = v2;
             if ((MotherBrain_FadePalToBlack((ushort)(v2 - 1)) & 1) != 0)
@@ -1903,7 +1903,7 @@ public static unsafe partial class GameCode
                 E->@base.properties = (ushort)(E->@base.properties & 0xDEFF | 0x100);
                 E->@base.extra_properties = 0;
                 E->mbn_var_A = Low(Fn.MotherBrain_Phase3_Death_6);
-                E->mbn_var_F = 16;
+                E->mbn_var_F = Code(0xA9B00C, 16);
             }
         }
     }
@@ -1976,13 +1976,13 @@ public static unsafe partial class GameCode
     {
         short v3;
         Enemy_MotherBrain* E = Get_MotherBrain(0);
-        ushort v1 = (ushort)(E->mbn_var_F + 32);
+        ushort v1 = (ushort)(E->mbn_var_F + Code(0xA9B131, 32));
         E->mbn_var_F = v1;
         Enemy_MotherBrain* E1 = Get_MotherBrain(0x40);
         v3 = (short)(E1->@base.y_pos + (byte)(v1 >> 8));
         if ((ushort)v3 >= 0xC4)
         {
-            EnableEarthquakeAframes(2);
+            EnableEarthquakeAframes(Code(0xA9B144, 2));
             E->mbn_var_A = Low(Fn.MotherBrain_Phase3_Death_9);
             E->mbn_var_F = 256;
             v3 = 196;
@@ -1996,7 +1996,7 @@ public static unsafe partial class GameCode
         {
             Enemy_MotherBrain* E = Get_MotherBrain(0);
             E->mbn_var_A = Low(Fn.MotherBrain_Phase3_Death_10);
-            E->mbn_var_F = 32;
+            E->mbn_var_F = Code(0xA9B16C, 32);
         }
     }
 
@@ -2022,10 +2022,10 @@ public static unsafe partial class GameCode
             {
                 MotherBrain_SetBrainInstrs(addr_kMotherBrain_Ilist_9D25);
                 E->mbn_var_A = Low(Fn.MotherBrain_Phase3_Death_12);
-                E->mbn_var_F = 256;
+                E->mbn_var_F = Code(0xA9B1B1, 256);
             }
             else
-                E->mbn_var_F = 16;
+                E->mbn_var_F = Code(0xA9B19E, 16);
         }
     }
 
@@ -2057,7 +2057,7 @@ public static unsafe partial class GameCode
             QueueMusic_Delayed8(0xFF24);
             E1 = Get_DeadMonsters(0);
             E1->dms_var_A = Low(Fn.MotherBrain_Phase3_Death_14_20framedelay);
-            E1->dms_var_F = 20;
+            E1->dms_var_F = Code(0xA9B20B, 20);
             MotherBrain_Phase3_Death_14_20framedelay();
         }
     }
@@ -2077,9 +2077,9 @@ public static unsafe partial class GameCode
     public static void MotherBrain_CorpseRottingFinished()  // 0xA9B223
     {
         Enemy_MotherBrain* E1 = Get_MotherBrain(0x40);
-        *eproj_spawn_pt = new Point16U { x = (ushort)(E1->@base.x_pos + (random_number & 0x1F) - 16), y = (ushort)(E1->@base.y_pos + 16) };
-        SpawnEprojWithRoomGfx(addr_kEproj_DustCloudExplosion, 0xA);
-        if ((random_enemy_counter & 7) == 0)
+        *eproj_spawn_pt = new Point16U { x = (ushort)(E1->@base.x_pos + (random_number & Code(0xA9B227, 0x1F)) - 16), y = (ushort)(E1->@base.y_pos + 16) };
+        SpawnEprojWithRoomGfx(addr_kEproj_DustCloudExplosion, Code(0xA9B23D, 0xA));
+        if ((random_enemy_counter & Code(0xA9B24A, 7)) == 0)
             QueueSfx2_Max3(0x10);
     }
 
@@ -2098,8 +2098,8 @@ public static unsafe partial class GameCode
         {
             WriteColorsToPalette(0x122, 0xa9, addr_kMotherBrainPalette_5 + 2, 0xE);
             QueueMusic_Delayed8(7);
-            earthquake_type = 5;
-            earthquake_timer = 0xffff;
+            earthquake_type = Code(0xA9B289, 5);
+            earthquake_timer = Code(0xA9B28F, 0xffff);
             SpawnPalfxObject(addr_kPalfx_FFC9);
             SpawnPalfxObject(addr_kPalfx_FFCD);
             SpawnPalfxObject(addr_kPalfx_FFD1);
@@ -2132,7 +2132,7 @@ public static unsafe partial class GameCode
         {
             Enemy_MotherBrain* E = Get_MotherBrain(0);
             E->mbn_var_A = Low(Fn.MotherBrain_Phase3_Death_19_EscapeDoorExploding);
-            E->mbn_var_F = 32;
+            E->mbn_var_F = Code(0xA9B2F2, 32);
         }
     }
 
@@ -2605,7 +2605,7 @@ public static unsafe partial class GameCode
             v0 = 6;
         E1->mbn_var_32 = (ushort)v0;
         E1->mbn_var_33 = (ushort)v0;
-        E1->mbn_var_34 = 512;
+        E1->mbn_var_34 = Code(0xA9B825, 512);
         Enemy_MotherBrain* E = Get_MotherBrain(0);
         E->mbn_var_A = Low(Fn.MotherBomb_FiringLaser_PositionHeadSlowlyFire);
         E->mbn_var_F = 4;
@@ -2714,7 +2714,7 @@ public static unsafe partial class GameCode
         {
             Enemy_MotherBomb* E = Get_MotherBomb(0);
             E->mbb_var_A = Low(Fn.MotherBomb_FiringRainbowBeam_3_Wait);
-            E->mbb_var_F = 256;
+            E->mbb_var_F = Code(0xA9B939, 256);
             MotherBomb_FiringRainbowBeam_3_Wait();
         }
     }
@@ -2758,7 +2758,7 @@ public static unsafe partial class GameCode
                 E->mbn_var_09 = SpawnMotherBrainRainbowBeamHdma();
                 Enemy_MotherBrain* E1 = Get_MotherBrain(0x40);
                 E1->mbn_var_34 = 64;
-                E1->mbn_var_31 = 1;
+                E1->mbn_var_31 = Code(0xA9B9AA, 1);
                 E1->mbn_var_32 = 2;
                 E1->mbn_var_33 = 4;
                 E->mbn_parameter_1 = 0;
@@ -2809,7 +2809,7 @@ public static unsafe partial class GameCode
         E->mbb_var_A = Low(Fn.MotherBomb_FiringRainbowBeam_9_DrainingSamus);
         E->mbb_var_F = 299;
         earthquake_timer = 299;
-        earthquake_type = 8;
+        earthquake_type = Code(0xA9BA36, 8);
         MotherBomb_FiringRainbowBeam_9_DrainingSamus();
     }
 
@@ -2838,7 +2838,7 @@ public static unsafe partial class GameCode
         E->mbn_var_33 = v1;
         if (Sign16(v1 - 512))
         {
-            E->mbn_var_33 = 512;
+            E->mbn_var_33 = Code(0xA9BA7B, 512);
             E->mbn_parameter_1 = 0xff00;
             E->mbn_parameter_2 = 0;
             hdma_object_channels_bitmask[E->mbn_var_09 >> 1] = 0;
@@ -2916,7 +2916,7 @@ public static unsafe partial class GameCode
     public static void MotherBrain_RetractHead()  // 0xA9BB51
     {
         Enemy_MotherBrain* E = Get_MotherBrain(0x40);
-        E->mbn_var_34 = 80;
+        E->mbn_var_34 = Code(0xA9BB51, 80);
         E->mbn_var_31 = 1;
         E->mbn_var_32 = 8;
         E->mbn_var_33 = 6;
@@ -3148,7 +3148,7 @@ public static unsafe partial class GameCode
             Enemy_MotherBrain* E1 = Get_MotherBrain(0x40);
             E1->mbn_var_32 = 6;
             E1->mbn_var_33 = 6;
-            E1->mbn_var_34 = 1280;
+            E1->mbn_var_34 = Code(0xA9BE06, 1280);
             QueueSfx2_Max6(0x71);
             E->mbn_var_A = Low(Fn.nullsub_364);
         }
@@ -3166,7 +3166,7 @@ public static unsafe partial class GameCode
         Enemy_MotherBrain* E1 = Get_MotherBrain(0x40);
         E1->mbn_var_32 = 8;
         E1->mbn_var_33 = 8;
-        E1->mbn_var_34 = 1792;
+        E1->mbn_var_34 = Code(0xA9BE4A, 1792);
         E->mbn_var_A = Low(Fn.MotherBrain_DrainedByShitroid_1);
         E->mbn_var_F = 48;
         MotherBrain_DrainedByShitroid_1();
@@ -3285,7 +3285,7 @@ public static unsafe partial class GameCode
         if (v2 && After(E->mbn_var_F = 16, After(v3 = (ushort)(E->mbn_var_37 + 1), After(E->mbn_var_37 = v3, MotherBrain_FadeToGray_Drained((ushort)(v3 - 1)) & 1))) != 0)
         {
             Enemy_MotherBrain* E1 = Get_MotherBrain(0x40);
-            E1->@base.health = 0x8ca0;
+            E1->@base.health = Code(0xA9BFB0, 0x8ca0);
             E->mbn_var_1F = 1;
             E1->mbn_var_14 = 0;
             E->mbn_var_00 = 2;
@@ -3393,7 +3393,7 @@ public static unsafe partial class GameCode
             Enemy_MotherBrain* E1 = Get_MotherBrain(0x40);
             E1->mbn_var_32 = 6;
             E1->mbn_var_33 = 6;
-            E1->mbn_var_34 = 1280;
+            E1->mbn_var_34 = Code(0xA9C0CA, 1280);
             E1->mbn_var_31 = 1;
             Enemy_MotherBrain* E = Get_MotherBrain(0);
             E->mbn_var_A = Low(Fn.MotherBrain_Phase2_Revive_5);
@@ -3638,7 +3638,7 @@ public static unsafe partial class GameCode
     {
         Enemy_MotherBrain* E = Get_MotherBrain(0x40);
         E->mbn_var_32 = 1;
-        E->mbn_var_34 = 128;
+        E->mbn_var_34 = Code(0xA9C337, 128);
         E->mbn_var_32 = 2;
         E->mbn_var_33 = 4;
         E->mbn_var_18 = addr_locret_A9C353;
@@ -3648,7 +3648,7 @@ public static unsafe partial class GameCode
     {
         Enemy_MotherBrain* E = Get_MotherBrain(0x40);
         E->mbn_var_31 = 1;
-        E->mbn_var_34 = 1280;
+        E->mbn_var_34 = Code(0xA9C35B, 1280);
         E->mbn_var_32 = 6;
         E->mbn_var_33 = 6;
         E->mbn_var_18 = Low(Fn.MotherBrain_Phase3_Neck_RecoilRecovery);
@@ -3677,7 +3677,7 @@ public static unsafe partial class GameCode
         Get_MotherBrain(0)->mbn_var_06 = 1;
         MotherBrain_SetBrainInstrs(addr_kMotherBrain_Ilist_9BE7);
         E->mbn_var_00 = 50;
-        E->mbn_var_34 = 2304;
+        E->mbn_var_34 = Code(0xA9C3AD, 2304);
         E->mbn_var_32 = 8;
         E->mbn_var_33 = 8;
         E->mbn_var_18 = Low(Fn.MotherBrain_Phase3_Neck_HyperBeamRecoil);
@@ -3692,7 +3692,7 @@ public static unsafe partial class GameCode
         v2 = (short)(E->mbn_var_19 - 1);
         if (v2 < 0)
         {
-            E->mbn_var_34 = 128;
+            E->mbn_var_34 = Code(0xA9C3D9, 128);
             Get_MotherBrain(0)->mbn_var_06 = 0;
             E->mbn_var_18 = Low(Fn.MotherBrain_Phase3_Neck_SetupRecoilRecovery);
         }
@@ -3773,7 +3773,7 @@ public static unsafe partial class GameCode
 
     public static void Samus_DecrementAmmoDueToRainbowBeam()  // 0xA9C4C4
     {
-        if ((random_enemy_counter & 3) == 0 && samus_missiles != 0)
+        if ((random_enemy_counter & Code(0xA9C4C7, 3)) == 0 && samus_missiles != 0)
         {
             ushort v0 = (ushort)(samus_missiles - g_word_A9C544);
             if (Sign16(samus_missiles - g_word_A9C544 - 1))
@@ -3785,7 +3785,7 @@ public static unsafe partial class GameCode
             }
             samus_missiles = v0;
         }
-        if ((random_enemy_counter & 3) == 0 && samus_super_missiles != 0)
+        if ((random_enemy_counter & Code(0xA9C4F4, 3)) == 0 && samus_super_missiles != 0)
         {
             ushort v1 = (ushort)(samus_super_missiles - g_word_A9C544);
             if (Sign16(samus_super_missiles - g_word_A9C544 - 1))
@@ -5124,7 +5124,7 @@ public static unsafe partial class GameCode
         E->dsr_var_08 = 0;
         E->dsr_var_0A = 96;
         E->dsr_var_0B = 256;
-        E->@base.x_pos = 488;
+        E->@base.x_pos = Code(0xA9D7F9, 488);
         E->@base.y_pos = 184;
         E->dsr_var_A = Low(Fn.DeadSidehopper_Alive_WaitForActivate);
         E->@base.palette_index = 512;
@@ -5216,7 +5216,7 @@ public static unsafe partial class GameCode
 
     public static void DeadSidehopper_Alive_WaitForActivate(ushort k)  // 0xA9D8E2
     {
-        if (Sign16(layer1_x_pos - 513))
+        if (Sign16(layer1_x_pos - Code(0xA9D8E5, 513)))
         {
             Get_DeadSidehopper(k)->dsr_var_A = Low(Fn.DeadSidehopper_Activated);
             DeadSidehopper_Activated(k);
@@ -6751,9 +6751,9 @@ public static unsafe partial class GameCode
 
     public static void Shitroid_Func_4()  // 0xA9EFE6
     {
-        if (Sign16(layer1_x_pos - 513))
+        if (Sign16(layer1_x_pos - Code(0xA9EFE9, 513)))
         {
-            layer1_x_pos = 512;
+            layer1_x_pos = Code(0xA9EFEE, 512);
             *(ushort*)scrolls = scrolls[0];
             *(ushort*)&scrolls[2] = scrolls[2];
             SpawnHardcodedPlm(new SpawnHardcodedPlmArgs { field_0 = 0x30, field_1 = 0x03, field_2 = 0xb767 });
@@ -6768,7 +6768,7 @@ public static unsafe partial class GameCode
     {
         Enemy_Shitroid* E = Get_Shitroid(k);
         E->shitr_var_A = Low(Fn.Shitroid_Func_6);
-        E->shitr_var_F = 464;
+        E->shitr_var_F = Code(0xA9F031, 464);
         Shitroid_Func_6(k);
     }
 
@@ -6815,7 +6815,7 @@ public static unsafe partial class GameCode
             E->shitr_var_A = Low(Fn.Shitroid_Func_10);
             E->shitr_var_E = 1;
             E->shitr_parameter_2 = 0;
-            E->shitr_var_F = 320;
+            E->shitr_var_F = Code(0xA9F0DF, 320);
         }
     }
 
@@ -6841,14 +6841,14 @@ public static unsafe partial class GameCode
         Get_Shitroid(0x40)->shitr_var_08 = 1;
         Enemy_Shitroid* E = Get_Shitroid(k);
         E->shitr_var_A = Low(Fn.Shitroid_Func_12);
-        E->shitr_var_F = 192;
+        E->shitr_var_F = Code(0xA9F132, 192);
         Shitroid_Func_12(k);
     }
 
     public static void Shitroid_Func_12(ushort k)  // 0xA9F138
     {
         Enemy_Shitroid* E = Get_Shitroid(k);
-        Shitroid_Func_GraduallyAccelerateTowards0x400(k, 0, E->@base.x_pos, 104);
+        Shitroid_Func_GraduallyAccelerateTowards0x400(k, 0, E->@base.x_pos, Code(0xA9F13D, 104));
         if ((--E->shitr_var_F & 0x8000) != 0)
         {
             E->shitr_var_A = Low(Fn.Shitroid_Func_13);

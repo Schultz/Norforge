@@ -909,7 +909,7 @@ public static unsafe partial class GameCode
 
     public static ushort* MaridiaBeybladeTurtle_Instr_94D1(ushort k, ushort* jp)  // 0xA294D1
     {
-        QueueSfx2_Max6(0x3A);
+        QueueSfx2_Max6(Code(0xA294D1, 0x3A));
         return jp;
     }
 
@@ -1233,7 +1233,7 @@ public static unsafe partial class GameCode
 
     public static ushort* SpikeShootingPlant_Instr_9F2A(ushort k, ushort* jp)  // 0xA29F2A
     {
-        QueueSfx2_Max6(0x34);
+        QueueSfx2_Max6(Code(0xA29F2C, 0x34));
         return jp;
     }
 
@@ -1292,7 +1292,7 @@ public static unsafe partial class GameCode
     {
         NextRandom();
         Enemy_SpikeShootingPlant* E = Get_SpikeShootingPlant(cur_enemy_index);
-        if (Sign16((byte)((byte)E->@base.frame_counter + random_number) - 3))
+        if (Sign16((byte)((byte)E->@base.frame_counter + random_number) - Code(0xA2A02D, 3)))
         {
             E->sspt_var_F = Low(Fn.nullsub_182);
             if ((byte)(E->sspt_parameter_1 >> 8) != 0)
@@ -1575,7 +1575,7 @@ public static unsafe partial class GameCode
     public static void GunshipTop_3(ushort k)  // 0xA2A80C
     {
         Enemy_GunshipTop* E = Get_GunshipTop(k);
-        if (Sign16(E->@base.y_pos - 768))
+        if (Sign16(E->@base.y_pos - Code(0xA2A80F, 768)))
         {
             AddToHiLo(Ptr(ref samus_y_pos), Ptr(ref samus_y_subpos), 0x48000);
             Enemy_GunshipTop* v3 = Get_GunshipTop(k + 128);
@@ -1592,9 +1592,9 @@ public static unsafe partial class GameCode
             Enemy_GunshipTop* v10 = Get_GunshipTop(k + 64);
             AddToHiLo(&v10->@base.y_pos, &v10->@base.y_subpos, 0x28000);
             AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, 0x28000);
-            if (!Sign16(E->@base.y_pos - 1119))
+            if (!Sign16(E->@base.y_pos - Code(0xA2A8AD, 1119)))
             {
-                E->@base.y_pos = 1119;
+                E->@base.y_pos = Code(0xA2A8B2, 1119);
                 v10->@base.y_pos = 1159;
                 v8->@base.y_pos = (ushort)(E->@base.y_pos - 1);
                 E->gtp_var_F = Low(Fn.GunshipTop_4);
@@ -1696,7 +1696,7 @@ public static unsafe partial class GameCode
                 E2->@base.y_pos = v3;
                 E2->@base.instruction_timer = 1;
                 E2->@base.current_instruction = addr_kGunshipTop_Ilist_A5BE;
-                Get_GunshipTop(0)->gtp_var_A = 144;
+                Get_GunshipTop(0)->gtp_var_A = Code(0xA2AA41, 144);
                 QueueSfx3_Max6(0x14);
             }
         }
@@ -1715,7 +1715,7 @@ public static unsafe partial class GameCode
     {
         Enemy_GunshipTop* E = Get_GunshipTop(k);
         ushort r18 = (ushort)(E->gtp_var_E + 18);
-        samus_y_pos += 2;
+        samus_y_pos += Code(0xA2AA6A, 2);
         if (!Sign16(samus_y_pos - r18))
         {
             E->gtp_var_F = Low(Fn.GunshipTop_11);
@@ -1776,7 +1776,7 @@ public static unsafe partial class GameCode
         Enemy_GunshipTop* E = Get_GunshipTop(k + 128);
         E->@base.instruction_timer = 1;
         E->@base.current_instruction = addr_kGunshipTop_Ilist_A5BE;
-        Get_GunshipTop(0)->gtp_var_A = 144;
+        Get_GunshipTop(0)->gtp_var_A = Code(0xA2AB52, 144);
         QueueSfx3_Max6(0x14);
     }
 
@@ -1793,14 +1793,14 @@ public static unsafe partial class GameCode
     {
         Enemy_GunshipTop* E = Get_GunshipTop(k);
         ushort r18 = (ushort)(E->gtp_var_E - 30);
-        samus_y_pos -= 2;
+        samus_y_pos -= Code(0xA2AB7B, 2);
         if (Sign16(samus_y_pos - r18))
         {
             E->gtp_var_F = Low(Fn.GunshipTop_16);
             Enemy_GunshipTop* E2 = Get_GunshipTop(k + 128);
             E2->@base.instruction_timer = 1;
             E2->@base.current_instruction = addr_kGunshipTop_Ilist_A5EE;
-            Get_GunshipTop(0)->gtp_var_A = 144;
+            Get_GunshipTop(0)->gtp_var_A = Code(0xA2AB97, 144);
             QueueSfx3_Max6(0x15);
         }
     }
@@ -2182,7 +2182,7 @@ public static unsafe partial class GameCode
     {
         Enemy_Rinka* E = Get_Rinka(k);
         E->rinka_var_A = Low(Fn.Rinka_5);
-        E->rinka_var_F = 26;
+        E->rinka_var_F = Code(0xA2B65A, 26);
         E->rinka_var_B = 0;
         E->rinka_var_C = 0;
         if (E->rinka_parameter_1 != 0)
@@ -2317,8 +2317,8 @@ public static unsafe partial class GameCode
                 v3 = (ushort)(E->@base.properties & 0xF3FF | 0x800);
             E->@base.properties = v3;
             ushort r18 = (byte)-(CalculateAngleFromXY((ushort)(samus_x_pos - E->@base.x_pos), (ushort)(samus_y_pos - E->@base.y_pos)) + 0x80);
-            E->rinka_var_B = Math_MultBySin(0x120, r18);
-            E->rinka_var_C = Math_MultByCos(0x120, r18);
+            E->rinka_var_B = Math_MultBySin(Code(0xA2B829, 0x120), r18);
+            E->rinka_var_C = Math_MultByCos(Code(0xA2B836, 0x120), r18);
         }
     }
 
@@ -2547,7 +2547,7 @@ public static unsafe partial class GameCode
             Rio_6(addr_kRio_Ilist_BB7F);
             E->rio_var_B = Low(Fn.Rio_3);
             if (CheckIfEnemyIsOnScreen() == 0)
-                QueueSfx2_Max6(0x65);
+                QueueSfx2_Max6(Code(0xA2BC2A, 0x65));
         }
     }
 
@@ -2697,7 +2697,7 @@ public static unsafe partial class GameCode
         E->nley_var_C = g_word_A2BE86[(ushort)((byte)(random_number >> 8) & 6) >> 1];
         E->nley_var_F = Low(Fn.NorfairLavajumpingEnemy_Func_3);
         E->@base.properties |= kEnemyProps_ProcessedOffscreen;
-        QueueSfx2_Max6(0xD);
+        QueueSfx2_Max6(Code(0xA2BF36, 0xD));
     }
 
     public static void NorfairLavajumpingEnemy_Func_3(ushort k)  // 0xA2BF3E
@@ -2905,7 +2905,7 @@ public static unsafe partial class GameCode
             E->nro_var_01 = 0;
             NorfairRio_Func_7(addr_kNorfairRio_Ilist_C12F);
             E->nro_var_F = Low(Fn.NorfairRio_Func_4);
-            QueueSfx2_Max6(0x65);
+            QueueSfx2_Max6(Code(0xA2C359, 0x65));
         }
     }
 
@@ -3113,7 +3113,7 @@ public static unsafe partial class GameCode
 
     public static ushort* MaridiaLargeSnail_Instr_CB6B(ushort k, ushort* jp)  // 0xA2CB6B
     {
-        QueueSfx2_Max6(0xE);
+        QueueSfx2_Max6(Code(0xA2CB6D, 0xE));
         return jp;
     }
 
@@ -3762,7 +3762,7 @@ public static unsafe partial class GameCode
         Enemy_LavaSeahorse* E = Get_LavaSeahorse(k);
         if ((--E->lse_var_D & 0x8000) != 0)
         {
-            E->lse_var_D = 48;
+            E->lse_var_D = Code(0xA2E65A, 48);
             E->lse_var_F = Low(Fn.LavaSeahorse_Func_2);
             ushort t = GetSamusEnemyDelta_X(k);
             E->lse_var_A = (ushort)(E->lse_var_A & 0x7fff | t & 0x8000);
@@ -3789,7 +3789,7 @@ public static unsafe partial class GameCode
         if ((--E->lse_var_D & 0x8000) != 0)
         {
             E->lse_var_00 += 4;
-            E->lse_var_D = 3;
+            E->lse_var_D = Code(0xA2E6BE, 3);
             E->lse_var_F = Low(Fn.LavaSeahorse_Func_3);
         }
         --E->@base.y_pos;
@@ -3806,7 +3806,7 @@ public static unsafe partial class GameCode
             E->lse_var_02 = 0;
             E->lse_var_01 = 0xffff;
             SpawnEprojWithGfx(0xFFFF, k, addr_kEproj_LavaSeahorseFireball);
-            QueueSfx2_Max6(0x61);
+            QueueSfx2_Max6(Code(0xA2E70F, 0x61));
             if (E->lse_var_D-- == 1)
             {
                 E->lse_var_00 -= 4;
@@ -3821,7 +3821,7 @@ public static unsafe partial class GameCode
         Enemy_LavaSeahorse* E = Get_LavaSeahorse(k);
         if (E->lse_var_D-- == 1)
         {
-            E->lse_var_D = 48;
+            E->lse_var_D = Code(0xA2E739, 48);
             E->lse_var_F = Low(Fn.LavaSeahorse_Func_5);
             LavaSeahorse_Func_6();
         }

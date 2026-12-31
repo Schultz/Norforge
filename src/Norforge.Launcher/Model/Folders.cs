@@ -25,10 +25,10 @@ internal static class Folders
     }
 
     /// <summary>Out of the way, never lost by a click.</summary>
-    public static void Delete(string folder)
+    public static void Delete(string its)
     {
         Directory.CreateDirectory(Deleted);
-        Directory.Move(folder, Free(Path.Combine(Deleted, $"{DateTime.Now:yyyy-MM-dd HH.mm.ss} {Path.GetFileName(folder)}")));
+        Directory.Move(its, Free(Path.Combine(Deleted, $"{DateTime.Now:yyyy-MM-dd HH.mm.ss} {Path.GetFileName(its)}")));   // a file too
     }
 
     /// <summary>The path, or with a number after it if there is something.</summary>

@@ -44,6 +44,7 @@ public sealed unsafe class SnesConsole : IMachine, Dma.IBus
             save.CopyTo(Save);
         Rtl.Attach(_ram, _save, _rom, this);
         Rtl.Assets = assets;
+        SharedCode.Begin(assets.Patch != null ? banks : []);
         coroutine_state_0 = 1;   // begins with the reset
     }
 

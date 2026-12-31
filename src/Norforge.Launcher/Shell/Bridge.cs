@@ -118,7 +118,18 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
                 Patches.Put(ProfileStore.Chosen, s_found.Find(p => p.Name == Text("name")) ?? throw new Refusal("Choose the patch's file again."), asked.GetProperty("fresh").GetBoolean());
                 s_found = [];
                 break;
-            case "removePatch": Patches.Remove(ProfileStore.Chosen); break;
+            case "removePatch":
+                Working();
+                Patches.Remove(ProfileStore.Chosen, Text("name") ?? "");
+                break;
+            case "turnPatch":
+                Working();
+                Patches.Turn(ProfileStore.Chosen, Text("name") ?? "", asked.GetProperty("on").GetBoolean());
+                break;
+            case "movePatch":
+                Working();
+                Patches.Move(ProfileStore.Chosen, Text("name") ?? "", asked.GetProperty("by").GetInt32());
+                break;
             case "drop":
                 Dropped(Text("name") ?? "", asked.GetProperty("data").GetBytesFromBase64(), asked.TryGetProperty("sure", out JsonElement sure) && sure.GetBoolean());
                 break;
@@ -306,7 +317,8 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             playing = RunningGame.Profile?.Id,
             chosen = chosen.Id,
             profiles = ProfileStore.All.Select(p => new { p.Id, p.Name, p.LastPlayed, p.SecondsPlayed, saves = SaveSlots.Read(p.SaveFile), achievements = ProfileAchievements.Count(p), patch = Patches.Of(p)?.Name }),
-            patch = Patches.Of(chosen) is { } its ? new { its.Name, changed = its.Changed.Select(c => c.ToString()), its.Rooms, its.RoomsChanged, its.RoomsNew, its.RoomsLacking, its.Program } : null,
+            patch = About(Patches.Of(chosen)),
+            patches = Patches.All(chosen).Select(p => new { p.Name, p.On, about = About(p.About), over = p.Over.Select(o => new { o.Name, parts = o.Parts.Select(c => c.ToString()) }) }),
             backups = Backups.Of(chosen),
             options = new { settings.Widescreen, settings.WideGame, settings.Hd, settings.Fullscreen, settings.Volume, settings.Achievements, settings.RetroAchievements },
             quality = PictureQuality.Of(chosen),
@@ -315,5 +327,8 @@ internal sealed class Bridge(Action<string> send, Func<string, string, string[],
             retro = new { user = PlayerAccount.Name, possible = AchievementClient.Available },
             folder = Folders.Player,
         };
+
+        static object? About(PatchInfo? its) => its == null ? null
+            : new { its.Name, changed = its.Changed.Select(c => c.ToString()), its.Rooms, its.RoomsChanged, its.RoomsNew, its.RoomsLacking, its.Program };
     }
 }

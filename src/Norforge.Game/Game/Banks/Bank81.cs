@@ -659,7 +659,7 @@ public static unsafe partial class GameCode
             }
             while ((short)(v1 * 2 - 1600) < 0);
             do
-                ram4000.xray_tilemaps[v1++] = 10241;
+                ram4000.xray_tilemaps[v1++] = Code(0x81A7AE, 10241);
             while ((short)(v1 * 2 - 2048) < 0);
             DrawRoomSelectMapAreaLabel(ram4000.bg2_room_select_map_tilemap + 170);
             ushort v2 = 320;

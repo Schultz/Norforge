@@ -189,7 +189,7 @@ public static unsafe partial class GameCode
     public static void Draygon_Func_3()  // 0xA587AA
     {
         sbyte Random;
-        if ((nmi_frame_counter_word & 0x3F) == 0)
+        if ((nmi_frame_counter_word & Code(0xA587AD, 0x3F)) == 0)
         {
             Random = (sbyte)NextRandom();
             ushort result = (ushort)(2 * ((Random & 3) + 2));
@@ -1093,7 +1093,7 @@ public static unsafe partial class GameCode
         Enemy_Draygon* E = Get_Draygon(0);
         *eproj_spawn_pt = new Point16U { x = (ushort)(E->@base.x_pos - 28), y = (ushort)(E->@base.y_pos - 16) };
         eproj_unk1995 = (ushort)((NextRandom() & 0x3F) + 128);
-        SpawnEprojWithGfx(2, cur_enemy_index, addr_stru_868E50);
+        SpawnEprojWithGfx(Code(0xA59FA4, 2), cur_enemy_index, addr_stru_868E50);
         return jp;
     }
 
@@ -1102,7 +1102,7 @@ public static unsafe partial class GameCode
         Enemy_Draygon* E = Get_Draygon(0);
         *eproj_spawn_pt = new Point16U { x = (ushort)(E->@base.x_pos + 24), y = (ushort)(E->@base.y_pos - 16) };
         eproj_unk1995 = (ushort)((NextRandom() & 0x3F) + 192);
-        SpawnEprojWithGfx(2, cur_enemy_index, addr_stru_868E50);
+        SpawnEprojWithGfx(Code(0xA59FD6, 2), cur_enemy_index, addr_stru_868E50);
         return jp;
     }
 
@@ -1157,10 +1157,10 @@ public static unsafe partial class GameCode
 
     public static void Draygon_Func_45()  // 0xA5A0D9
     {
-        CreateSpriteAtPos(16, 384, 59, 0xe00);
-        CreateSpriteAtPos(16, 384, 59, 0xe00);
-        CreateSpriteAtPos(16, 384, 59, 0xe00);
-        CreateSpriteAtPos(16, 384, 59, 0xe00);
+        CreateSpriteAtPos(Code(0xA5A0DB, 16), 384, 59, 0xe00);
+        CreateSpriteAtPos(Code(0xA5A0F3, 16), 384, 59, 0xe00);
+        CreateSpriteAtPos(Code(0xA5A10B, 16), 384, 59, 0xe00);
+        CreateSpriteAtPos(Code(0xA5A123, 16), 384, 59, 0xe00);
     }
 
     public static void Draygon_Func_46()  // 0xA5A13E
@@ -1390,8 +1390,8 @@ public static unsafe partial class GameCode
         Enemy_Draygon* E = Get_Draygon(0);
         ushort x = (ushort)(E->@base.x_pos + (random_number & 0x7F) - 64);
         ushort y = (ushort)(E->@base.y_pos + ((ushort)(random_number & 0x3F00) >> 8) - 32);
-        CreateSpriteAtPos(x, y, 3, 0);
-        QueueSfx2_Max6(0x25);
+        CreateSpriteAtPos(x, y, Code(0xA5E9E0, 3), 0);
+        QueueSfx2_Max6(Code(0xA5E9EB, 0x25));
         return jp;
     }
 
@@ -1473,7 +1473,7 @@ public static unsafe partial class GameCode
     {
         SporeSpawn_Func_5();
         Enemy_SporeSpawn* E = Get_SporeSpawn(cur_enemy_index);
-        ushort v1 = (ushort)(E->@base.y_pos + 1);
+        ushort v1 = (ushort)(E->@base.y_pos + Code(0xA5EB25, 1));
         E->@base.y_pos = v1;
         if (!Sign16(v1 - 624))
         {
@@ -1501,7 +1501,7 @@ public static unsafe partial class GameCode
         Enemy_SporeSpawn* E0 = Get_SporeSpawn(0);
         E0->ssn_var_43 = (byte)(64 - CalculateAngleFromXY((ushort)(128 - E0->@base.x_pos), (ushort)(624 - E0->@base.y_pos)));
         Enemy_SporeSpawn* E = Get_SporeSpawn(cur_enemy_index);
-        Point32 pt = ConvertAngleToXy((byte)E0->ssn_var_43, 1);
+        Point32 pt = ConvertAngleToXy((byte)E0->ssn_var_43, Code(0xA5EBC3, 1));
         E->ssn_var_28 = (ushort)(pt.x >> 16);
         E->ssn_var_29 = (ushort)pt.x;
         E->ssn_var_2A = (ushort)(pt.y >> 16);
@@ -1604,7 +1604,7 @@ public static unsafe partial class GameCode
                 Enemy_SporeSpawn* E = Get_SporeSpawn(0);
                 EK->ssn_var_A = Low(Fn.SporeSpawn_Func_2);
                 v4 = 2;
-                if (Sign16(EK->@base.health - 400))
+                if (Sign16(EK->@base.health - Code(0xA5ED82, 400)))
                 {
                     if ((E->ssn_var_0C & 0x8000) != 0)
                         v4 = -2;
@@ -1615,16 +1615,16 @@ public static unsafe partial class GameCode
                     E->ssn_var_0C = (ushort)-E->ssn_var_0C;
                     E->ssn_var_2F = 1;
                     EK->@base.current_instruction = addr_stru_A5E729;
-                    EK->@base.instruction_timer = 1;
+                    EK->@base.instruction_timer = Code(0xA5EDB7, 1);
                     ushort v7 = 96;
                     ushort health = EK->@base.health;
-                    if (!Sign16(health - 70))
+                    if (!Sign16(health - Code(0xA5EDC3, 70)))
                     {
                         v7 = 64;
-                        if (!Sign16(health - 410))
+                        if (!Sign16(health - Code(0xA5EDCB, 410)))
                         {
                             v7 = 32;
-                            if (!Sign16(health - 770))
+                            if (!Sign16(health - Code(0xA5EDD3, 770)))
                                 v7 = 0;
                         }
                     }

@@ -45,6 +45,8 @@ public static unsafe class SaveFile
             // What Samus carries, her energy, the settings: 96 bytes from equipped_items on
             new Span<ushort>(player_data_saved, 48).CopyTo(MemoryMarshal.CreateSpan(ref equipped_items, 48));
             UnpackMapFromSave();
+            if (SharedCode.Has(HackRule.WholeMapSaved))
+                LoadRestOfMap(slot);
             load_station_index = sram_save_station_index;
             area_index = sram_area_index;
             return false;
@@ -72,6 +74,8 @@ public static unsafe class SaveFile
         }
         kSramChecksum[slot] = kSramChecksumUpper[slot] = sum;
         kSramChecksumInverted[slot] = kSramChecksumInvertedUpper[slot] = (ushort)~sum;
+        if (SharedCode.Has(HackRule.WholeMapSaved))
+            SaveRestOfMap(slot);
         Machine.WriteSaveFile();
     }
 
@@ -98,6 +102,8 @@ public static unsafe class SaveFile
         SlotBytes(from).CopyTo(SlotBytes(to));
         foreach (nint sums in (ReadOnlySpan<nint>)[(nint)kSramChecksum, (nint)kSramChecksumInverted, (nint)kSramChecksumUpper, (nint)kSramChecksumInvertedUpper])
             ((ushort*)sums)[to] = ((ushort*)sums)[from];
+        if (SharedCode.Has(HackRule.WholeMapSaved))
+            RestOfMap(from).CopyTo(RestOfMap(to));
     }
 
     public static void Clear(int slot)
@@ -105,6 +111,8 @@ public static unsafe class SaveFile
         SlotBytes(slot).Clear();
         kSramChecksum[slot] = kSramChecksumInverted[slot] = 0;
         kSramChecksumUpper[slot] = kSramChecksumInvertedUpper[slot] = 0;
+        if (SharedCode.Has(HackRule.WholeMapSaved))
+            RestOfMap(slot).Clear();
     }
 
     private static int SavedBytes => (int)((byte*)plm_instruction_timer - (byte*)player_data_saved);
@@ -217,5 +225,76 @@ public static unsafe class SaveFile
             for (int i = PackedBytesPerArea_Count[area]; i > 0; i--)
                 unpacked[area * 256 + *where++] = *packed++;
         }
+    }
+
+    // Hacks with other maps save all of them, in a way of their own. Here the save stays as the original's, for when the patch is taken off: the
+    // tiles that its lists have not are behind the three saves, where the original has nothing. Their sum, how long they are, and then what is
+    // not zero; a 0 and how many, for the rest: most of a map is not seen, or is no room. All of a map fits, but for one that is all noise.
+
+    private const int AllTiles = 7 * 256, RestAt = 0x1324, RestSize = (0x1FE0 - RestAt) / 3, RestHead = 4;
+
+    private static Span<byte> RestOfMap(int slot) => new(g_sram + RestAt + slot * RestSize, RestSize);
+
+    private static List<int> TilesNotPacked()
+    {
+        bool[] packed = new bool[AllTiles];
+        for (int area = 0; area < 6; area++)
+        {
+            byte* where = RomPtr(0x81, PackedBytesPerArea_UnpackedOffs[area]);
+            for (int i = PackedBytesPerArea_Count[area]; i > 0; i--)
+                packed[area * 256 + *where++] = true;
+        }
+        return [.. Enumerable.Range(0, AllTiles).Where(i => !packed[i])];
+    }
+
+    private static void SaveRestOfMap(int slot)
+    {
+        Span<byte> to = RestOfMap(slot);
+        byte* map = (byte*)explored_map_tiles_saved;
+        List<int> tiles = TilesNotPacked();
+        to.Clear();
+        int at = RestHead;
+        for (int i = 0; i < tiles.Count && at < to.Length - 1;)
+        {
+            if (map[tiles[i]] != 0)
+            {
+                to[at++] = map[tiles[i++]];
+                continue;
+            }
+            int zeros = 1;
+            while (zeros < 255 && i + zeros < tiles.Count && map[tiles[i + zeros]] == 0)
+                zeros++;
+            to[at++] = 0;
+            to[at++] = (byte)zeros;
+            i += zeros;
+        }
+        MemoryMarshal.Write(to[2..], (ushort)at);
+        MemoryMarshal.Write(to, SumOfRest(to));
+    }
+
+    private static void LoadRestOfMap(int slot)
+    {
+        Span<byte> from = RestOfMap(slot);
+        int end = MemoryMarshal.Read<ushort>(from[2..]);
+        if (end < RestHead || end > from.Length || MemoryMarshal.Read<ushort>(from) != SumOfRest(from))
+            return;
+        byte* map = (byte*)explored_map_tiles_saved;
+        List<int> tiles = TilesNotPacked();
+        for (int at = RestHead, i = 0; at < end && i < tiles.Count;)
+            if (from[at] != 0)
+                map[tiles[i++]] = from[at++];
+            else
+            {
+                i += from[at + 1];   // they are zeros now
+                at += 2;
+            }
+    }
+
+    private static ushort SumOfRest(ReadOnlySpan<byte> rest)
+    {
+        ushort sum = 1;
+        for (int i = 2; i < rest.Length; i++)
+            sum = (ushort)(sum * 31 + rest[i]);
+        return sum;
     }
 }

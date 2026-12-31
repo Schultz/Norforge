@@ -351,7 +351,7 @@ public static unsafe partial class GameCode
                 liquid_physics_type = 0;
                 QueueSfx2_Max6(0xE);
                 if ((samus_suit_palette_index & 4) == 0 && (samus_movement_type == 3 || samus_movement_type == 20))
-                    QueueSfx1_Max6(0x30);
+                    QueueSfx1_Max6(Code(0x9080AE, 0x30));
                 Samus_SpawnWaterSplash(r18);
             }
             else
@@ -503,7 +503,7 @@ public static unsafe partial class GameCode
 
     public static bool Samus_AnimDelayFunc_6_GotoStartIfLittleHealth(byte* jp)  // 0x908346
     {
-        samus_anim_frame = (ushort)(Sign16(samus_health - 30) ? samus_anim_frame + 1 : 0);
+        samus_anim_frame = (ushort)(Sign16(samus_health - Code(0x908349, 30)) ? samus_anim_frame + 1 : 0);
         return true;
     }
 
@@ -584,7 +584,7 @@ public static unsafe partial class GameCode
         if ((equipped_items & 0x200) != 0)
             goto else_1;
         LABEL_10:
-        QueueSfx1_Max6(0x31);
+        QueueSfx1_Max6(Code(0x908452, 0x31));
         samus_anim_frame += 1;
         goto end_1;
         else_1:
@@ -635,12 +635,12 @@ public static unsafe partial class GameCode
         ushort v2 = speed_boost_counter;
         if ((speed_boost_counter & 0x400) == 0)
         {
-            v2 = (ushort)(speed_boost_counter + 256);
+            v2 = (ushort)(speed_boost_counter + Code(0x908592, 256));
             speed_boost_counter = v2;
             if ((v2 & 0x400) != 0)
             {
                 samus_echoes_sound_flag = 1;
-                QueueSfx3_Max6(3);
+                QueueSfx3_Max6(Code(0x9085A3, 3));
             }
         }
         int v3 = (byte)(v2 >> 8);
@@ -1324,7 +1324,7 @@ public static unsafe partial class GameCode
         int amt = (int)((uint)samus_y_speed << 16 | samus_y_subspeed);
         if (samus_y_dir == 2)
         {
-            if (samus_y_speed != 5)
+            if (samus_y_speed != Code(0x90910F, 5))
                 AddToHiLo(Ptr(ref samus_y_speed), Ptr(ref samus_y_subspeed), (uint)samus_y_accel << 16 | samus_y_subaccel);
         }
         else
@@ -1841,7 +1841,8 @@ public static unsafe partial class GameCode
         }
         if ((equipped_items & 0x2000) != 0)
         {
-            samus_y_subspeed += samus_x_extra_run_subspeed;
+            if (!SharedCode.Has(HackRule.RunAddsNoSmallSpeed))
+                samus_y_subspeed += samus_x_extra_run_subspeed;
             samus_y_speed += (ushort)(samus_x_extra_run_speed >> 1);
         }
         grapple_walljump_timer = 0;
@@ -2326,7 +2327,7 @@ public static unsafe partial class GameCode
                 samus_contact_damage_index = 4;
         }
         else if (samus_anim_frame_timer == 1 && kSamusFramesForUnderwaterSfx[samus_anim_frame] != 0)
-            QueueSfx1_Max6(0x2F);
+            QueueSfx1_Max6(Code(0x90A4EE, 0x2F));
         Samus_SpinJumpMovement();
     }
 
@@ -2830,7 +2831,7 @@ public static unsafe partial class GameCode
     {
         if (!(hud_item_index != 2))
             goto end_1;
-        if (!Sign16(projectile_counter - 5))
+        if (!Sign16(projectile_counter - Code(0x90AC65, 5)))
             return 0;
         LABEL_3:
         if ((byte)cooldown_timer == 0)
@@ -2849,7 +2850,7 @@ public static unsafe partial class GameCode
 
     public static void UpdateBeamTilesAndPalette()  // 0x90AC8D
     {
-        ushort v0 = (ushort)(2 * (equipped_beams & 0xFFF));
+        ushort v0 = (ushort)(2 * (equipped_beams & Code(0x90AC96, 0xFFF)));
         ushort v1 = vram_write_queue_tail;
         gVramWriteEntry(vram_write_queue_tail)->size = 256;
         v1 += 2;
@@ -2863,7 +2864,7 @@ public static unsafe partial class GameCode
 
     public static void WriteBeamPalette_A(ushort a)  // 0x90ACC2
     {
-        WriteBeamPalette_Y((ushort)(2 * (a & 0xFFF)));
+        WriteBeamPalette_Y((ushort)(2 * (a & Code(0x90ACC8, 0xFFF))));
     }
 
     public static void WriteBeamPalette_Y(ushort j)  // 0x90ACCD
@@ -3828,11 +3829,11 @@ public static unsafe partial class GameCode
         {
             if (flare_counter == 0)
                 return;
-            if (Sign16(flare_counter - 60))
+            if (Sign16(flare_counter - Code(0x90B85F, 60)))
                 goto LABEL_14;
             goto LABEL_15;
         }
-        if (Sign16(flare_counter - 120))
+        if (Sign16(flare_counter - Code(0x90B846, 120)))
         {
             if (++flare_counter == 1)
             {
@@ -4084,7 +4085,7 @@ public static unsafe partial class GameCode
             if (!Sign16(flare_counter - 15))
             {
                 if (flare_counter == 16)
-                    QueueSfx1_Max9(8);
+                    QueueSfx1_Max9(Code(0x90BB40, 8));
                 ushort v0 = 0;
                 do
                 {
@@ -4195,7 +4196,7 @@ public static unsafe partial class GameCode
             {
                 projectile_invincibility_timer = 10;
                 ushort k = r20;
-                projectile_type[r20 >> 1] = 0x9018;
+                projectile_type[r20 >> 1] = Code(0x90BCF9, 0x9018);
                 QueueSfx1_Max15(kChargedProjectile_Sfx[8]);
                 play_resume_charging_beam_sfx = 0;
                 InitializeProjectile(k);
@@ -4499,7 +4500,7 @@ public static unsafe partial class GameCode
 
     public static byte HudSelectionHandler_MorphBall_Helper2()  // 0x90C0E7
     {
-        if ((button_config_shoot_x & joypad1_newkeys) == 0 || bomb_counter != 0 && (!Sign16(bomb_counter - 5) || (byte)cooldown_timer != 0))
+        if ((button_config_shoot_x & joypad1_newkeys) == 0 || bomb_counter != 0 && (!Sign16(bomb_counter - Code(0x90C0F3, 5)) || (byte)cooldown_timer != 0))
         {
             if (flare_counter != 0)
             {
@@ -4534,7 +4535,7 @@ public static unsafe partial class GameCode
             }
             else
             {
-                QueueSfx2_Max6(8);
+                QueueSfx2_Max6(Code(0x90C14A, 8));
                 InitializeBombExplosion(v0);
             }
         }
@@ -4974,7 +4975,7 @@ public static unsafe partial class GameCode
                 k = projectile_index;
             }
             int v3 = k >> 1;
-            Point16U pt = Projectile_SinLookup(projectile_variables[v3], 0x20);
+            Point16U pt = Projectile_SinLookup(projectile_variables[v3], Code(0x90CF33, 0x20));
             projectile_x_pos[v3] = (ushort)(pt.x + samus_x_pos);
             projectile_y_pos[v3] = (ushort)(pt.y + samus_y_pos);
             projectile_variables[v3] = (byte)(used_for_sba_attacksB60 + projectile_variables[v3]);
@@ -4985,7 +4986,7 @@ public static unsafe partial class GameCode
                 projectile_bomb_x_speed[v3] = 40;
                 QueueSfx1_Max6(0x24);
             }
-            cooldown_timer = 2;
+            cooldown_timer = Code(0x90CF70, 2);
             flare_counter = 0;
         }
     }
@@ -5042,7 +5043,7 @@ public static unsafe partial class GameCode
         substate = 7;
         suit_pickup_light_beam_pos = 0;
         cooldown_timer = 0;
-        timer_for_shinesparks_startstop = 30;
+        timer_for_shinesparks_startstop = Code(0x90D036, 30);
         samus_shine_timer = 60;
         timer_for_shine_timer = 6;
         special_samus_palette_frame = 0;
@@ -5072,7 +5073,7 @@ public static unsafe partial class GameCode
             speed_echo_xspeed[1] = 0;
             speed_echo_xpos[0] = 0;
             speed_echo_xpos[1] = 0;
-            QueueSfx3_Max9(0xF);
+            QueueSfx3_Max9(Code(0x90D0A3, 0xF));
         }
     }
 
@@ -5083,7 +5084,7 @@ public static unsafe partial class GameCode
         Samus_UpdateSpeedEchoPos();
         Samus_ShinesparkMove_Y();
         Samus_EndSuperJump();
-        if (!Sign16(samus_health - 30) && (--samus_health & 0x8000) != 0)
+        if (!SharedCode.Has(HackRule.FreeShinespark) && !Sign16(samus_health - 30) && (--samus_health & 0x8000) != 0)
             samus_health = 0;
     }
 
@@ -5095,7 +5096,7 @@ public static unsafe partial class GameCode
         Samus_ShinesparkMove_X();
         Samus_ShinesparkMove_Y();
         Samus_EndSuperJump();
-        if (!Sign16(samus_health - 30) && (--samus_health & 0x8000) != 0)
+        if (!SharedCode.Has(HackRule.FreeShinespark) && !Sign16(samus_health - 30) && (--samus_health & 0x8000) != 0)
             samus_health = 0;
     }
 
@@ -5106,7 +5107,7 @@ public static unsafe partial class GameCode
         Samus_UpdateSpeedEchoPos();
         Samus_ShinesparkMove_X();
         Samus_EndSuperJump();
-        if (!Sign16(samus_health - 30) && (--samus_health & 0x8000) != 0)
+        if (!SharedCode.Has(HackRule.FreeShinespark) && !Sign16(samus_health - 30) && (--samus_health & 0x8000) != 0)
             samus_health = 0;
     }
 
@@ -5166,7 +5167,7 @@ public static unsafe partial class GameCode
         samus_shine_timer = 15;
         AddToHiLo(Ptr(ref substate), Ptr(ref suit_pickup_light_beam_pos), (uint)samus_y_accel << 16 | samus_y_subaccel);
         AddToHiLo(Ptr(ref samus_y_speed), Ptr(ref samus_y_subspeed), (uint)substate << 16 | suit_pickup_light_beam_pos);
-        int amt = (int)Samus_ClampSpeedHi((int)((uint)samus_y_speed << 16 | samus_y_subspeed), 14);
+        int amt = (int)Samus_ClampSpeedHi((int)((uint)samus_y_speed << 16 | samus_y_subspeed), Code(0x90D22F, 14));
         amt -= (int)((uint)extra_samus_y_displacement << 16 | extra_samus_y_subdisplacement);
         samus_collision_direction = 2;
         CheckSolidEnemyColl_Result cres = Samus_CheckSolidEnemyColl((int)Samus_ClampSpeedHi(amt, 15));
@@ -5175,13 +5176,13 @@ public static unsafe partial class GameCode
             samus_collision_flag = cres.collision;
         else
             Samus_MoveDown_NoSolidColl(-amt);
-        if (Sign16(samus_y_pos - samus_prev_y_pos + 14))
+        if (Sign16(samus_y_pos - samus_prev_y_pos + Code(0x90D234, 14)))
             samus_prev_y_pos = (ushort)(samus_y_pos + 14);
     }
 
     public static byte Samus_EndSuperJump()  // 0x90D2BA
     {
-        if (!Sign16(samus_health - 30) && samus_collision_flag == 0)
+        if (!Sign16(samus_health - Code(0x90D2BD, 30)) && samus_collision_flag == 0)
             return 0;
         if (samus_pose_x_dir == 4)
         {
@@ -5211,8 +5212,8 @@ public static unsafe partial class GameCode
         speed_echo_ypos[1] = samus_y_pos;
         speed_echo_xspeed[2] = 0;
         samus_hurt_flash_counter = 0;
-        QueueSfx1_Max6(0x35);
-        QueueSfx3_Max6(0x10);
+        QueueSfx1_Max6(Code(0x90D336, 0x35));
+        QueueSfx3_Max6(Code(0x90D33D, 0x10));
         return 1;
     }
 
@@ -5239,6 +5240,11 @@ public static unsafe partial class GameCode
 
     public static void Samus_MoveHandler_ShinesparkCrash_1()  // 0x90D396
     {
+        if (SharedCode.Has(HackRule.ShortShinesparkCrash))
+        {
+            speed_echoes_index = (ushort)((byte)speed_echoes_index | 0x200);
+            return;
+        }
         speed_echo_xspeed[0] = (byte)((byte)speed_echo_xpos[2] + (byte)speed_echo_xspeed[0]);
         speed_echo_xspeed[1] = (byte)((byte)speed_echo_xpos[2] + (byte)speed_echo_xspeed[1]);
         speed_echo_ypos[2] += 4;
@@ -6088,7 +6094,7 @@ public static unsafe partial class GameCode
     {
         Samus_BombJumpRisingXMovement_();
         Samus_BombJumpRisingYMovement_();
-        if (samus_y_dir == 2 || After(Do(&Samus_MoveY_WithSpeedCalc), samus_collision_flag) != 0)
+        if (samus_y_dir == Code(0x90E055, 2) || After(Do(&Samus_MoveY_WithSpeedCalc), samus_collision_flag) != 0)
             Samus_MoveHandler_BombJumpFunc1();
     }
 
@@ -6763,7 +6769,7 @@ public static unsafe partial class GameCode
 
     public static void Samus_PauseCheck()  // 0x90EA45
     {
-        if (power_bomb_flag == 0 && time_is_frozen_flag == 0 && door_transition_flag_enemies == 0 && area_index != 6 && game_state == kGameState_8_MainGameplay && (joypad1_newkeys & kButton_Start) != 0)
+        if (power_bomb_flag == 0 && time_is_frozen_flag == 0 && door_transition_flag_enemies == 0 && area_index != Code(0x90EA5A, 6) && game_state == kGameState_8_MainGameplay && (joypad1_newkeys & kButton_Start) != 0)
         {
             screen_fade_delay = 1;
             screen_fade_counter = 1;
@@ -6945,7 +6951,7 @@ public static unsafe partial class GameCode
 
     public static void SamusDisplayHandler_UsingElevator()  // 0x90EC14
     {
-        if ((nmi_frame_counter_word & 1) == 0)
+        if ((nmi_frame_counter_word & Code(0x90EC17, 1)) == 0)
             SamusDisplayHandler_SamusReceivedFatal();
     }
 
@@ -7085,7 +7091,7 @@ public static unsafe partial class GameCode
             speed_echo_xpos[v1] = samus_x_pos;
             speed_echo_ypos[v1] = samus_y_pos;
             ushort v2 = (ushort)(v0 + 2);
-            if ((short)(v2 - 4) >= 0)
+            if ((short)(v2 - Code(0x90EF10, 4)) >= 0)
                 v2 = 0;
             speed_echoes_index = v2;
         }
@@ -7501,7 +7507,7 @@ public static unsafe partial class GameCode
         if (!Sign16(samus_anim_frame - 13))
             goto end_3;
         LABEL_11:
-        QueueSfx1_Max9(0x31);
+        QueueSfx1_Max9(Code(0x90F456, 0x31));
         return 0;
         end_3:
         ;
@@ -7585,7 +7591,7 @@ public static unsafe partial class GameCode
         if (play_resume_charging_beam_sfx != 0)
         {
             if ((button_config_shoot_x & joypad1_lastkeys) != 0)
-                QueueSfx1_Max9(0x41);
+                QueueSfx1_Max9(Code(0x90F587, 0x41));
             play_resume_charging_beam_sfx = 0;
         }
         if (samus_echoes_sound_flag != 0 && (speed_boost_counter & 0x400) == 0)

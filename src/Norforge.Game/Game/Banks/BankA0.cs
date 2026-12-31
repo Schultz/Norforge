@@ -2068,7 +2068,7 @@ public static unsafe partial class GameCode
 
     public static void HandleEprojCollWithSamus(ushort k)  // 0xA09923
     {
-        samus_invincibility_timer = 96;
+        samus_invincibility_timer = Code(0xA09923, 96);
         samus_knockback_timer = 5;
         ushort v1 = *((ushort*)RomPtr(0x86, *(ushort*)((byte*)eproj_id + k)) + 5);
         if (v1 != 0)
@@ -2259,8 +2259,8 @@ public static unsafe partial class GameCode
                     {
                         if ((projectile_type[pidx] & 0xF00) == 512)
                         {
-                            earthquake_timer = 30;
-                            earthquake_type = 18;
+                            earthquake_timer = Code(0xA09CB1, 30);
+                            earthquake_type = Code(0xA09CB7, 18);
                         }
                         if ((E->properties & 0x1000) != 0 || (projectile_type[pidx] & 8) == 0)
                             projectile_dir[pidx] |= 0x10;
@@ -2475,8 +2475,8 @@ public static unsafe partial class GameCode
                     {
                         if ((projectile_type[pidx] & 0xF00) == 512)
                         {
-                            earthquake_timer = 30;
-                            earthquake_type = 18;
+                            earthquake_timer = Code(0xA0A1E3, 30);
+                            earthquake_type = Code(0xA0A1E9, 18);
                         }
                         if ((E->properties & 0x1000) != 0 || (projectile_type[pidx] & 8) == 0)
                             projectile_dir[pidx] |= 0x10;
@@ -2595,7 +2595,7 @@ public static unsafe partial class GameCode
         if (samus_contact_damage_index == 0)
         {
             Samus_DealDamage(SuitDamageDivision(ED->damage));
-            samus_invincibility_timer = 96;
+            samus_invincibility_timer = Code(0xA0A575, 96);
             samus_knockback_timer = 5;
             knockback_x_dir = (ushort)((short)(samus_x_pos - E->x_pos) >= 0 ? 1 : 0);
             return;
@@ -2607,7 +2607,7 @@ public static unsafe partial class GameCode
         else if (samus_contact_damage_index == 2)
             r22 = 300;
         else if (samus_contact_damage_index == 3)
-            r22 = 2000;
+            r22 = Code(0xA0A4C2, 2000);
         else
         {
             ++r20;
@@ -2628,7 +2628,7 @@ public static unsafe partial class GameCode
                 samus_invincibility_timer = 0;
                 samus_knockback_timer = 0;
                 E->health = (ushort)((short)(E->health - dmg) < 0 ? 0 : (short)(E->health - dmg));
-                QueueSfx2_Max1(0xB);
+                QueueSfx2_Max1(Code(0xA0A55A, 0xB));
             }
         }
     }
@@ -2855,9 +2855,9 @@ public static unsafe partial class GameCode
         v8 = gEnemyData(cur_enemy_index);
         if (v8->frozen_timer == 0)
             QueueSfx3_Max3(0xA);
-        v9 = 400;
+        v9 = (short)Code(0xA0A88A, 400);
         if (area_index == 2)
-            v9 = 300;
+            v9 = (short)Code(0xA0A895, 300);
         v8->frozen_timer = (ushort)v9;
         v8->ai_handler_bits |= 4;
         v8->invincibility_timer = 10;
@@ -3584,7 +3584,7 @@ public static unsafe partial class GameCode
 
     public static byte EnemyBlockCollReact_Spike(EnemyBlockCollInfo* ebci)  // 0xA0C2C0
     {
-        ushort v0 = g_off_A0C2DA[BTS[cur_block_index] & 0x7F];
+        ushort v0 = g_off_A0C2DA[BTS[cur_block_index] & Code(0xA0C2C7, 0x7F)];
         if (v0 == 0)
             return 1;
         SpawnPLM(v0);

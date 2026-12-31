@@ -1762,7 +1762,7 @@ public static unsafe partial class GameCode
         v3 = (--eproj_x_vel[v1] & 0x8000) != 0;
         if (!(v2 || v3))
             goto end_1;
-        QueueSfx3_Max6(0x1D);
+        QueueSfx3_Max6(Code(0x869AA0, 0x1D));
         LABEL_5:
         eproj_y_vel[v1] += 16;
         if ((EprojBlockCollisition_Vertical(k) & 1) != 0)
@@ -5059,7 +5059,7 @@ public static unsafe partial class GameCode
 
     public static byte* EprojInstr_QueueSfx2_9(ushort k, byte* epjp)  // 0x86EE8B
     {
-        QueueSfx2_Max1(9);
+        QueueSfx2_Max1(Code(0x86EE8D, 9));
         return epjp;
     }
 
@@ -5071,7 +5071,7 @@ public static unsafe partial class GameCode
 
     public static byte* EprojInstr_QueueSfx2_B(ushort k, byte* epjp)  // 0x86EEA3
     {
-        QueueSfx2_Max1(0xB);
+        QueueSfx2_Max1(Code(0x86EEA5, 0xB));
         return epjp;
     }
 
@@ -5220,31 +5220,31 @@ public static unsafe partial class GameCode
 
     public static void Eproj_Pickup_SmallHealth()  // 0x86F0BB
     {
-        Samus_RestoreHealth(5);
+        Samus_RestoreHealth(Code(0x86F0BB, 5));
         QueueSfx2_Max1(1);
     }
 
     public static void Eproj_Pickup_BigHealth()  // 0x86F0CA
     {
-        Samus_RestoreHealth(0x14);
+        Samus_RestoreHealth(Code(0x86F0CA, 0x14));
         QueueSfx2_Max1(2);
     }
 
     public static void Eproj_Pickup_PowerBombs()  // 0x86F0D9
     {
-        Samus_RestorePowerBombs(1);
+        Samus_RestorePowerBombs(Code(0x86F0D9, 1));
         QueueSfx2_Max1(5);
     }
 
     public static void Eproj_Pickup_Missiles()  // 0x86F0E8
     {
-        Samus_RestoreMissiles(2);
+        Samus_RestoreMissiles(Code(0x86F0E8, 2));
         QueueSfx2_Max1(3);
     }
 
     public static void Eproj_Pickup_SuperMissiles()  // 0x86F0F7
     {
-        Samus_RestoreSuperMissiles(1);
+        Samus_RestoreSuperMissiles(Code(0x86F0F7, 1));
         QueueSfx2_Max1(4);
     }
 

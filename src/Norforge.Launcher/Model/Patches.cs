@@ -2,24 +2,37 @@ using System.IO.Compression;
 
 namespace Norforge.Launcher.Model;
 
-/// <summary>A fan's patch on a profile's game, one at most: its file, and the game's data made with it, in the profile's Patch folder.</summary>
+/// <summary>Fans' patches on a profile's game, in an order, each on or off: their files, and the game's data made with those that are on, in the profile's Patch folder.</summary>
 internal static class Patches
 {
     public sealed record Found(string Name, string Kind, byte[] Data);
 
-    private const int Largest = 8 << 20, Most = 24;
+    /// <param name="Name">Of its file, so that no two of a profile are the same.</param>
+    /// <param name="About">Null: not known, for one that the player put there by hand.</param>
+    /// <param name="Over">What it takes from those before it.</param>
+    public sealed record Shown(string Name, bool On, PatchInfo? About, PatchClash[] Over);
+
+    private const int Largest = 8 << 20, Most = 24, MostTogether = 16;
     private static readonly Dictionary<string, (DateTime Written, PatchInfo? Info)> s_known = [];
 
-    /// <summary>What it does; null: the profile has none. The game itself makes its data again after an update that needs it.</summary>
+    /// <summary>What those that are on do together; null: the original game is played. The game itself makes its data again after an update that needs it.</summary>
     public static PatchInfo? Of(Profile profile)
     {
-        if (PlayerAssets.PatchOf(profile.Folder) is not { } patch)
+        string[] on = [.. PlayerAssets.PatchesOf(profile.Folder).Where(p => p.On).Select(p => p.Name)];
+        if (on.Length == 0)
             return null;
         string file = PlayerAssets.PatchedFile(profile.Folder);
         DateTime written = File.GetLastWriteTimeUtc(file);
         if (!s_known.TryGetValue(file, out var known) || known.Written != written)
             s_known[file] = known = (written, GameAssets.Problem(file) == null ? GameAssets.PatchOf(file) : null);
-        return known.Info ?? new(Path.GetFileNameWithoutExtension(patch), [], 0, 0, 0, 0, 0);
+        return known.Info ?? new(string.Join(" + ", on), [], 0, 0, 0, 0, 0);
+    }
+
+    public static List<Shown> All(Profile profile)
+    {
+        PatchLayer[] layers = Of(profile)?.Layers ?? [];
+        return [.. PlayerAssets.PatchesOf(profile.Folder).Select(p => p.On && Array.Find(layers, l => l.Alone.Name == p.Name) is { } its
+            ? new Shown(p.Name, true, its.Alone, its.Over) : new Shown(p.Name, p.On, p.About, []))];
     }
 
     /// <summary>The patches in a file: itself, or those in a .zip. None: it is something else.</summary>
@@ -61,21 +74,23 @@ internal static class Patches
         return new(shown.Length == 0 ? "Patch" : shown.Length > 80 ? shown[..80].TrimEnd(' ', '.') : shown, data[0] switch { (byte)'U' => ".ups", (byte)'B' => ".bps", _ => ".ips" }, data);
     }
 
-    /// <summary>In the place of the one that was there, which is kept with what was deleted. The saves stay, and are backed up.</summary>
+    /// <summary>After those that are there; in the place of one with the same name, which is kept with what was deleted. The saves stay, and are backed up.</summary>
     /// <param name="fresh">On a new profile, with the options of this one.</param>
     public static void Put(Profile profile, Found patch, bool fresh)
     {
         if (!fresh)
             RunningGame.MustNotPlay(profile);
-        GameAssets made;
-        try
-        {
-            made = PatchedGame.Make(GameData.Load(), patch.Data, patch.Name);
-        }
-        catch (InvalidDataException e)
-        {
-            throw new Refusal(e.Message);
-        }
+        List<PlayerAssets.PatchEntry> all = fresh ? [] : PlayerAssets.PatchesOf(profile.Folder);
+        var its = new PlayerAssets.PatchEntry(patch.Name + patch.Kind, true);
+        int old = all.FindIndex(p => p.Name.Equals(patch.Name, StringComparison.OrdinalIgnoreCase));
+        string? replaced = old < 0 ? null : FileOf(profile, all[old]);
+        if (old >= 0)
+            all[old] = its;
+        else if (all.Count == MostTogether)
+            throw new Refusal($"A profile has {MostTogether} patches at most.");
+        else
+            all.Add(its);
+        GameAssets made = Make(profile, all, patch);
         if (fresh)
         {
             Settings settings = profile.Settings;
@@ -83,24 +98,88 @@ internal static class Patches
             settings.Save(profile.Folder);
             ProfileStore.Choose(profile);
         }
-        string folder = Path.Combine(profile.Folder, PlayerAssets.PatchFolder), making = folder + ".new";
-        if (Directory.Exists(making))
-            Directory.Delete(making, true);   // left by one that was stopped
-        Directory.CreateDirectory(making);
-        File.WriteAllBytes(Path.Combine(making, patch.Name + patch.Kind), patch.Data);
-        made.Save(Path.Combine(making, GameAssets.FileName));
         Backups.Make(profile);
-        if (Directory.Exists(folder))
-            Folders.Delete(folder);
-        Directory.Move(making, folder);
+        if (replaced != null)
+            Folders.Delete(replaced);
+        Directory.CreateDirectory(Path.Combine(profile.Folder, PlayerAssets.PatchFolder));
+        File.WriteAllBytes(FileOf(profile, its), patch.Data);
+        Keep(profile, all, made);
     }
 
-    public static void Remove(Profile profile)
+    public static void Turn(Profile profile, string name, bool on) => Change(profile, name, (all, at) => all[at] = all[at] with { On = on });
+
+    /// <param name="by">-1: before the one above it.</param>
+    public static void Move(Profile profile, string name, int by) => Change(profile, name, (all, at) =>
+    {
+        PlayerAssets.PatchEntry its = all[at];
+        all.RemoveAt(at);
+        all.Insert(Math.Clamp(at + by, 0, all.Count), its);
+    });
+
+    public static void Remove(Profile profile, string name)
+    {
+        string? file = null;
+        Change(profile, name, (all, at) =>
+        {
+            file = FileOf(profile, all[at]);
+            all.RemoveAt(at);
+        }, () => Folders.Delete(file!));
+        if (PlayerAssets.PatchesOf(profile.Folder).Count == 0)
+            Directory.Delete(Path.Combine(profile.Folder, PlayerAssets.PatchFolder), true);   // its data went before, and only the list is left
+    }
+
+    private static void Change(Profile profile, string name, Action<List<PlayerAssets.PatchEntry>, int> how, Action? then = null)
     {
         RunningGame.MustNotPlay(profile);
-        if (PlayerAssets.PatchOf(profile.Folder) == null)
-            throw new Refusal("There is no patch on this profile.");
+        List<PlayerAssets.PatchEntry> all = PlayerAssets.PatchesOf(profile.Folder);
+        int at = all.FindIndex(p => p.Name == name);
+        if (at < 0)
+            throw new Refusal("That patch is not there any more.");
+        // What is known of it stays, for when it is off
+        foreach (Shown shown in All(profile))
+            all[all.FindIndex(p => p.Name == shown.Name)] = all.Find(p => p.Name == shown.Name)! with { About = shown.About };
+        string before = Playing(all);
+        how(all, at);
+        if (Playing(all) == before)
+        {
+            then?.Invoke();
+            PlayerAssets.SavePatches(profile.Folder, all);
+            return;
+        }
+        GameAssets? made = all.Exists(p => p.On) ? Make(profile, all, null) : null;
         Backups.Make(profile);
-        Folders.Delete(Path.Combine(profile.Folder, PlayerAssets.PatchFolder));
+        then?.Invoke();
+        Keep(profile, all, made);
+
+        static string Playing(List<PlayerAssets.PatchEntry> all) => string.Join('\n', all.Where(p => p.On).Select(p => p.File));
+    }
+
+    private static string FileOf(Profile profile, PlayerAssets.PatchEntry patch) => Path.Combine(profile.Folder, PlayerAssets.PatchFolder, patch.File);
+
+    /// <param name="added">The one whose file is not there yet.</param>
+    private static GameAssets Make(Profile profile, List<PlayerAssets.PatchEntry> all, Found? added)
+    {
+        try
+        {
+            return PatchedGame.Make(GameData.Load(), [.. all.Where(p => p.On).Select(p =>
+                new PatchFile(p.Name, added != null && p.File == added.Name + added.Kind ? added.Data : File.ReadAllBytes(FileOf(profile, p))))]);
+        }
+        catch (InvalidDataException e)
+        {
+            throw new Refusal(e.Message);
+        }
+    }
+
+    /// <summary>The list last: if this is stopped, the game sees that the data is of other patches, and makes it again.</summary>
+    private static void Keep(Profile profile, List<PlayerAssets.PatchEntry> all, GameAssets? made)
+    {
+        string file = PlayerAssets.PatchedFile(profile.Folder);
+        if (made != null)
+            made.Save(file);
+        else
+            File.Delete(file);
+        s_known.Remove(file);
+        PatchLayer[] layers = made?.Patch?.Layers ?? [];
+        PlayerAssets.SavePatches(profile.Folder, all.Select(p => p.On && Array.Find(layers, l => l.Alone.Name == p.Name) is { } its ? p with { About = its.Alone } : p));
     }
 }

@@ -146,9 +146,9 @@ public static unsafe partial class GameCode
 
     public static void PalPreInstr_SamusInHeat(ushort k)  // 0x8DE379
     {
-        if ((equipped_items & 0x21) == 0)
+        if ((equipped_items & Code(0x8DE37C, 0x21)) == 0)
         {
-            AddToHiLo(Ptr(ref samus_periodic_damage), Ptr(ref samus_periodic_subdamage), 0x4000);
+            AddToHiLo(Ptr(ref samus_periodic_damage), Ptr(ref samus_periodic_subdamage), Code(0x8DE385, 0x4000));
             if ((nmi_frame_counter_word & 7) == 0 && samus_health > 0x46)
                 QueueSfx3_Max6(0x2D);
         }

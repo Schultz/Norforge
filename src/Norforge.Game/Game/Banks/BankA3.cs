@@ -224,7 +224,7 @@ public static unsafe partial class GameCode
     public static void Metalee_Func_1()  // 0xA38987
     {
         Enemy_Metalee* E = Get_Metalee(cur_enemy_index);
-        if (abs16((ushort)(E->@base.x_pos - samus_x_pos)) < 0x48)
+        if (abs16((ushort)(E->@base.x_pos - samus_x_pos)) < Code(0xA38997, 0x48))
         {
             Metalee_Func_2(cur_enemy_index);
             ++E->metalee_var_C;
@@ -249,7 +249,7 @@ public static unsafe partial class GameCode
             ++E->metalee_var_C;
             Metalee_Func_6();
             E->metalee_var_B = Low(Fn.Metalee_Func_4);
-            QueueSfx2_Max6(0x5B);
+            QueueSfx2_Max6(Code(0xA389EB, 0x5B));
         }
     }
 
@@ -264,12 +264,12 @@ public static unsafe partial class GameCode
             E->@base.instruction_timer = 1;
             E->@base.timer = 0;
             E->metalee_var_B = Low(Fn.Metalee_Func_5);
-            QueueSfx2_Max6(0x5C);
+            QueueSfx2_Max6(Code(0xA38A54, 0x5C));
         }
         else
         {
             E->@base.y_pos += E->metalee_var_F;
-            E->@base.x_pos += (ushort)((short)(E->@base.x_pos - samus_x_pos) >= 0 ? -2 : 2);
+            E->@base.x_pos += (ushort)((short)(E->@base.x_pos - samus_x_pos) >= 0 ? (short)Code(0xA38A30, 65534) : 2);
         }
     }
 
@@ -627,12 +627,15 @@ public static unsafe partial class GameCode
         if (E->elevat_parameter_1 != 0)
         {
             elevator_direction = 0x8000;
-            AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, 0xfffe8000u);
+            AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, (uint)-(Code(0xA395AF, 1) << 16 | 0x8000));
         }
         else
         {
             elevator_direction = 0;
-            AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, 0x18000);
+            if (SharedCode.Has(HackRule.FastElevatorDown))
+                E->@base.y_pos += (ushort)(game_state == kGameState_8_MainGameplay ? 4 : 1);
+            else
+                AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, 0x18000);
         }
         Elevator_Func_4();
     }
@@ -648,7 +651,7 @@ public static unsafe partial class GameCode
         Enemy_Elevator* E = Get_Elevator(cur_enemy_index);
         if (E->elevat_parameter_1 != 0)
         {
-            AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, 0x18000);
+            AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, (uint)(Code(0xA395D1, 1) << 16 | 0x8000));
             if (E->@base.y_pos < E->elevat_var_A)
             {
                 Elevator_Func_4();
@@ -657,7 +660,7 @@ public static unsafe partial class GameCode
         }
         else
         {
-            AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, 0xfffe8000u);
+            AddToHiLo(&E->@base.y_pos, &E->@base.y_subpos, (uint)-(Code(0xA395EB, 1) << 16 | 0x8000));
             if (E->@base.y_pos >= E->elevat_var_A)
             {
                 Elevator_Func_4();
@@ -666,7 +669,7 @@ public static unsafe partial class GameCode
         }
         elevator_status = 0;
         elevator_flags = 0;
-        QueueSfx3_Max6(0x25);
+        QueueSfx3_Max6(Code(0xA395FE, 0x25));
         E->@base.y_pos = E->elevat_var_A;
         CallSomeSamusCode(0xB);
         Elevator_Func_4();
@@ -1410,7 +1413,7 @@ public static unsafe partial class GameCode
             goto LABEL_7;
         if ((random_enemy_counter & 7) == 7 && !Sign16(samus_health - 30))
             QueueSfx3_Max6(0x2D);
-        if (!!Sign16(E->mochtr_var_20 - 80))
+        if (!!Sign16(E->mochtr_var_20 - Code(0xA3A98E, 80)))
             goto end_1;
         E->mochtr_var_20 = 0;
         LABEL_7:
@@ -2171,7 +2174,7 @@ public static unsafe partial class GameCode
     public static void Skree_Func_1()  // 0xA3C6D5
     {
         Enemy_Skree* E = Get_Skree(cur_enemy_index);
-        if (abs16((ushort)(E->@base.x_pos - samus_x_pos)) < 0x30)
+        if (abs16((ushort)(E->@base.x_pos - samus_x_pos)) < Code(0xA3C6E5, 0x30))
         {
             ++E->skree_var_C;
             Skree_Func_5();
@@ -2188,7 +2191,7 @@ public static unsafe partial class GameCode
             ++E->skree_var_C;
             Skree_Func_5();
             E->skree_var_B = Low(Fn.Skree_Func_3);
-            QueueSfx2_Max6(0x5B);
+            QueueSfx2_Max6(Code(0xA3C70E, 0x5B));
         }
     }
 
@@ -2203,12 +2206,12 @@ public static unsafe partial class GameCode
             E->@base.instruction_timer = 1;
             E->@base.timer = 0;
             E->skree_var_B = Low(Fn.Skree_Func_4);
-            QueueSfx2_Max6(0x5C);
+            QueueSfx2_Max6(Code(0xA3C777, 0x5C));
         }
         else
         {
             E->@base.y_pos += 6;
-            E->@base.x_pos += (ushort)((short)(E->@base.x_pos - samus_x_pos) >= 0 ? -1 : 1);
+            E->@base.x_pos += (ushort)((short)(E->@base.x_pos - samus_x_pos) >= 0 ? (short)Code(0xA3C753, 65535) : 1);
         }
     }
 
@@ -3074,7 +3077,7 @@ public static unsafe partial class GameCode
     public static void FireZoomer_Func_1(ushort k)  // 0xA3E6C8
     {
         Enemy_FireZoomer* E = Get_FireZoomer(k);
-        if (earthquake_timer == 30 && earthquake_type == 20)
+        if (earthquake_timer == Code(0xA3E6CB, 30) && earthquake_type == Code(0xA3E6D3, 20))
         {
             E->fzr_var_03 = E->fzr_var_F;
             E->fzr_var_F = Low(Fn.FireZoomer_Func_2);

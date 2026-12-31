@@ -10,7 +10,8 @@ In the order they are planned. What is done is in the README's table.
 - [x] The controller moves in the launcher (`ui/pad.js`), with a keyboard on the screen for names. To try with a real one
 - [x] An icon, for the launcher and the game (`tools/Icon/icon.py`)
 - [x] A package to download (`tools/package.ps1`, a .zip), and updates by the launcher (`Model/Updates.cs`)
-- [ ] Where the releases will be: then `UpdateAddress` in `Release.props`. Until then the launcher never looks for one
+- [x] Where the releases will be: GitHub, `UpdateAddress` in `Release.props`
+- [ ] The first release there: until then the launcher looks and finds none
 - [ ] A catalogue of mods to browse, once there are mods to put in it
 
 ## 2. Achievements
@@ -82,11 +83,14 @@ In the order they seem worth it. Only what is ticked is begun.
 - [ ] L, R, Start and Select together: back to the choice of the game
 - [ ] Controllers that are not known: a page to teach their buttons; the game with the controller while another window is in front, as a choice
 - [ ] The Steam Deck: its keyboard, the launcher closed while the game runs
-- [x] Fans' patches (.ips, .ups, .bps) on a profile's game, one in each: what is data plays, the ROM's program does not, and the launcher says how much of it a
+- [x] Fans' patches (.ips, .ups, .bps) on a profile's game: what is data plays, the ROM's program does not, and the launcher says how much of it a
       patch changes. 24 hacks tried (`tools/PatchCheck`): each room entered and walked in
-- [ ] Several patches on one profile, in an order, each on or off
+- [x] Several patches on one profile, in an order, each on or off
 - [ ] Patches in .rar and .7z: unpacked by hand so far
-- [ ] The small programs that many hacks share, in C#: what `PatchCheck look` finds most often first
+- [x] The small programs that many hacks share, in C# (`Game/SharedCode.cs`), and the numbers in the game's program (`numbers` in
+      `tools/Translate/config.json`)
+- [ ] More of them: how much of the items was found, at the end; Kraid from the other side; the charge beam's and the drops' tables where hacks
+      moved them; the map's scrolling; the energy and the map drawn in another way
 - [ ] Music packs (MSU-1), translations of the game's texts
 - [ ] The MCP server for who makes mods: rooms, enemies and pictures looked at and changed
 

@@ -263,12 +263,40 @@ try
         File.WriteAllBytes(chosenFile, title);
         Check("from the button", (string?)Send("choosePatch", null)["patches"]?[0] == "chosen");
         state = Ask("patch", new { name = "chosen", fresh = false });
-        Check("in the place of the first, which is kept aside", (string?)state["patch"]?["name"] == "chosen" && Directory.GetFiles(there).Length == 2 && Directory.GetDirectories(Folders.Deleted).Length == away + 3);
+        string[] Names() => [.. state["patches"]!.AsArray().Select(p => (string)p!["name"]!)];
+        byte First() => Norforge.GameAssets.Load(Path.Combine(there, "supermetroid_assets.dat")).MakeImage()[0xD9402];
+        Check("after the first, both played", (string?)state["patch"]?["name"] == "Pink suit + chosen" && Names().SequenceEqual(["Pink suit", "chosen"]) && Directory.GetFiles(there).Length == 4);
+        Dropped("Red suit.ips", Data(Ips((0xD9402, [0x55, 0x7C]))));
+        state = Ask("patch", new { name = "Red suit", fresh = false });
+        Check("what the third takes from the first", (string?)state["patches"]![2]!["over"]![0]!["name"] == "Pink suit" && (string?)state["patches"]![2]!["over"]![0]!["parts"]![0] == "SamusLook" && First() == 0x55);
+        state = Ask("movePatch", new { name = "Red suit", by = -1 });
+        state = Ask("movePatch", new { name = "Red suit", by = -1 });
+        Check("before it: now the other is played", Names().SequenceEqual(["Red suit", "Pink suit", "chosen"]) && First() == 0x1F);
+        state = Ask("movePatch", new { name = "Red suit", by = -1 });
+        Check("no further up", Names()[0] == "Red suit");
+        state = Ask("turnPatch", new { name = "Pink suit", on = false });
+        Check("off: the first is played, and what it does is still told", First() == 0x55 && !(bool)state["patches"]![1]!["on"]! && (string?)state["patches"]![1]!["about"]?["changed"]![0] == "SamusLook" && (string?)state["patch"]?["name"] == "Red suit + chosen");
+        // The game itself: the data it plays is of those that are on, though somebody else changed the list
+        string problem;
+        var list = Norforge.PlayerAssets.PatchesOf(Path.Combine(Folders.Profiles, mine));
+        Norforge.PlayerAssets.SavePatches(Path.Combine(Folders.Profiles, mine), list.Select(p => p with { On = p.Name == "Pink suit" }));
+        Check("the game makes its data again if it is of others", Norforge.PlayerAssets.Get(folder, Path.Combine(Folders.Profiles, mine), null, out problem)?.Patch?.Name == "Pink suit" && First() == 0x1F);
+        Norforge.PlayerAssets.SavePatches(Path.Combine(Folders.Profiles, mine), list);
+        File.Delete(Path.Combine(there, "patches.json"));
+        Check("without a list, all are on", Norforge.PlayerAssets.Get(folder, Path.Combine(Folders.Profiles, mine), null, out problem)?.Patch?.Name == "Pink suit + Red suit + chosen");
+        Norforge.PlayerAssets.SavePatches(Path.Combine(Folders.Profiles, mine), list);
+        foreach (string name in Names())
+            state = Ask("turnPatch", new { name, on = false });
+        Check("all off: the original game, and the patches are kept", state["patch"] == null && Names().Length == 3 && Norforge.PlayerAssets.Get(folder, Path.Combine(Folders.Profiles, mine), null, out problem) is { Patch: null });
+        state = Ask("turnPatch", new { name = "Red suit", on = true });
+        state = Ask("removePatch", new { name = "Red suit" });
+        Check("one removed, kept aside", Names().SequenceEqual(["Pink suit", "chosen"]) && Directory.GetFiles(Folders.Deleted).Any(f => f.EndsWith("Red suit.ips")));
+        state = Ask("removePatch", new { name = "Pink suit" });
         Refused("a damaged one", "drop", new { name = "x.zip", data = Data([.. "PK\u0003\u0004"u8, 1, 2, 3]) });
         Refused("a file that is none", "drop", new { name = "x.ips", data = Data([1, 2, 3]) });
-        state = Ask("removePatch");
+        state = Ask("removePatch", new { name = "chosen" });
         Check("removed", state["patch"] == null && !Directory.Exists(there));
-        Refused("twice", "removePatch");
+        Refused("twice", "removePatch", new { name = "chosen" });
         Check("a .zip with no patch is asked about as a mod", (string?)Dropped("m.zip", Zip(("MyMod.dll", File.ReadAllBytes(light))))["what"] == "mod" && !Directory.Exists(Path.Combine(Folders.Mods, "MyMod")));
         chosenFile = rom;
     }

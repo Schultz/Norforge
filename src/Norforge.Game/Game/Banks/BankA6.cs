@@ -1234,7 +1234,7 @@ public static unsafe partial class GameCode
                 E->cry_var_22 = 64;
                 E->cry_var_23 = 224;
                 E->cry_var_10 = 2;
-                E->cry_var_1C = 120;
+                E->cry_var_1C = Code(0xA6A1C0, 120);
                 WriteColorsToTargetPalette(0xa6, 0x140, addr_word_A6E1CF, 0x20);
                 ushort v3 = 0;
                 v4 = 15;
@@ -1602,7 +1602,7 @@ public static unsafe partial class GameCode
             E->cry_var_A = Low(Fn.Ridley_Func_44);
             Ridley_Func_44();
         }
-        else if (Sign16(samus_health - 30))
+        else if (Sign16(samus_health - Code(0xA6A6F4, 30)))
         {
             E->cry_var_01 = 0;
             E->cry_var_A = Low(Fn.CeresRidley_Func_22);
@@ -1845,12 +1845,12 @@ public static unsafe partial class GameCode
         ushort cry_var_33 = E->cry_var_33;
         E->cry_var_33 = (ushort)(cry_var_33 + 2);
         if (cry_var_33 == 0)
-            QueueSfx2_Max6(0x4E);
+            QueueSfx2_Max6(Code(0xA6AACD, 0x4E));
         if (cry_var_33 == 208)
         {
             Samus_SetPushedOutOfCeresRidley();
             earthquake_type = 35;
-            earthquake_timer = 64;
+            earthquake_timer = Code(0xA6AAE3, 64);
         }
         int v2 = cry_var_33 >> 1;
         if (g_word_A6AE4D[v2] == 0xFFFF)
@@ -2511,7 +2511,7 @@ public static unsafe partial class GameCode
     public static void Ridley_Func_32()  // 0xA6BA85
     {
         Enemy_Ridley* E = Get_Ridley(0);
-        if (Sign16(E->ridley_var_25 - 10))
+        if (Sign16(E->ridley_var_25 - Code(0xA6BA89, 10)))
         {
             if (power_bomb_flag != 0)
             {
@@ -2934,8 +2934,8 @@ public static unsafe partial class GameCode
             ++E->ridley_var_F;
             ++E->ridley_var_F;
             Ridley_Func_59();
-            E->ridley_var_E = 128;
-            QueueMusic_Delayed8(7);
+            E->ridley_var_E = Code(0xA6C0AD, 128);
+            QueueMusic_Delayed8(Code(0xA6C0B3, 7));
         }
     }
 
@@ -4911,7 +4911,7 @@ public static unsafe partial class GameCode
     public static ushort* CeresDoor_Instr_6(ushort k, ushort* jp)  // 0xA6F63E
     {
         Enemy_CeresDoor* E = Get_CeresDoor(k);
-        if (abs16((ushort)(E->@base.x_pos - samus_x_pos)) >= 0x30 || abs16((ushort)(E->@base.y_pos - samus_y_pos)) >= 0x30)
+        if (abs16((ushort)(E->@base.x_pos - samus_x_pos)) >= Code(0xA6F64B, 0x30) || abs16((ushort)(E->@base.y_pos - samus_y_pos)) >= Code(0xA6F65D, 0x30))
             return (ushort*)(nuint)(*jp);
         else
             return jp + 1;
@@ -4981,7 +4981,7 @@ public static unsafe partial class GameCode
 
     public static ushort* CeresDoor_Instr_7(ushort k, ushort* jp)  // 0xA6F6BD
     {
-        QueueSfx3_Max6(0x2C);
+        QueueSfx3_Max6(Code(0xA6F6BD, 0x2C));
         return jp;
     }
 

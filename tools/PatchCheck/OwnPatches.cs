@@ -51,6 +51,22 @@ internal static class OwnPatches
         That("the fourth megabyte is there", moved.MakeImage().AsSpan(0x300000, 0x8000).SequenceEqual(rom.AsSpan(level, 0x8000)));
         That("a room with a program of its own is told", Make(Changed((0x8F0000 | state + 18, [0x00, 0xF0]))) is { RoomsChanged: 1, RoomsLacking: 1 });
 
+        // Several: each is a patch for the original, or one for the game with those before it
+        byte[] red = Changed((0x9B9402, [0x1F, 0x00, 0x1F, 0x00])), blue = Changed((0x9B9404, [0x00, 0x7C]), (0x909EB9, [0x09, 0x00])), both = [.. blue];
+        new byte[] { 0x1F, 0x00 }.CopyTo(both, Place(0x9B9402));
+        PatchFile first = new("Red", Ips(rom, red)), second = new("Blue", Bps(rom, blue)), third = new("On both", Bps(both, Changed((0x9B9402, [0x1F, 0x00, 0x00, 0x7C, 0x55]), (0x909EB9, [0x09, 0x00]))));
+        GameAssets together = PatchedGame.Make(original, [first, second]), other = PatchedGame.Make(original, [second, first]);
+        That("two together: where both change the same, the later one", together.MakeImage().AsSpan(0, rom.Length).SequenceEqual(both) && other.MakeImage()[Place(0x9B9404)] == 0x1F && other.MakeImage()[Place(0x909EB9)] == 9);
+        That("what each does, and what it takes from the other", together.Patch is { Name: "Red + Blue", Layers: [{ Alone: { Name: "Red", Changed: [GamePart.SamusLook] }, Over: [] },
+            { Alone: { Name: "Blue", Changed: [GamePart.SamusLook, GamePart.SamusMoves] }, Over: [{ Name: "Red", Parts: [GamePart.SamusLook] }] }] });
+        That("one made for the game with those before", PatchedGame.Make(original, [first, second, third]).MakeImage()[Place(0x9B9406)] == 0x55);
+        Refused("without them", () => PatchedGame.Make(original, [third]));
+        Refused("before them", () => PatchedGame.Make(original, [third, first, second]));
+        That("the order is in the stamp", together.PatchStamp == PatchedGame.Stamp([first, second]) && together.PatchStamp != other.PatchStamp);
+        // Small tweaks from an assembler: whole instructions, that are in part the ROM's own
+        byte[] tweak = [.. "PATCH"u8, 0x01, 0x1F, 0x29, 0, 3, 0xA9, rom[0x11F29 + 1], rom[0x11F29 + 2], .. "EOF"u8];
+        That("a small one from an assembler is not moved", RomPatch.Apply(rom, tweak)[0x11F29] == 0xA9);
+
         string file = Path.GetTempFileName();
         try
         {

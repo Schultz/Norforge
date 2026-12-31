@@ -372,7 +372,8 @@ public static unsafe partial class GameCode
 
     public static byte* PlmInstr_CallFunction(byte* plmp, ushort k)  // 0x84870B
     {
-        CallPlmInstrFunc(Load24((LongPtr*)plmp));
+        if (!SharedCode.Has(HackRule.PlmCallsNothing))
+            CallPlmInstrFunc(Load24((LongPtr*)plmp));
         return plmp + 3;
     }
 
@@ -732,6 +733,8 @@ public static unsafe partial class GameCode
             music_queue_delay[v3] = 0;
         }
         music_queue_read_pos = music_queue_write_pos;
+        if (SharedCode.Has(HackRule.SoundsStopAtPickup))
+            CancelSoundEffects();
         music_timer = 0;
         music_entry = 0;
         QueueMusic_Delayed8(plmp[0]);
@@ -866,7 +869,7 @@ public static unsafe partial class GameCode
         if (r == 2)
             return (byte*)(nuint)(Word(plmp));
         SpawnEprojWithRoomGfx(addr_kEproj_SaveStationElectricity, 0);
-        load_station_index = (ushort)(plm_room_arguments[plm_id >> 1] & 7);
+        load_station_index = (ushort)(plm_room_arguments[plm_id >> 1] & Code(0x848D0C, 7));
         PrepareBitAccess(load_station_index);
         used_save_stations_and_elevators[2 * area_index] |= (byte)bitmask;
         SaveToSram(selected_save_slot);
@@ -1278,7 +1281,7 @@ public static unsafe partial class GameCode
 
     public static byte* PlmInstr_DealDamage_2(byte* plmp, ushort k)  // 0x84AC9D
     {
-        samus_periodic_damage += 2;
+        samus_periodic_damage += Code(0x84ACAA, 2);
         return plmp;
     }
 
@@ -1907,7 +1910,7 @@ public static unsafe partial class GameCode
             *(ushort*)scrolls = 257;
             *(ushort*)&scrolls[2] = 257;
         }
-        if (samus_x_pos > 0x348)
+        if (samus_x_pos > Code(0x84B8C3, 0x348))
         {
             SetEventHappened(0xD);
             plm_header_ptr[k >> 1] = 0;
@@ -1999,7 +2002,7 @@ public static unsafe partial class GameCode
 
     public static byte* PlmInstr_JumpIfSamusHasNoBombs(byte* plmp, ushort k)  // 0x84BA6F
     {
-        if ((collected_items & 0x1000) != 0)
+        if ((collected_items & Code(0x84BA72, 0x1000)) != 0)
             return plmp + 2;
         else
             return (byte*)(nuint)(Word(plmp));
@@ -2433,7 +2436,7 @@ public static unsafe partial class GameCode
 
     public static byte PlmSetup_Door_Blue(ushort j)  // 0x84C7BB
     {
-        if (!Sign16(projectile_index) && (projectile_type[projectile_index >> 1] & 0xF00) == 768)
+        if (!SharedCode.Has(HackRule.PowerBombsOpenBlueDoors) && !Sign16(projectile_index) && (projectile_type[projectile_index >> 1] & 0xF00) == 768)
             plm_header_ptr[j >> 1] = 0;
         else
         {
@@ -2594,7 +2597,7 @@ public static unsafe partial class GameCode
     {
         short v1;
         v1 = (short)(projectile_type[projectile_index >> 1] & 0xF00);
-        if (v1 == 1280)
+        if (v1 == Code(0x84CF70, 1280))
             plm_instr_list_ptrs[j >> 1] = addr_kPlmInstrList_C922;
         else if (v1 == 512)
         {
@@ -2611,7 +2614,7 @@ public static unsafe partial class GameCode
 
     public static byte PlmSetup_D08C_CrumbleBlock(ushort j)  // 0x84CFA0
     {
-        if ((projectile_type[projectile_index >> 1] & 0xF00) != 1280)
+        if ((projectile_type[projectile_index >> 1] & 0xF00) != Code(0x84CFA9, 1280))
             plm_header_ptr[j >> 1] = 0;
         return 0;
     }
@@ -2662,14 +2665,14 @@ public static unsafe partial class GameCode
 
     public static byte* PlmInstr_FxBaseYPos_0x2D2(byte* plmp, ushort k)  // 0x84D155
     {
-        fx_base_y_pos = 722;
+        fx_base_y_pos = Code(0x84D155, 722);
         return plmp;
     }
 
     public static void PlmPreInstr_DeletePlmAndSpawnTriggerIfBlockDestroyed(ushort k)  // 0x84D15C
     {
         ushort prod = (ushort)(8 * (byte)room_width_in_blocks);
-        ushort v1 = (ushort)(2 * (prod + 4));
+        ushort v1 = (ushort)(2 * (prod + Code8(0x84D16A, 4)));
         if (level_data[v1 >> 1] == 255)
         {
             WriteLevelDataBlockTypeAndBts(v1, 0xB083);
@@ -2679,7 +2682,7 @@ public static unsafe partial class GameCode
 
     public static byte PlmSetup_D6DA_LowerNorfairChozoHandTrigger(ushort j)  // 0x84D18F
     {
-        if ((collected_items & 0x200) != 0 && (samus_collision_direction & 0xF) == 3 && (samus_pose == kPose_1D_FaceR_Morphball_Ground || samus_pose == kPose_79_FaceR_Springball_Ground || samus_pose == kPose_7A_FaceL_Springball_Ground))
+        if ((collected_items & Code(0x84D192, 0x200)) != 0 && (samus_collision_direction & 0xF) == 3 && (samus_pose == kPose_1D_FaceR_Morphball_Ground || samus_pose == kPose_79_FaceR_Springball_Ground || samus_pose == kPose_7A_FaceL_Springball_Ground))
         {
             SetEventHappened(0xC);
             enemy_data[0].parameter_1 = 1;
@@ -2726,7 +2729,7 @@ public static unsafe partial class GameCode
 
     public static void PlmPreInstr_WakePlmIfSamusHasBombs(ushort k)  // 0x84D33B
     {
-        if ((collected_items & 0x1000) != 0)
+        if ((collected_items & Code(0x84D33E, 0x1000)) != 0)
         {
             int v1 = k >> 1;
             plm_instruction_timer[v1] = 1;
@@ -2905,7 +2908,7 @@ public static unsafe partial class GameCode
     public static byte* PlmInstr_ShootEyeDoorProjectileWithProjectileArg(byte* plmp, ushort k)  // 0x84D77A
     {
         SpawnEprojWithRoomGfx(addr_kEproj_EyeDoorProjectile, Word(plmp));
-        QueueSfx2_Max6(0x4C);
+        QueueSfx2_Max6(Code(0x84D785, 0x4C));
         return plmp + 2;
     }
 

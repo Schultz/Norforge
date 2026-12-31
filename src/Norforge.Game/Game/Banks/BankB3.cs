@@ -129,7 +129,7 @@ public static unsafe partial class GameCode
             Enemy_PipeBug* PipeBug = Get_PipeBug(k);
             ushort a = GetSamusEnemyDelta_X(k);
             PipeBug->pbg_var_A = (ushort)(PipeBug->pbg_var_A & 0x7fff | a & 0x8000);
-            if (abs16((ushort)(PipeBug->@base.x_pos - samus_x_pos)) < 0x40)
+            if (abs16((ushort)(PipeBug->@base.x_pos - samus_x_pos)) < Code(0xB388B4, 0x40))
             {
                 PipeBug->pbg_var_F = Low(Fn.BrinstarPipeBug_PreInstr_3);
                 PipeBug->@base.properties &= 0xfeff;
@@ -306,11 +306,11 @@ public static unsafe partial class GameCode
         Get_PipeBug(k + 128)->pbg_var_A = Low(Fn.NorfairPipeBug_Func_4);
         Get_PipeBug(k + 192)->pbg_var_A = Low(Fn.NorfairPipeBug_Func_4);
         Get_PipeBug(k + 256)->pbg_var_A = Low(Fn.NorfairPipeBug_Func_4);
-        Get_PipeBug(k)->pbg_var_02 = 104;
-        Get_PipeBug(k + 64)->pbg_var_02 = 96;
-        Get_PipeBug(k + 128)->pbg_var_02 = 88;
-        Get_PipeBug(k + 192)->pbg_var_02 = 112;
-        Get_PipeBug(k + 256)->pbg_var_02 = 120;
+        Get_PipeBug(k)->pbg_var_02 = Code(0xB38C64, 104);
+        Get_PipeBug(k + 64)->pbg_var_02 = Code(0xB38C6B, 96);
+        Get_PipeBug(k + 128)->pbg_var_02 = Code(0xB38C72, 88);
+        Get_PipeBug(k + 192)->pbg_var_02 = Code(0xB38C79, 112);
+        Get_PipeBug(k + 256)->pbg_var_02 = Code(0xB38C80, 120);
         Get_PipeBug(k)->pbg_var_F = Low(Fn.NorfairPipeBug_Func_5);
         Get_PipeBug(k + 64)->pbg_var_F = Low(Fn.NorfairPipeBug_Func_6);
         Get_PipeBug(k + 128)->pbg_var_F = Low(Fn.NorfairPipeBug_Func_7);
@@ -794,7 +794,7 @@ public static unsafe partial class GameCode
             E->botwoon_var_D = Low(Fn.Botwoon_Func_6);
             E->botwoon_var_E = Low(Fn.Botwoon_Func_19);
             E->botwoon_var_F = Low(Fn.Botwoon_Func_26);
-            E->botwoon_var_20 = 256;
+            E->botwoon_var_20 = Code(0xB395E7, 256);
             E->botwoon_var_38 = g_word_B394BB[0];
             E->botwoon_var_C = g_word_B394BB[1];
             E->botwoon_var_33 = 1;

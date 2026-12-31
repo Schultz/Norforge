@@ -648,8 +648,54 @@ public static unsafe partial class Cinematic
         Nmi.EnableNMI();
         SpawnSprite(Stars, 0);
         SetFunction(Fn.CinematicFunction_Intro_Func55);
+        if (StartsAfterCeres())
+            return;
         Sound.QueueMusic_Delayed8(0xFF2D);
         Sound.QueueMusic(5, delay: 14);
+    }
+
+    /// <summary>Many hacks have no Ceres. False: this is not one of them.</summary>
+    private static bool StartsAfterCeres()
+    {
+        bool flight = SharedCode.Has(HackRule.FlyToZebes);
+        if (flight || SharedCode.Has(HackRule.StartAtZebes))
+        {
+            // On with the flight from Ceres to Zebes, or with its end
+            SetFunction(flight ? Fn.CinematicFunction_Intro_Func77 : Fn.CinematicFunction_Intro_Func95);
+            game_state = 34;
+            loading_game_state = 34;
+            SetBossesOfStart(flight ? 0x8BA613u : 0x8BBDD2);
+            if (flight)
+            {
+                Sound.QueueMusic_Delayed8(0xFF2D);
+                Sound.QueueMusic(5, delay: RomWord(0x8B, 0xBDDD));
+            }
+            return true;
+        }
+        if (!SharedCode.Has(HackRule.StartAtShip))
+            return false;
+        SetBossesOfStart(0x8BA616);
+        game_state = 31;
+        screen_fade_delay = 0;
+        screen_fade_counter = 0;
+        // As when the ship has saved the game
+        loading_game_state = 5;
+        *(ushort*)used_save_stations_and_elevators |= 1;
+        load_station_index = 0;
+        SaveFile.SaveToSram(selected_save_slot);
+        return true;
+    }
+
+    /// <summary>The bosses that a hack says are dead already, as its program has it here.</summary>
+    private static void SetBossesOfStart(uint at)
+    {
+        byte* program = RomPtr(at);
+        if (program[0] != 0xA9)
+            japanese_text_flag = 0;   // the one that has this in its place
+        else if (program[3] == 0x8F)
+            *(ushort*)(g_ram + 0xD82E) = Word(program + 1);
+        else
+            GameCode.SetBossBitForCurArea(Word(program + 1));
     }
 
     /// <summary>Nearer and nearer to the ship; then a flash, and Ceres.</summary>

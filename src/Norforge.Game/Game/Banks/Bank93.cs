@@ -79,8 +79,8 @@ public static unsafe partial class GameCode
             if ((v2 & 0x200) != 0)
             {
                 projectile_bomb_instruction_ptr[v1] = (ushort)(g_stru_938691.damages >> 16);
-                earthquake_type = 20;
-                earthquake_timer = 30;
+                earthquake_type = Code(0x938125, 20);
+                earthquake_timer = Code(0x93812B, 30);
             }
             else
                 projectile_bomb_instruction_ptr[v1] = *(Ptr(ref g_stru_938679.instr_ptr) + 1);
@@ -195,7 +195,7 @@ public static unsafe partial class GameCode
             ushort v2;
             ushort v3;
             v2 = projectile_type[v1];
-            if ((v2 & (kProjectileType_TypeMask | 0x10)) != 0)
+            if (SharedCode.Has(HackRule.SteadyShots) || (v2 & (kProjectileType_TypeMask | 0x10)) != 0)
             {
                 if (!Sign16((v2 & 0xF00) - 768))
                     goto LABEL_25;

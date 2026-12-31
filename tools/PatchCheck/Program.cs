@@ -9,6 +9,9 @@ if (args.Length < 1)
 {
     Console.WriteLine("""
         PatchCheck <supermetroid_assets.dat>                        checks with patches of its own
+        PatchCheck <supermetroid_assets.dat> programs               the small programs that many hacks share, each played
+        PatchCheck <supermetroid_assets.dat> begins <patch>         a new game with it, to where Samus can move
+        PatchCheck <supermetroid_assets.dat> stack <patch>...       these together, in this order: what each takes from those before
         PatchCheck <supermetroid_assets.dat> look <patch>...        what is told of these (.ips, .ups, .bps, or a .zip with some)
         PatchCheck <supermetroid_assets.dat> make <patch> <to.dat>  the game's data with this one
         PatchCheck <supermetroid_assets.dat> rooms [patch]          a moment in each room that a door leads to
@@ -19,6 +22,17 @@ GameAssets original = GameAssets.Load(args[0]);
 switch (args.Skip(1).ToArray())
 {
     case []: return OwnPatches.Check(original);
+    case ["programs"]: return SharedPrograms.Check(args[0], original);
+    case ["begins", var which]:
+        if (File.Exists(which))
+            SharedPrograms.Begins(PatchedGame.Make(original, Patches(which).Last().Patch, which));
+        else
+            SharedPrograms.Begins(original, which);
+        return 0;
+    case ["stack", .. var files]:
+        foreach (PatchLayer layer in PatchedGame.Make(original, [.. files.Select(f => new PatchFile(Path.GetFileNameWithoutExtension(f), Patches(f).Last().Patch))]).Patch!.Layers!)
+            Console.WriteLine($"{layer.Alone.Name}: {string.Join(", ", layer.Alone.Changed)}{string.Concat(layer.Over.Select(o => $"\n    over {o.Name}: {string.Join(", ", o.Parts)}"))}");
+        return 0;
     case ["look", .. var files]:
         foreach (string file in files)
             foreach (var (name, patch) in Patches(file))

@@ -19,9 +19,13 @@ public sealed class GameAssets
     /// <param name="Packed">Where the ROM has each unpacked thing: the game asks for them by these addresses.</param>
     /// <param name="Sound">The same for the blocks for the sound chip.</param>
     /// <param name="RomHash">The MD5 of the ROM without a copier's header: how RetroAchievements knows the game.</param>
-    /// <param name="Patch">What is known of the patch it was made with; null: none.</param>
+    /// <param name="Patch">What is known of the patches it was made with; null: none.</param>
+    /// <param name="PatchStamp"><see cref="PatchedGame.Stamp"/> of them.</param>
+    /// <param name="Numbers"><see cref="GameAssets.Numbers"/>.</param>
     private sealed record Index(int Version, string RomHash, SortedDictionary<string, string> Packed, SortedDictionary<string, string> Sound,
-        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] PatchInfo? Patch = null);
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] PatchInfo? Patch = null,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] string? PatchStamp = null,
+        [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] SortedDictionary<string, ushort>? Numbers = null);
 
     private readonly SortedDictionary<string, byte[]> _files;
     private readonly Dictionary<uint, string> _packed, _sound;
@@ -31,8 +35,12 @@ public sealed class GameAssets
 
     public string RomHash { get; }
 
-    /// <summary>The patch on the player's ROM that this data was made with (<see cref="PatchedGame"/>); null: the original game.</summary>
+    /// <summary>The patches on the player's ROM that this data was made with (<see cref="PatchedGame"/>); null: the original game.</summary>
     public PatchInfo? Patch { get; internal set; }
+    internal string? PatchStamp { get; set; }
+
+    /// <summary>The numbers in the game's program that the patches change, by their instructions' addresses: <see cref="SuperMetroid.Rtl.Code"/>. Null: none.</summary>
+    internal Dictionary<uint, ushort>? Numbers { get; set; }
 
     public IEnumerable<string> Names => _files.Keys;
 
@@ -94,6 +102,13 @@ public sealed class GameAssets
         return ReadIndex(zip).Patch;
     }
 
+    /// <summary>Which patches it was made with; null: none. As <see cref="PatchOf"/>.</summary>
+    public static string? StampOf(string path)
+    {
+        using ZipArchive zip = ZipFile.OpenRead(path);
+        return ReadIndex(zip).PatchStamp;
+    }
+
     public static GameAssets Load(string path)
     {
         using ZipArchive zip = ZipFile.OpenRead(path);
@@ -108,7 +123,12 @@ public sealed class GameAssets
             stream.ReadExactly(data);
             files[Path.ChangeExtension(entry.FullName, null)] = data;
         }
-        return new(index.RomHash, files, ByAddress(index.Packed), ByAddress(index.Sound)) { Patch = index.Patch };
+        return new(index.RomHash, files, ByAddress(index.Packed), ByAddress(index.Sound))
+        {
+            Patch = index.Patch,
+            PatchStamp = index.PatchStamp,
+            Numbers = index.Numbers?.ToDictionary(p => Convert.ToUInt32(p.Key, 16), p => p.Value),
+        };
 
         static Dictionary<uint, string> ByAddress(SortedDictionary<string, string> from) => from.ToDictionary(p => Convert.ToUInt32(p.Key, 16), p => p.Value);
     }
@@ -127,7 +147,8 @@ public sealed class GameAssets
         using (var zip = new ZipArchive(file, ZipArchiveMode.Create))
         {
             using (Stream stream = NewEntry(zip, IndexName))
-                JsonSerializer.Serialize(stream, new Index(Version, RomHash, ByText(_packed), ByText(_sound), Patch), new JsonSerializerOptions { WriteIndented = true });
+                JsonSerializer.Serialize(stream, new Index(Version, RomHash, ByText(_packed), ByText(_sound), Patch, PatchStamp,
+                    Numbers == null ? null : new(Numbers.ToDictionary(p => $"{p.Key:X6}", p => p.Value))), new JsonSerializerOptions { WriteIndented = true });
             foreach (var (name, data) in _files)
             {
                 using Stream stream = NewEntry(zip, name + ".bin");

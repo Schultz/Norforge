@@ -59,6 +59,13 @@ public static unsafe class Rtl
     /// <summary>Which function of a table. A patch's data can ask for one that only its own program has: the first is taken then.</summary>
     public static int Within(int i, int count) =>
         (uint)i < (uint)count ? i : Assets?.Patch != null ? 0 : throw new IndexOutOfRangeException($"There is no function {i} in a table of {count}");
+    /// <summary>
+    /// A number in the game's program, by its instruction's address. A patch that changes the number, and nothing else there, has its own:
+    /// <see cref="GameAssets.Numbers"/>.
+    /// </summary>
+    /// <param name="usual">The original's.</param>
+    public static ushort Code(uint at, ushort usual) => Assets?.Numbers is { } its && its.TryGetValue(at, out ushort number) ? number : usual;
+    public static byte Code8(uint at, byte usual) => (byte)Code(at, usual);
     public static ushort RomWord(int bank, int address) => Word(RomPtr(bank, (ushort)address));
 
     /// <summary>The 16-bit address of a place in memory.</summary>

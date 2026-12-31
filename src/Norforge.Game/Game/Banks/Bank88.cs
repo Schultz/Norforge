@@ -749,7 +749,7 @@ public static unsafe partial class GameCode
             if (!Sign16(demo_input - 11))
             {
                 demo_input_new = 0;
-                demo_input = 10;
+                demo_input = Code(0x888799, 10);
                 ++demo_input_pre_instr;
             }
             CalculateXrayHdmaTable();
@@ -1957,7 +1957,7 @@ public static unsafe partial class GameCode
         {
             if (--fireflea_flashing_timer == 0)
             {
-                fireflea_flashing_timer = 6;
+                fireflea_flashing_timer = Code(0x88B0D5, 6);
                 if (Sign16(fireflea_darkness_level - 10))
                 {
                     v1 = (ushort)(fireflea_flashing_index + 1);
@@ -2661,12 +2661,12 @@ public static unsafe partial class GameCode
 
     public static void HdmaobjPreInstr_HazeColorMathSubscreen_CeresRidleyAlive(ushort k)  // 0x88DE10
     {
-        sub_88DE18(k, 0x80);
+        sub_88DE18(k, Code(0x88DE10, 0x80));
     }
 
     public static void HdmaobjPreInstr_HazeColorMathSubscreen_CeresRidleyDead(ushort k)  // 0x88DE15
     {
-        sub_88DE18(k, 0x20);
+        sub_88DE18(k, Code(0x88DE15, 0x20));
     }
 
     public static void sub_88DE18(ushort k, ushort a)  // 0x88DE18

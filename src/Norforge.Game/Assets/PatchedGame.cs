@@ -1,23 +1,39 @@
 using System.Reflection;
 using System.Security.Cryptography;
+using System.Text;
+using System.Text.Json.Serialization;
 using Norforge.SuperMetroid;
 
 namespace Norforge;
 
 /// <summary>What of the game a patch can change that Norforge plays.</summary>
-public enum GamePart { Rooms, RoomLook, SamusLook, SamusMoves, Weapons, Items, Enemies, Music, Texts, Map, Story }
+public enum GamePart { Rooms, RoomLook, SamusLook, SamusMoves, Weapons, Items, Enemies, Music, Texts, Map, Story, Rules }
 
-/// <summary>What a patch does, kept with the data made of it.</summary>
+/// <summary>What a patch does, or several together, kept with the data made of it.</summary>
 /// <param name="Changed">What of it is played.</param>
 /// <param name="Rooms">All that it has.</param>
 /// <param name="RoomsNew">Rooms that the original has not.</param>
 /// <param name="RoomsLacking">Rooms with something that needs the patch's own program: it is not there, or does nothing.</param>
-/// <param name="Program">How many bytes of the game's program it changes: not played.</param>
-public sealed record PatchInfo(string Name, GamePart[] Changed, int Rooms, int RoomsChanged, int RoomsNew, int RoomsLacking, int Program);
+/// <param name="Program">How many bytes of the game's program it changes that are not played.</param>
+/// <param name="Layers">Each patch, in their order; null: this is one of them.</param>
+public sealed record PatchInfo(string Name, GamePart[] Changed, int Rooms, int RoomsChanged, int RoomsNew, int RoomsLacking, int Program,
+    [property: JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)] PatchLayer[]? Layers = null);
+
+/// <param name="Alone">What it does by itself; of a patch made for a game with those before it: with them.</param>
+/// <param name="Over">What it takes from those before it.</param>
+public sealed record PatchLayer(PatchInfo Alone, PatchClash[] Over);
+
+/// <summary>Two patches change the same: the later one's is played.</summary>
+/// <param name="Parts">Empty: it is something of their own, that both put in the same place.</param>
+public sealed record PatchClash(string Name, GamePart[] Parts);
+
+/// <param name="Name">For the player.</param>
+public sealed record PatchFile(string Name, byte[] Data);
 
 /// <summary>
-/// The game's data with a patch on it. Norforge is the original's program in C#: it plays what a patch changes in the data, that it reads from the
-/// same places as the original, and never the patch's own program. <see cref="PatchInfo"/> tells which is which.
+/// The game's data with patches on it. Norforge is the original's program in C#: it plays what a patch changes in the data, that it reads from the
+/// same places as the original; of the patch's own program only what is in C# too: <see cref="SharedCode"/>, and the numbers of <see cref="Rtl.Code"/>.
+/// <see cref="PatchInfo"/> tells which is which.
 /// </summary>
 public static class PatchedGame
 {
@@ -36,33 +52,154 @@ public static class PatchedGame
     private static readonly Lazy<HashSet<uint>> s_functions = new(() =>
         [.. typeof(Fn).GetFields(BindingFlags.Public | BindingFlags.Static | BindingFlags.DeclaredOnly).Where(f => f.IsLiteral).Select(f => (uint)f.GetRawConstantValue()!)]);
 
+    private const int Title = 0x7FC0, TitleEnd = 0x7FE0;   // the ROM's name and sums: nobody reads them
+
+    public static GameAssets Make(GameAssets original, byte[] patch, string name) => Make(original, [new(name, patch)]);
+
     /// <param name="original">The data of the original game: the ROM is in it.</param>
-    /// <param name="name">The patch's, for the player.</param>
+    /// <param name="patches">Where two change the same, the later one's is played.</param>
     /// <exception cref="InvalidDataException">It cannot be played: what to tell the player.</exception>
-    public static GameAssets Make(GameAssets original, byte[] patch, string name)
+    public static GameAssets Make(GameAssets original, IReadOnlyList<PatchFile> patches)
     {
         byte[] rom = original.MakeImage()[..RomFile.Size];
         if (Convert.ToHexStringLower(SHA1.HashData(rom)) != RomFile.Sha1)
             throw new InvalidDataException("The game's own data is damaged. Close Norforge, delete supermetroid_assets.dat in its folder, and give your ROM again.");
-        byte[] made = RomPatch.Apply(rom, patch);
-        if (made.AsSpan().SequenceEqual(rom))
-            throw new InvalidDataException("This patch changes nothing in Super Metroid (Japan, USA).");
+        var layers = new List<(byte[] Alone, PatchClash[] Over)>();
+        byte[] made = Stack(rom, patches, layers), before = RomFile.Whole(rom);
         if (AssetBuilder.Rooms(RomFile.Whole(made), true).Count < 8)
-            throw new InvalidDataException("After this patch, the game's rooms cannot be read. It is for another game, damaged, or a hack made in a way that Norforge cannot play.");
+            throw new InvalidDataException(patches.Count == 1
+                ? "After this patch, the game's rooms cannot be read. It is for another game, damaged, or a hack made in a way that Norforge cannot play."
+                : "With these patches together, the game's rooms cannot be read. Turn one of them off.");
         GameAssets its = AssetBuilder.BuildPatched(made);
-        its.Patch = Look(original, its, RomFile.Whole(rom), RomFile.Whole(made), name);
-        if (its.Patch.Changed.Length == 0)
-            throw new InvalidDataException("This patch only changes the game's program. Norforge has a program of its own, so it would change nothing here. Look for a mod or an option that does the same.");
+        PatchInfo whole = Look(original, its, before, RomFile.Whole(made), string.Join(" + ", patches.Select(p => p.Name)));
+        PatchInfo[] alone = patches.Count == 1 ? [whole]
+            : [.. layers.AsParallel().AsOrdered().Select((l, i) => Look(original, AssetBuilder.BuildPatched(l.Alone), before, RomFile.Whole(l.Alone), patches[i].Name))];
+        if (Array.Find(alone, a => a.Changed.Length == 0) is { } nothing)
+            throw new InvalidDataException($"{(patches.Count == 1 ? "This patch" : nothing.Name)} only changes the game's program. Norforge has a program of its own, so it would change nothing here. Look for a mod or an option that does the same.");
+        its.Patch = whole with { Layers = [.. alone.Select((a, i) => new PatchLayer(a, layers[i].Over))] };
+        its.PatchStamp = Stamp(patches);
+        its.Numbers = Numbers(before, RomFile.Whole(made), SharedCode.In(RomFile.Whole(made)));
         return its;
+    }
+
+    /// <summary>The same for the same patches in the same order, made by a Norforge that plays as much of them.</summary>
+    public static string Stamp(IEnumerable<PatchFile> patches)
+    {
+        var all = new StringBuilder($"1 {CodeNumbers.All.Length}\n");
+        foreach (PatchFile patch in patches)
+            all.Append($"{Convert.ToHexString(SHA1.HashData(patch.Data))} {patch.Name}\n");
+        return Convert.ToHexStringLower(SHA1.HashData(Encoding.UTF8.GetBytes(all.ToString())));
+    }
+
+    /// <summary>What each patch changes in the original, one after the other: most are not made to be put on another.</summary>
+    /// <param name="layers">For each: the ROM that it makes by itself, and what it takes from those before.</param>
+    private static byte[] Stack(byte[] rom, IReadOnlyList<PatchFile> patches, List<(byte[], PatchClash[])> layers)
+    {
+        bool[] program = ProgramMap.Read();
+        byte[] made = [.. rom], owner = new byte[RomPatch.LargestRom];   // whose each byte is: 1, the first patch
+        for (int i = 0; i < patches.Count; i++)
+        {
+            byte[] its, on = rom;
+            try
+            {
+                its = RomPatch.Apply(rom, patches[i].Data);
+            }
+            catch (InvalidDataException e)
+            {
+                // One that says which ROM it is for may be made for a game with those before
+                try
+                {
+                    on = [.. made];
+                    its = i > 0 ? RomPatch.Apply(on, patches[i].Data) : throw new InvalidDataException();
+                }
+                catch (InvalidDataException)
+                {
+                    throw new InvalidDataException(patches.Count == 1 ? e.Message : $"{patches[i].Name}: {e.Message}");
+                }
+            }
+            if (its.AsSpan().SequenceEqual(on))
+                throw new InvalidDataException($"{(patches.Count == 1 ? "This patch" : patches[i].Name)} changes nothing in Super Metroid (Japan, USA).");
+            if (made.Length < its.Length)
+                Array.Resize(ref made, its.Length);
+            var over = new SortedDictionary<int, (SortedSet<GamePart> Parts, bool Any)>();
+            for (int at = 0; at < its.Length; at++)
+            {
+                if (at < on.Length ? its[at] == on[at] : its[at] == made[at] || its[at] is 0 or 0xFF && owner[at] != 0)
+                    continue;
+                if (on == rom && owner[at] != 0 && made[at] != its[at] && !(at < program.Length && program[at]) && at is < Title or >= TitleEnd)
+                {
+                    if (!over.TryGetValue(owner[at], out var clash))
+                        over[owner[at]] = clash = ([], true);
+                    if (PartAt(at) is { } part)
+                        clash.Parts.Add(part);
+                }
+                made[at] = its[at];
+                if (at < on.Length || its[at] is not (0 or 0xFF))
+                    owner[at] = (byte)(i + 1);
+            }
+            layers.Add((its, [.. over.Select(o => new PatchClash(patches[o.Key - 1].Name, [.. o.Value.Parts]))]));
+        }
+        return made;
+    }
+
+    private static GamePart? PartAt(int at)
+    {
+        if (at >= RomFile.Size)
+            return null;
+        foreach (var (from, to, part) in s_places)
+            if (at >= Offset(from) && at <= Offset(to))
+                return part;
+        return at < Offset(0xB98000) ? null : at < Offset(0xCF8000) ? GamePart.Rooms : GamePart.Music;
+    }
+
+    /// <summary>
+    /// The numbers in the game's program that are other ones now. Only where nothing else of that function is changed, but for what is in C# too:
+    /// half of what a hack does with it can be worse than nothing.
+    /// </summary>
+    private static Dictionary<uint, ushort> Numbers(byte[] before, byte[] after, List<(HackRule Rule, (int At, int Length)[] Places)> rules)
+    {
+        var numbers = new Dictionary<uint, ushort>();
+        bool[] known = Known(rules);
+        foreach (CodeNumber number in CodeNumbers.All)
+            known.AsSpan(Offset((int)number.At) + 1, number.Size).Fill(true);
+        foreach (CodeNumber number in CodeNumbers.All)
+        {
+            int at = Offset((int)number.At) + 1, value = number.Size == 1 ? after[at] : BitConverter.ToUInt16(after, at);
+            if (value == number.Usual)
+                continue;
+            bool whole = true;
+            for (int i = Offset((int)number.From); i < Offset((int)number.To) && whole; i++)
+                whole = before[i] == after[i] || known[i] || !s_program.Value[i];
+            if (whole)
+                numbers[number.At] = (ushort)value;
+        }
+        return numbers;
+    }
+
+    private static readonly Lazy<bool[]> s_program = new(ProgramMap.Read);
+
+    private static bool[] Known(List<(HackRule Rule, (int At, int Length)[] Places)> rules)
+    {
+        bool[] known = new bool[RomPatch.LargestRom];
+        foreach (var (at, length) in rules.SelectMany(r => r.Places))
+            known.AsSpan(at, length).Fill(true);
+        return known;
     }
 
     private static PatchInfo Look(GameAssets original, GameAssets its, byte[] before, byte[] after, string name)
     {
         var changed = new SortedSet<GamePart>();
-        bool[] program = ProgramMap.Read();
+        bool[] program = s_program.Value;
+        var rules = SharedCode.In(after);
+        bool[] played = Known(rules);
+        var numbers = Numbers(before, after, rules);
+        foreach (CodeNumber number in CodeNumbers.All.Where(n => numbers.ContainsKey(n.At)))
+            played.AsSpan(Offset((int)number.At) + 1, number.Size).Fill(true);
+        if (rules.Count + numbers.Count > 0)
+            changed.Add(GamePart.Rules);
         int programBytes = 0;
         for (int i = 0; i < program.Length; i++)
-            if (program[i] && before[i] != after[i])
+            if (program[i] && before[i] != after[i] && !played[i])
                 programBytes++;
         foreach (var (from, to, part) in s_places)
             for (int i = Offset(from); i <= Offset(to); i++)

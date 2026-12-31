@@ -438,7 +438,7 @@ public static unsafe partial class GameCode
         ;
         my_counter = 10;
         if (message_box_index != 20 && message_box_index != 21 && message_box_index != 22 && message_box_index != 24)
-            my_counter = 360;
+            my_counter = Code(0x858490, 360);
         again_5:
         ;
         case_1_2:
@@ -528,7 +528,8 @@ public static unsafe partial class GameCode
         case_1_0:
         ;
         message_box_index = a;
-        CancelSoundEffects();
+        if (!SharedCode.Has(HackRule.SoundsGoOnAtMessage))
+            CancelSoundEffects();
         InitializePpuForMessageBoxes();
         ClearMessageBoxBg3Tilemap();
         InitializeMessageBox();

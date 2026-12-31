@@ -122,6 +122,12 @@ internal static class Walk
         Console.WriteLine("over");
     }
 
+    public static SnesConsole ToLandingSite(GameAssets assets)
+    {
+        Begin(assets, new byte[256 * 4 * 240]);
+        return s_console;
+    }
+
     // To the landing site, with much energy, without the intro and Ceres
     private static void Begin(GameAssets assets, byte[] pixels)
     {

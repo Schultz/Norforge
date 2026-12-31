@@ -95,16 +95,19 @@ public static class RomPatch
         }
     }
 
-    // A piece is what differs between two files: with the right one, it begins and ends with a byte that it changes
+    // Of two places, 0x200 bytes apart. A patch made of two files begins and ends each piece with a byte that it changes: at the wrong place, one
+    // in some fifty is the ROM's by chance. One from an assembler has whole instructions: at the right place, many of those bytes are the ROM's
     private static bool IsForHeaded(byte[] rom, byte[] patch, List<Piece> pieces)
     {
-        return Fitting(CopierHeader) > Fitting(0);
+        int here = Same(0), headed = Same(CopierHeader);
+        return Math.Max(here, headed) * 8 > pieces.Count * 2 ? headed > here : headed < here;
 
-        int Fitting(int header) => pieces.Count(x => x.Length > 0 && Changes(x, 0, header) && Changes(x, x.Length - 1, header));
-        bool Changes(Piece x, int i, int header)
+        int Same(int header) => pieces.Where(x => x.Length > 0).Sum(x => (Is(x, 0, header) ? 1 : 0) + (Is(x, x.Length - 1, header) ? 1 : 0));
+        bool Is(Piece x, int i, int header)
         {
             int at = x.At + i - header;
-            return at < 0 || at >= rom.Length || rom[at] != (x.From < 0 ? x.Fill : patch[x.From + i]);
+            return at > 0 && at < rom.Length - 1 && rom[at] == (x.From < 0 ? x.Fill : patch[x.From + i])
+                && !(rom[at - 1] == rom[at] && rom[at] == rom[at + 1]);   // where all is the same, it says nothing
         }
     }
 

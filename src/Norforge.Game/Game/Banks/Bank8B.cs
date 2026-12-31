@@ -504,8 +504,8 @@ public static unsafe partial class GameCode
     {
         reg_CGWSEL = 0;
         reg_CGADSUB = 129;
-        reg_COLDATA[0] = 56;
-        reg_COLDATA[1] = 88;
+        reg_COLDATA[0] = Code8(0x8B8674, 56);
+        reg_COLDATA[1] = Code8(0x8B8678, 88);
         reg_COLDATA[2] = 0x80;
     }
 
@@ -1593,7 +1593,7 @@ public static unsafe partial class GameCode
     {
         int v1 = j >> 1;
         cinematicbg_arr7[v1] = 128;
-        cinematicbg_arr8[v1] = 48;
+        cinematicbg_arr8[v1] = Code(0x8B9B20, 48);
         cinematicbg_arr9[v1] = 1024;
     }
 
@@ -1616,7 +1616,7 @@ public static unsafe partial class GameCode
     public static void CinematicFunctionOpening()  // 0x8B9B68
     {
         LoadTitleSequenceGraphics();
-        QueueMusic_Delayed8(0xFF03);
+        QueueMusic_Delayed8(Code(0x8B9B6C, 0xFF03));
         cinematic_function = Low(Fn.CinematicFunctionNone);
         SpawnCinematicSpriteObject(addr_kCinematicSpriteObjectDef_8BA0EF, Low(Fn.CinematicFunctionNone));
         QueueMusic_Delayed8(5);
@@ -1709,10 +1709,10 @@ public static unsafe partial class GameCode
     {
         reg_TM = 17;
         cinematic_function = Low(Fn.CinematicFunc_Func2);
-        cinematic_var6 = 72;
-        cinematic_var8 = 315;
+        cinematic_var6 = Code(0x8B9CEF, 72);
+        cinematic_var8 = Code(0x8B9CF5, 315);
         cinematic_var7 = 0;
-        cinematic_var10 = 225;
+        cinematic_var10 = Code(0x8B9CFE, 225);
         cinematic_var9 = 0;
         g_word_7E199B = 0xfffe;
         g_word_7E1999 = 0x8000;
@@ -1745,12 +1745,12 @@ public static unsafe partial class GameCode
     {
         reg_TM = 17;
         cinematic_function = Low(Fn.CinematicFunc_Func4);
-        cinematic_var6 = 96;
-        cinematic_var8 = 44;
+        cinematic_var6 = Code(0x8B9D6B, 96);
+        cinematic_var8 = Code(0x8B9D71, 44);
         cinematic_var7 = 0;
-        cinematic_var10 = 0xff65;
+        cinematic_var10 = Code(0x8B9D7A, 0xff65);
         cinematic_var9 = 0;
-        g_word_7E199B = 0xfffe;
+        g_word_7E199B = Code(0x8B9D83, 0xfffe);
         g_word_7E1999 = 0x8000;
         return j;
     }
@@ -1818,7 +1818,7 @@ public static unsafe partial class GameCode
     {
         reg_TM = 17;
         cinematic_function = Low(Fn.CinematicFunc_Func7);
-        cinematic_var6 = 67;
+        cinematic_var6 = Code(0x8B9E66, 67);
         cinematic_var8 = 0;
         cinematic_var7 = 0;
         cinematic_var10 = 0;
@@ -1848,7 +1848,7 @@ public static unsafe partial class GameCode
     {
         int v1 = j >> 1;
         cinematicbg_arr7[v1] = 128;
-        cinematicbg_arr8[v1] = 48;
+        cinematicbg_arr8[v1] = Code(0x8B9EB9, 48);
         cinematicbg_arr9[v1] = 1024;
         SpawnPalfxObject(addr_kPalfx_E194);
     }
@@ -3637,7 +3637,7 @@ public static unsafe partial class GameCode
         SpawnCinematicSpriteObject(addr_kCinematicSpriteObjectDef_8BCF0F, 0);
         cinematic_function = Low(Fn.CinematicFunction_Intro_Func55);
         QueueMusic_Delayed8(0xFF2D);
-        QueueMusic_DelayedY(5, 0xE);
+        QueueMusic_DelayedY(5, Code(0x8BBDDC, 0xE));
     }
 
     public static void CinematicFunction_Intro_Func55()  // 0x8BBDE4
@@ -3984,7 +3984,7 @@ public static unsafe partial class GameCode
     {
         AddToHiLo(Ptr(ref cinematic_var10), Ptr(ref cinematic_var9), 4096);
         AddToHiLo(Ptr(ref cinematic_var8), Ptr(ref cinematic_var7), 0xffffc000u);
-        if (Sign16(cinematic_var6 - 640))
+        if (Sign16(cinematic_var6 - Code(0x8BC36E, 640)))
             ++cinematic_var6;
         else
         {
@@ -4098,7 +4098,7 @@ public static unsafe partial class GameCode
         if (Sign16(cinematic_var6 - 16))
         {
             cinematic_function = Low(Fn.CinematicFunction_Intro_Func84);
-            cinematic_var4 = 192;
+            cinematic_var4 = Code(0x8BC609, 192);
         }
         else
             cinematic_var6 -= 16;
@@ -5164,7 +5164,7 @@ public static unsafe partial class GameCode
         if (--cinematic_var4 == 0)
         {
             cinematic_var4 = 127;
-            if (Sign16(game_time_hours - 3))
+            if (Sign16(game_time_hours - Code(0x8BE1E3, 3)))
             {
                 CopyPalettesToFadingPalettes();
                 DecomposePaletteDataForFading();
@@ -5173,7 +5173,7 @@ public static unsafe partial class GameCode
             }
             else
             {
-                if (!Sign16(game_time_hours - 10))
+                if (!Sign16(game_time_hours - Code(0x8BE1E8, 10)))
                 {
                     SpawnCinematicSpriteObject(addr_kCinematicSpriteObjectDef_8BEF4B, 0);
                     SpawnCinematicSpriteObject(addr_kCinematicSpriteObjectDef_8BEF45, 0);
@@ -5207,7 +5207,7 @@ public static unsafe partial class GameCode
         else
         {
             FadeOutYColorsFromIndexX(0x40, 0x10);
-            if (!Sign16(game_time_hours - 3))
+            if (!Sign16(game_time_hours - Code(0x8BE279, 3)))
                 FadeInYColorsFromIndexX(0x1C0, 0x10);
             FadeInYColorsFromIndexX(0x1A0, 0x10);
             ComposeFadingPalettes();
@@ -5242,7 +5242,7 @@ public static unsafe partial class GameCode
     {
         bool v0 = (--cinematic_var13 & 0x8000) != 0;
         if (cinematic_var13 == 0 || v0)
-            if (Sign16(game_time_hours - 3) || Sign16(game_time_hours - 10))
+            if (Sign16(game_time_hours - Code(0x8BE2E7, 3)) || Sign16(game_time_hours - Code(0x8BE2EC, 10)))
             {
                 reg_TM = 2;
                 reg_TS = 16;
@@ -5261,7 +5261,7 @@ public static unsafe partial class GameCode
         else
         {
             FadeOutYColorsFromIndexX(0x40, 0x10);
-            if (!Sign16(game_time_hours - 3))
+            if (!Sign16(game_time_hours - Code(0x8BE328, 3)))
                 FadeInYColorsFromIndexX(0x1C0, 0x10);
             FadeInYColorsFromIndexX(0x1A0, 0x10);
             ComposeFadingPalettes();
@@ -5283,14 +5283,14 @@ public static unsafe partial class GameCode
             reg_BG12NBA = 0;
             cinematic_function = Low(Fn.nullsub_125);
             cinematic_var14 = 0;
-            if (Sign16(game_time_hours - 3))
+            if (Sign16(game_time_hours - Code(0x8BE36F, 3)))
             {
                 SpawnCinematicSpriteObject(addr_kCinematicSpriteObjectDef_8BEF33, 0);
                 SpawnCinematicSpriteObject(addr_kCinematicSpriteObjectDef_8BEF39, 0);
             }
             else
             {
-                if (Sign16(game_time_hours - 10))
+                if (Sign16(game_time_hours - Code(0x8BE374, 10)))
                     SpawnCinematicSpriteObject(addr_kCinematicSpriteObjectDef_8BEF69, 0);
                 else
                     SpawnCinematicSpriteObject(addr_kCinematicSpriteObjectDef_8BEF63, 0);
@@ -6212,7 +6212,7 @@ public static unsafe partial class GameCode
 
     public static ushort CinematicSprInstr_Func211(ushort k, ushort j)  // 0x8BF554
     {
-        if (Sign16(game_time_hours - 10))
+        if (Sign16(game_time_hours - Code(0x8BF558, 10)))
             SpawnCinematicSpriteObjectToR18(addr_kCinematicSpriteObjectDef_8BEF7B, 2);
         else
             SpawnCinematicSpriteObjectToR18(addr_kCinematicSpriteObjectDef_8BEF75, 2);
@@ -6234,7 +6234,7 @@ public static unsafe partial class GameCode
     public static ushort CinematicSprInstr_Func213(ushort k, ushort j)  // 0x8BF597
     {
         int v1 = k >> 1;
-        if (Sign16(game_time_hours - 10))
+        if (Sign16(game_time_hours - Code(0x8BF59A, 10)))
             cinematicbg_arr7[v1 + 1] = 120;
         else
             cinematicbg_arr7[v1 + 1] = 118;
@@ -6245,7 +6245,7 @@ public static unsafe partial class GameCode
     public static ushort CinematicSprInstr_Func214(ushort k, ushort j)  // 0x8BF5BA
     {
         int v1 = k >> 1;
-        if (Sign16(game_time_hours - 10))
+        if (Sign16(game_time_hours - Code(0x8BF5BD, 10)))
         {
             cinematicbg_arr7[v1 + 1] = 121;
             cinematicbg_arr8[v1 + 1] = 116;
@@ -6341,7 +6341,7 @@ public static unsafe partial class GameCode
         cinematic_var10 = 0;
         eproj_pre_instr[1] = 1;
         cinematic_function = Low(Fn.CinematicFunction_Intro_Func129);
-        cinematic_var4 = 60;
+        cinematic_var4 = Code(0x8BF73D, 60);
         return j;
     }
 

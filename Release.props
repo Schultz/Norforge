@@ -6,6 +6,6 @@
     <!-- Where the launcher looks for a newer one: an https address, with a / at its end, that has the SHA256SUMS.txt and the .zip of
          the last release, as they come out of tools/package.ps1. Of a GitHub repository: https://github.com/<owner>/<name>/releases/latest/download/
          Empty: it never looks, and asks the network nothing -->
-    <UpdateAddress></UpdateAddress>
+    <UpdateAddress>https://github.com/Schultz/Norforge/releases/latest/download/</UpdateAddress>
   </PropertyGroup>
 </Project>

@@ -1452,8 +1452,8 @@ public static unsafe partial class GameCode
     public static void VariaSuitPickup()  // 0x91D4E4
     {
         suit_pickup_color_math_R = 48;
-        suit_pickup_color_math_G = 80;
-        suit_pickup_color_math_B = 0x80;
+        suit_pickup_color_math_G = Code8(0x91D4EF, 80);
+        suit_pickup_color_math_B = Code8(0x91D4F4, 0x80);
         suit_pickup_palette_transition_color = 0;
         Samus_CancelSpeedBoost();
         SetHiLo(Ptr(ref samus_x_extra_run_speed), Ptr(ref samus_x_extra_run_subspeed), 0);
@@ -1574,13 +1574,13 @@ public static unsafe partial class GameCode
             if (--charged_shot_glow_timer != 0)
             {
                 for (int i = 28; i >= 0; i -= 2)
-                    palette_buffer[(i >> 1) + 193] = 1023;
+                    palette_buffer[(i >> 1) + 193] = Code(0x91D7A1, 1023);
                 return 0;
             }
             else
                 return 1;
         }
-        else if (grapple_beam_function == Low(Fn.GrappleBeamFunc_Inactive) && flare_counter != 0 && !Sign16(flare_counter - 60))
+        else if (grapple_beam_function == Low(Fn.GrappleBeamFunc_Inactive) && flare_counter != 0 && !Sign16(flare_counter - Code(0x91D755, 60)))
         {
             ushort R36;
             if (samus_contact_damage_index == 4)
@@ -2493,7 +2493,7 @@ public static unsafe partial class GameCode
 
     public static void SamusFunc_E633_4()  // 0x91E83A
     {
-        if ((equipped_items & 2) != 0)
+        if ((equipped_items & Code(0x91E83D, 2)) != 0)
         {
             if (samus_pose_x_dir == 4)
                 samus_pose = kPose_7A_FaceL_Springball_Ground;
@@ -2507,7 +2507,7 @@ public static unsafe partial class GameCode
 
     public static void SamusFunc_E633_17()  // 0x91E867
     {
-        if ((equipped_items & 2) == 0)
+        if ((equipped_items & Code(0x91E86A, 2)) == 0)
         {
             if (samus_pose_x_dir == 4)
                 samus_pose = kPose_41_FaceL_Morphball_Ground;
@@ -3385,7 +3385,7 @@ public static unsafe partial class GameCode
         samus_x_base_speed = 0;
         samus_x_base_subspeed = 0;
         UNUSED_word_7E0A18 = 0;
-        QueueSfx3_Max6(5);
+        QueueSfx3_Max6(Code(0x91F2E8, 5));
     }
 
     public static void Samus_HandleTransitionsA_5_6()  // 0x91F2F0
@@ -3721,7 +3721,7 @@ public static unsafe partial class GameCode
     {
         if (!Sign16((speed_boost_counter & 0xFF00) - 1024))
         {
-            samus_shine_timer = 180;
+            samus_shine_timer = Code(0x91F7BB, 180);
             timer_for_shine_timer = 1;
             special_samus_palette_frame = 0;
         }
@@ -4012,7 +4012,8 @@ public static unsafe partial class GameCode
 
     public static void HandleJumpTransition_SpinJump()  // 0x91FC99
     {
-        if (samus_prev_movement_type2 != kMovementType_03_SpinJumping && samus_prev_movement_type2 != kMovementType_14_WallJumping)
+        if (samus_prev_movement_type2 != kMovementType_03_SpinJumping && samus_prev_movement_type2 != kMovementType_14_WallJumping
+            && !(SharedCode.Has(HackRule.SpinJumpAgain) && samus_prev_movement_type2 is kMovementType_02_NormalJumping or kMovementType_06_Falling))
             Samus_InitJump();
     }
 

@@ -632,7 +632,7 @@ public static unsafe partial class GameCode
         if (samus_max_missiles != 0 && samus_missiles != samus_prev_missiles)
         {
             samus_prev_missiles = samus_missiles;
-            DrawThreeHudDigits(addrl_kDigitTilesetsWeapon, samus_missiles, 0x94);
+            DrawThreeHudDigits(addrl_kDigitTilesetsWeapon, samus_missiles, Code(0x809C10, 0x94));
         }
         if (samus_max_super_missiles != 0 && samus_super_missiles != samus_prev_super_missiles)
         {
@@ -649,7 +649,7 @@ public static unsafe partial class GameCode
         }
         if (hud_item_index != samus_prev_hud_item_index)
         {
-            ToggleHudItemHighlight(hud_item_index, 0x1000);
+            ToggleHudItemHighlight(hud_item_index, Code(0x809C5D, 0x1000));
             ToggleHudItemHighlight(samus_prev_hud_item_index, 0x1400);
             samus_prev_hud_item_index = hud_item_index;
             if (samus_movement_type != 3 && samus_movement_type != 20 && grapple_beam_function == 0xC4F0 && time_is_frozen_flag == 0)
@@ -716,7 +716,7 @@ public static unsafe partial class GameCode
     public static byte ProcessTimer_CeresStart()  // 0x809E09
     {
         ClearTimerRam();
-        SetTimerMinutes(0x100);
+        SetTimerMinutes(Code(0x809E0D, 0x100));
         timer_status = 0x8003;
         return 0;
     }
@@ -729,7 +729,7 @@ public static unsafe partial class GameCode
     public static byte ProcessTimer_MotherBrainStart()  // 0x809E1C
     {
         ClearTimerRam();
-        SetTimerMinutes(0x300);
+        SetTimerMinutes(Code(0x809E20, 0x300));
         timer_status = 0x8003;
         return 0;
     }
@@ -998,7 +998,7 @@ public static unsafe partial class GameCode
     public static void QueueClearingOfFxTilemap()  // 0x80A211
     {
         for (int i = 3838; i >= 0; i -= 2)
-            *(ushort*)((byte*)ram4000.xray_tilemaps + (ushort)i) = 6222;
+            *(ushort*)((byte*)ram4000.xray_tilemaps + (ushort)i) = Code(0x80A214, 6222);
         ushort v1 = vram_write_queue_tail;
         VramWriteEntry* v2 = gVramWriteEntry(vram_write_queue_tail);
         v2->size = 3840;
@@ -1758,11 +1758,11 @@ public static unsafe partial class GameCode
         ushort v2 = door_transition_frame_counter;
         AddToHiLo(Ptr(ref samus_x_pos), Ptr(ref samus_x_subpos), (uint)samus_door_transition_speed << 16 | samus_door_transition_subspeed);
         samus_prev_x_pos = samus_x_pos;
-        layer1_x_pos += 4;
-        layer2_x_pos += 4;
+        layer1_x_pos += SharedCode.DoorStep;
+        layer2_x_pos += SharedCode.DoorStep;
         UpdateScrollVarsUpdateMap();
         door_transition_frame_counter = (ushort)(v2 + 1);
-        if (v2 != 63)
+        if (v2 != SharedCode.DoorFrames - 1)
             return 0;
         UpdateScrollVarsUpdateMap();
         return 1;
@@ -1773,11 +1773,11 @@ public static unsafe partial class GameCode
         ushort v2 = door_transition_frame_counter;
         AddToHiLo(Ptr(ref samus_x_pos), Ptr(ref samus_x_subpos), (uint)-(samus_door_transition_speed << 16 | samus_door_transition_subspeed));
         samus_prev_x_pos = samus_x_pos;
-        layer1_x_pos -= 4;
-        layer2_x_pos -= 4;
+        layer1_x_pos -= SharedCode.DoorStep;
+        layer2_x_pos -= SharedCode.DoorStep;
         UpdateScrollVarsUpdateMap();
         door_transition_frame_counter = (ushort)(v2 + 1);
-        return (byte)(v2 == 63 ? 1 : 0);
+        return (byte)(v2 == SharedCode.DoorFrames - 1 ? 1 : 0);
     }
 
     public static byte DoorTransition_Down()  // 0x80AF02
@@ -1785,12 +1785,12 @@ public static unsafe partial class GameCode
         ushort v6 = door_transition_frame_counter;
         if (door_transition_frame_counter != 0)
         {
-            if (door_transition_frame_counter < 0x39)
+            if (door_transition_frame_counter < SharedCode.ShaftFrames)
             {
                 AddToHiLo(Ptr(ref samus_y_pos), Ptr(ref samus_y_subpos), (uint)samus_door_transition_speed << 16 | samus_door_transition_subspeed);
                 samus_prev_y_pos = samus_y_pos;
-                layer1_y_pos += 4;
-                layer2_y_pos += 4;
+                layer1_y_pos += SharedCode.DoorStep;
+                layer2_y_pos += SharedCode.DoorStep;
                 UpdateScrollVarsUpdateMap();
             }
         }
@@ -1813,7 +1813,7 @@ public static unsafe partial class GameCode
             reg_BG1VOFS = v5;
         }
         door_transition_frame_counter = (ushort)(v6 + 1);
-        if ((ushort)(v6 + 1) < 0x39)
+        if ((ushort)(v6 + 1) < SharedCode.ShaftFrames)
             return 0;
         UpdateScrollVarsUpdateMap();
         return 1;
@@ -1826,9 +1826,9 @@ public static unsafe partial class GameCode
         {
             AddToHiLo(Ptr(ref samus_y_pos), Ptr(ref samus_y_subpos), (uint)-(samus_door_transition_speed << 16 | samus_door_transition_subspeed));
             samus_prev_y_pos = samus_y_pos;
-            layer1_y_pos -= 4;
-            layer2_y_pos -= 4;
-            if (door_transition_frame_counter >= 5)
+            layer1_y_pos -= SharedCode.DoorStep;
+            layer2_y_pos -= SharedCode.DoorStep;
+            if (door_transition_frame_counter >= (SharedCode.Has(HackRule.FastDoors) ? 3 : 5))
                 UpdateScrollVarsUpdateMap();
             else
             {
@@ -1857,7 +1857,7 @@ public static unsafe partial class GameCode
             reg_BG1VOFS = v5;
         }
         door_transition_frame_counter = (ushort)(v6 + 1);
-        return (byte)(v6 == 56 ? 1 : 0);
+        return (byte)(v6 == SharedCode.ShaftFrames - 1 ? 1 : 0);
     }
 
     public static byte DecompNextByte()

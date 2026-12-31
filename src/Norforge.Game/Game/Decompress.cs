@@ -71,6 +71,8 @@ public static unsafe class Decompress
                 {
                     byte invert = (byte)((command & 0x20) != 0 ? 0xff : 0);
                     int from = command >= 0xC0 ? at - Next() : Next() | Next() << 8;
+                    if (from < 0 || from + length > most)
+                        throw new InvalidDataException($"What is packed at {address:X6} is made of what is not there");
                     for (; length > 0; length--)
                         to[at++] = (byte)(to[from++] ^ invert);
                     break;

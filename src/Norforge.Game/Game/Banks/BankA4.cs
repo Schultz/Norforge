@@ -163,7 +163,7 @@ public static unsafe partial class GameCode
             {
                 E->crocom_var_F += 2;
                 SpawnEprojWithGfx(crocom_var_F, cur_enemy_index, addr_stru_868F8F);
-                QueueSfx3_Max6(0x1C);
+                QueueSfx3_Max6(Code(0xA4879E, 0x1C));
             }
             else
             {
@@ -1730,7 +1730,7 @@ public static unsafe partial class GameCode
         QueueMusic_Delayed8(6);
         camera_distance_index = 0;
         *(ushort*)&boss_bits_for_area[area_index] |= 2;
-        QueueMusic_Delayed8(6);
+        QueueMusic_Delayed8(Code(0xA49B9E, 6));
         Crocomire_Func_87(null, 0xFFF0);
         Crocomire_Func_87(null, 0x10);
         Crocomire_9BB3();

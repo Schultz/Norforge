@@ -1161,7 +1161,7 @@ public static unsafe partial class GameCode
         SetupDmaTransfer(unk_828EAB);
         WriteReg(MDMAEN, 2);
         WriteReg(VMADDL, 0);
-        WriteReg(VMADDH, 0x40);
+        WriteReg(VMADDH, Code8(0x828EBD, 0x40));
         WriteReg(VMAIN, 0x80);
         SetupDmaTransfer(unk_828ECB);
         WriteReg(MDMAEN, 2);
@@ -1214,9 +1214,9 @@ public static unsafe partial class GameCode
             int rest = samus_reserve_health % 100;
             int div10 = rest / 10;
             int mod10 = rest % 10;
-            ram3800.cinematic_bg_tilemap[394] = (ushort)(mod10 + 2052);
-            ram3800.cinematic_bg_tilemap[393] = (ushort)(div10 + 2052);
-            ram3800.cinematic_bg_tilemap[392] = (ushort)(r42 + 2052);
+            ram3800.cinematic_bg_tilemap[394] = (ushort)(mod10 + Code(0x828FB6, 2052));
+            ram3800.cinematic_bg_tilemap[393] = (ushort)(div10 + Code(0x828FC1, 2052));
+            ram3800.cinematic_bg_tilemap[392] = (ushort)(r42 + Code(0x828FCB, 2052));
         }
     }
 
@@ -2783,7 +2783,7 @@ public static unsafe partial class GameCode
         }
         else if ((joypad1_newkeys & kButton_Down) != 0)
         {
-            if (pausemenu_equipment_category_item != 515)
+            if (pausemenu_equipment_category_item != Code(0x82B1C6, 515))
             {
                 pausemenu_equipment_category_item += 256;
                 EquipmentScreenMoveToHighJumpOrLowerInBoots((ushort)(2 * (byte)(pausemenu_equipment_category_item >> 8)), r18);
@@ -2974,7 +2974,7 @@ public static unsafe partial class GameCode
         while ((kEquipmentBitmasks_Suits[v0 >> 1] & collected_items) == 0)
         {
             v0 += 2;
-            if ((short)(v0 - 10) >= 0)
+            if ((short)(v0 - Code(0x82B4C4, 10)) >= 0)
                 return 0xffff;
         }
         QueueSfx1_Max6(0x37);
@@ -3004,7 +3004,7 @@ public static unsafe partial class GameCode
         while ((kEquipmentBitmasks_Boots[v0 >> 1] & collected_items) == 0)
         {
             v0 += 2;
-            if ((short)(v0 - 6) >= 0)
+            if ((short)(v0 - Code(0x82B51E, 6)) >= 0)
             {
                 pausemenu_equipment_category_item = r18;
                 return;
@@ -3370,15 +3370,15 @@ public static unsafe partial class GameCode
     public static void QueueSamusMovementSfx()  // 0x82BE2F
     {
         if ((speed_boost_counter & 0xFF00) == 1024)
-            QueueSfx3_Max6(0x2B);
+            QueueSfx3_Max6(Code(0x82BE3C, 0x2B));
         if (!Sign16(flare_counter - 16))
-            QueueSfx1_Max6(0x41);
+            QueueSfx1_Max6(Code(0x82BE4B, 0x41));
         CallSomeSamusCode(0x14);
     }
 
     public static byte AdvancePaletteFadeForAllPalettes_0xc()  // 0x82D961
     {
-        palette_change_denom = 12;
+        palette_change_denom = Code(0x82D961, 12);
         return AdvancePaletteFadeForAllPalettes();
     }
 
@@ -3732,7 +3732,7 @@ public static unsafe partial class GameCode
                 samus_distance_from_door = 384;
             else
                 samus_distance_from_door = 200;
-        uint t = (uint)(samus_distance_from_door << 8);
+        uint t = (uint)(samus_distance_from_door << (SharedCode.Has(HackRule.FastDoors) ? 9 : 8));
         samus_door_transition_subspeed = (ushort)(t & 0xffff);
         samus_door_transition_speed = (ushort)(t >> 16);
     }
@@ -4127,7 +4127,7 @@ public static unsafe partial class GameCode
         samus_y_pos = (ushort)(layer1_y_pos + (byte)samus_y_pos);
         samus_prev_y_pos = samus_y_pos;
         door_transition_flag = 0;
-        if ((door_direction & 3) == 2)
+        if ((door_direction & 3) == Code(0x82E3F1, 2))
             v0 = 16;
         else
             v0 = 22;

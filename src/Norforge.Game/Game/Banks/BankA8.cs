@@ -502,7 +502,7 @@ public static unsafe partial class GameCode
         bool v3 = (--E->mbee_var_E & 0x8000) != 0;
         if (v2 || v3)
         {
-            QueueSfx2_Max6(0x17);
+            QueueSfx2_Max6(Code(0xA89135, 0x17));
             SpawnMorphBallEyeBeamHdma();
             E->mbee_var_F = Low(Fn.MorphBallEye_Func_3);
             E->mbee_var_D = CalculateAngleFromXY((ushort)(samus_x_pos - E->@base.x_pos), (ushort)(samus_y_pos - E->@base.y_pos));
@@ -543,7 +543,7 @@ public static unsafe partial class GameCode
 
     public static ushort* Fune_Instr_2(ushort k, ushort* jp)  // 0xA89625
     {
-        QueueSfx2_Max9(0x1F);
+        QueueSfx2_Max9(Code(0xA89627, 0x1F));
         return jp;
     }
 
@@ -684,7 +684,7 @@ public static unsafe partial class GameCode
         E->@base.timer = 0;
         E->@base.current_instruction = addr_kWreckedShipGhost_Ilist_9A8C;
         E->wsgt_var_A = Low(Fn.WreckedShipGhost_Func_6);
-        E->wsgt_var_B = (ushort)(g_word_A89AA4 + 160);
+        E->wsgt_var_B = (ushort)(g_word_A89AA4 + Code(0xA89B13, 160));
         ushort v2 = swap16(E->@base.palette_index);
         ushort v3 = (ushort)(16 * v2 + 256);
         int n = 16;
@@ -1499,8 +1499,8 @@ public static unsafe partial class GameCode
     {
         short v2;
         NormalEnemyShotAi();
-        earthquake_type = 2;
-        earthquake_timer = 16;
+        earthquake_type = Code(0xA8AB89, 2);
+        earthquake_timer = Code(0xA8AB8F, 16);
         Enemy_Kago* E = Get_Kago(cur_enemy_index);
         if (E->kago_var_B == 0)
         {
@@ -2038,9 +2038,9 @@ public static unsafe partial class GameCode
         E->beetom_var_E = 64;
         E->beetom_var_F = joypad1_lastkeys;
         random_number = 23;
-        E->beetom_var_02 = Beetom_Func_2(12288, 4);
-        E->beetom_var_03 = Beetom_Func_2(0x4000, 5);
-        E->beetom_var_04 = Beetom_Func_2(12288, 3);
+        E->beetom_var_02 = Beetom_Func_2(Code(0xA8B79E, 12288), Code(0xA8B7A3, 4));
+        E->beetom_var_03 = Beetom_Func_2(Code(0xA8B7AF, 0x4000), Code(0xA8B7B4, 5));
+        E->beetom_var_04 = Beetom_Func_2(Code(0xA8B7C0, 12288), Code(0xA8B7C5, 3));
         E->beetom_var_00 = addr_kBeetom_Ilist_B6F2;
         if ((GetSamusEnemyDelta_X(cur_enemy_index) & 0x8000) != 0)
             E->beetom_var_00 = addr_kBeetom_Ilist_B696;
@@ -3807,7 +3807,7 @@ public static unsafe partial class GameCode
     public static void WalkingLavaSeahorse_DF20(ushort a)  // 0xA8DF20
     {
         SpawnEprojWithGfx(a, cur_enemy_index, addr_loc_A89E90);
-        QueueSfx2_Max6(0x3F);
+        QueueSfx2_Max6(Code(0xA8DF2A, 0x3F));
     }
 
     public static ushort* WalkingLavaSeahorse_Instr_3(ushort k, ushort* jp)  // 0xA8DF33
@@ -4483,7 +4483,7 @@ public static unsafe partial class GameCode
 
     public static void sub_A8F6DC(ushort k, ushort j)  // 0xA8F6DC
     {
-        QueueSfx2_Max6(0x4C);
+        QueueSfx2_Max6(Code(0xA8F6DC, 0x4C));
         SpawnEprojWithGfx(0, cur_enemy_index, j);
         Get_KiHunter(cur_enemy_index)->khr_var_0F = 24;
     }

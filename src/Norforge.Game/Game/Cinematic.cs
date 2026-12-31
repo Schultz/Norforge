@@ -103,8 +103,10 @@ public static unsafe partial class Cinematic
     /// <summary>The whole title: 15 seconds, or a button.</summary>
     private static void WaitForButton()  // 0x8B9F29
     {
-        --demo_timer;
-        if (demo_timer == 0 || Sign16(demo_timer))
+        bool demos = !SharedCode.Has(HackRule.NoDemos);
+        if (demos)
+            --demo_timer;
+        if (demos && (demo_timer == 0 || Sign16(demo_timer)))
             SetFunction(Fn.CinematicFunc_Func9);
         else if (Joypad.Pressed(Button.B | Button.Start | Button.A))
             SetFunction(Fn.CinematicFunc_Func10);

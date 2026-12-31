@@ -689,9 +689,9 @@ public static unsafe partial class GameCode
     {
         if ((area_index != 3 || (CheckBossBitForCurArea(1) & 1) != 0) && samus_invincibility_timer == 0)
         {
-            samus_invincibility_timer = 60;
-            samus_knockback_timer = 10;
-            samus_periodic_damage += 60;
+            samus_invincibility_timer = Code(0x948E99, 60);
+            samus_knockback_timer = Code(0x948E9F, 10);
+            samus_periodic_damage += Code(0x948EB2, 60);
             knockback_x_dir = (ushort)(((samus_pose_x_dir ^ 0xC) & 8) != 0 ? 1 : 0);
         }
     }
@@ -700,8 +700,8 @@ public static unsafe partial class GameCode
     {
         if (samus_invincibility_timer == 0)
         {
-            samus_invincibility_timer = 60;
-            samus_knockback_timer = 10;
+            samus_invincibility_timer = Code(0x948ED4, 60);
+            samus_knockback_timer = Code(0x948EDA, 10);
             samus_periodic_damage += 16;
             knockback_x_dir = (ushort)(((samus_pose_x_dir ^ 0xC) & 8) != 0 ? 1 : 0);
         }
@@ -711,9 +711,9 @@ public static unsafe partial class GameCode
     {
         if (samus_invincibility_timer == 0)
         {
-            samus_invincibility_timer = 60;
-            samus_knockback_timer = 10;
-            samus_periodic_damage += 16;
+            samus_invincibility_timer = Code(0x948F0F, 60);
+            samus_knockback_timer = Code(0x948F15, 10);
+            samus_periodic_damage += Code(0x948F28, 16);
             knockback_x_dir = (ushort)(((samus_pose_x_dir ^ 0xC) & 8) != 0 ? 1 : 0);
         }
     }
@@ -1162,9 +1162,9 @@ public static unsafe partial class GameCode
     {
         if (samus_contact_damage_index == 0 && samus_invincibility_timer == 0)
         {
-            samus_invincibility_timer = 60;
-            samus_knockback_timer = 10;
-            samus_periodic_damage += 16;
+            samus_invincibility_timer = Code(0x949870, 60);
+            samus_knockback_timer = Code(0x949876, 10);
+            samus_periodic_damage += Code(0x949889, 16);
             knockback_x_dir = (ushort)(((*(ushort*)Ptr(ref samus_pose_x_dir) ^ 0xC) & 8) != 0 ? 1 : 0);
         }
         samus_x_speed_table_pointer = addr_kSamusSpeedTable_Normal_X + 12;

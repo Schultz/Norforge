@@ -1675,7 +1675,7 @@ public static unsafe partial class GameCode
         if ((short)(E0->@base.health - E0->kraid_healths_8ths[6]) < 0)
         {
             E0->kraid_var_A = Low(Fn.KraidEnemy_ProcessInstrEnemyTimer);
-            E0->kraid_var_F = 180;
+            E0->kraid_var_F = Code(0xA7C015, 180);
             E0->kraid_next = Low(Fn.Kraid_GetsBig_ReleaseCamera);
             ushort v2 = *((ushort*)RomPtr(0xA7, E0->kraid_var_B) + 1);
             ushort v3 = 50;
@@ -2372,7 +2372,7 @@ public static unsafe partial class GameCode
         enemy_bg2_tilemap_size = 864;
         DisableMinimapAndMarkBossRoomAsExplored();
         Enemy_Phantoon* E = Get_Phantoon(cur_enemy_index);
-        E->phant_var_E = 120;
+        E->phant_var_E = Code(0xA7CE2B, 120);
         E->phant_var_A = 0;
         E->phant_var_B = 0;
         g_word_7E9032 = 0;
@@ -2473,7 +2473,7 @@ public static unsafe partial class GameCode
     public static void Phantoon_Func_4(ushort k)  // 0xA7CF5E
     {
         SpawnEprojWithGfx(0, k, addr_kEproj_DestroyableFireballs);
-        QueueSfx3_Max6(0x1D);
+        QueueSfx3_Max6(Code(0xA7CF68, 0x1D));
     }
 
     public static void Phantoon_Func_5(ushort k)  // 0xA7CF70
@@ -2720,7 +2720,7 @@ public static unsafe partial class GameCode
         phant_var_E = (short)E2->phant_var_E;
         if (phant_var_E < 0)
         {
-            v6 = (ushort)(phant_var_E - 2);
+            v6 = (ushort)(phant_var_E - Code(0xA7D2D7, 2));
             E2->phant_var_E = v6;
             v4 = (ushort)(v6 & 0x7FFF);
             if (v4 == 0)
@@ -2851,8 +2851,8 @@ public static unsafe partial class GameCode
         {
             Enemy_Phantoon* E0 = Get_Phantoon(0);
             SpawnEprojWithGfx(E0->phant_var_A, k, addr_kEproj_StartingFireballs);
-            QueueSfx3_Max6(0x1D);
-            EK->phant_var_E = 30;
+            QueueSfx3_Max6(Code(0xA7D4BA, 0x1D));
+            EK->phant_var_E = Code(0xA7D4C1, 30);
             ushort v5 = (ushort)(E0->phant_var_A + 1);
             E0->phant_var_A = v5;
             if (!Sign16(v5 - 8))
@@ -2860,7 +2860,7 @@ public static unsafe partial class GameCode
                 E0->phant_var_A = 0;
                 Get_Phantoon(k + 128)->phant_var_B = 0;
                 EK->phant_var_F = Low(Fn.Phantoon_WaitBetweenSpawningAndSpinningFireballs);
-                EK->phant_var_E = 30;
+                EK->phant_var_E = Code(0xA7D4DF, 30);
                 SpawnHardcodedPlm(new SpawnHardcodedPlmArgs { field_0 = 0x00, field_1 = 0x06, field_2 = 0xb781 });
             }
         }
@@ -2873,7 +2873,7 @@ public static unsafe partial class GameCode
         bool v3 = (--E->phant_var_E & 0x8000) != 0;
         if (v2 || v3)
         {
-            E->phant_var_E = 240;
+            E->phant_var_E = Code(0xA7D4F5, 240);
             E->phant_var_B = 1;
             E->phant_var_F = Low(Fn.Phantoon_SpawnFireballsBeforeFight);
         }
@@ -2892,7 +2892,7 @@ public static unsafe partial class GameCode
             Enemy_Phantoon* E3 = Get_Phantoon(0xC0);
             E3->phant_parameter_1 = 0x8001;
             EK->phant_var_E = 120;
-            sub_88E487(2, g_word_A7CDA3);
+            sub_88E487(Code(0xA7D532, 2), g_word_A7CDA3);
             E3->phant_var_D = g_word_A7CD9D;
             Get_Phantoon(0x40)->phant_var_F = 0;
             QueueMusic_Delayed8(5);
@@ -3038,7 +3038,7 @@ public static unsafe partial class GameCode
         {
             Enemy_Phantoon* E = Get_Phantoon(k);
             E->phant_var_F = Low(Fn.Phantoon_WaitAfterFadeOut);
-            E->phant_var_E = 120;
+            E->phant_var_E = Code(0xA7D6CD, 120);
         }
     }
 
@@ -3077,7 +3077,7 @@ public static unsafe partial class GameCode
 
     public static void Phantoon_FadeInBeforeFigure8(ushort k)  // 0xA7D72D
     {
-        Phantoon_FadeIn(0xC);
+        Phantoon_FadeIn(Code(0xA7D72D, 0xC));
         if (Get_Phantoon(0x40)->phant_var_F != 0)
             Get_Phantoon(0)->phant_var_F = Low(Fn.Phantoon_MovePhantoonInFigure8ThenOpenEye);
     }
@@ -3189,12 +3189,12 @@ public static unsafe partial class GameCode
 
     public static void Phantoon_FadeOutBeforeEnrage(ushort k)  // 0xA7D85C
     {
-        Phantoon_FadeOut(0xC);
+        Phantoon_FadeOut(Code(0xA7D85C, 0xC));
         if (Get_Phantoon(0x40)->phant_var_F != 0)
         {
             Enemy_Phantoon* E = Get_Phantoon(k);
             E->phant_var_F = Low(Fn.Phantoon_MoveEnragedPhantoonToTopCenter);
-            E->phant_var_E = 120;
+            E->phant_var_E = Code(0xA7D86D, 120);
         }
     }
 
@@ -3215,12 +3215,12 @@ public static unsafe partial class GameCode
 
     public static void Phantoon_FadeInEnragedPhantoon(ushort k)  // 0xA7D891
     {
-        Phantoon_FadeIn(0xC);
+        Phantoon_FadeIn(Code(0xA7D891, 0xC));
         Enemy_Phantoon* E = Get_Phantoon(0x40);
         if (E->phant_var_F != 0)
         {
             Get_Phantoon(0)->phant_var_F = Low(Fn.Phantoon_Enraged);
-            Get_Phantoon(k)->phant_var_E = 4;
+            Get_Phantoon(k)->phant_var_E = Code(0xA7D8A2, 4);
             E->phant_var_F = 0;
         }
     }
@@ -3252,7 +3252,7 @@ public static unsafe partial class GameCode
             ushort v7 = (ushort)(E1->phant_var_F + 1);
             E1->phant_var_F = v7;
             if (Sign16(v7 - 8))
-                Get_Phantoon(k)->phant_var_E = 128;
+                Get_Phantoon(k)->phant_var_E = Code(0xA7D8F9, 128);
             else
             {
                 E1->@base.instruction_timer = 1;
@@ -3265,12 +3265,12 @@ public static unsafe partial class GameCode
 
     public static void Phantoon_FadeoutAfterEnrage(ushort k)  // 0xA7D916
     {
-        Phantoon_FadeOut(0xC);
+        Phantoon_FadeOut(Code(0xA7D916, 0xC));
         if (Get_Phantoon(0x40)->phant_var_F != 0)
         {
             Enemy_Phantoon* E = Get_Phantoon(k);
             E->phant_var_F = Low(Fn.Phantoon_WaitAfterFadeOut);
-            E->phant_var_E = 120;
+            E->phant_var_E = Code(0xA7D927, 120);
         }
     }
 
@@ -3289,24 +3289,24 @@ public static unsafe partial class GameCode
         Enemy_Phantoon* E1 = Get_Phantoon(0x40);
         if ((E1->phant_var_C & 1) != 0)
         {
-            Phantoon_FadeIn(0xC);
+            Phantoon_FadeIn(Code(0xA7D951, 0xC));
             if (E1->phant_var_F == 0)
                 return;
         }
         else
         {
-            Phantoon_FadeOut(0xC);
+            Phantoon_FadeOut(Code(0xA7D95E, 0xC));
             if (E1->phant_var_F == 0)
                 return;
         }
         E1->phant_var_F = 0;
         ushort v2 = (ushort)(E1->phant_var_C + 1);
         E1->phant_var_C = v2;
-        if (!Sign16(v2 - 10))
+        if (!Sign16(v2 - Code(0xA7D973, 10)))
         {
             Enemy_Phantoon* E = Get_Phantoon(k);
             E->phant_var_F = Low(Fn.Phantoon_DyingPhantoonExplosions);
-            E->phant_var_E = 15;
+            E->phant_var_E = Code(0xA7D97E, 15);
             Get_Phantoon(0x80)->phant_var_F = 0;
             Get_Phantoon(0)->phant_var_A = 0;
         }
@@ -3569,7 +3569,7 @@ public static unsafe partial class GameCode
         if ((byte)(Get_Phantoon(0x80)->phant_parameter_2 >> 8) == 0)
         {
             for (i = 30; i >= 0; i -= 2)
-                palette_buffer[(i >> 1) + 112] = 0x7FFF;
+                palette_buffer[(i >> 1) + 112] = Code(0xA7DD7F, 0x7FFF);
             E3 = Get_Phantoon(0x80);
             E3->phant_parameter_2 |= 0x100;
         }
@@ -3611,7 +3611,7 @@ public static unsafe partial class GameCode
         }
         if ((EK->@base.ai_handler_bits & 2) != 0)
         {
-            QueueSfx2_Max6(0x73);
+            QueueSfx2_Max6(Code(0xA7DDDC, 0x73));
             phanto_var_F = EK->phant_var_F;
             if (!(phanto_var_F != Low(Fn.Phantoon_EyeFollowsSamusUntilTimerRunsOut) && phanto_var_F != Low(Fn.Phantoon_FollowSamusWithEyeDuringFireballRain)))
                 goto end_4;
